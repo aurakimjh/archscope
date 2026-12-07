@@ -77,24 +77,24 @@ task package
 
 ## Features
 
-The app covers profiles and flamegraph drilldown; access/GC/JFR/exception and
-multi-runtime dumps; MSA/traces; Chrome/V8 CPU, Lighthouse and HTTP analysis.
-Analysis Workspace supports saved cases, evidence imports/search and compatible
-baselines. Downstream tools include Export Center, Report Diff, Chart Studio,
-Incident Timeline, SLO/Golden Signals, Service Flow and Evidence Board.
+Analyze request logs, function execution profiles, GC logs, thread dumps, service
+calls, browser recordings and HTTP records. Select details in graphs and tables,
+gather related results in Analysis Workspace, save an investigation and compare
+compatible earlier results. Export Center creates reports; downstream tools help
+arrange charts, event order, service connections and supporting records.
 
-System, metric, runtime, DB/socket, LLM/serving and CPU/GPU imports preserve
-source-specific semantics and qualification limits. Windows live HTTP capture
-is an explicit collection workflow; body collection is default-off and subject
-to security preflight. Offline sessions deny capture, Request Builder and Ollama.
+Server, database, AI-request and GPU inputs are supported only for the documented
+formats and versions. Windows HTTP collection requires explicit use. Body capture
+is off by default and subject to security preflight. Offline sessions deny capture,
+Request Builder and Ollama.
 
-The desktop has a hideable ribbon, light/dark/system themes and English,
-Korean, Japanese, Simplified Chinese and Traditional Chinese UI. See:
+The desktop has a hideable ribbon, light/dark/system themes and English, Korean,
+Japanese, Simplified Chinese and Traditional Chinese UI.
 
-- [Solution overview](SOLUTION_OVERVIEW.md) for audience, scenarios and boundaries.
-- [User manual](USER_GUIDE.md) for screen-by-screen use and case saving.
-- [Importer matrix](IMPORTER_SUPPORT_MATRIX.md) for exact supported inputs.
-- [Ribbon and languages](DESKTOP_RIBBON_AND_LANGUAGES.md) for controls and acceptance scope.
+- [Plain-language solution guide](SOLUTION_OVERVIEW.md): examples and terminology
+- [User manual](USER_GUIDE.md): detailed screen procedures
+- [Input support table](IMPORTER_SUPPORT_MATRIX.md): supported files and versions
+- [Ribbon and languages](DESKTOP_RIBBON_AND_LANGUAGES.md): controls and language settings
 
 ## CLI
 

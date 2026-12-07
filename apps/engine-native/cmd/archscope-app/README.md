@@ -10,8 +10,8 @@ logs/GC/JFR/thread dumps, traces, browser/HTTP analysis, saved cases and
 compatible baseline comparisons, evidence queries, charts and reports.
 System and GPU evidence imports retain their documented qualification limits.
 
-- [Solution overview](../../../../docs/en/SOLUTION_OVERVIEW.md) · [솔루션 소개](../../../../docs/ko/SOLUTION_OVERVIEW.md)
-- [User manual](../../../../docs/en/USER_GUIDE.md) · [사용자 매뉴얼](../../../../docs/ko/USER_GUIDE.md)
+- [Solution overview](../../../../docs/en/SOLUTION_OVERVIEW.md) | [솔루션 소개](../../../../docs/ko/SOLUTION_OVERVIEW.md)
+- [User manual](../../../../docs/en/USER_GUIDE.md) | [사용자 매뉴얼](../../../../docs/ko/USER_GUIDE.md)
 - [Native setup and CLI](../../../../docs/en/NATIVE_APP.md)
 - [RC2 scope and remaining qualification](../../../../docs/en/releases/v0.4.0-rc.2.md)
 

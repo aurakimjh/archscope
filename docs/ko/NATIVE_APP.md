@@ -26,7 +26,7 @@ WebKit, WebView2, WebKitGTK는 네이티브 렌더링에 필요한 구성 요소
 ## 빌드
 
 저장소 기준 후보는 제한된 평가를 위한 [v0.4.0-rc.2](releases/v0.4.0-rc.2.md)입니다.
-배포 아키텍처·설치·서명·남은 수용 범위는 릴리스 안내를 기준으로 확인하세요.
+배포 아키텍처, 설치, 서명, 남은 수용 범위는 릴리스 안내를 기준으로 확인하세요.
 로컬 빌드 대상과 실제 배포 대상은 다를 수 있습니다.
 
 개발 전에 다음 의존 구성 요소를 준비하세요.
@@ -75,24 +75,23 @@ task package
 
 ## 기능
 
-프로파일·플레임그래프 드릴다운, access/GC/JFR/예외·다중 런타임 덤프,
-MSA·트레이스, Chrome/V8 CPU·Lighthouse·HTTP 분석을 제공합니다.
-Analysis Workspace에서는 케이스 저장, 증거 가져오기·검색, 호환 baseline을
-사용합니다. 후속 도구는 Export Center, Report Diff, Chart Studio,
-Incident Timeline, SLO/Golden Signals, Service Flow, Evidence Board입니다.
+프로그램은 요청 로그, 함수 실행 기록, GC 로그, 스레드 덤프, 서비스 호출 기록,
+브라우저와 HTTP 자료를 분석합니다. 그래프나 표에서 관심 있는 부분을 선택해 더 자세히
+살펴보고, Analysis Workspace에 결과를 모아 조사 건을 저장하거나 이전 결과와 비교합니다.
+Export Center에서는 보고서를 만들고, 나머지 작업 도구에서는 차트, 사건 발생 순서,
+서비스 연결과 보고할 근거를 정리합니다.
 
-시스템·메트릭·런타임·DB·소켓·LLM·서빙·CPU/GPU 입력은 원본별 측정 의미와
-검증 범위를 유지합니다. Windows 실시간 HTTP 캡처는 명시적으로 실행하는 수집
-기능입니다. 본문 수집은 기본으로 꺼져 있고 보안 사전 검사에 따릅니다.
-오프라인 세션은 캡처·Request Builder·Ollama를 차단합니다.
+서버 자원, DB, AI 요청과 GPU 실행 기록도 문서에 명시된 파일 형식과 버전에서 지원합니다.
+Windows HTTP 수집은 사용자가 명시적으로 실행해야 하며, 본문 수집은 기본으로 꺼져 있고
+보안 사전 검사에 따릅니다. 오프라인 세션에서는 HTTP 수집, Request Builder와 Ollama를 차단합니다.
 
-데스크톱은 숨김 가능한 리본, 밝게·어둡게·시스템 테마, 영어·한국어·일본어·중국어
-간체·번체 UI를 제공합니다. 상세 절차는 다음 문서를 참고하세요.
+리본 메뉴를 숨기고 다시 열 수 있으며 밝게, 어둡게, 시스템 테마를 제공합니다.
+화면 언어는 영어, 한국어, 일본어, 중국어 간체와 번체를 선택할 수 있습니다.
 
-- [솔루션 소개](SOLUTION_OVERVIEW.md) — 대상·활용 사례·범위
-- [사용자 매뉴얼](USER_GUIDE.md) — 화면별 사용법·케이스 저장
-- [입력 지원 매트릭스](IMPORTER_SUPPORT_MATRIX.md) — 정확한 지원 입력
-- [리본과 언어](DESKTOP_RIBBON_AND_LANGUAGES.md) — 조작과 수용 범위
+- [쉬운 솔루션 소개](SOLUTION_OVERVIEW.md): 사용 예시와 용어 설명
+- [사용자 매뉴얼](USER_GUIDE.md): 화면별 상세 사용법
+- [입력 지원표](IMPORTER_SUPPORT_MATRIX.md): 지원 파일과 버전
+- [리본과 언어](DESKTOP_RIBBON_AND_LANGUAGES.md): 메뉴 조작과 언어 설정
 
 ## CLI
 

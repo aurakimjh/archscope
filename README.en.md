@@ -1,18 +1,21 @@
 # ArchScope
 
-**Local-first incident and performance analysis, from evidence to reports.**
+**Open recorded data to investigate slow services and errors, then turn the findings into reports.**
 
-[한국어](README.ko.md) · [Repository home](README.md)
+[한국어](README.ko.md) | [Repository home](README.md)
 
-ArchScope is a native desktop analysis workspace for developers, operators,
-application architects, technical architects and database specialists. It brings
-locally collected logs, profiles, dumps, traces, metrics and system/GPU evidence
-into investigations with charts, drilldown, saved cases and report exports.
+ArchScope is a desktop program that analyzes files collected from servers and
+applications on your own computer. It turns long records into graphs and tables
+so you can inspect slow requests, expensive functions and periods with more errors.
 
-Use it to understand an expensive call path, inspect repeated thread stacks,
-relate GC pauses to request latency, compare a compatible before/after baseline,
-or prepare evidence for an architecture or performance review. Read the
-[solution overview](docs/en/SOLUTION_OVERVIEW.md) for use cases and boundaries.
+For example, when order lookup becomes slow, you can find affected URLs in request
+logs, examine application execution records, save related results as one
+investigation and export a report or PowerPoint file.
+
+Developers, operators, application architects, technical architects and database
+administrators can use the same recorded data to discuss a problem.
+The [plain-language solution guide](docs/en/SOLUTION_OVERVIEW.md) explains each
+workflow with inputs and examples.
 
 ## Get started
 
@@ -31,75 +34,139 @@ version text alone does not distinguish the initial and refreshed builds.
 Release notes cover checksums, signing, installation and remaining qualification.
 Windows x86 test coverage does not imply an x86 installer is distributed.
 
-For a first analysis, open **Access log**, select
-[`examples/access-logs/sample-nginx-access.log`](examples/access-logs/sample-nginx-access.log),
-choose nginx and run analysis. Check diagnostics before reading latency/status
-charts. Find the result in **Analysis Workspace**, then save HTML or JSON from
-**Export Center**. Continue with the [user manual](docs/en/USER_GUIDE.md).
+Try the repository sample for your first analysis:
 
-## Capabilities
+1. Open **Access log** in the desktop app.
+2. Select [`sample-nginx-access.log`](examples/access-logs/sample-nginx-access.log), choose nginx and run analysis.
+3. Check whether the file was read successfully, then inspect response-time and error charts.
+4. Find the new result in **Analysis Workspace**.
+5. Use **Export Center** to save an HTML report or JSON data.
 
-| Area | Supported workflows |
-| --- | --- |
-| Logs and requests | Access/edge/server logs, exceptions, OpenTelemetry logs, trace imports, database slow-query/plan, broker and platform/cloud evidence |
-| Profiles and runtimes | CPU/wall/lock profiles, flamegraphs and drilldown; async-profiler/Arthas HTML, pprof, py-spy, Speedscope and other documented exports; GC/JFR/native memory; multi-runtime and repeated Java thread dumps |
-| Browser and HTTP | Chrome Performance/V8 CPU, Lighthouse JSON, HAR and supported session files; Windows opt-in explicit-proxy HTTP/1.x capture, inspectors, session comparison and Request Builder |
-| System and AI evidence | Metric history, supported perf and constrained BPF exports, runtime/DB/socket, benchmark/crash, LLM/serving evidence and CPU/GPU execution intervals |
-| Investigation | Durable cases, evidence search, verified baseline binding and compatible comparisons; Incident Timeline, SLO/Golden Signals, Service Flow and Evidence Board |
-| Reports | JSON, CSV, HTML, PowerPoint, report diff, chart/image exports, evidence packs, report-pack ZIP and evidence-backed architecture-document drafts |
-| Desktop | Hideable ribbon, light/dark/system themes, recent files and English, Korean, Japanese, Simplified Chinese and Traditional Chinese UI |
+Continue with the [user manual](docs/en/USER_GUIDE.md).
 
-The [importer support matrix](docs/en/IMPORTER_SUPPORT_MATRIX.md) defines exact
-formats, versions, semantics and bounds. General system/GPU workflows import
-previously collected evidence. CUDA/NCCL runtime qualification and vLLM-specific
-aliases remain gated; a sample fixture does not qualify a producer. ArchScope
-has no Java heap-dump (`.hprof`) analysis engine.
+## Main features
 
-## Local data and optional connections
+### 1. Find slow requests and errors
 
-Input parsing, analysis, case storage and report generation run locally.
-Optional AI interpretation is off by default, accepts only localhost Ollama
-and validates evidence references after redaction. Windows capture and Request
-Builder are explicit operations; Request Builder sends to the chosen target.
+An **access log** records incoming requests and their responses. The **Access log**
+screen shows request counts, response times, status codes and URL tables. Use it
+to narrow a broad complaint such as “the site is slow” to particular requests.
+Supported server logs and exception records can provide more detail about errors.
+
+### 2. Inspect where a program spends time
+
+A **profile** records which functions a program executes or where it waits.
+The **Profiler** screen presents function tables and a **flamegraph**: a picture
+of function call paths, where width represents the share of the selected
+measurement. Search for a function or select it to examine a path in more detail.
+CPU profiles and profiles that include waiting measure different things, so keep
+the collection method with the file.
+
+### 3. Investigate memory-cleanup pauses and waiting work
+
+The **GC log** screen shows pauses recorded while a Java program cleans up unused
+memory. **Thread dumps** show what individual threads, or units of work, were doing
+at particular moments. Several dumps can help investigate a task repeatedly waiting
+in the same place. Supported repeated Java dumps in one file are also handled.
+The JFR screen reads supported recordings of application events.
+
+### 4. Follow calls across services and databases
+
+A **trace** records a request as it passes through services. **Trace import** reads
+supported trace files, and **Service Flow** shows connections contained in analysis
+results. Supported slow-query records and query plans help you examine database
+work alongside application requests. Check request identifiers and time ranges
+before linking records; events occurring together do not establish a cause.
+
+### 5. Inspect browser execution and HTTP requests
+
+**Browser CPU** analyzes recorded JavaScript execution from a browser or Node.js.
+**Lighthouse audit** reads a previously generated page-audit report and shows its
+scores and improvement items. **HTTP capture** opens HAR and supported session
+files to inspect URLs, status codes, durations and available response details.
+Windows also provides an explicit collection feature for supported HTTP traffic.
+Capturing sensitive content, including HTTPS bodies, needs separate settings and
+successful security checks.
+
+### 6. Examine server resources and AI execution records
+
+View recorded numbers such as CPU and memory usage over time, or inspect supported
+operating-system records of execution and waiting. AI-related files can provide
+recorded request durations, token counts and GPU task intervals. A token is a small
+unit of text processed by an AI model; GPUs are processors used for parallel work
+such as AI computation. These workflows
+import existing files; supported tools and versions are documented individually.
+They do not automatically support every GPU or vLLM export.
+
+### 7. Save an investigation and compare before and after
+
+**Analysis Workspace** gathers related results. A **case** is a saved investigation
+that you can reopen later. A **baseline** is a result chosen as the reference for
+comparison. Compare results when their measurements, units and collection methods
+are compatible. Adding a result to the workspace and saving a case are separate
+steps.
+
+### 8. Export charts and investigation results
+
+**Export Center** saves supported results as HTML reports, CSV tables, JSON data,
+PowerPoint and other supported outputs. **Chart Studio** works with charts, while
+**Evidence Board** gathers material for a report. **Incident Timeline** helps you
+inspect event order. **SLO / Golden Signals** shows service measures such as request
+counts, errors and latency. Include the source coverage and missing information
+when you share a conclusion.
+
+The [input support table](docs/en/IMPORTER_SUPPORT_MATRIX.md) lists exact formats
+and versions. A familiar language or file extension does not guarantee that every
+producer export is supported. ArchScope has no Java heap-dump (`.hprof`) analysis
+engine.
+
+## Where is my data processed?
+
+Reading files, analysis, case storage and report generation happen on your computer.
+Those operations do not upload input files to a hosted analysis service.
+
+Optional features can make connections. **Request Builder** sends an HTTP request
+to the address you choose. Optional AI explanations are off by default and connect
+only to Ollama running on the same computer. Check generated explanations against
+the original records.
+
 [Offline session mode](docs/en/OFFLINE_PACKS.md) denies capture, Request Builder,
-Ollama and automation control. Prepare required runtimes and tools before
-entering an offline environment.
+Ollama and automation control. Prepare the required components before going offline.
+Saved cases and reports can contain sensitive source content; review them before sharing.
 
-Cases and exports can still contain sensitive evidence. Review files before
-sharing; local execution does not make their contents anonymous.
+## Running from source
 
-## Development
+The active implementation is in `apps/engine-native/`: a Go engine, a Wails 3.1.0
+desktop app and a React/TypeScript frontend. Users of installation packages do not
+need the development toolchain.
 
-The active code is `apps/engine-native/`: a Go engine and Cobra CLI with a
-Wails 3.1.0 desktop app and React/TypeScript frontend. Go requirements are pinned
-in [go.mod](apps/engine-native/go.mod); CI uses Node.js 22. Install Wails CLI
-3.1.0, Task and the [native platform prerequisites](docs/en/NATIVE_APP.md), then
-run from the repository root:
+Developers need the Go version in [go.mod](apps/engine-native/go.mod), Node.js 22,
+Wails CLI 3.1.0 and Task. Follow the [native setup guide](docs/en/NATIVE_APP.md).
+From the repository root on macOS or Linux:
 
 ```bash
 bash scripts/dev-desktop.sh
 ```
 
 Windows PowerShell: `./scripts/dev-desktop.ps1`.
-The development entry point opens a native Wails window. Vite serves its assets;
-opening Vite in a browser does not initialize the product UI.
-
-See the [engine README](apps/engine-native/README.md) for build/test commands and
-Windows x86 test requirements, and [native app guide](docs/en/NATIVE_APP.md)
-for CLI and packaging. Retired Python/FastAPI/browser sources under `archive/`
+Use this entry point to open the desktop window; opening the Vite URL alone does
+not initialize the product UI. The [engine README](apps/engine-native/README.md)
+contains build and test instructions. Retired Python/browser sources in `archive/`
 are reference-only.
 
-## Documentation and status
+## Further reading
 
-- [Solution overview](docs/en/SOLUTION_OVERVIEW.md)
-- [User manual](docs/en/USER_GUIDE.md) — screen-by-screen procedures and investigations
-- [Documentation index](docs/en/README.md) — feature guides and engineering references
-- [Architecture](docs/en/ARCHITECTURE.md) · [Data model](docs/en/DATA_MODEL.md)
-- [Changelog](CHANGELOG.md) · [Execution status](work_status.md)
+- [Plain-language solution guide](docs/en/SOLUTION_OVERVIEW.md): examples, feature workflows and terminology
+- [User manual](docs/en/USER_GUIDE.md): detailed screen-by-screen procedures
+- [Documentation index](docs/en/README.md): find a guide for your task
+- [Architecture](docs/en/ARCHITECTURE.md): internal components
+- [Data model](docs/en/DATA_MODEL.md): analysis-result structures
+- [Changelog](CHANGELOG.md)
+- [Implementation and validation status](work_status.md)
 
-RC2 leaves Windows reference/body/memory, native UI/IME/DPI/language review,
-CUDA/NCCL and natural memory-pressure acceptance scopes open as recorded in
-the release notes and tracker. Implementation and local test results do not
-close those gates.
+RC2 is an evaluation release. Remaining work includes memory growth when repeatedly
+opening some body-rich HTTP files on Windows, the complete screen and input-method
+matrix, and additional actual-GPU validation. See the
+[release notes](docs/en/releases/v0.4.0-rc.2.md) for the detailed scope.
 
 [MIT License](LICENSE)

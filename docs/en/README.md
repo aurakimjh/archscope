@@ -1,49 +1,49 @@
 # ArchScope documentation
 
-[한국어](../ko/README.md) · [Repository home](../../README.md)
+[한국어](../ko/README.md) | [Repository home](../../README.md)
 
-Start with the [solution overview](SOLUTION_OVERVIEW.md), then follow the
-[user manual](USER_GUIDE.md) for a first analysis. The active product is the
-Go/Wails native desktop app and Go CLI.
+New to ArchScope? Read the [plain-language solution guide](SOLUTION_OVERVIEW.md)
+for examples and terms. Follow the [user manual](USER_GUIDE.md) for procedures
+on screen. Development setup and internal design references are listed separately.
 
-Repository candidate: [v0.4.0-rc.2 — release scope and remaining qualification](releases/v0.4.0-rc.2.md).
-Feature guides specify supported inputs and limits. Design documents describe
-contracts or proposals; the [execution tracker](../../work_status.md) records
-implementation, review and runtime acceptance separately.
+Current evaluation candidate: [v0.4.0-rc.2](releases/v0.4.0-rc.2.md).
+Its release notes describe installation and remaining validation. A design document
+does not mean every described feature is implemented and validated; check the
+[execution tracker](../../work_status.md) for the recorded status.
 
 ## Getting started
 
-- [Solution overview — audience, use cases, investigation flow and boundaries](SOLUTION_OVERVIEW.md)
-- [User manual — 12 analysis screens, workspace, seven downstream tools and Settings](USER_GUIDE.md)
-- [Native app — platform setup, development, tests, packaging and CLI](NATIVE_APP.md)
-- [Importer support matrix — formats, producer versions, bounds and qualification](IMPORTER_SUPPORT_MATRIX.md)
-- [Input assistance — input inspection, manual collection and local JFR conversion](INPUT_ASSISTANCE.md)
+- [Plain-language solution guide: examples and terminology](SOLUTION_OVERVIEW.md)
+- [User manual: analysis, saving and reporting procedures on screen](USER_GUIDE.md)
+- [Development setup: tools, builds and command-line use](NATIVE_APP.md)
+- [Input support table: which tools and file versions are supported](IMPORTER_SUPPORT_MATRIX.md)
+- [Input assistance: prepare files and convert JFR](INPUT_ASSISTANCE.md)
 - [Desktop ribbon and five UI languages](DESKTOP_RIBBON_AND_LANGUAGES.md)
 - [Desktop layout by feature](DESKTOP_CONTENT_LAYOUT.md)
 
-## Evidence and investigation guides
+## Guides by investigation task
 
-- [Original profiles — source semantics, selection and compatible comparison](PROFILE_SOURCE_IMPORT.md)
-- [Multi-runtime thread dumps](MULTI_LANGUAGE_THREADS.md)
-- [Chrome/V8 CPU profile analysis](CHROME_DEVTOOLS_CPUPROFILE.md)
-- [HTTP capture — Windows collection, session analysis and security conditions](SYSTEM_HTTP_CAPTURE.md)
-- [Case search, evidence queries and baseline binding](CASE_EVIDENCE_QUERIES.md)
-- [Metric history and interval comparisons](METRIC_HISTORY.md)
-- [File-only perf and constrained BPF evidence](SYSTEM_EVIDENCE.md)
-- [Runtime evidence](RUNTIME_EVIDENCE.md)
-- [System, database and socket snapshots](SYSTEM_DB_SNAPSHOTS.md)
-- [Benchmark, crash and execution comparison evidence](EXECUTION_EVIDENCE.md)
-- [LLM trace evidence](LLM_TRACE_EVIDENCE.md)
-- [GPU and inference serving evidence — qualified routes and remaining gates](INFERENCE_EVIDENCE.md)
-- [CPU/GPU execution intervals and qualification limits](GPU_EXECUTION_EVIDENCE.md)
-- [Apple Silicon evidence](APPLE_SILICON_EVIDENCE.md)
-- [Report-ready images and tables](VISUAL_ARTIFACTS.md)
-- [Offline sessions, data packs and distribution](OFFLINE_PACKS.md)
+- [Read original profiles and understand comparison conditions](PROFILE_SOURCE_IMPORT.md)
+- [Inspect waiting work in thread dumps from supported languages](MULTI_LANGUAGE_THREADS.md)
+- [Analyze JavaScript execution from browsers and Node.js](CHROME_DEVTOOLS_CPUPROFILE.md)
+- [Inspect HTTP requests and responses; Windows collection and security conditions](SYSTEM_HTTP_CAPTURE.md)
+- [Search saved investigations and choose a comparison reference](CASE_EVIDENCE_QUERIES.md)
+- [Inspect numeric measurements over time and compare intervals](METRIC_HISTORY.md)
+- [Inspect operating-system execution and waiting: supported perf/BPF files](SYSTEM_EVIDENCE.md)
+- [Inspect language-specific runtime records](RUNTIME_EVIDENCE.md)
+- [Inspect server, database and connection state at a point in time](SYSTEM_DB_SNAPSHOTS.md)
+- [Analyze performance-test and crash records](EXECUTION_EVIDENCE.md)
+- [Inspect recorded LLM request steps and timing](LLM_TRACE_EVIDENCE.md)
+- [Inspect GPU and AI-service records: supported inputs and limits](INFERENCE_EVIDENCE.md)
+- [Inspect CPU/GPU task intervals](GPU_EXECUTION_EVIDENCE.md)
+- [Inspect resource and execution records from Apple Silicon](APPLE_SILICON_EVIDENCE.md)
+- [Create images and tables for reports](VISUAL_ARTIFACTS.md)
+- [Use offline sessions and data packs](OFFLINE_PACKS.md)
 
-## Engineering and design references
+## Internal structure and design for developers
 
-- [Architecture — engine, UI and component responsibilities](ARCHITECTURE.md)
-- [Data model — common AnalysisResult and specialized evidence contracts](DATA_MODEL.md)
+- [Architecture: internal components and their roles](ARCHITECTURE.md)
+- [Data model: result structures and shared rules](DATA_MODEL.md)
 - [Parser and ingestion design](PARSER_DESIGN.md)
 - [Chart design](CHART_DESIGN.md)
 - [Chart Studio design](CHART_STUDIO_DESIGN.md)
