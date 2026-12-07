@@ -26,41 +26,75 @@ templates over this customized project. Retired Python/browser sources under
 
 ## Build
 
-```bash
-cd apps/engine-native
-go test ./...
+Repository candidate: [v0.4.0-rc.2](releases/v0.4.0-rc.2.md), for controlled
+evaluation. The release notes define distributed architectures, installation,
+signing and remaining acceptance; local build targets can differ.
 
-cd cmd/archscope-app/frontend
-npm ci
-npm run build
-```
+Prepare these dependencies before development:
 
-Package the desktop app:
+- Go as pinned in [`go.mod`](../../apps/engine-native/go.mod)
+  (`go 1.26.3`, preferred toolchain `go1.26.10`), Node.js 22 and npm.
+- Wails CLI **3.1.0** and Task on PATH. Install Task using your platform's package
+  manager, for example `brew install go-task` on macOS.
+- Native platform development tools and rendering components: WebKit on macOS,
+  WebView2 on Windows, GTK4/WebKitGTK 6 on Linux. See
+  [platform packaging](../../apps/engine-native/cmd/archscope-app/PACKAGING.md).
 
 ```bash
 go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+```
+
+Launch development from the repository root:
+
+```bash
+# macOS / Linux
+bash scripts/dev-desktop.sh
+```
+
+Windows PowerShell: `./scripts/dev-desktop.ps1`. These scripts install frontend
+dependencies when absent and run `task dev` in the app directory.
+
+For a production frontend build and Go checks, from the repository root:
+
+```bash
+cd apps/engine-native
+(cd cmd/archscope-app/frontend && npm ci && npm run build)
+go test ./...
+go build ./cmd/archscope-engine ./cmd/archscope-app
+```
+
+On Windows, replace direct `go test` with the
+[shared Windows test runner](../../apps/engine-native/README.md#build-and-test),
+which applies the required temporary SDK patches for x86. An installed desktop
+package does not require the development toolchain.
+
+For host-platform packaging, start from the repository root:
+
+```bash
 cd apps/engine-native/cmd/archscope-app
 task package
 ```
 
 ## Features
 
-- Profiler inputs: collapsed stacks, Jennifer CSV, FlameGraph SVG/HTML,
-  async-profiler HTML, pprof, py-spy, rbspy, speedscope/dotnet-trace, perf
-  collapsed, StackProf, PHP profiler exports, Xdebug, Swift/async stacks,
-  Pyroscope/Phlare, and Parca snapshots.
-- Analyzer inputs: access and edge logs, server logs, OpenTelemetry logs,
-  metrics snapshots, observability exports, database slow-query evidence,
-  broker logs, Kubernetes/container/cloud evidence, trace imports, GC logs,
-  JFR JSON, native memory, exception stacks, and multi-runtime thread dumps.
-- Derived workflows: Analysis Workspace, Evidence Board, Incident Timeline,
-  SLO/Golden Signals, Service Flow, stitched evidence drilldown, API/event
-  contract analysis, and evidence-backed architecture documentation drafts.
-- Drill-down, execution breakdown, timeline analysis, profiler diff,
-  pprof export, parser diagnostics, debug logs, chart export, report diff,
-  evidence packs, and report-pack ZIP export.
-- Light/dark/system theme, Korean/English locale, recent files, and
-  cancellable async analysis.
+The app covers profiles and flamegraph drilldown; access/GC/JFR/exception and
+multi-runtime dumps; MSA/traces; Chrome/V8 CPU, Lighthouse and HTTP analysis.
+Analysis Workspace supports saved cases, evidence imports/search and compatible
+baselines. Downstream tools include Export Center, Report Diff, Chart Studio,
+Incident Timeline, SLO/Golden Signals, Service Flow and Evidence Board.
+
+System, metric, runtime, DB/socket, LLM/serving and CPU/GPU imports preserve
+source-specific semantics and qualification limits. Windows live HTTP capture
+is an explicit collection workflow; body collection is default-off and subject
+to security preflight. Offline sessions deny capture, Request Builder and Ollama.
+
+The desktop has a hideable ribbon, light/dark/system themes and English,
+Korean, Japanese, Simplified Chinese and Traditional Chinese UI. See:
+
+- [Solution overview](SOLUTION_OVERVIEW.md) for audience, scenarios and boundaries.
+- [User manual](USER_GUIDE.md) for screen-by-screen use and case saving.
+- [Importer matrix](IMPORTER_SUPPORT_MATRIX.md) for exact supported inputs.
+- [Ribbon and languages](DESKTOP_RIBBON_AND_LANGUAGES.md) for controls and acceptance scope.
 
 ## CLI
 

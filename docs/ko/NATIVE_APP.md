@@ -25,41 +25,74 @@ WebKit, WebView2, WebKitGTK는 네이티브 렌더링에 필요한 구성 요소
 
 ## 빌드
 
-```bash
-cd apps/engine-native
-go test ./...
+저장소 기준 후보는 제한된 평가를 위한 [v0.4.0-rc.2](releases/v0.4.0-rc.2.md)입니다.
+배포 아키텍처·설치·서명·남은 수용 범위는 릴리스 안내를 기준으로 확인하세요.
+로컬 빌드 대상과 실제 배포 대상은 다를 수 있습니다.
 
-cd cmd/archscope-app/frontend
-npm ci
-npm run build
-```
+개발 전에 다음 의존 구성 요소를 준비하세요.
 
-데스크톱 패키징:
+- [`go.mod`](../../apps/engine-native/go.mod)에 고정된 Go
+  (`go 1.26.3`, 권장 도구 체인 `go1.26.10`), Node.js 22, npm.
+- PATH의 Wails CLI **3.1.0**과 Task. Task는 플랫폼 패키지 관리자로 설치하며,
+  macOS에서는 `brew install go-task`를 사용할 수 있습니다.
+- 플랫폼 개발 도구와 렌더링 구성 요소: macOS WebKit, Windows WebView2,
+  Linux GTK4/WebKitGTK 6. 자세한 조건은
+  [플랫폼 패키징](../../apps/engine-native/cmd/archscope-app/PACKAGING.md)을 참고하세요.
 
 ```bash
 go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+```
+
+저장소 루트에서 개발 실행:
+
+```bash
+# macOS / Linux
+bash scripts/dev-desktop.sh
+```
+
+Windows PowerShell에서는 `./scripts/dev-desktop.ps1`을 사용합니다. 스크립트는
+프런트엔드 의존성이 없으면 설치한 뒤 앱 디렉터리에서 `task dev`를 실행합니다.
+
+프로덕션 프런트엔드 빌드와 Go 검증은 저장소 루트에서 시작합니다.
+
+```bash
+cd apps/engine-native
+(cd cmd/archscope-app/frontend && npm ci && npm run build)
+go test ./...
+go build ./cmd/archscope-engine ./cmd/archscope-app
+```
+
+Windows에서는 직접 `go test` 대신 x86 필수 임시 SDK 패치를 적용하는
+[공통 Windows 테스트 러너](../../apps/engine-native/README.md#build-and-test)를 사용하세요.
+설치 패키지 실행에는 개발 도구 체인이 필요하지 않습니다.
+
+호스트 플랫폼용 패키징은 저장소 루트에서 시작합니다.
+
+```bash
 cd apps/engine-native/cmd/archscope-app
 task package
 ```
 
 ## 기능
 
-- Profiler 입력: collapsed stack, Jennifer CSV, FlameGraph SVG/HTML,
-  async-profiler HTML, pprof, py-spy, rbspy, speedscope/dotnet-trace,
-  perf collapsed, StackProf, PHP profiler export, Xdebug, Swift/async stack,
-  Pyroscope/Phlare, Parca snapshot.
-- Analyzer 입력: access/edge log, server log, OpenTelemetry log, metrics
-  snapshot, observability export, database slow-query evidence, broker log,
-  Kubernetes/container/cloud evidence, trace import, GC log, JFR JSON,
-  native memory, exception stack, multi-runtime thread dump.
-- Derived workflow: Analysis Workspace, Evidence Board, Incident Timeline,
-  SLO/Golden Signals, Service Flow, stitched evidence drilldown,
-  API/event contract analysis, evidence 기반 architecture documentation draft.
-- Drill-down, execution breakdown, timeline analysis, profiler diff,
-  pprof export, parser diagnostics, debug log, chart export, report diff,
-  evidence pack, report-pack ZIP export.
-- Light/dark/system theme, 한국어/영어 locale, recent files,
-  취소 가능한 비동기 분석.
+프로파일·플레임그래프 드릴다운, access/GC/JFR/예외·다중 런타임 덤프,
+MSA·트레이스, Chrome/V8 CPU·Lighthouse·HTTP 분석을 제공합니다.
+Analysis Workspace에서는 케이스 저장, 증거 가져오기·검색, 호환 baseline을
+사용합니다. 후속 도구는 Export Center, Report Diff, Chart Studio,
+Incident Timeline, SLO/Golden Signals, Service Flow, Evidence Board입니다.
+
+시스템·메트릭·런타임·DB·소켓·LLM·서빙·CPU/GPU 입력은 원본별 측정 의미와
+검증 범위를 유지합니다. Windows 실시간 HTTP 캡처는 명시적으로 실행하는 수집
+기능입니다. 본문 수집은 기본으로 꺼져 있고 보안 사전 검사에 따릅니다.
+오프라인 세션은 캡처·Request Builder·Ollama를 차단합니다.
+
+데스크톱은 숨김 가능한 리본, 밝게·어둡게·시스템 테마, 영어·한국어·일본어·중국어
+간체·번체 UI를 제공합니다. 상세 절차는 다음 문서를 참고하세요.
+
+- [솔루션 소개](SOLUTION_OVERVIEW.md) — 대상·활용 사례·범위
+- [사용자 매뉴얼](USER_GUIDE.md) — 화면별 사용법·케이스 저장
+- [입력 지원 매트릭스](IMPORTER_SUPPORT_MATRIX.md) — 정확한 지원 입력
+- [리본과 언어](DESKTOP_RIBBON_AND_LANGUAGES.md) — 조작과 수용 범위
 
 ## CLI
 
