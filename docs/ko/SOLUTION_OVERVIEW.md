@@ -21,6 +21,21 @@ ArchScope는 **서비스가 느려지거나 오류가 났을 때, 남아 있는 
 같은 자료를 뜻합니다. 이 문서의 예시는 사용 방법을 설명하기 위한 것이며,
 실제 서비스에서 관측한 장애 결과가 아닙니다.
 
+## 주요 기능 한눈에 보기
+
+| 주요 기능 | 확인하거나 할 수 있는 일 | 대표 화면 |
+| --- | --- | --- |
+| 요청과 오류 분석 | 느린 URL, 응답 시간, 오류가 많은 요청을 찾습니다. | Access log |
+| 함수 실행 분석 | 프로그램이 어떤 함수를 실행하거나 어디에서 기다렸는지 살펴봅니다. | Profiler |
+| 메모리 정리와 대기 분석 | 메모리 정리로 멈춘 시간과 계속 기다리는 작업을 조사합니다. | GC log, JFR, Thread dumps |
+| 서비스와 DB 호출 분석 | 요청이 거친 서비스와 오래 걸린 DB 호출을 함께 검토합니다. | Trace import, MSA timeline, Service Flow |
+| 브라우저와 HTTP 분석 | JavaScript 실행, 페이지 점검 결과, 느린 HTTP 요청을 확인합니다. | Browser CPU, Lighthouse audit, HTTP capture |
+| 서버 자원과 AI 기록 분석 | 지원 파일에 기록된 자원 사용량, AI 처리 시간, 토큰 수와 GPU 작업 구간을 봅니다. | Analysis Workspace의 증거 가져오기와 상세 보기 |
+| 조사 저장과 전후 비교 | 관련 결과를 조사 건으로 저장하고, 조건이 맞는 변경 전후 결과를 비교합니다. | Analysis Workspace |
+| 보고서와 자료 만들기 | 그래프와 표를 정리하고 HTML, CSV, JSON, PowerPoint 등 지원 형식으로 저장합니다. | Export Center, Chart Studio, Evidence Board |
+
+각 기능의 사용 예시와 자세한 설명은 아래에 이어집니다.
+
 ## 어떤 사람이 사용하나요?
 
 | 사용 대상 | 활용 예시 |

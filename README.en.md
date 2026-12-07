@@ -17,6 +17,21 @@ administrators can use the same recorded data to discuss a problem.
 The [plain-language solution guide](docs/en/SOLUTION_OVERVIEW.md) explains each
 workflow with inputs and examples.
 
+## Main features at a glance
+
+| Feature | What you can inspect or do | Main screens |
+| --- | --- | --- |
+| Requests and errors | Find slow URLs, response times and requests with errors. | Access log |
+| Function execution | Inspect which functions ran and where the application waited. | Profiler |
+| Cleanup pauses and waiting | Investigate memory-cleanup pauses and repeatedly waiting tasks. | GC log, JFR, Thread dumps |
+| Service and database calls | Review calls across services alongside slow database work. | Trace import, MSA timeline, Service Flow |
+| Browser and HTTP | Inspect JavaScript execution, page-audit findings and slow HTTP requests. | Browser CPU, Lighthouse audit, HTTP capture |
+| Server resources and AI records | Inspect resource use, AI request durations, token counts and GPU intervals recorded in supported files. | Evidence import and detail views in Analysis Workspace |
+| Saved investigations and comparison | Save related results as a case and compare compatible before/after measurements. | Analysis Workspace |
+| Reports and presentation material | Arrange charts and tables, then save supported HTML, CSV, JSON and PowerPoint outputs. | Export Center, Chart Studio, Evidence Board |
+
+Examples and detailed explanations of these features follow below.
+
 ## Get started
 
 The repository identifies **v0.4.0-rc.2** as its current controlled-evaluation

@@ -17,22 +17,6 @@ and export a report for an engineering discussion. The
 results for each feature. See the [Korean guide](docs/ko/SOLUTION_OVERVIEW.md)
 for the same explanations in Korean.
 
-## Start here
-
-The repository's current candidate is **v0.4.0-rc.2**, for controlled evaluation.
-Read the [release scope and remaining qualification](docs/en/releases/v0.4.0-rc.2.md)
-before choosing a build from [GitHub Releases](https://github.com/aurakimjh/archscope/releases/tag/v0.4.0-rc.2).
-RC2 packages target macOS Apple Silicon, Windows x64 and Linux x64; installation,
-platform runtimes and signing details are in the release notes.
-
-1. Launch the desktop app and open **Access log**.
-2. Analyze [`sample-nginx-access.log`](examples/access-logs/sample-nginx-access.log).
-3. Check whether the file was read successfully, then inspect response times and errors.
-4. Find the result in **Analysis Workspace** and export HTML or JSON with **Export Center**.
-
-Follow the [user manual](docs/en/USER_GUIDE.md) for saving cases, selecting
-baselines and investigating specific symptoms.
-
 ## What you can investigate
 
 | What you want to find out | Files to prepare | What to inspect |
@@ -54,6 +38,22 @@ tools and versions. General system/GPU features analyze previously collected fil
 Windows also offers explicit HTTP collection, within its documented conditions.
 Some Windows and GPU validation remains open; see the
 [release notes](docs/en/releases/v0.4.0-rc.2.md).
+
+## Start here
+
+The repository's current candidate is **v0.4.0-rc.2**, for controlled evaluation.
+Read the [release scope and remaining qualification](docs/en/releases/v0.4.0-rc.2.md)
+before choosing a build from [GitHub Releases](https://github.com/aurakimjh/archscope/releases/tag/v0.4.0-rc.2).
+RC2 packages target macOS Apple Silicon, Windows x64 and Linux x64; installation,
+platform runtimes and signing details are in the release notes.
+
+1. Launch the desktop app and open **Access log**.
+2. Analyze [`sample-nginx-access.log`](examples/access-logs/sample-nginx-access.log).
+3. Check whether the file was read successfully, then inspect response times and errors.
+4. Find the result in **Analysis Workspace** and export HTML or JSON with **Export Center**.
+
+Follow the [user manual](docs/en/USER_GUIDE.md) for saving cases, selecting
+baselines and investigating specific symptoms.
 
 ## Run from source
 
