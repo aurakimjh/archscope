@@ -457,6 +457,24 @@ counter·누락·drop을 함께 확인하세요. Clear 같은 화면 조작 후�
 `pending`·`unsupported`·passthrough·not captured를 성공한 의미 분석과 구분하세요.
 앱이나 프로토콜의 프록시 우회·인증서 고정·QUIC 등은 관측 범위를 제한할 수 있습니다.
 
+##### 자동 프록시 Windows 검증 스크립트
+
+`cabb35bd` 이상 Windows용 ArchScope와 Node.js 22 이상이 필요합니다. 수동 프록시와 설정
+스크립트가 꺼진 테스트 환경에서 Chrome을 먼저 열어 두세요. 같은 Windows 사용자의 PowerShell에서
+저장소 루트로 이동한 뒤, 예시의 경로를 실제 실행 파일 경로로 바꿔 실행하세요.
+
+```powershell
+node scripts/verify-windows-system-proxy.mjs --exe "C:\path\archscope.exe"
+node scripts/verify-windows-system-proxy.mjs --exe "C:\path\archscope.exe" --url https://en.wikipedia.org/wiki/Main_Page
+```
+
+기본 대상은 네이버입니다. ArchScope가 열리면 스크립트 안내에 따라 임시 CA를 설치하고,
+이미 열린 Chrome에서 표시된 URL을 방문합니다. 스크립트는 현재 Chrome 프로세스를 캡처 대상으로
+선택하고, 고유 URL의 HTTPS GET 200 응답과 헤더, 저장된 세션의 재조회 결과를 확인합니다.
+정상 중지와 앱 본체 강제 종료를 각각 실행한 후 사용자 프록시 설정이 기준값으로 15초 이내에
+복구되는지 확인합니다. 복구 뒤 같은 Chrome에서 페이지가 다시 열리는지는 직접 확인해 입력합니다.
+`output/http-system-proxy` 아래 실행별 `result.json`에 항목별 결과를 남깁니다.
+
 #### 세션 비교·상관·요청 작성
 
 전후 세션은 작업 공간의 HTTP 비교에서 기준/대상을 지정합니다.

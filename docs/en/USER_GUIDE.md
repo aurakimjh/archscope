@@ -442,6 +442,26 @@ Confirmed attribution describes connection endpoint/PID evidence, not complete t
 Pending, unsupported, passthrough, and not-captured states are not successful semantic capture.
 Proxy bypass, certificate pinning, and protocols such as QUIC can restrict visibility.
 
+##### Verify the automatic proxy on Windows
+
+Use a Windows ArchScope build at or after `cabb35bd` and Node.js 22 or later. Open
+Chrome first. Use a test account with the manual proxy and setup script disabled.
+Run from the repository root in an interactive PowerShell session under the same
+Windows account. Substitute the path to the ArchScope executable.
+
+```powershell
+node scripts/verify-windows-system-proxy.mjs --exe "C:\path\archscope.exe"
+node scripts/verify-windows-system-proxy.mjs --exe "C:\path\archscope.exe" --url https://en.wikipedia.org/wiki/Main_Page
+```
+
+The default target is Naver. Follow the prompts to install the temporary CA and
+visit the printed URL in the open Chrome window. The script selects the current
+Chrome processes and checks the unique HTTPS GET response, headers, and finalized
+session readback. It checks that the previous user proxy settings return within
+15 seconds after a normal stop and after forced termination of the launched app.
+Use the same Chrome window to confirm that the page loads after each recovery.
+Each run writes a `result.json` under `output/http-system-proxy`.
+
 #### Comparison, correlation, and request composition
 
 Assign baseline/target in workspace HTTP comparison. Correlation accepts compatible evidence
