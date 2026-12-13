@@ -1,10 +1,26 @@
 # ArchScope Work Status
 
-Last updated: 2026-11-20
+Last updated: 2026-12-13
 
 This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
+
+## 2026-12-13 — macOS GC and JVM input follow-up
+
+Under T-627, the refreshed public RC2 rendered the GC charts in a visible
+macOS arm64 window. Native coordinate-pointer checks returned the exact
+timestamp, uptime, event type and duration for Remark, Cleanup and Full on
+Pause and on Heap with the pause overlay off and on. Nine tooltip text checks
+passed. The pointer was placed by coordinate click.
+
+RC2's shared JVM file dock lacked the Wails native drop wiring on macOS. The
+fix enables native file drops in the macOS main window and forwards paths to
+the addressed dock. The rebuilt native file picker and Wails platform-drop IPC
+each returned 10 samples for both controlled HTML formats. Both owned JDK21
+inputs switched from single to multi-dump mode and displayed all 20 labeled
+captures. The IPC audit refused a drop outside the dock. AppKit delivery from
+a Finder gesture remains unverified. See the [macOS verification evidence](docs/review/evidence/2026-12-13-macos-gc-jvm/README.md).
 
 ## 2026-11-19 — User-reported JVM input corrections
 

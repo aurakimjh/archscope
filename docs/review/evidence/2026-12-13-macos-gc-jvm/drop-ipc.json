@@ -1,0 +1,47 @@
+{
+  "osScreenScaleFactor": 2,
+  "report": {
+    "cases": [
+      {
+        "filename": "async-profiler-v2.html",
+        "samples": 10
+      },
+      {
+        "filename": "async-profiler-v3.html",
+        "samples": 10
+      },
+      {
+        "filename": "jcmd.log",
+        "labeledRows": 20,
+        "mode": "multi"
+      },
+      {
+        "filename": "jstack.log",
+        "labeledRows": 20,
+        "mode": "multi"
+      }
+    ],
+    "ignoredOutsideDock": true,
+    "passed": true,
+    "platformFileDropEnabled": true
+  },
+  "screenLogicalBounds": {
+    "X": 0,
+    "Y": 0,
+    "Width": 1728,
+    "Height": 1117
+  },
+  "screenPhysicalBounds": {
+    "X": 0,
+    "Y": 0,
+    "Width": 3456,
+    "Height": 2234
+  },
+  "webviewZoom": 1,
+  "window": {
+    "height": 799,
+    "width": 1279,
+    "x": 224,
+    "y": 136
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "platform": { "os": "macOS 27.2.1", "build": "26B131", "arch": "arm64", "backingScale": 2 },
+  "application": {
+    "release": "v0.4.0-rc.2",
+    "source": "fe92b5bcfd1fdcd3595b30a9d25d2204a8c31937",
+    "bundleBuild": "4002",
+    "zipSha256": "cd79b0ff11e0229215325f2b98fe72801178eeebf1ae51a033d4e29c13183651",
+    "binarySha256": "6e8b39cf3a3ea3220eb3097a7ddff352168c7d49640b6812b6a725dca8e7261a",
+    "strictBundleSignatureVerified": true
+  },
+  "input": {
+    "name": "gc.log",
+    "sha256": "6f0d565bfd754d0c30e65b77496f5665643471684251f71c3c831cb699d368d6",
+    "parsedEvents": 4
+  },
+  "method": "Native window coordinate click to place the pointer, followed by reading the tooltip in the macOS accessibility tree.",
+  "checks": [
+    { "chart": "Pause", "phase": "Pause Remark", "timestamp": "2026-11-19T10:00:02.123+09:00", "uptimeSeconds": 2.123, "pauseMS": 1.2345 },
+    { "chart": "Pause", "phase": "Pause Cleanup", "timestamp": "2026-11-19T10:00:03.123+09:00", "uptimeSeconds": 3.123, "pauseMS": 0 },
+    { "chart": "Pause", "phase": "Pause Full", "timestamp": "2026-11-19T10:00:04.123+09:00", "uptimeSeconds": 4.123, "pauseMS": 250, "cause": "System.gc()" },
+    { "chart": "Heap", "overlay": false, "phase": "Pause Remark", "timestamp": "2026-11-19T10:00:02.123+09:00", "uptimeSeconds": 2.123, "pauseMS": 1.2345, "heapValuesShown": false },
+    { "chart": "Heap", "overlay": false, "phase": "Pause Cleanup", "timestamp": "2026-11-19T10:00:03.123+09:00", "uptimeSeconds": 3.123, "pauseMS": 0, "heapAfterMB": 49 },
+    { "chart": "Heap", "overlay": false, "phase": "Pause Full", "timestamp": "2026-11-19T10:00:04.123+09:00", "uptimeSeconds": 4.123, "pauseMS": 250, "cause": "System.gc()", "heapAfterMB": 45 },
+    { "chart": "Heap", "overlay": true, "phase": "Pause Remark", "timestamp": "2026-11-19T10:00:02.123+09:00", "uptimeSeconds": 2.123, "pauseMS": 1.2345, "heapValuesShown": false },
+    { "chart": "Heap", "overlay": true, "phase": "Pause Cleanup", "timestamp": "2026-11-19T10:00:03.123+09:00", "uptimeSeconds": 3.123, "pauseMS": 0, "heapAfterMB": 49 },
+    { "chart": "Heap", "overlay": true, "phase": "Pause Full", "timestamp": "2026-11-19T10:00:04.123+09:00", "uptimeSeconds": 4.123, "pauseMS": 250, "cause": "System.gc()", "heapAfterMB": 45 }
+  ]
+}

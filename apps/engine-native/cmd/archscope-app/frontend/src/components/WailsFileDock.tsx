@@ -3,9 +3,7 @@
 //
 // 책임/목적:
 //   - 클릭 → Wails Dialogs.OpenFile(네이티브 OS 파일 선택 다이얼로그).
-//   - 드래그&드롭 → Wails v3 가 File 객체에 패치한 `path` 속성으로
-//     절대 경로를 즉시 획득. 일반 브라우저 환경에서는 path 가 없으므로
-//     안전하게 noop 처리(에러 표시).
+//   - macOS 드래그&드롭 → Wails 네이티브 드롭 이벤트에서 절대 경로를 획득.
 //   - 선택된 파일은 `{ filePath, originalName, size }` 형태로 onSelect.
 //
 // 데이터 흐름: web 셸의 FileDock 은 multipart 업로드를 사용하지만
@@ -17,9 +15,11 @@
 // 실행되면 Dialogs.OpenFile 이 동작하지 않으므로 데스크톱 전용입니다.
 // ─────────────────────────────────────────────────────────────────────
 import { File as FileIcon, Loader2, Upload, X } from "lucide-react";
+import { Events } from "@wailsio/runtime";
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type DragEvent,
@@ -42,8 +42,7 @@ import { HelpTip } from "./HelpTip";
 // PATH — the analyzer reads the file directly from disk. Two affordances:
 //
 //   1. Click → `Dialogs.OpenFile` (Wails 3 native open dialog)
-//   2. Drag-drop → Wails patches `File.path` onto dropped files so we can
-//      forward the absolute path without an upload round-trip.
+//   2. Finder drop → Wails sends the target and paths to the main WebView.
 //
 // The selection shape (`{ filePath, originalName, size }`) matches the
 // web FileDock so the AccessLog page (and any later analyzer page that
@@ -132,6 +131,7 @@ export function WailsFileDock({
   const [isDragOver, setIsDragOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const dropTarget = useId();
 
   useEffect(() => {
     if (!selected) {
@@ -168,6 +168,18 @@ export function WailsFileDock({
     }),
     [],
   );
+
+  useEffect(() => {
+    if (busy) return;
+    return Events.On("desktop:files-dropped", (event) => {
+      const drop = event.data as { target: string; paths: string[] };
+      if (drop?.target !== dropTarget) return;
+      setError(null);
+      dragCounterRef.current = 0;
+      setIsDragOver(false);
+      emitNativeFiles(drop.paths.map((path) => toSelection(path, 0)));
+    });
+  }, [busy, dropTarget, emitNativeFiles, toSelection]);
 
   const openDialog = useCallback(async () => {
     if (busy) return;
@@ -212,9 +224,7 @@ export function WailsFileDock({
       setIsDragOver(false);
       const files = Array.from(event.dataTransfer?.files ?? []);
       if (files.length === 0) return;
-      // Wails v3 patches the standard File interface with `path`; if a
-      // browser environment ever rendered this component the drop would
-      // gracefully no-op (no absolute path means we can't analyze).
+      // Keep the existing DOM drop path for hosts that provide File.path.
       const selections: FileDockSelection[] = [];
       for (const file of files) {
         const filePath = (file as File & { path?: string }).path;
@@ -274,11 +284,12 @@ export function WailsFileDock({
             onDrop={handleDrop}
             role="group"
             data-file-drop="true"
+            data-file-drop-target={busy ? undefined : dropTarget}
             aria-label={label}
             data-accept={accept}
             className={cn(
               "group relative flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-dashed border-input/80 bg-muted/30 px-2 py-0.5 text-sm transition-colors",
-              "hover:border-primary/60 hover:bg-muted/50",
+              "hover:border-primary/60 hover:bg-muted/50 [&.file-drop-target-active]:border-primary [&.file-drop-target-active]:bg-primary/5",
               isDragOver && "border-primary bg-primary/5",
               busy && "pointer-events-none opacity-80",
             )}

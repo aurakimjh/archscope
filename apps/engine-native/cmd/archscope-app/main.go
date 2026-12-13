@@ -32,10 +32,12 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sync/atomic"
 
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture"
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
 )
 
 // [한글] init — 패키지 로드 시 frontend 와 주고받을 typed event 등록.
@@ -122,11 +124,12 @@ func main() {
 	}
 	menu := buildDesktopMenu(desktopMenuState{Locale: "en", Theme: "system", Active: "profiler"})
 	app.Menu.Set(menu)
-	window := app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Windows: application.WindowsWindow{Menu: menu},
-		Title:   "ArchScope",
-		Width:   1280,
-		Height:  800,
+	windowOptions := application.WebviewWindowOptions{
+		Windows:        application.WindowsWindow{Menu: menu},
+		Title:          "ArchScope",
+		Width:          1280,
+		Height:         800,
+		EnableFileDrop: runtime.GOOS == "darwin",
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 30,
 			Backdrop:                application.MacBackdropTranslucent,
@@ -134,7 +137,26 @@ func main() {
 		},
 		BackgroundColour: application.NewRGB(15, 23, 42),
 		URL:              "/",
-	})
+	}
+	window := app.Window.NewWithOptions(windowOptions)
+	if windowOptions.EnableFileDrop {
+		window.OnWindowEvent(events.Common.WindowFilesDropped, func(event *application.WindowEvent) {
+			drop := event.Context()
+			paths := drop.DroppedFiles()
+			target := drop.DropTargetDetails()
+			if target == nil || len(paths) == 0 {
+				return
+			}
+			dockID := target.Attributes["data-file-drop-target"]
+			if dockID == "" {
+				return
+			}
+			window.DispatchWailsEvent(&application.CustomEvent{
+				Name: "desktop:files-dropped",
+				Data: map[string]any{"target": dockID, "paths": paths},
+			})
+		})
+	}
 
 	configureVisualRenderer(app, engineService)
 	configureDesktopMenu(app, window)
