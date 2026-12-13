@@ -20,8 +20,9 @@ fix enables native file drops in the macOS main window and forwards paths to
 the addressed dock. The rebuilt native file picker and Wails platform-drop IPC
 each returned 10 samples for both controlled HTML formats. Both owned JDK21
 inputs switched from single to multi-dump mode and displayed all 20 labeled
-captures. The IPC audit refused a drop outside the dock. AppKit delivery from
-a Finder gesture remains unverified. See the [macOS verification evidence](docs/review/evidence/2026-12-13-macos-gc-jvm/README.md).
+captures. The IPC audit refused a drop outside the dock. Native Finder drags
+into the rebuilt app independently reproduced all four input results through
+AppKit. See the [macOS verification evidence](docs/review/evidence/2026-12-13-macos-gc-jvm/README.md).
 
 ## 2026-11-19 — User-reported JVM input corrections
 

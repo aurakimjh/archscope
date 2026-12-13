@@ -24,9 +24,11 @@ JVM automatically switched from single to multi mode and showed all 20 numbered
 captures. The IPC audit also checked that dropping outside the dock left the
 selection empty. It starts at Wails' `handlePlatformFileDrop` entry point, after
 AppKit delivery. The same audit with the original Go window options stopped at
-`Native file drop is disabled`. The Finder automation could neither move a disposable file to
-another folder in its own window nor deliver a test file to the app. The Finder
-gesture needs independent verification.
+`Native file drop is disabled`. The [Finder follow-up](finder-drop.json) used
+macOS mouse down, drag and mouse up events between two visible native windows.
+All four files appeared in their assigned dock before analysis. The two HTML
+profiles each showed 10 samples, and the two JDK21 dumps each entered multi
+mode automatically and displayed all 20 numbered captures.
 
 ## Reproduce the IPC audit
 

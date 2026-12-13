@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13",
+  "platform": { "os": "macOS 27.2.1", "build": "26B131", "arch": "arm64", "backingScale": 2 },
+  "application": {
+    "source": "bc4479577f1c54311cdd01ab4b26c4358383d87f",
+    "build": "Go production tag with embedded frontend assets",
+    "testBundleIdentifier": "com.archscope.finderqa",
+    "binarySha256": "d46b7b71195a22cd5127c25ed2b2281b71fa2c3e9d0890423984f6b1c7222a82",
+    "strictBundleSignatureVerified": true
+  },
+  "method": "Finder foreground with the source file selected. A macOS CGEvent left mouse down, drag and up crossed into the visible ArchScope window. Native accessibility readback confirmed the selected file before Analyze and the final result afterward.",
+  "finderLogicalBounds": { "x": 864, "y": 33, "width": 864, "height": 1005 },
+  "appLogicalBounds": { "x": 224, "y": 136, "width": 1279, "height": 799 },
+  "passed": true,
+  "cases": [
+    {
+      "filename": "async-profiler-v2.html",
+      "producerTemplate": "async-profiler v2.9",
+      "inputSha256": "bfd48ceb70b1a7ef3816665b113632db9962d9e23d0c1feefd9521a5cdf2a24d",
+      "sourceScreenPoint": [1105, 128],
+      "targetScreenPoint": [524, 317],
+      "selectedBeforeAnalysis": true,
+      "samples": 10
+    },
+    {
+      "filename": "async-profiler-v3.html",
+      "producerTemplate": "async-profiler v3.0",
+      "inputSha256": "5f2210170811056abea57324b1789c7ae2316a106d09068ed7b6e7aa30e29b14",
+      "sourceScreenPoint": [1105, 148],
+      "targetScreenPoint": [524, 317],
+      "selectedBeforeAnalysis": true,
+      "samples": 10
+    },
+    {
+      "filename": "jcmd.log",
+      "producer": "Temurin 21.0.10 jcmd Thread.print -l",
+      "inputSha256": "c09334b842111e3618feb987aef4e16388aefe3c51940053143b6263b35b3171",
+      "sourceScreenPoint": [1105, 228],
+      "targetScreenPoint": [524, 430],
+      "selectedBeforeAnalysis": true,
+      "modeBeforeAnalysis": "single",
+      "modeAfterAnalysis": "multi",
+      "labeledRows": 20,
+      "firstLabel": "jcmd.log#1",
+      "lastLabel": "jcmd.log#20"
+    },
+    {
+      "filename": "jstack.log",
+      "producer": "Temurin 21.0.10 jstack -l",
+      "inputSha256": "a2d61860807470f735ab489d6ebe71fc0b3d83b662168fc723136162056c2227",
+      "sourceScreenPoint": [1105, 248],
+      "targetScreenPoint": [524, 430],
+      "selectedBeforeAnalysis": true,
+      "modeBeforeAnalysis": "single",
+      "modeAfterAnalysis": "multi",
+      "labeledRows": 20,
+      "firstLabel": "jstack.log#1",
+      "lastLabel": "jstack.log#20"
+    }
+  ]
+}
