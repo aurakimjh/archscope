@@ -12,7 +12,8 @@ Under T-627, the refreshed public RC2 rendered the GC charts in a visible
 macOS arm64 window. Native coordinate-pointer checks returned the exact
 timestamp, uptime, event type and duration for Remark, Cleanup and Full on
 Pause and on Heap with the pause overlay off and on. Nine tooltip text checks
-passed. The pointer was placed by coordinate click.
+also passed with native pointer movement alone. The [mouse-move receipt](docs/review/evidence/2026-12-13-macos-gc-jvm/gc-mousemove.json)
+records the observed tooltip text and screen coordinates.
 
 RC2's shared JVM file dock lacked the Wails native drop wiring on macOS. The
 fix enables native file drops in the macOS main window and forwards paths to
@@ -59,10 +60,11 @@ regressions and production build pass. Actual production chart builders with
 actual Go analysis output passed9Playwright mouse-hover checks: remark1.2345ms,
 cleanup0ms and full250ms on pause, heap-overlay-off and heap-overlay-on charts.
 Screenshot confirms the remark timestamp and duration with no invented heap
-value. Native macOS hover remains UNVERIFIED: the diagnostic WebView reported
-`visibility=hidden`, no animation frame and no painted canvas; CUA window lookup
-returned `cgWindowNotFound`. No native UI PASS is claimed. Original user logs,
-Windows native execution and independent review remain outside this evidence.
+value. The November native attempt could not verify hover: the diagnostic
+WebView reported `visibility=hidden`, no animation frame and no painted canvas;
+CUA window lookup returned `cgWindowNotFound`. The December 13 native RC2
+follow-up above supersedes that attempt. Original user logs, Windows native
+execution and independent review remain outside this evidence.
 Receipts: `docs/review/evidence/2026-11-19-gc-tooltip/browser.json` and
 `native-unverified.json`; implementation details in the paired PARSER_DESIGN.
 

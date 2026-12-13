@@ -5,10 +5,11 @@ The app ZIP and executable hashes matched the publication receipt. The bundle
 passed strict signature verification. The owned GC fixture uses the four
 `raw_line` entries under `tables` in the [earlier analysis result](../2026-11-19-gc-tooltip/analysis.json).
 The [tooltip receipt](gc-tooltips.json) records three points each on Pause, Heap
-with the pause overlay off, and Heap with the overlay on. The native input
-tool positioned the pointer with a coordinate click. The earlier [real browser
-hover verification](../2026-11-19-gc-tooltip/browser.json) remains the separate
-record of pointer movement without a click.
+with the pause overlay off, and Heap with the overlay on. The initial native
+run placed the pointer by coordinate click. A follow-up used only macOS mouse
+move events after selecting each chart and verified the same nine tooltips in
+the native accessibility tree, including Remark with absent heap values and
+Cleanup at exactly 0 ms. See the [mouse-move receipt](gc-mousemove.json).
 
 The released main window leaves Wails `EnableFileDrop` unset. Its shared file
 dock expects a `File.path` value, which the earlier JVM audit supplied on a

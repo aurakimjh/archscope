@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-13",
+  "platform": {
+    "os": "macOS 27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "backingScale": 2
+  },
+  "application": {
+    "release": "v0.4.0-rc.2",
+    "source": "fe92b5bcfd1fdcd3595b30a9d25d2204a8c31937",
+    "bundleBuild": "4002",
+    "zipSha256": "cd79b0ff11e0229215325f2b98fe72801178eeebf1ae51a033d4e29c13183651",
+    "binarySha256": "6e8b39cf3a3ea3220eb3097a7ddff352168c7d49640b6812b6a725dca8e7261a",
+    "strictBundleSignatureVerified": true
+  },
+  "input": {
+    "name": "gc.log",
+    "sha256": "6f0d565bfd754d0c30e65b77496f5665643471684251f71c3c831cb699d368d6",
+    "parsedEvents": 4
+  },
+  "windowLogicalBounds": {
+    "x": 224,
+    "y": 136,
+    "width": 1279,
+    "height": 799
+  },
+  "event": {
+    "type": "kCGEventMouseMoved",
+    "tap": "kCGHIDEventTap",
+    "mouseButtonEventsPostedForTooltips": false
+  },
+  "readback": "Native Wails WebView accessibility tree after each pointer move.",
+  "passed": true,
+  "checks": [
+    {
+      "chart": "Pause",
+      "screenPoint": [
+        685,
+        586
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:02.123+09:00 Uptime (s): 2.123 GC 종류: Pause Remark Pause (ms): 1.2345 ms"
+    },
+    {
+      "chart": "Pause",
+      "screenPoint": [
+        1062,
+        586
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:03.123+09:00 Uptime (s): 3.123 GC 종류: Pause Cleanup Pause (ms): 0 ms"
+    },
+    {
+      "chart": "Pause",
+      "screenPoint": [
+        1437,
+        561
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:04.123+09:00 Uptime (s): 4.123 GC 종류: Pause Full Pause (ms): 250 ms 원인: System.gc()"
+    },
+    {
+      "chart": "Heap",
+      "overlay": false,
+      "screenPoint": [
+        691,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:02.123+09:00 Uptime (s): 2.123 GC 종류: Pause Remark Pause (ms): 1.2345 ms"
+    },
+    {
+      "chart": "Heap",
+      "overlay": false,
+      "screenPoint": [
+        1073,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:03.123+09:00 Uptime (s): 3.123 GC 종류: Pause Cleanup Pause (ms): 0 ms Heap committed (MB): 200 MB Heap before (MB): 51 MB Heap after (MB): 49 MB"
+    },
+    {
+      "chart": "Heap",
+      "overlay": false,
+      "screenPoint": [
+        1454,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:04.123+09:00 Uptime (s): 4.123 GC 종류: Pause Full Pause (ms): 250 ms 원인: System.gc() Heap committed (MB): 200 MB Heap before (MB): 100 MB Heap after (MB): 45 MB"
+    },
+    {
+      "chart": "Heap",
+      "overlay": true,
+      "screenPoint": [
+        693,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:02.123+09:00 Uptime (s): 2.123 GC 종류: Pause Remark Pause (ms): 1.2345 ms"
+    },
+    {
+      "chart": "Heap",
+      "overlay": true,
+      "screenPoint": [
+        1062,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:03.123+09:00 Uptime (s): 3.123 GC 종류: Pause Cleanup Pause (ms): 0 ms Heap committed (MB): 200 MB Heap before (MB): 51 MB Heap after (MB): 49 MB"
+    },
+    {
+      "chart": "Heap",
+      "overlay": true,
+      "screenPoint": [
+        1437,
+        636
+      ],
+      "tooltip": "시각: 2026-11-19T10:00:04.123+09:00 Uptime (s): 4.123 GC 종류: Pause Full Pause (ms): 250 ms 원인: System.gc() Heap committed (MB): 200 MB Heap before (MB): 100 MB Heap after (MB): 45 MB"
+    }
+  ]
+}
