@@ -1374,6 +1374,13 @@ last-group popup escaping the left edge. Earlier missing/failed receipts are
 preserved without promotion. Windows OS DPI and independent review stay open.
 [UI test/publication receipt](docs/review/evidence/2026-11-16-ribbon-ui/README.md).
 
+Native macOS ribbon readability was checked on 2026-12-13 in a visible
+900×768-point test window at 125% WebView zoom. The five locales rendered
+readable compact tab and group labels. The final Analysis group opened within
+the window in Traditional Chinese. Native keyboard input moved visible focus
+through the tabs and into a compact group's commands with Option+Tab.
+[Native visual and keyboard receipt](docs/review/evidence/2026-12-13-macos-ribbon-readability/README.md).
+
 Validation and native execution limits:
 [receipt](docs/review/evidence/2026-11-16-ribbon-languages/README.md).
 [English guide](docs/en/DESKTOP_RIBBON_AND_LANGUAGES.md) ·
