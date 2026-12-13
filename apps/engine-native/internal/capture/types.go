@@ -132,6 +132,7 @@ type Config struct {
 	Backend                    string              `json:"backend,omitempty"`
 	ProcessScope               string              `json:"processScope,omitempty"`
 	ScopeSessionID             *uint32             `json:"-"`
+	TrustedCAFingerprint       string              `json:"-"`
 	LaunchPath                 string              `json:"launchPath,omitempty"`
 	LaunchArgs                 []string            `json:"launchArgs,omitempty"`
 	AllowedProcesses           []models.ProcessKey `json:"allowedProcesses,omitempty"`
@@ -152,6 +153,26 @@ type Config struct {
 	// Off by default; see the body-capture gate constants above.
 	CaptureBodies bool `json:"captureBodies,omitempty"`
 	MaxBodyBytes  int  `json:"maxBodyBytes,omitempty"`
+}
+
+// AllowsProcess matches a capture's PID/start-time or Windows session scope.
+// A restricted scope requires confirmed attribution.
+func AllowsProcess(scope string, sessionID *uint32, keys []models.ProcessKey, process *models.ProcessInstance) bool {
+	confirmed := process != nil && process.Attribution == "confirmed"
+	if scope == "current_session" {
+		return confirmed && process.WindowsSessionID != nil && sessionID != nil && *process.WindowsSessionID == *sessionID
+	}
+	if len(keys) == 0 {
+		return scope != "selected" && scope != "launch"
+	}
+	if confirmed {
+		for _, key := range keys {
+			if key == process.Key {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 type Stats struct {

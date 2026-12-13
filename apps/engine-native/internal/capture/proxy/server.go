@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/http/httputil"
 	"net/url"
 	"strconv"
 	"strings"
@@ -68,6 +69,10 @@ type Config struct {
 	Interceptor      Interceptor
 	AllowPassthrough map[string]time.Time
 	Progress         func(models.CaptureTransaction)
+	// RecordProcess limits inspection when the listener is the system proxy.
+	// Connections outside capture scope are forwarded without transactions.
+	RecordProcess func(*models.ProcessInstance) bool
+	OpaqueHTTPS   bool
 	// Stamp binds a request to the current log before attribution or I/O.
 	// Its generation is carried unchanged into the terminal transaction.
 	Stamp       func(*models.CaptureTransaction)
@@ -91,6 +96,7 @@ type Server struct {
 	closed      atomic.Bool
 	stopDone    chan struct{}
 	stopErr     error
+	serveErrors chan error
 	wg          sync.WaitGroup
 	handlerWG   sync.WaitGroup
 	connMu      sync.Mutex
@@ -134,7 +140,7 @@ func New(cfg Config) (*Server, error) {
 		cfg.DialContext = dialer.DialContext
 	}
 	return &Server{
-		cfg: cfg, stopDone: make(chan struct{}),
+		cfg: cfg, stopDone: make(chan struct{}), serveErrors: make(chan error, 1),
 		connections: map[net.Conn]struct{}{},
 	}, nil
 }
@@ -183,16 +189,24 @@ func (s *Server) Start(ctx context.Context, _ capture.Config, onTx func(models.C
 	s.wg.Add(1)
 	go func() {
 		defer s.wg.Done()
-		_ = s.server.Serve(listener)
+		if err := s.server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			s.serveErrors <- err
+		}
 	}()
 	go func() {
-		<-ctx.Done()
+		select {
+		case <-ctx.Done():
+		case <-s.stopDone:
+			return
+		}
 		stopCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		_ = s.Stop(stopCtx)
 	}()
 	return s.addr, nil
 }
+
+func (s *Server) Errors() <-chan error { return s.serveErrors }
 
 func (s *Server) Stop(ctx context.Context) error {
 	if !s.closed.CompareAndSwap(false, true) {
@@ -253,6 +267,21 @@ func (s *Server) transport() *http.Transport {
 }
 
 func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) {
+	if s.cfg.RecordProcess != nil && !s.cfg.RecordProcess(s.processForRequest(request)) {
+		transport := s.transport()
+		defer transport.CloseIdleConnections()
+		forwarder := httputil.ReverseProxy{
+			Transport: transport,
+			Rewrite: func(_ *httputil.ProxyRequest) {
+				// The incoming absolute URL and Host already identify the origin.
+			},
+			ErrorHandler: func(writer http.ResponseWriter, _ *http.Request, _ error) {
+				http.Error(writer, "upstream HTTP failure", http.StatusBadGateway)
+			},
+		}
+		forwarder.ServeHTTP(writer, request)
+		return
+	}
 	started := s.cfg.Now()
 	progress := progressTransaction(request, started, nil, CaptureModeMITM)
 	progress.ConnectionID = connectionID(request.Context())
@@ -330,12 +359,17 @@ func (s *Server) handleConnect(writer http.ResponseWriter, request *http.Request
 		http.Error(writer, "CONNECT hijacking unavailable", http.StatusInternalServerError)
 		return
 	}
-	client, _, err := hijacker.Hijack()
+	socket, buffered, err := hijacker.Hijack()
 	if err != nil {
 		return
 	}
-	s.trackConnection(client)
-	defer s.untrackConnection(client)
+	s.trackConnection(socket)
+	defer s.untrackConnection(socket)
+	var client net.Conn = socket
+	if pending := buffered.Reader.Buffered(); pending > 0 {
+		prefix, _ := buffered.Reader.Peek(pending)
+		client = &prefixConn{Conn: socket, prefix: prefix}
+	}
 	if _, err := io.WriteString(client, "HTTP/1.1 200 Connection Established\r\n\r\n"); err != nil {
 		client.Close()
 		return
@@ -343,6 +377,20 @@ func (s *Server) handleConnect(writer http.ResponseWriter, request *http.Request
 	hostPort := request.Host
 	host := hostOnly(hostPort)
 	process := s.processForRequest(request)
+	if s.cfg.RecordProcess != nil && !s.cfg.RecordProcess(process) {
+		defer client.Close()
+		upstream, err := s.cfg.DialContext(request.Context(), "tcp", hostPort)
+		if err != nil {
+			return
+		}
+		defer upstream.Close()
+		relay(client, upstream)
+		return
+	}
+	if s.cfg.OpaqueHTTPS || (s.cfg.RecordProcess != nil && (process == nil || process.Attribution != "confirmed")) {
+		s.tunnel(request.Context(), client, hostPort, nil, process, "HTTPS passthrough without verified capture trust or process attribution")
+		return
+	}
 	protocols, sni, replay, err := peekClientHello(client)
 	if err != nil {
 		s.tunnel(request.Context(), client, hostPort, nil, process, "unreadable ClientHello")
@@ -412,13 +460,20 @@ func (s *Server) tunnel(ctx context.Context, client net.Conn, hostPort string, p
 	defer upstream.Close()
 	clientCount := &countingConn{Conn: client}
 	upstreamCount := &countingConn{Conn: upstream}
-	done := make(chan struct{}, 2)
-	go func() { _, _ = io.Copy(upstreamCount, clientCount); done <- struct{}{} }()
-	go func() { _, _ = io.Copy(clientCount, upstreamCount); done <- struct{}{} }()
-	<-done
+	relay(clientCount, upstreamCount)
 	tx := s.cfg.Interceptor.Passthrough(client.RemoteAddr(), hostPort, protocols, started, s.cfg.Now(), clientCount.read, upstreamCount.read, process, reason)
 	completeAdmission(&tx, progress, nil)
 	s.emit(tx)
+}
+
+func relay(client, upstream net.Conn) {
+	done := make(chan struct{}, 2)
+	go func() { _, _ = io.Copy(upstream, client); done <- struct{}{} }()
+	go func() { _, _ = io.Copy(client, upstream); done <- struct{}{} }()
+	<-done
+	_ = client.Close()
+	_ = upstream.Close()
+	<-done
 }
 
 func (s *Server) intercept(ctx context.Context, client net.Conn, host, hostPort string, process *models.ProcessInstance, connID string) {

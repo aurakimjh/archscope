@@ -11,6 +11,7 @@ import (
 )
 
 const ExplicitProxy = "explicit_proxy"
+const SystemProxyWindows = "windows_system_proxy"
 const TransparentWindows = "windows_transparent"
 
 type Capability struct {
@@ -29,7 +30,7 @@ type Factory interface {
 type Registry struct{ factories []Factory }
 
 func Default() *Registry {
-	return &Registry{factories: []Factory{explicitFactory{}, transparentFactory{}}}
+	return &Registry{factories: []Factory{systemProxyFactory{}, explicitFactory{}, transparentFactory{}}}
 }
 func (r *Registry) Capabilities(platform string) []Capability {
 	out := []Capability{}
@@ -78,6 +79,15 @@ func (explicitFactory) Capability(platform string) Capability {
 	return Capability{Name: ExplicitProxy, Available: available, Reason: reason, Scopes: []string{"all_sessions", "current_session", "selected", "launch"}, Protocols: []string{"http/1.0", "http/1.1", "explicit opaque CONNECT fallback"}}
 }
 func (explicitFactory) New(config proxy.Config) (capture.Capturer, error) { return proxy.New(config) }
+
+type systemProxyFactory struct{ explicitFactory }
+
+func (f systemProxyFactory) Capability(platform string) Capability {
+	capability := f.explicitFactory.Capability(platform)
+	capability.Name = SystemProxyWindows
+	capability.Scopes = []string{"all_sessions", "current_session", "selected"}
+	return capability
+}
 
 type transparentFactory struct{}
 

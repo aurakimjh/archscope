@@ -3,10 +3,10 @@ package session
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"github.com/aurakimjh/archscope/apps/engine-native/internal/netpolicy"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -23,7 +23,9 @@ import (
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/proxy"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/store"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/stream"
+	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/systemproxy"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/models"
+	"github.com/aurakimjh/archscope/apps/engine-native/internal/netpolicy"
 )
 
 type EventSink = capture.EventSink
@@ -52,19 +54,21 @@ var (
 )
 
 type Manager struct {
-	admissions  *admission.Hub
-	backends    *backend.Registry
-	mu          sync.RWMutex
-	root        string
-	sink        EventSink
-	session     Session
-	store       *store.Store
-	pipeline    *stream.Pipeline
-	capturer    Capturer
-	authority   *proxy.Authority
-	cancel      context.CancelFunc
-	platform    string
-	newCapturer func(proxy.Config) (Capturer, error)
+	admissions   *admission.Hub
+	backends     *backend.Registry
+	mu           sync.RWMutex
+	root         string
+	sink         EventSink
+	session      Session
+	store        *store.Store
+	pipeline     *stream.Pipeline
+	capturer     Capturer
+	authority    *proxy.Authority
+	cancel       context.CancelFunc
+	restoreProxy func() error
+	platform     string
+	newCapturer  func(proxy.Config) (Capturer, error)
+	startProxy   func(string) (func() error, error)
 	// dumpPolicy is the SEC-10 preflight. It is unexported and has no setter,
 	// so only this package's own tests can substitute it — a caller outside
 	// the package cannot hand the manager a forged pass. proxy.New performs
@@ -90,6 +94,7 @@ func NewManagerForPlatform(root string, sink EventSink, platform string) *Manage
 		root: root, sink: sink, platform: strings.ToLower(strings.TrimSpace(platform)),
 		backends:   backend.Default(),
 		dumpPolicy: dumppolicy.Current,
+		startProxy: systemproxy.Start,
 	}
 }
 
@@ -152,6 +157,10 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 		return Session{}, backendErr
 	}
 	cfg.Backend = backendName
+	autoProxy := cfg.Backend == backend.SystemProxyWindows
+	if autoProxy && cfg.ProcessScope == "launch" {
+		return Session{}, fmt.Errorf("automatic proxy requires an existing process or Windows session scope")
+	}
 	// H-SEC2 C1 requires a verified crash-dump exclusion preflight before any
 	// plaintext body tier can start. The preflight runs here, before an
 	// authority is generated or any session file is created, so a rejected
@@ -307,6 +316,15 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 			_ = pipeline.TrackProgress(tx)
 		},
 	}
+	if autoProxy {
+		fingerprint := sha256.Sum256(m.authority.CertificateDER())
+		proxyConfig.OpaqueHTTPS = cfg.TrustedCAFingerprint != hex.EncodeToString(fingerprint[:])
+		proxyConfig.RecordProcess = func(process *models.ProcessInstance) bool {
+			confirmed := process != nil && process.Attribution == "confirmed"
+			return (confirmed || cfg.RetainUnattributedMetadata) &&
+				capture.AllowsProcess(cfg.ProcessScope, cfg.ScopeSessionID, cfg.AllowedProcesses, process)
+		}
+	}
 	var capturer Capturer
 	if m.newCapturer != nil {
 		capturer, err = m.newCapturer(proxyConfig)
@@ -325,7 +343,12 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 	}
 	runCtx, cancel := context.WithCancel(ctx)
 	fatal := make(chan error, 1)
-	address, err := capturer.Start(runCtx, cfg, func(tx models.CaptureTransaction) error {
+	sourceCtx := runCtx
+	if autoProxy {
+		// The manager restores the route before closing the listener.
+		sourceCtx = context.WithoutCancel(runCtx)
+	}
+	address, err := capturer.Start(sourceCtx, cfg, func(tx models.CaptureTransaction) error {
 		err := pipeline.Submit(runCtx, tx)
 		if err != nil && runCtx.Err() == nil {
 			select {
@@ -364,7 +387,12 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 	}
 	session.State = StateRunning
 	session.ListenAddress = address
-	if err := st.SetState(StateRunning); err != nil {
+	err = st.SetState(StateRunning)
+	var restoreProxy func() error
+	if err == nil && autoProxy {
+		restoreProxy, err = m.startProxy(address)
+	}
+	if err != nil {
 		cancel()
 		stopCtx, stopCancel := context.WithTimeout(context.Background(), 5*time.Second)
 		_ = capturer.Stop(stopCtx)
@@ -378,6 +406,7 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 	m.pipeline = pipeline
 	m.capturer = capturer
 	m.cancel = cancel
+	m.restoreProxy = restoreProxy
 	success = true
 	m.sink.Started(session)
 	go func() {
@@ -409,8 +438,12 @@ func (m *Manager) Stop(ctx context.Context, id SessionID) (Session, error) {
 	m.session.State = StateStopping
 	_ = m.store.SetState(StateStopping)
 	var stopErr error
+	if m.restoreProxy != nil {
+		stopErr = m.restoreProxy()
+		m.restoreProxy = nil
+	}
 	if m.capturer != nil {
-		stopErr = m.capturer.Stop(ctx)
+		stopErr = errors.Join(stopErr, m.capturer.Stop(ctx))
 	}
 	// Drain the capture source before cancelling the pipeline submission
 	// context. A transaction may complete while the proxy is shutting down;

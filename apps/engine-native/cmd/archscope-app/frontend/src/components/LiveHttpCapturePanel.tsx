@@ -57,6 +57,21 @@ type Mode = {
   fidelity: string;
 };
 
+const CAPTURE_METHODS: Partial<Record<string, { label: MessageKey; coverage: MessageKey }>> = {
+  windows_system_proxy: { label: "httpBackendAutomatic", coverage: "httpBackendAutomaticCoverage" },
+  explicit_proxy: { label: "httpBackendExplicit", coverage: "httpBackendCoverage" },
+  windows_transparent: { label: "httpBackendTransparent", coverage: "httpBackendTransparentCoverage" },
+};
+
+const BROWSERS = [
+  ["chrome.exe", "Chrome"],
+  ["msedge.exe", "Edge"],
+  ["firefox.exe", "Firefox"],
+  ["brave.exe", "Brave"],
+  ["vivaldi.exe", "Vivaldi"],
+  ["opera.exe", "Opera"],
+] as const;
+
 type CAStatus = {
   state: string;
   fingerprint?: string;
@@ -119,8 +134,8 @@ export function LiveHttpCapturePanel({
     initialLiveCaptureState,
   );
   const [modes, setModes] = useState<Mode[]>([]);
-  const [backends,setBackends]=useState<{name:string;available:boolean;reason?:string;transparent:boolean}[]>([]);
-  const [backend,setBackend]=useState("explicit_proxy");
+  const [backends, setBackends] = useState<{ name: string; available: boolean; reason?: string; scopes: string[]; protocols: string[] }[]>([]);
+  const [backend, setBackend] = useState("windows_system_proxy");
   const [caStatus, setCAStatus] = useState<CAStatus>({
     state: "loading",
     stores: [],
@@ -134,7 +149,7 @@ export function LiveHttpCapturePanel({
   const [captureBodies, setCaptureBodies] = useState(false);
   const [processes, setProcesses] = useState<LiveCaptureProcess[]>([]);
   const [selectedProcesses, setSelectedProcesses] = useState<LiveCaptureProcess[]>([]);
-  const [processScope, setProcessScope] = useState("all_sessions");
+  const [processScope, setProcessScope] = useState("current_session");
   const [launchPath, setLaunchPath] = useState("");
   const [launchArgs, setLaunchArgs] = useState("[]");
   const chooseExecutable = async () => {
@@ -153,6 +168,20 @@ export function LiveHttpCapturePanel({
   const [analysisBusy, setAnalysisBusy] = useState(false);
 
   const active = isLiveSessionActive(state.session);
+  const selectedBackend = backends.find((method) => method.name === backend);
+  const browserTargets = BROWSERS.filter(([executable]) =>
+    processes.some((process) => process.name.toLowerCase() === executable),
+  );
+  const canStart = firstUseAccepted && !state.busy && !active && !!modes[0]?.available &&
+    !!selectedBackend?.available && selectedBackend.scopes.includes(processScope) &&
+    (processScope !== "selected" || selectedProcesses.length > 0) &&
+    (processScope !== "launch" || !!launchPath);
+
+  function chooseBackend(name: string) {
+    const method = backends.find((item) => item.name === name);
+    if (method && !method.scopes.includes(processScope)) setProcessScope("current_session");
+    setBackend(name);
+  }
 
   useEffect(() => {
     if (!state.session) return;
@@ -311,7 +340,7 @@ export function LiveHttpCapturePanel({
   }, [state.needsResync, state.session?.sessionId, state.session?.generation]);
 
   const start = useCallback(async () => {
-    if (!firstUseAccepted || state.busy || active || (processScope === "selected" && selectedProcesses.length === 0)) return;
+    if (!canStart) return;
     dispatch({ type: "busy", busy: true });
     dispatch({ type: "clearError" });
     try {
@@ -343,9 +372,8 @@ export function LiveHttpCapturePanel({
       });
     }
   }, [
-    active,
+    canStart,
     captureBodies,
-    firstUseAccepted,
     processScope,
     backend,
     launchPath,
@@ -353,8 +381,8 @@ export function LiveHttpCapturePanel({
     selectedProcesses,
     onStarted,
     retainUnattributed,
-    state.busy,
     state.contract.maxBodyBytes,
+    t,
   ]);
 
   const stop = useCallback(async () => {
@@ -401,8 +429,7 @@ export function LiveHttpCapturePanel({
     start: () => void start(), stop: () => void stop(), pause: () => void pause(),
     clear: () => void clear(), follow: () => dispatch({type:"follow",follow:!state.follow}),
   }, {
-    start: !state.busy && !active && firstUseAccepted && !!modes[0]?.available && backends.some(item => item.name === backend && item.available)
-      && (processScope !== "selected" || selectedProcesses.length > 0) && (processScope !== "launch" || !!launchPath),
+    start: canStart,
     stop: !state.busy && active, pause: !state.busy && active, clear: !state.busy && !!state.session,
   });
 
@@ -481,8 +508,8 @@ export function LiveHttpCapturePanel({
     retainUnattributed,
   );
   const effectiveCaptureBodies = activeBodyCapturePolicy(state.session, captureBodies);
-  const mode = modes[0] ?? null;
   const caTrusted = caStatus.state === "trusted";
+  const methodCoverage = CAPTURE_METHODS[backend]?.coverage;
 
 
   return (
@@ -491,11 +518,82 @@ export function LiveHttpCapturePanel({
       <CardContent className="http-live-content flex min-w-0 flex-col gap-1 p-2">
         <div className="http-capture-controls">
         {toolbarSlot}
+          <label className="inline-flex items-center gap-2 text-xs">
+            {t("httpBackendTitle")}
+            <select value={backend} disabled={active || state.busy} className="h-8 rounded border px-2"
+              onChange={(event) => chooseBackend(event.target.value)}>
+              {backends.map((item) => {
+                const method = CAPTURE_METHODS[item.name];
+                return <option key={item.name} value={item.name} disabled={!item.available} title={item.reason}>
+                  {method ? t(method.label) : item.name}
+                  {item.available ? "" : ` · ${t("httpBackendUnavailable")}`}
+                </option>;
+              })}
+            </select>
+          </label>
+          <label className="inline-flex items-center gap-2 text-xs">
+            {t("httpCaptureProcessScope")}
+            <select value={processScope} disabled={active || state.busy}
+              className="h-8 rounded border px-2"
+              onChange={(event) => {
+                setProcessScope(event.target.value);
+                if (event.target.value === "selected") void loadProcesses();
+              }}>
+              <option value="current_session">{t("httpCaptureCurrentSession")}</option>
+              <option value="all_sessions">{t("httpCaptureAllSessions")}</option>
+              <option value="selected">{t("httpCaptureSelectedProcesses")}</option>
+              {selectedBackend?.scopes.includes("launch") && <option value="launch">{t("httpCaptureLaunch")}</option>}
+            </select>
+          </label>
+          {(processScope === "selected" || processScope === "launch") && (
+            <fieldset disabled={active || state.busy} className="min-w-0 basis-full rounded border px-2 pb-2 text-xs">
+              <legend>{t(processScope === "selected" ? "httpCaptureSelectedProcesses" : "httpCaptureLaunch")}</legend>
+              {processScope === "launch" ? (
+                <div className="mt-2 flex flex-col gap-2">
+                  <Button type="button" size="sm" variant="outline" onClick={() => void chooseExecutable()}>{t("browseFile")}</Button>
+                  <p className="break-all font-mono">{launchPath}</p>
+                  <label>{t("httpCaptureLaunchArgs")}<input value={launchArgs} onChange={(event) => setLaunchArgs(event.target.value)} className="ml-2 rounded border px-2 py-1 font-mono" /></label>
+                </div>
+              ) : (
+                <div className="mt-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button type="button" size="sm" variant="outline" onClick={() => void loadProcesses()}>{t("httpCaptureRefreshProcesses")}</Button>
+                    {browserTargets.length > 0 && (
+                      <select aria-label={t("httpCaptureChooseBrowser")} value="" className="h-8 rounded border px-2"
+                        onChange={(event) => {
+                          const executable = event.target.value;
+                          setSelectedProcesses(processes.filter((process) => process.name.toLowerCase() === executable));
+                        }}>
+                        <option value="" disabled>{t("httpCaptureChooseBrowser")}</option>
+                        {browserTargets.map(([executable, name]) => <option key={executable} value={executable}>{name}</option>)}
+                      </select>
+                    )}
+                  </div>
+                  <div className="mt-2 max-h-40 overflow-auto">
+                    {processes.map((process) => (
+                      <label key={JSON.stringify(process.key)} className="flex gap-2 py-1">
+                        <input type="checkbox" checked={selectedProcesses.some((p) => p.key.pid === process.key.pid && p.key.startTime === process.key.startTime)}
+                          onChange={(event) => setSelectedProcesses((current) => event.target.checked
+                            ? [...current, process]
+                            : current.filter((p) => p.key.pid !== process.key.pid || p.key.startTime !== process.key.startTime))} />
+                        {process.name} [{process.key.pid}] · {process.key.startTime}
+                      </label>
+                    ))}
+                  </div>
+                  <p>{selectedProcesses.length} {t("httpCaptureSelectedProcesses")}</p>
+                </div>
+              )}
+            </fieldset>
+          )}
+          {methodCoverage && (
+            <p className="basis-full text-xs text-muted-foreground">
+              {t(methodCoverage)}
+              {backend === "windows_system_proxy" && !caTrusted && ` ${t("httpBackendAutomaticTLS")}`}
+            </p>
+          )}
         <details className="http-capture-options">
-          <summary className="cursor-pointer text-xs">{t("httpRecordingOptions")}</summary>
+          <summary className="cursor-pointer text-xs">{t(firstUseAccepted ? "httpRecordingOptions" : "httpCaptureReviewSettings")}</summary>
           <div className="flex flex-col gap-2 pt-2">
-          <label className="text-xs">{t("httpBackendTitle")} <select aria-label={t("httpBackendTitle")} value={backend} disabled={active} onChange={event=>setBackend(event.target.value)}>{backends.map(item=><option key={item.name} value={item.name} disabled={!item.available}>{t(item.transparent?"httpBackendTransparent":"httpBackendExplicit")}{item.available?"":` · ${t("httpBackendUnavailable")}`}</option>)}</select></label>
-          <p className="text-xs text-muted-foreground">{t(backend === "windows_transparent" ? "httpBackendTransparentCoverage" : "httpBackendCoverage")}</p>
         <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3">
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
@@ -566,13 +664,12 @@ export function LiveHttpCapturePanel({
 
           <div className="rounded-md border border-border p-3 text-xs">
             <p className="text-sm font-medium">{t("liveCaptureModeTitle")}</p>
-            <p className="mt-1 font-mono">{mode?.name ?? "-"}</p>
             <p className="mt-1 text-muted-foreground">
-              {mode?.fidelity || t("liveCaptureModeUnavailable")}
+              {selectedBackend?.protocols.join(" · ") || t("liveCaptureModeUnavailable")}
             </p>
-            {mode && !mode.available && (
+            {selectedBackend && !selectedBackend.available && (
               <p className="mt-1 text-amber-700 dark:text-amber-400">
-                {mode.reason || t("liveCaptureModeUnavailable")}
+                {selectedBackend.reason || t("liveCaptureModeUnavailable")}
               </p>
             )}
             <p className="mt-2 text-muted-foreground">
@@ -631,40 +728,6 @@ export function LiveHttpCapturePanel({
           </div>
         )}
 
-        <fieldset disabled={active} className="rounded border p-2 text-xs">
-          <legend>{t("httpCaptureProcessScope")}</legend>
-          <select aria-label={t("httpCaptureProcessScope")} value={processScope}
-            className="h-8 rounded border px-2"
-            onChange={(event) => { setProcessScope(event.target.value); if(event.target.value==="selected") void loadProcesses(); }}>
-            <option value="all_sessions">{t("httpCaptureAllSessions")}</option>
-            <option value="current_session">{t("httpCaptureCurrentSession")}</option>
-            <option value="selected">{t("httpCaptureSelectedProcesses")}</option>
-            <option value="launch">{t("httpCaptureLaunch")}</option>
-          </select>
-          <p className="mt-1 text-muted-foreground">{t(backend === "windows_transparent" ? "httpBackendTransparentCoverage" : "httpCaptureScopeCoverage")}</p>
-          {processScope==="launch" && <div className="mt-2 flex flex-col gap-2">
-            <Button type="button" size="sm" variant="outline" onClick={() => void chooseExecutable()}>{t("browseFile")}</Button>
-            <p className="break-all font-mono">{launchPath}</p>
-            <label>{t("httpCaptureLaunchArgs")}<input value={launchArgs} onChange={(event) => setLaunchArgs(event.target.value)} className="ml-2 rounded border px-2 py-1 font-mono" /></label>
-          </div>}
-          {processScope === "selected" && (
-            <div className="mt-2">
-              <Button type="button" size="sm" variant="outline" onClick={() => void loadProcesses()}>{t("httpCaptureRefreshProcesses")}</Button>
-              <div className="mt-2 max-h-40 overflow-auto">
-                {processes.map((process) => (
-                  <label key={JSON.stringify(process.key)} className="flex gap-2 py-1">
-                    <input type="checkbox" checked={selectedProcesses.some((p) => p.key.pid === process.key.pid && p.key.startTime === process.key.startTime)}
-                      onChange={(event) => setSelectedProcesses((current) => event.target.checked
-                        ? [...current, process]
-                        : current.filter((p) => p.key.pid !== process.key.pid || p.key.startTime !== process.key.startTime))} />
-                    {process.name} [{process.key.pid}] · {process.key.startTime}
-                  </label>
-                ))}
-              </div>
-              <p>{selectedProcesses.length} {t("httpCaptureSelectedProcesses")}</p>
-            </div>
-          )}
-        </fieldset>
         <label className="flex items-start gap-2 rounded-md border border-border p-3 text-xs">
           <input
             type="checkbox"
@@ -697,12 +760,7 @@ export function LiveHttpCapturePanel({
           <Button
             size="sm"
             type="button"
-            disabled={
-              state.busy ||
-              active ||
-              !firstUseAccepted ||
-              (!mode?.available) || !backends.some(item=>item.name===backend&&item.available) || (processScope === "selected" && selectedProcesses.length === 0) || (processScope === "launch" && !launchPath)
-            }
+            disabled={!canStart}
             onClick={() => void start()}
           >
             {state.busy && !active ? (
@@ -750,7 +808,7 @@ export function LiveHttpCapturePanel({
                 {t("liveCaptureLoadFinalized")}
               </Button>
             )}
-          {state.session?.listenAddress && (
+          {state.session?.listenAddress && state.session.backend === "explicit_proxy" && (
             <span className="font-mono text-xs text-muted-foreground">
               proxy://{state.session.listenAddress}
             </span>

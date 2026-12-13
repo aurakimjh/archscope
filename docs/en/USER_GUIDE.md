@@ -422,12 +422,14 @@ See [HTTP capture](SYSTEM_HTTP_CAPTURE.md) for feature and protocol limits.
 
 Use supported Windows environments; macOS file analysis does not provide Windows collection.
 
-1. Read first-use proxy/CA guidance and choose the capture target.
-2. Follow temporary CA installation when HTTPS interception is required.
-3. Start capture and configure the intended test client to use the displayed loopback proxy.
-4. Generate only intended traffic; inspect status, attribution, drops, and persistence.
-5. Stop, confirm finalization, then analyze the stored session.
-6. Restore any proxy/trust settings separately configured in external clients.
+1. Choose a capture method and a process scope independently. The current Windows session includes proxy-aware browsers and apps. Under **Selected processes**, select a running browser to pick its current processes together, or choose individual processes.
+2. Review capture settings. Install the temporary CA when you need HTTPS request details.
+3. Start capture, then reload the site in your existing browser or generate requests in the app. Inspect status, attribution, drops, and persistence.
+4. Stop capture, confirm finalization, then analyze the stored session.
+
+- **Automatic Windows proxy** applies to apps that follow the current user's Windows proxy settings. It temporarily pauses Windows proxy auto-detection and restores the previous settings on stop, with recovery after process exit. An active proxy or PAC URL blocks automatic setup. HTTPS stays encrypted until the capture CA is installed.
+- **Manual HTTP proxy** accepts traffic from a browser or custom app configured to use the displayed loopback address. Restore settings you changed manually after the session.
+- **Transparent Windows capture (experimental)** requires the configured WinDivert driver and administrator rights. It can observe eligible new IPv4 TCP connections on ports 80/443 even when a client ignores proxies. Existing connections, loopback, IPv6, and QUIC are outside its scope.
 
 Bodies are omitted by default. A per-session opt-in appears only when supported preconditions
 are met. Windows trust and JVM/NSS trust can differ. Unattributed metadata retention is an

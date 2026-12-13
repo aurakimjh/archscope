@@ -20,7 +20,12 @@ func TestUnavailableBackendNeverFallsBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	caps := registry.Capabilities("windows")
-	if len(caps) != 2 || !caps[0].Available || caps[0].Transparent || caps[1].Available || !caps[1].Transparent {
+	if len(caps) != 3 || caps[0].Name != SystemProxyWindows || !caps[0].Available || caps[0].Transparent ||
+		caps[1].Name != ExplicitProxy || !caps[1].Available || caps[1].Transparent ||
+		caps[2].Name != TransparentWindows || caps[2].Available || !caps[2].Transparent {
 		t.Fatal(caps)
+	}
+	if _, err := registry.Validate("darwin", SystemProxyWindows); !errors.Is(err, capture.ErrModeUnavailable) {
+		t.Fatal(err)
 	}
 }

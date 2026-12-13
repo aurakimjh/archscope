@@ -209,6 +209,11 @@ func (s *CaptureService) StartCapture(config capture.Config) (capture.Session, e
 		return capture.Session{}, backendErr
 	}
 	config.Backend = selectedBackend
+	if config.Backend == backend.SystemProxyWindows {
+		if status := s.trust.Status(); status.State == "trusted" {
+			config.TrustedCAFingerprint = status.Fingerprint
+		}
+	}
 	if config.ProcessScope == "current_session" {
 		id, err := procmap.CurrentSession()
 		if err != nil {

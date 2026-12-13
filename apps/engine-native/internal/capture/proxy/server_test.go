@@ -512,6 +512,67 @@ func TestPlainProxyResolvesProcessOncePerClientConnection(t *testing.T) {
 	}
 }
 
+func TestSystemProxyForwardsTrafficOutsideTheRecordingScope(t *testing.T) {
+	for _, tlsEnabled := range []bool{false, true} {
+		name := "HTTP"
+		if tlsEnabled {
+			name = "HTTPS"
+		}
+		t.Run(name, func(t *testing.T) {
+			handler := http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+				_, _ = io.WriteString(writer, request.URL.Path)
+			})
+			startOrigin := httptest.NewServer
+			if tlsEnabled {
+				startOrigin = httptest.NewTLSServer
+			}
+			origin := startOrigin(handler)
+			defer origin.Close()
+			authority, err := NewAuthority(time.Now().UTC())
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer authority.Close()
+			server, err := New(Config{
+				Authority: authority,
+				RecordProcess: func(process *models.ProcessInstance) bool {
+					return capture.AllowsProcess("selected", nil, []models.ProcessKey{{PID: 42, StartTime: "test"}}, process)
+				},
+				Resolver: &fixedProcessResolver{process: &models.ProcessInstance{
+					Key: models.ProcessKey{PID: 43, StartTime: "test"}, Attribution: "confirmed",
+				}},
+				Progress: func(models.CaptureTransaction) { t.Error("unselected traffic published progress") },
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			address, err := server.Start(context.Background(), capture.Config{}, func(models.CaptureTransaction) error {
+				t.Error("unselected traffic published a transaction")
+				return nil
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer stopServer(t, server)
+			// For HTTPS, the client trusts only the origin. TLS interception by
+			// the capture proxy would fail this request.
+			transport := origin.Client().Transport.(*http.Transport).Clone()
+			transport.Proxy = http.ProxyURL(proxyURL(address))
+			client := &http.Client{Transport: transport, Timeout: 3 * time.Second}
+			defer client.CloseIdleConnections()
+			response, err := client.Get(origin.URL + "/scope-test")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer response.Body.Close()
+			body, err := io.ReadAll(response.Body)
+			if err != nil || response.StatusCode != http.StatusOK || string(body) != "/scope-test" {
+				t.Fatalf("status %d, body %q, error %v", response.StatusCode, body, err)
+			}
+		})
+	}
+}
+
 func TestAuthorityExportsCertificateOnlyAndBoundsExpiry(t *testing.T) {
 	now := time.Now().UTC()
 	authority, err := NewAuthority(now)

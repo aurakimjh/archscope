@@ -553,21 +553,7 @@ func metadataOnly(tx models.CaptureTransaction) models.CaptureTransaction {
 // A selected recording scope fails closed for unknown or reused identities.
 // This check precedes redaction, persistence and publication.
 func (p *Pipeline) allows(tx models.CaptureTransaction) bool {
-	if p.cfg.ProcessScope == "current_session" {
-		return !unattributed(tx) && tx.Process.WindowsSessionID != nil && p.cfg.ScopeSessionID != nil && *tx.Process.WindowsSessionID == *p.cfg.ScopeSessionID
-	}
-	if len(p.cfg.AllowedProcesses) == 0 {
-		return p.cfg.ProcessScope != "selected" && p.cfg.ProcessScope != "launch"
-	}
-	if unattributed(tx) {
-		return false
-	}
-	for _, key := range p.cfg.AllowedProcesses {
-		if key == tx.Process.Key {
-			return true
-		}
-	}
-	return false
+	return capture.AllowsProcess(p.cfg.ProcessScope, p.cfg.ScopeSessionID, p.cfg.AllowedProcesses, tx.Process)
 }
 
 func (p *Pipeline) recording(tx models.CaptureTransaction) bool {

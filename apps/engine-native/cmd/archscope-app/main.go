@@ -29,6 +29,7 @@ import (
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/automation"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/certstore"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/comautomation"
+	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/systemproxy"
 	"log"
 	"os"
 	"path/filepath"
@@ -68,6 +69,12 @@ func init() {
 // [한글] main — Wails 앱 인스턴스 생성, 서비스/윈도우/asset 설정 후 Run.
 // Run 은 GUI 이벤트 루프 진입. 에러 시 즉시 log.Fatal.
 func main() {
+	if handled, err := systemproxy.RunWatchdog(os.Args[1:]); handled {
+		if err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	offline, remaining, err := parseOffline(os.Args[1:])
 	if err != nil {
 		log.Fatal(err)
@@ -80,6 +87,9 @@ func main() {
 	if options.Help {
 		fmt.Print(automation.Usage)
 		return
+	}
+	if err := systemproxy.Recover(); err != nil {
+		log.Printf("recover automatic Windows proxy: %v", err)
 	}
 	captureService := NewCaptureService()
 	webviewDataPath := ""

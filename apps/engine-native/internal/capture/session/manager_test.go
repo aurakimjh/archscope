@@ -3,6 +3,7 @@ package session
 import (
 	"context"
 	"errors"
+	"net"
 	"net/http"
 	"os"
 	"strings"
@@ -10,6 +11,7 @@ import (
 	"time"
 
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture"
+	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/backend"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/dumppolicy"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/proxy"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/models"
@@ -162,6 +164,63 @@ func TestManagerEnforcesSingleActiveSessionAndIdempotentStop(t *testing.T) {
 	}
 	if again.State != capture.StateFinalized || !again.EndedAt.Equal(*stopped.EndedAt) {
 		t.Fatalf("idempotent stop changed session: first=%+v second=%+v", stopped, again)
+	}
+}
+
+func TestAutomaticProxyRestoresSettingsBeforeClosingListener(t *testing.T) {
+	manager := NewManagerForPlatform(t.TempDir(), capture.NopEventSink{}, "windows")
+	connect := func(address string) error {
+		conn, err := net.DialTimeout("tcp", address, time.Second)
+		if err != nil {
+			return err
+		}
+		return conn.Close()
+	}
+	restored := 0
+	manager.startProxy = func(address string) (func() error, error) {
+		if err := connect(address); err != nil {
+			return nil, err
+		}
+		return func() error {
+			restored++
+			return connect(address)
+		}, nil
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	started, err := manager.Start(ctx, capture.Config{Backend: backend.SystemProxyWindows})
+	if err != nil {
+		t.Fatal(err)
+	}
+	stopped, err := manager.Stop(ctx, started.ID)
+	if err != nil || stopped.State != capture.StateFinalized {
+		t.Fatalf("stop state=%q err=%v", stopped.State, err)
+	}
+	if _, err := manager.Stop(ctx, started.ID); err != nil || restored != 1 {
+		t.Fatalf("repeated stop err=%v, restored=%d, want 1", err, restored)
+	}
+	if err := connect(started.ListenAddress); err == nil {
+		t.Fatal("listener remained open after stop")
+	}
+}
+
+func TestAutomaticProxyApplyFailureClosesListener(t *testing.T) {
+	manager := NewManagerForPlatform(t.TempDir(), capture.NopEventSink{}, "windows")
+	blocked := errors.New("existing user proxy")
+	var address string
+	manager.startProxy = func(listening string) (func() error, error) {
+		address = listening
+		return nil, blocked
+	}
+	if _, err := manager.Start(context.Background(), capture.Config{Backend: backend.SystemProxyWindows}); !errors.Is(err, blocked) {
+		t.Fatalf("start err=%v, want %v", err, blocked)
+	}
+	if address == "" || manager.Current().ID != "" || manager.authority != nil {
+		t.Fatalf("start failure left an active session or authority, address=%q", address)
+	}
+	if conn, err := net.DialTimeout("tcp", address, time.Second); err == nil {
+		conn.Close()
+		t.Fatal("listener remained open after applying the system proxy failed")
 	}
 }
 
