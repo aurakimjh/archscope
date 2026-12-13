@@ -24,6 +24,27 @@ func appleFixture(t *testing.T) []byte {
 	}
 	return b
 }
+func TestAppleCollector11QualifiesOllama04022(t *testing.T) {
+	raw, err := os.ReadFile("../../catalog/contracts/apple-ollama-apple-empty.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	updated := bytes.ReplaceAll(raw, []byte(`"0.40.16"`), []byte(`"0.40.22"`))
+	for _, input := range []struct {
+		body    []byte
+		version string
+	}{{raw, "0.40.16"}, {updated, "0.40.22"}} {
+		set := parse(t, input.body, p.Options{})
+		source := set.Sources[0]
+		if source.ProducerVersion != input.version || source.Qualification != "" {
+			t.Fatalf("producer %s qualification: %+v", input.version, source)
+		}
+		if !bytes.Contains(set.Series[0].Resource, []byte(`"engine_version":"`+input.version+`"`)) {
+			t.Fatalf("version missing from series identity: %s", set.Series[0].Resource)
+		}
+	}
+}
+
 func TestAppleActualCaptureScopeAvailabilityAndCommonResult(t *testing.T) {
 	raw := appleFixture(t)
 	set := parse(t, raw, p.Options{})
@@ -100,10 +121,11 @@ func TestAppleExactIdentityBoundsAndRefusals(t *testing.T) {
 		t.Fatal("integer rounded", count)
 	}
 	for name, edit := range map[string]func(map[string]any){
-		"version":  func(c map[string]any) { c["ollama_version"] = "0.40.17" },
-		"identity": func(c map[string]any) { c["boot_id"] = "" },
-		"unknown":  func(c map[string]any) { c["prompt"] = "BODY_MUST_NOT_BE_ECHOED" },
-		"missing":  func(c map[string]any) { delete(c["snapshots"].([]any)[0].(map[string]any), "power_watts") },
+		"version":                           func(c map[string]any) { c["ollama_version"] = "0.40.17" },
+		"new version with legacy collector": func(c map[string]any) { c["ollama_version"] = "0.40.22" },
+		"identity":                          func(c map[string]any) { c["boot_id"] = "" },
+		"unknown":                           func(c map[string]any) { c["prompt"] = "BODY_MUST_NOT_BE_ECHOED" },
+		"missing":                           func(c map[string]any) { delete(c["snapshots"].([]any)[0].(map[string]any), "power_watts") },
 		"fake-utilization": func(c map[string]any) {
 			c["snapshots"].([]any)[0].(map[string]any)["gpu_utilization"] = map[string]any{"value": "100"}
 		},

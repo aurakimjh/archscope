@@ -14,9 +14,10 @@ Q02 is selected **for this bounded fixture** as Ollama 0.40.16, macOS 27.2.1
 not an assumption about the user's production engine. An existing gemma:2b Q4_0
 model, context 512, generated 8 synthetic tokens; three actual snapshots followed.
 The test-loaded model was unloaded afterwards. No model download was needed.
-Other macOS versions are recorded as declared metadata; they have no native
-qualification claim. Other Ollama versions, MLX, PyTorch MPS and llama.cpp/Metal
-need versioned actual fixtures before a supported mapping is added.
+Collector 1.1.0 also accepts Ollama 0.40.22. On the same macOS build, a local
+GGUF `gemma:2b` session confirmed the selected, unmatched and empty cases.
+The collector and importer retain the actual producer version. Other macOS
+versions and runners such as MLX and PyTorch MPS need separate qualification.
 
 ## Manual collection and import
 
@@ -80,6 +81,7 @@ publication and backend-owned exact query values remain in force.
 Sources: [Ollama API ps](https://docs.ollama.com/api/ps),
 [pinned API response mapping](https://github.com/ollama/ollama/blob/v0.40.16/server/routes.go),
 [pinned scheduler memory reporting](https://github.com/ollama/ollama/blob/v0.40.16/server/sched.go),
+[0.40.22 response mapping](https://github.com/ollama/ollama/blob/v0.40.22/server/routes.go),
 [Darwin sysctl layout](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/sysctl.h),
 [private pressure query](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_memorystatus_notify.c).
 

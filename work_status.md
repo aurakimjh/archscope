@@ -1335,6 +1335,11 @@ historical scope. WREV3-01 is a follow-up inside T-663, not a new numbered task.
 | P3 — WREV3-01 under T-663 | Local publication/polling fix and regression checks completed. Execute the changed producer/runner on native Windowsx64/x86 and obtain independent acceptance. | Mac/Docker tests and cross-compilation pass; scheduled native CI has not executed before batch push. |
 | P3 — T-662 TODO | Owner-authorized naturally nonzero swap/elevated pressure with independent OS values. | Passive target-host evidence; no forced stress or diagnostic-GC substitution. |
 
+The 2026-12-13 Ollama 0.40.22 follow-up qualified collector 1.1.0 on this
+Apple Silicon Mac with a GGUF model. The collector and importer now accept the
+version, and exact capture/import/query checks passed. T-662 still requires
+natural nonzero swap or elevated pressure. [Ollama verification receipt](docs/review/evidence/2026-12-13-ollama-04022/README.md).
+
 Final release execution gates, after scope/acceptance disposition:
 
 1. Define supported v0.4.0 paths and explicitly deferred limitations; obtain a

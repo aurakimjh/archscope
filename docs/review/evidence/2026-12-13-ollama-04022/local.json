@@ -1,0 +1,165 @@
+{
+  "ollamaVersion": "0.40.22",
+  "format": "gguf",
+  "runner": "llamacpp",
+  "model": {
+    "name": "gemma:2b",
+    "digest": "b50d6c999e592ae4f79acae23b4feaefbdfceaa7cd366df2610e3072c052a160",
+    "size": 1799817788,
+    "size_vram": 1799817788,
+    "context_length": 512,
+    "quantization_level": "Q4_0"
+  },
+  "snapshots": {
+    "selected": 3,
+    "excluded": 3,
+    "empty": 3
+  },
+  "independentOS": {
+    "swapTotalBytes": 0,
+    "swapUsedBytes": 0,
+    "pressureRaw": "1"
+  },
+  "isolatedModelUnloaded": true,
+  "generatedText": false,
+  "date": "2026-12-13",
+  "platform": {
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "hardware_model": "Mac17,6",
+    "chip": "Apple M5 Max",
+    "collector_version": "1.1.0"
+  },
+  "readback": [
+    {
+      "case": "selected",
+      "captureSha256": "dff0377170b4a7241f8bd8040c3470f3391e506a40568e87101b804aad6b45d1",
+      "snapshots": 3,
+      "normalizedSeries": 16,
+      "normalizedPoints": 48,
+      "savedResultType": "metrics_timeseries",
+      "queriedRows": 15,
+      "exactReadback": {
+        "apple.system.swap_used": [
+          "0",
+          "0",
+          "0"
+        ],
+        "apple.system.pressure_level": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.selection.excluded_model_count": [
+          "0",
+          "0",
+          "0"
+        ],
+        "ollama.selection.selected_model_match_count": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.model.gpu_residency_estimate": [
+          "1799817788",
+          "1799817788",
+          "1799817788"
+        ]
+      }
+    },
+    {
+      "case": "excluded",
+      "captureSha256": "409a49bb702df1b044fed1e04ba9be19ab059901b562501e05e4ab3f9a7df76e",
+      "snapshots": 3,
+      "normalizedSeries": 14,
+      "normalizedPoints": 42,
+      "savedResultType": "metrics_timeseries",
+      "queriedRows": 12,
+      "exactReadback": {
+        "apple.system.swap_used": [
+          "0",
+          "0",
+          "0"
+        ],
+        "apple.system.pressure_level": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.selection.excluded_model_count": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.selection.selected_model_match_count": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "case": "empty",
+      "captureSha256": "f195b2c67b1f572a86d17db63ef88356ed113cf240c06612e32e56fedcc51dfc",
+      "snapshots": 3,
+      "normalizedSeries": 14,
+      "normalizedPoints": 42,
+      "savedResultType": "metrics_timeseries",
+      "queriedRows": 12,
+      "exactReadback": {
+        "apple.system.swap_used": [
+          "0",
+          "0",
+          "0"
+        ],
+        "apple.system.pressure_level": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.selection.excluded_model_count": [
+          "0",
+          "0",
+          "0"
+        ],
+        "ollama.selection.selected_model_match_count": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "case": "default-port-empty",
+      "captureSha256": "a57684c2e5b8b469663d449f109bad384b0751c1973572a28fd5d5fc40084d6e",
+      "snapshots": 3,
+      "normalizedSeries": 14,
+      "normalizedPoints": 42,
+      "savedResultType": "metrics_timeseries",
+      "queriedRows": 12,
+      "exactReadback": {
+        "apple.system.swap_used": [
+          "0",
+          "0",
+          "0"
+        ],
+        "apple.system.pressure_level": [
+          "1",
+          "1",
+          "1"
+        ],
+        "ollama.selection.excluded_model_count": [
+          "0",
+          "0",
+          "0"
+        ],
+        "ollama.selection.selected_model_match_count": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    }
+  ],
+  "qualificationScope": "Installed Ollama 0.40.22 and isolated instance from the same binary. GGUF llama.cpp model load only, with default-port empty capture. System observations recorded zero swap and raw pressure code 1."
+}

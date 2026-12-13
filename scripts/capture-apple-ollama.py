@@ -11,6 +11,8 @@ import subprocess
 import time
 import urllib.request
 
+QUALIFIED_OLLAMA_VERSIONS = ('0.40.16', '0.40.22')
+
 
 def command(*args):
     result = subprocess.run(args, capture_output=True, text=True, check=True, timeout=10)
@@ -110,8 +112,8 @@ def main():
     if not 1 <= args.samples <= 256 or not 0.2 <= args.interval <= 60:
         parser.error('samples 1..256, interval 0.2..60 seconds')
     version = api('version')['version']
-    if version != '0.40.16':
-        parser.error('only Ollama 0.40.16 qualified; do not override version')
+    if version not in QUALIFIED_OLLAMA_VERSIONS:
+        parser.error('only Ollama ' + ' or '.join(QUALIFIED_OLLAMA_VERSIONS) + ' qualified; do not override version')
     capture = {'contract': 'apple-ollama-capture.v1', 'collector_version': '1.1.0',
                'model_selection_sha256': hashlib.sha256(args.model.encode('utf-8')).hexdigest(),
                'host_id': args.host_id, 'boot_id': args.boot_id, 'device_local_id': 'apple-integrated-0',

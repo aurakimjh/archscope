@@ -12,8 +12,9 @@ Q02의 첫 **제한된 fixture 대상**으로 Ollama 0.40.16, macOS 27.2.1 (26B1
 Mac17,6 / Apple M5 Max를 선정했습니다. 사용자의 운영 엔진이라고 가정하지 않습니다.
 기존 gemma:2b Q4_0 / context 512로 합성 8토큰을 생성한 직후 실제 스냅샷 3개를
 확보했습니다. 테스트로 올린 모델은 해제했으며 다운로드는 없었습니다.
-다른 macOS는 선언한 버전만 보존하며 실제 검증을 주장하지 않습니다. 다른 Ollama 버전,
-MLX·PyTorch MPS·llama.cpp/Metal은 실제 입력으로 별도 매핑 검증이 필요합니다.
+수집기 1.1.0은 Ollama 0.40.22도 허용합니다. 같은 macOS 빌드에서 로컬 GGUF
+`gemma:2b`로 모델 일치·불일치·빈 상태를 확인했습니다. 수집기와 가져오기는 실제
+생성기 버전을 보존합니다. 다른 macOS 버전과 MLX·PyTorch MPS 등은 별도 검증이 필요합니다.
 
 ## 수동 수집과 가져오기
 
@@ -66,6 +67,7 @@ host/boot/local-device·하드웨어·OS/build·수집기/엔진 버전·공유 
 참고: [Ollama ps](https://docs.ollama.com/api/ps),
 [고정 API 매핑](https://github.com/ollama/ollama/blob/v0.40.16/server/routes.go),
 [고정 메모리 보고](https://github.com/ollama/ollama/blob/v0.40.16/server/sched.go),
+[0.40.22 응답 매핑](https://github.com/ollama/ollama/blob/v0.40.22/server/routes.go),
 [Darwin sysctl 구조](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/sysctl.h),
 [private pressure 조회](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_memorystatus_notify.c).
 
