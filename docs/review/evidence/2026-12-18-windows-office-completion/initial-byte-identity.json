@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual PowerPoint synthetic SVG/PNG file insertion, save/reopen and render; not clipboard/table/full Office acceptance",
+  "inputSource": "docs/review/evidence/2026-11-16-windows-additional",
+  "inputs": [
+    {
+      "name": "images-amd64/samples-canvas.svg",
+      "sha256": "b6009bbf211bc54083acf5cb749b650f31780942351612bc7405f9b648f7c651"
+    },
+    {
+      "name": "images-amd64/samples-svg.png",
+      "sha256": "c3a40c01b174b0a8eed05374c560324d34e852525dd07df6c9e3eb1ae6611aec"
+    },
+    {
+      "name": "images-amd64/bytes-canvas.svg",
+      "sha256": "d07daf915efc3c2ed935be52e4988c237f9bfb4131fdbd25cdc11174843e6764"
+    },
+    {
+      "name": "images-amd64/bytes-svg.png",
+      "sha256": "3312c1ebb73b79335af4d8850824096d84b907ccf6527b3d19faa3869ba3211f"
+    },
+    {
+      "name": "images-amd64/seconds-canvas.svg",
+      "sha256": "465661e2a7a732ca3edc19e0c00c26dec8eefc5b105e59fe49c630808c4b399c"
+    },
+    {
+      "name": "images-amd64/seconds-svg.png",
+      "sha256": "82cc29247feb94470d75f0053fc8222d34725b9aebe679e32d2e6c038925c9de"
+    },
+    {
+      "name": "images-amd64/milliseconds-canvas.svg",
+      "sha256": "0724510ac3c2dd9bc2c403c0273eb204ba14857c324e5d0c7bf8f15840ccdd11"
+    },
+    {
+      "name": "images-amd64/milliseconds-svg.png",
+      "sha256": "f07dfff289c55450971e975fa15901173e75fa894c8b15d059ea5827777ab0b3"
+    },
+    {
+      "name": "images-amd64/microseconds-canvas.svg",
+      "sha256": "2bc8580b86678da0654023643cfe6618211391e86a1cbcedf002ab8d8be5ebed"
+    },
+    {
+      "name": "images-amd64/microseconds-svg.png",
+      "sha256": "c8960274ed487898f5d7c4551145227d78824b0fcc6d928e57d0054913b86e0a"
+    },
+    {
+      "name": "images-amd64/nanoseconds-canvas.svg",
+      "sha256": "66ab38ab4ecadfc66cbb7475d0ca414c3251613d18b15bf5aaea08484656777f"
+    },
+    {
+      "name": "images-amd64/nanoseconds-svg.png",
+      "sha256": "920f3668ac7dc7b30347de3cd07ce60213e3c170f8fc5d69a939ed7766db719d"
+    },
+    {
+      "name": "images-amd64/unknown-canvas.svg",
+      "sha256": "fda28f51bd734d955ab9015da40758a75f424ccffe39ed94f5bd262290ed17f9"
+    },
+    {
+      "name": "images-amd64/unknown-svg.png",
+      "sha256": "7ce6f141b5907cf6556ee05b70fde7e3f22011f3b9fa49ebf2013a0072c1ac43"
+    },
+    {
+      "name": "images-386/samples-canvas.svg",
+      "sha256": "b6009bbf211bc54083acf5cb749b650f31780942351612bc7405f9b648f7c651"
+    },
+    {
+      "name": "images-386/samples-svg.png",
+      "sha256": "c3a40c01b174b0a8eed05374c560324d34e852525dd07df6c9e3eb1ae6611aec"
+    },
+    {
+      "name": "images-386/bytes-canvas.svg",
+      "sha256": "d07daf915efc3c2ed935be52e4988c237f9bfb4131fdbd25cdc11174843e6764"
+    },
+    {
+      "name": "images-386/bytes-svg.png",
+      "sha256": "3312c1ebb73b79335af4d8850824096d84b907ccf6527b3d19faa3869ba3211f"
+    },
+    {
+      "name": "images-386/seconds-canvas.svg",
+      "sha256": "465661e2a7a732ca3edc19e0c00c26dec8eefc5b105e59fe49c630808c4b399c"
+    },
+    {
+      "name": "images-386/seconds-svg.png",
+      "sha256": "82cc29247feb94470d75f0053fc8222d34725b9aebe679e32d2e6c038925c9de"
+    },
+    {
+      "name": "images-386/milliseconds-canvas.svg",
+      "sha256": "0724510ac3c2dd9bc2c403c0273eb204ba14857c324e5d0c7bf8f15840ccdd11"
+    },
+    {
+      "name": "images-386/milliseconds-svg.png",
+      "sha256": "f07dfff289c55450971e975fa15901173e75fa894c8b15d059ea5827777ab0b3"
+    },
+    {
+      "name": "images-386/microseconds-canvas.svg",
+      "sha256": "2bc8580b86678da0654023643cfe6618211391e86a1cbcedf002ab8d8be5ebed"
+    },
+    {
+      "name": "images-386/microseconds-svg.png",
+      "sha256": "c8960274ed487898f5d7c4551145227d78824b0fcc6d928e57d0054913b86e0a"
+    },
+    {
+      "name": "images-386/nanoseconds-canvas.svg",
+      "sha256": "66ab38ab4ecadfc66cbb7475d0ca414c3251613d18b15bf5aaea08484656777f"
+    },
+    {
+      "name": "images-386/nanoseconds-svg.png",
+      "sha256": "920f3668ac7dc7b30347de3cd07ce60213e3c170f8fc5d69a939ed7766db719d"
+    },
+    {
+      "name": "images-386/unknown-canvas.svg",
+      "sha256": "fda28f51bd734d955ab9015da40758a75f424ccffe39ed94f5bd262290ed17f9"
+    },
+    {
+      "name": "images-386/unknown-svg.png",
+      "sha256": "7ce6f141b5907cf6556ee05b70fde7e3f22011f3b9fa49ebf2013a0072c1ac43"
+    }
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "shapes": [
+        {
+          "name": "amd64-samples-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-samples-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "83af9d493d0af668243390239600119435741667d9043826028f2b2548a8373f"
+    },
+    {
+      "number": 2,
+      "shapes": [
+        {
+          "name": "amd64-bytes-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-bytes-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "d2563eb6769d1dca5007a96f2e85d36422b739b46793f3255b55116db933625f"
+    },
+    {
+      "number": 3,
+      "shapes": [
+        {
+          "name": "amd64-seconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-seconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "d271e14b8c9ec48e3c334c7c9eee8a9549cc8297deca51d43ebbbeb397329656"
+    },
+    {
+      "number": 4,
+      "shapes": [
+        {
+          "name": "amd64-milliseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-milliseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "d9ada96d97c5c3dc8665c5f8d07a2c142c359debf6383bcb419de21ad852754a"
+    },
+    {
+      "number": 5,
+      "shapes": [
+        {
+          "name": "amd64-microseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-microseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "6c956f973c199c493374efc678548f42e70255775222ff3f1fb2bb7994445335"
+    },
+    {
+      "number": 6,
+      "shapes": [
+        {
+          "name": "amd64-nanoseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-nanoseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "6b9f57a81c83bb2d70286b2ead1d2038492745d50f7c8a12821d71e42e1fff45"
+    },
+    {
+      "number": 7,
+      "shapes": [
+        {
+          "name": "amd64-unknown-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "amd64-unknown-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "4327b573320b474e8fbc416f74df78aa5fc93ae89f5de0b61013dab5a99612b2"
+    },
+    {
+      "number": 8,
+      "shapes": [
+        {
+          "name": "386-samples-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-samples-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "4283ca007d613a88ee9eafdf5410b1cec7f6852da2785567e8bcc71ddec78026"
+    },
+    {
+      "number": 9,
+      "shapes": [
+        {
+          "name": "386-bytes-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-bytes-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "354b00fdb230879695309dcfa672f40e0911c43ec72cc79d41f2b81a1a8945ec"
+    },
+    {
+      "number": 10,
+      "shapes": [
+        {
+          "name": "386-seconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-seconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "e12b483b7d87b49e060406f65768f7c7c783861f2196d8e760f32d6aa4d82275"
+    },
+    {
+      "number": 11,
+      "shapes": [
+        {
+          "name": "386-milliseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-milliseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "37bec4ef1fde90410c2d6ff0a1c29a6376ce7fe69127497e3afe3006536ad613"
+    },
+    {
+      "number": 12,
+      "shapes": [
+        {
+          "name": "386-microseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-microseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "c23223277308e3915be80615efa8dd47258f0d20527fdbabef34abcdb003ed9f"
+    },
+    {
+      "number": 13,
+      "shapes": [
+        {
+          "name": "386-nanoseconds-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-nanoseconds-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "295d48b04afbd882f9a5fe9c0d019449068fb1d3fc033ae50ae97065fe09f2ba"
+    },
+    {
+      "number": 14,
+      "shapes": [
+        {
+          "name": "386-unknown-canvas.svg",
+          "type": 28,
+          "width": 432,
+          "height": 241.76148986816406
+        },
+        {
+          "name": "386-unknown-svg.png",
+          "type": 13,
+          "width": 432,
+          "height": 241.76148986816406
+        }
+      ],
+      "renderWidth": 1280,
+      "renderHeight": 720,
+      "renderSha256": "60cced2c692d2e5bf83582cfd2901ced1a9e8ca2a107b9868e7f7da8520d82bd"
+    }
+  ],
+  "passed": false,
+  "clipboardTested": false,
+  "editableTablesTested": false,
+  "userDocumentsOpened": false,
+  "scriptSha256": "ed7055a4d4a9c8a6875b07a6f4887d7260cc7646e32941e2f1407bfbc2beea46",
+  "officeFileVersion": "16.0.10417.20251",
+  "ownedProcessWasNew": true,
+  "officeVersion": "16.0",
+  "officeBuild": "10417",
+  "embeddedOriginalsMatched": 14,
+  "error": "Native Office probe did not complete; inspect the local private error and any blocked Office UI.",
+  "closedOwnedApplication": true
+}

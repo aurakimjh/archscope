@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "scope": "Retained synthetic 2026-11-16 native chart exports inserted through actual installed PowerPoint COM API; no fresh ArchScope export or clipboard paste claimed",
+  "officeFileVersion": "16.0.10417.20251",
+  "finalPassed": true,
+  "slides": 28,
+  "vectorPictures": 14,
+  "rasterPictures": 14,
+  "sourceFiles": 28,
+  "sourceFilesUnchanged": true,
+  "semanticSVGComparisons": 14,
+  "exactPNGComparisons": 14,
+  "maximumCoordinateDifference": 0.00479999999993197,
+  "coordinateToleranceSourceUnits": 0.01,
+  "negativeControls": {
+    "wrongUnitRejected": true,
+    "changedGeometryRejected": true
+  },
+  "representativeVisualReadback": {
+    "microsecondsSVG": true,
+    "microsecondsPNG": true,
+    "unitGlyphVisible": true,
+    "whiteSlide": true
+  },
+  "newInstanceClosed": true,
+  "userDocumentsOpened": false,
+  "privatePPTXPublished": false,
+  "remaining": [
+    "actual ArchScope clipboard to Office paste",
+    "editable tables in Word/PowerPoint/Excel",
+    "Korean/long labels/large integer/fraction fixtures",
+    "full provider/export/DPI/Office-version matrix",
+    "independent acceptance"
+  ],
+  "sourceSha256": {
+    "scripts/verify-windows-office-images.ps1": "36f98bccbed31137e9c8f939f42160ff78b078988e479cb0a3a2d3adcd7cb8fa",
+    "scripts/readback-office-images.py": "63169768b77d5bf49e29f96b62b5f142e890cc5324dc9ee3eb85c49e5da68d90"
+  }
+}

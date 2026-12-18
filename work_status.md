@@ -6,6 +6,24 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Installed PowerPoint SVG/PNG consumer verification
+
+PowerPoint16.0.10417.20251 inserts retained amd64/386 seven-unit SVG/PNG exports
+into28synthetic slides, saves/reopens and renders28native1920x1080PNGs. All14SVG
+shapes retain vector type28; all14PNG shapes retain picture type13 and original
+PNG bytes. Every input is unchanged and the new owned Office instance closes.
+No user documents are opened; the metadata-bearing PPTX stays private.
+
+The initial byte-identity check fails because Office rewrites SVG syntax.
+Its original FAIL is preserved. Corrected independent readback compares units,
+text, viewport, paint and absolute line geometry: all14SVG comparisons pass,
+maximum rounding0.0048sourceunits within0.01; wrong-unit/path controls fail as
+required. Representative actualOffice µsSVG/PNG renders are visually checked.
+See [Office consumer evidence](docs/review/evidence/2026-12-18-windows-office-completion/README.md).
+Actual clipboard paste, editable Word/Excel/PowerPoint tables, Korean/long-label/
+precision and full provider/DPI/version/independent gates remain separate.
+T-627 and all numbered states remain unchanged. This task has a separate commit.
+
 ## 2026-12-18 - Windows 386 ordinary body-rich memory rerun
 
 The guarded x86 production app completes36cycles/108opens alone, with original
