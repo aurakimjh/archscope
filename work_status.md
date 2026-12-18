@@ -6,6 +6,25 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Windows amd64 body-rich memory observation
+
+Production c5c2ba6c completes36cycles/108opens with original28warmup/8measured,
+128rows/file, budgets and idle timings. Independent readback reproduces tree
+delta41.524MiB and slope4.214MiB/cycle: FAIL at the original4MiB/cycle budget.
+Renderer-private slope is5.325MiB/cycle; app/handles/threads pass and measured
+identities are stable. Native UI shows128rows,first-row selection and final
+synthetic request/response markers; exact80cards and star/note UI are unverified.
+
+Other native checks ran during warmup and the operator opened CA setup in the
+memory window, leaving a permission prompt pending. This observed failure is
+retained with that interference limit, not called pristine requalification.
+No speculative allocation patch or acceptance closure. Before stopping the
+exact owned process, its requested certificate and CA record are confirmed
+absent. The first HTTPS preflight is cancelled without starting capture.
+The x86 screen now runs alone; HTTPS will be retried in one distinct window.
+See [memory continuation evidence](docs/review/evidence/2026-12-18-windows-memory-completion/README.md).
+T-613 and all numbered states stay unchanged. No push until the batch finishes.
+
 ## 2026-12-18 - Windows local HTTP fixture completion
 
 Actual standalone exact two-response/two-store-row checks, confirmed PID/start

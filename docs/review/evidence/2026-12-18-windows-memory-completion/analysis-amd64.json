@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "architecture": "amd64",
+  "buildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "passed": false,
+  "workloadStatus": "COMPLETED",
+  "cycles": 36,
+  "opens": 108,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "forcedGC": false,
+  "trim": false,
+  "exactOriginalBudgets": true,
+  "independentBudgetReadbackMatches": true,
+  "metrics": {
+    "treePrivateBytes": {
+      "delta": 43540480,
+      "slopePerCycle": 4418238.171428571
+    },
+    "rootPrivateBytes": {
+      "delta": -200704,
+      "slopePerCycle": -41472
+    },
+    "rootHandles": {
+      "delta": 0,
+      "slopePerCycle": 0
+    },
+    "rootThreads": {
+      "delta": 2,
+      "slopePerCycle": 0.18333333333333335
+    }
+  },
+  "roleMetrics": {
+    "app": {
+      "delta": -200704,
+      "slopePerCycle": -41472
+    },
+    "browser": {
+      "delta": -5496832,
+      "slopePerCycle": -674474.6666666667
+    },
+    "crashpad": {
+      "delta": 36864,
+      "slopePerCycle": 2048
+    },
+    "gpu": {
+      "delta": 90112,
+      "slopePerCycle": 20070.4
+    },
+    "utility": {
+      "delta": 266240,
+      "slopePerCycle": 32592.457142857143
+    },
+    "renderer": {
+      "delta": 43991040,
+      "slopePerCycle": 5584076.8
+    }
+  },
+  "stableMeasuredProcessIdentities": true,
+  "elapsedSeconds": 988.5320884,
+  "functionalPassed": true,
+  "sourceFilesUnchanged": true,
+  "rawReceiptSha256": "fd572da4fea9c07ff52a2d9f00bee01f836d4ef9e375807ed6b26f87f85a8b52",
+  "nativeObservation": {
+    "rows": 128,
+    "selectedRow": 0,
+    "rawRequestMarker": "synthetic-request-107-0",
+    "rawResponseMarker": "synthetic-response-107-0",
+    "exact80CardsCounted": false,
+    "notesAndStarChecked": false
+  },
+  "limitations": [
+    "Other native validation ran during warmup; no additional native workload was started in measured cycles 29-36.",
+    "Operator interacted with CA controls in this memory window during warmup; its certificate prompt remained pending through the measured window.",
+    "Pending CA installation was aborted by terminating this exact descriptor-owned app after its certificate was confirmed absent.",
+    "Observed FAIL is retained; this interactive run does not qualify a pristine unattended rerun or identify an allocator cause."
+  ],
+  "cleanup": {
+    "ownedExecutableAndStartTimeMatched": true,
+    "appStoppedAfterReceiptAndUIRead": true,
+    "pendingCATrustAbsent": true
+  }
+}
