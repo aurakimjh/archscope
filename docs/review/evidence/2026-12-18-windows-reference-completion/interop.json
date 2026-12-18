@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "task": "T-608",
+  "referenceVersion": "7.6.4.508",
+  "sourceBytes": 2201,
+  "sourceSHA256": "3f5bba364b478468ae41da4a16cd98f929d1f59a164f0aec6dadf59b807c7b11",
+  "wireByteEquality": true,
+  "sourceUnchanged": true,
+  "referenceReadWrite": "PASS",
+  "checks": {
+    "wireReferenceRows": 1,
+    "sourceProjection": {
+      "timing": "PASS",
+      "responseBodiesCompared": 1,
+      "requestBodiesCompared": 1,
+      "rows": 1,
+      "metadata": "PASS"
+    },
+    "synthetic": {
+      "rows": 7,
+      "retainedBodies": "PASS",
+      "timing": "PASS",
+      "processLabels": "PASS",
+      "completed": 6,
+      "metadata": "PASS"
+    },
+    "redactedSample": {
+      "rows": 1,
+      "retainedBodies": "PASS",
+      "timing": "PASS",
+      "processLabels": "PASS",
+      "completed": 1,
+      "metadata": "PASS"
+    }
+  },
+  "referenceReimport": {
+    "fields": "method, URL, status, duration, retained request/response text",
+    "status": "PASS",
+    "rows": {
+      "synthetic": 7,
+      "redactedSample": 1
+    }
+  },
+  "payloadsPublished": false
+}

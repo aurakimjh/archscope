@@ -6,6 +6,23 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Actual installed V7.6.4 codec interoperability
+
+Current Go codec preserves the public2201byte genuine fixture exactly. Actual
+installed HTTP Analyzer7.6.4.508 COM read/write matches original one-row UTF8
+body/metadata/time projection plus7derived cases (14/245/500/72000byte bodies,
+failed/pending/redirect), then native save and ArchScope reimport preserve all
+checked7+1rows. No capture/user traffic is used and no reference process remains.
+
+The initial script's last-wrapper release killed its headless local server,
+making reactivation empty. Hold an IUnknown lifetime lease while refreshing
+cached entry wrappers, always release it, and replace500ms count guesses with
+bounded30second readiness. Original deep comparisons remain; actual final run
+passes. Initial failure and source/binary bindings are preserved at
+[reference evidence](docs/review/evidence/2026-12-18-windows-reference-completion/README.md).
+The private675row sample and early-bound vendor-client qualification remain
+separate; T-608 DONE/T-611 REVIEW and every numbered state are unchanged.
+
 ## 2026-12-18 - Actual Windows numeric and scoped heap diagnosis
 
 Owned instrumented amd64 completes36cycles/108opens with original body-rich

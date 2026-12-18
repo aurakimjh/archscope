@@ -66,6 +66,16 @@ function Wait-ReferenceLog($Reference, $Rows) {
     } while ((Get-Date) -lt $deadline)
     throw 'Reference entries did not finish loading within 30 seconds.'
 }
+function Wait-ReferenceCount($Reference, [int]$Count) {
+    $deadline=(Get-Date).AddSeconds(30)
+    do {
+        $candidate=$Reference.Log
+        try { if ([int]$candidate.Count -eq $Count) { return } }
+        finally { Release-Com $candidate }
+        Start-Sleep -Milliseconds 200
+    } while ((Get-Date) -lt $deadline)
+    throw 'Reference row count did not finish loading within 30 seconds.'
+}
 $golden = Join-Path $repo 'apps\engine-native\internal\capture\halog\testdata\reference-v764.halog'
 $fixtureSession = Join-Path $out 'synthetic.httpsession'
 Convert-Session $golden $fixtureSession 'session'
@@ -101,11 +111,15 @@ Convert-Session $source $sampleSession 'session'
 Convert-Session $sampleSession $sampleExport 'native'
 $sample = Get-Content -LiteralPath $sampleSession -Raw -Encoding UTF8 | ConvertFrom-Json
 $reference = $null
+$serverLease = [IntPtr]::Zero
 $log = $null
 $restore = $null
 $checks = [ordered]@{}
 try {
     $reference = New-Object -ComObject 'HTTPAnalyzerStd.HTTPAnalyzerStandAlone'
+    # Keep the native local server alive while releasing/recreating wrappers to
+    # discard V7's per-wrapper cached ILogEntry objects. A GUI is not required.
+    $serverLease = [Runtime.InteropServices.Marshal]::GetIUnknownForObject($reference)
     $log = $reference.Log
     if ($reference.IsLogging) { throw 'Stop reference capture before verification; active capture will not be interrupted.' }
     if ([int]$log.Count -ne 0) {
@@ -118,7 +132,7 @@ try {
     # activation reads the new native list instead of that former snapshot.
     Release-Com $reference
     $reference = New-Object -ComObject 'HTTPAnalyzerStd.HTTPAnalyzerStandAlone'
-    Start-Sleep -Milliseconds 500
+    Wait-ReferenceCount $reference $sample.transactions.Count
     $log = $reference.Log
     if ([int]$log.Count -ne $sample.transactions.Count) { throw 'Private wire round-trip count mismatch.' }
     $checks.wireReferenceRows = [int]$log.Count
@@ -127,7 +141,7 @@ try {
     $reference.LoadLog($source)
     Release-Com $reference
     $reference = New-Object -ComObject 'HTTPAnalyzerStd.HTTPAnalyzerStandAlone'
-    Start-Sleep -Milliseconds 500
+    Wait-ReferenceCount $reference $projection.Count
     $log = $reference.Log
     if ([int]$log.Count -ne $projection.Count) { throw 'Source projection count mismatch.' }
     $requestBodies = 0; $responseBodies = 0
@@ -182,7 +196,11 @@ try {
     }
 } finally {
     Release-Com $log
-    try { if ($restore) { $reference.LoadLog($restore) } } finally { Release-Com $reference }
+    try { if ($restore) { $reference.LoadLog($restore) } } finally {
+        try { Release-Com $reference } finally {
+            if ($serverLease -ne [IntPtr]::Zero) { [void][Runtime.InteropServices.Marshal]::Release($serverLease) }
+        }
+    }
 }
 $reimportRows=@{}
 foreach ($name in @('synthetic','redactedSample')) {

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "scope": "Current Windows reference COM read/write using public one-row genuine fixture and seven derived synthetic cases; not private 675-entry or vendor early-bound client qualification",
+  "initial": {
+    "passed": false,
+    "stage": "first native wire round-trip row count",
+    "referenceProcessExitedWhenLastWrapperReleased": true,
+    "scriptSha256": "487472da343f92e2f7ebbd320a2765d1229daf8b0e7e380f180c34096c7468a7"
+  },
+  "final": {
+    "passed": true,
+    "referenceVersion": "7.6.4.508",
+    "sourceBytes": 2201,
+    "wireByteEquality": true,
+    "referenceReimport": "PASS",
+    "sourceUnchanged": true,
+    "scriptSha256": "706134e5f4ecf8c0268577857efd12691f873dad3f8015de7a7ea2af3e1260ec",
+    "engineBinarySha256": "c78516a4299c1cc1c77d7cec66d140a3d09ddac13c80fb687a63fa911c25234a"
+  },
+  "nativeCaptureStarted": false,
+  "userTrafficUsed": false,
+  "payloadsPublished": false,
+  "serverLeaseReleased": true
+}
