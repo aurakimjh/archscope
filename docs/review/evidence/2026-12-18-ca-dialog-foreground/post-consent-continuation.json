@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T14:11:10.487Z",
+  "buildCommit": "48b8ccebe4452611a8c1a45dd4dfde9e88d56ef8",
+  "originalAttempt": "native-ca-refresh.json",
+  "originalNormalStop": "FAIL control timeout; not rewritten",
+  "nativeCAAbsentLabelConfirmed": true,
+  "nativeLabel": "임시 캡처 CA: 미설치",
+  "nativeLabelObservation": "Sky accessibility after operator deletion; CA-remove disabled; session ended, 93 captured/93 stored",
+  "savedReadback": {
+    "state": "finalized",
+    "taggedChromeRequestVerified": true,
+    "bodySha256": "aac7259e189eb33d85c95eb5b7558604831704cea3c406b5d9a1b2c268b477ef",
+    "bodyMatchesCaptured": true
+  },
+  "baseline": {
+    "flags": 9,
+    "server": "",
+    "bypass": "127.0.0.1:16107;localhost;127.0.0.1:16105;127.0.0.1:16106;127.0.0.1:16108",
+    "pac": ""
+  },
+  "afterDeletionBrowser": {
+    "response": {
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false
+    },
+    "failure": null,
+    "cacheDisabled": true,
+    "profile": "fresh_owned",
+    "mode": "headless_actual_chrome"
+  },
+  "forcedExit": {
+    "result": "PASS",
+    "elapsedMs": 2143,
+    "matched": {
+      "flags": true,
+      "server": true,
+      "bypass": true,
+      "pac": true
+    },
+    "browser": {
+      "response": {
+        "status": 200,
+        "protocol": "h2",
+        "fromDiskCache": false,
+        "fromServiceWorker": false
+      },
+      "failure": null,
+      "cacheDisabled": true,
+      "profile": "fresh_owned",
+      "mode": "headless_actual_chrome"
+    }
+  },
+  "testCARecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "passed": true
+}

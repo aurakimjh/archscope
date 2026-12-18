@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T14:12:04.7184538+00:00",
+  "testedCA": "8C9EA4D3CE3053F446CDB727B37CF4674BF11FA7",
+  "exactTestCAAbsent": true,
+  "allArchScopeCurrentUserRootCount": 0,
+  "trustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "ownedAppExited": true,
+  "ownedChromeRemaining": 0,
+  "proxyFlags": 9,
+  "proxyServerEmpty": true,
+  "proxyPACEmpty": true,
+  "nativeCAAbsentLabelConfirmed": true,
+  "nativeObservationSource": "Sky accessibility of actual stopped 48b8cceb window after manual deletion",
+  "consentButtonsAutomated": false
+}

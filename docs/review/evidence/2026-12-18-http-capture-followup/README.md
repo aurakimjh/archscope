@@ -6,8 +6,8 @@
 | Production file upload/download, chunk/gzip/SSE, saved messages | Eight checks PASS on each architecture; x86 real SEC-10 bodies, amd64 metadata only |
 | Actual installed Chrome HTTPS/body/readback/recovery | All four cases PASS in an owned fresh profile; existing profile settings unchanged |
 | Ordinary body-rich memory | Candidate still FAILs 4.186 MiB/cycle against original 4; rejected, no speculative memory patch shipped |
-| Certificate warning visibility | Operator confirms install warning appears in front; actual trust/deletion verified; amd64/x86 tests and vet PASS |
-| CA-status badge after remote cleanup | Completed-mutation fix built/tested; latest Chrome/body PASS, stop timeout while native deletion consent remains pending; native absent-label recheck pending |
+| Certificate warning visibility | Install foreground confirmed; delete dialog explicitly raised; placement best effort; amd64/x86 tests/vet PASS |
+| CA-status badge after remote cleanup | Actual native absent badge PASS after manual deletion; exact CA/trust record absent |
 
 Detailed evidence: [transfers](../2026-12-18-http-transfer-fixes/README.md),
 [Chrome](../2026-12-18-chrome-https-cause/README.md),
@@ -31,11 +31,16 @@ status is emitted only after trust mutation finishes and applied by the panel.
 Fresh amd64/guarded-x86 builds, frontend state/build, 114 Node cases, amd64 app
 38.756s, guarded-x86 app44.206s and app vet pass. The latest single 48b8cceb
 window passes Chrome HTTPS/body capture after actual operator-approved trust.
-The separate native CA deletion consent remains open; the stop control request
-times out, so normal stop is FAIL and forced exit NOT_RUN. The session manifest
-is finalized and the proxy/journal are independently restored/absent. The test
-CA/trust record remain present until that separate operator deletion approval.
-See the [latest receipt and distinction](../2026-12-18-ca-dialog-foreground/README.md).
-No security dialog is approved or dismissed automatically. Batch push remains
-held until cleanup and the native absent-label check. Earlier successful
-Chrome/transfer receipts remain pinned to their exact production build.
+Its stop request times out while awaiting separate deletion consent; that
+normalStop FAIL and original forcedExit NOT_RUN are retained. After the
+operator deletes the CA, direct native inspection confirms the absent badge.
+The same-instance continuation verifies finalized saved request/body SHA256,
+uncached Chrome HTTP200 after deletion, and a separate forced-exit restore of
+all4settings/journal in2143ms followed by Chrome HTTP200. Final cleanup confirms
+zero test CAs, no trust record/journal and no owned app/Chrome processes.
+See [final native evidence](../2026-12-18-ca-dialog-foreground/README.md) and
+[final validation](final-validation.json). No security button is automated.
+Final evidence is ready for batch publication. Earlier successful Chrome/
+transfer receipts remain pinned to their exact production build; memory still
+fails its original budget. Historical checkpoint JSON files retain their then
+pending states and file hashes; the final validation supersedes those states.

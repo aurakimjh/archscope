@@ -6,6 +6,19 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - CA cleanup and actual absent badge verified; batch ready
+
+After operator deletion, actual48b8cceb native UI shows the absent CA badge;
+exact/all ArchScope CurrentUser Root CAs, trust record and journal are absent.
+Same-instance continuation verifies finalized saved Chrome request/body SHA256
+and uncached Chrome HTTP200. A separate no-CA forced-exit case restores all4
+settings/journal in2143ms and Chrome HTTP200; owned app/Chrome exit. The original
+consent-wait normalStop timeout stays FAIL, with its original forcedExit NOT_RUN;
+the successful continuation and earlier four-case PASS are separate receipts.
+Final evidence is ready for publication. Memory still FAILs4.186MiB/cycle
+against4; rejected candidate remains reverted and T-613 PENDING. All numbered
+states stay unchanged. [Final follow-up](docs/review/evidence/2026-12-18-http-capture-followup/README.md).
+
 ## 2026-12-18 - Latest Chrome/body PASS; separate CA deletion awaiting operator
 
 The48b8cceb retry confirms tagged actual Chrome GET200/HTTPS and gzip body

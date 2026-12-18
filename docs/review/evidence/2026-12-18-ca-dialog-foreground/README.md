@@ -69,3 +69,28 @@ The deletion dialog is initially behind Codex and is explicitly raised for
 the operator without pressing a consent button. Foreground placement remains
 best effort under Windows focus restrictions. Final CA absence and native
 absent-badge inspection remain pending manual deletion at this checkpoint.
+
+## Completed after operator deletion
+
+The operator approves the separate deletion. The actual stopped48b8cceb window
+now exposes `임시 캡처 CA: 미설치` in its badge and `미설치` in the settings,
+with CA removal disabled and93captured/93stored. This is a direct native
+accessibility observation, not inferred from an API response. The exact CA,
+all ArchScope CurrentUser Root CAs, trust record and recovery journal are absent.
+
+The [post-consent continuation](post-consent-continuation.json) reconnects only
+to the same owned PID/executable/start-time instance. It verifies the original
+session is finalized and its saved tagged Chrome request/body SHA256 still
+match. A fresh owned Chrome profile loads an uncached HTTP200 document after
+deletion. With no CA installed, a separate metadata capture is started for
+that Chrome's verified process identities; actual WinINet and browser-facing
+proxy settings match the active listener. Forced exit restores all four
+original settings and removes the journal in2143ms, within the unchanged15s
+budget. Chrome again loads HTTP200. Owned app/Chrome processes exit.
+
+[Final cleanup](final-cleanup.json) independently confirms zero test CAs,
+absent trust record/journal, flags9/no server/PAC and no owned processes. No new
+CA installation is needed. The continuation passes its own checks; the
+original normal-stop timeout remains FAIL, not converted into a timed PASS.
+The previous7a4b8582 four-case Chrome PASS remains separate evidence. The new
+CA badge fix now has actual native proof; memory acceptance remains unresolved.

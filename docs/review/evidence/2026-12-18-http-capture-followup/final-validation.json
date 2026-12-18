@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T14:12:56.4214089+00:00",
+  "productionBuildCommit": "48b8ccebe4452611a8c1a45dd4dfde9e88d56ef8",
+  "nodeRegression": "114 PASS before native final; 10 focused proxy regressions PASS after reporting-only change",
+  "frontendStateAndBuild": "PASS",
+  "applicationRegression": {
+    "amd64": "PASS 38.756s",
+    "guarded386": "PASS 44.206s"
+  },
+  "appVet": "amd64 PASS",
+  "nativeLatestChromeHTTPS": "PASS",
+  "nativeLatestChromeBody": "PASS",
+  "nativeSavedReadbackSHA256": "PASS after manual consent",
+  "nativeCAAbsentBadge": "PASS actual Sky accessibility",
+  "nativeOriginalNormalStop": "FAIL consent-wait control timeout, preserved",
+  "nativeOriginalForcedExit": "NOT_RUN, preserved",
+  "postConsentContinuation": "PASS",
+  "postConsentForcedExitMs": 2143,
+  "priorFourCaseChromeRun": "PASS on 7a4b8582, separate receipt",
+  "finalTestCAsAndRecord": "ABSENT",
+  "finalRecoveryJournal": "ABSENT",
+  "ownedAppAndChrome": "EXITED",
+  "nativeTransfers": "8 checks each: x86 real bodies, amd64 metadata",
+  "memory": "FAIL 4.186 MiB/cycle against original 4; candidate rejected; allocator cause unresolved",
+  "rawScope": "semantic messages; arbitrary binary payload not archived; text cap and redaction retained",
+  "consentButtonsAutomated": false,
+  "numberedTaskCounts": {
+    "PENDING": 1,
+    "DONE": 243,
+    "REVIEW": 5,
+    "TODO": 2
+  },
+  "publication": "READY after final cleanup; push recorded by Git remote verification",
+  "files": [
+    {
+      "path": "apps/engine-native/cmd/archscope-app/captureservice.go",
+      "sha256": "fd2e436f1248bcd45b6bd08096359df39ebbe1232c22d049603de3ae15278d1d"
+    },
+    {
+      "path": "apps/engine-native/cmd/archscope-app/frontend/src/components/LiveHttpCapturePanel.tsx",
+      "sha256": "d567c03b6ab60277ff37c93098b2dfc80f99e7b8199375b452cb9a8495ee59a4"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/certstore/backend_windows.go",
+      "sha256": "95f474a7398ba5988ab64c1dd846102a3dcd4bcfbeb81079d248662e25989bce"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/certstore/consent_windows_test.go",
+      "sha256": "5cee239c923567b32707fb8fb76a4d88768ea4b0462d776485f8e95429edae24"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/certstore/consent_windows.go",
+      "sha256": "3f52444cd11dd812051c26f5ef1da2862cc17415dd11232af5050d570d0a4d0e"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/body.go",
+      "sha256": "a4fc36ba671134d2a30f93b0ea4db02c0c1637c7f683e63fd6e748d6c7588d0b"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/server.go",
+      "sha256": "38e32e65697e6152567e383c4efa430600a4b084b26caf1df9de06cf65931671"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/transfer_test.go",
+      "sha256": "bb8847cd04c899c6e76b515d9d6190e6edaf7f35f5ebf310385793813e87b9f2"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-ca-dialog-foreground/final-cleanup.json",
+      "sha256": "db7bf70f6eca803fad6fe462ac974f1ea8158769c21b05915ad51df34fc747d4"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-ca-dialog-foreground/native-ca-refresh.json",
+      "sha256": "dc446959516248f14bbb1b0ce4df1a1d1401922fa04e984c80d15fe89bc2b10e"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-ca-dialog-foreground/post-consent-continuation.json",
+      "sha256": "1b73f6a4f279c14a2b25ac7ec0e7ffffacf1942f36f3ca62b42c3a2d0267b3c1"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-ca-dialog-foreground/README.md",
+      "sha256": "cdab596edff612eed421fddf9680db1472579b15b95b69e3b928445c4a957c77"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-capture-followup/README.md",
+      "sha256": "8969f8a57362204473fba3870e556ad3ccec21349b450b2dee109c10b0e8cdb6"
+    },
+    {
+      "path": "scripts/diagnose-http-snapshot-allocation.mjs",
+      "sha256": "d9b15fd3498ac2c2ce381c2aaa5b4d40885f00bd168b9c475d00ab3714e4c0d2"
+    },
+    {
+      "path": "scripts/inspect-owned-chrome.ps1",
+      "sha256": "76c8e2ada7833a085f49cace6cf6c23c865360841e49de7a7d4e3cd3bf623100"
+    },
+    {
+      "path": "scripts/inspect-owned-renderer-memory.ps1",
+      "sha256": "7208c7fbfad52b754e55eedcc9cdfe5e35642c29033f20e115405f404b6bfa07"
+    },
+    {
+      "path": "scripts/lib/owned-chrome.mjs",
+      "sha256": "958b67cf5c1dced2ec82eeb2a6dd70d3aa7d116b2294c3eacc6ba134973bc8f1"
+    },
+    {
+      "path": "scripts/read-windows-browser-proxy.ps1",
+      "sha256": "4d70c5a280a6d4d894ef8f4b2dafa35e35db9e8c0394daa0375bacdf7273ef57"
+    },
+    {
+      "path": "scripts/verify-http-transfers.mjs",
+      "sha256": "b1dc97f100480965a823f9b93d147f1f3eb2667113e0b9598d8a2b1544173720"
+    },
+    {
+      "path": "scripts/verify-windows-system-proxy.mjs",
+      "sha256": "f9a30f1370a092a3d89016a1bd3bf1fe085828f73c63e4ab6884a00e976d3781"
+    },
+    {
+      "path": "work_status.md",
+      "sha256": "da220c547cafc6968ea1830300a12ac59c016364844150e164e925cf4cff2b72"
+    }
+  ]
+}
