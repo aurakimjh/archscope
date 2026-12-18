@@ -301,6 +301,9 @@ func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) 
 	}
 	out := request.Clone(traceCtx)
 	out.RequestURI = ""
+	// Clone copies Trailer before the incoming body has populated its values.
+	// The transport must observe the same map the body reader updates at EOF.
+	out.Trailer = request.Trailer
 	requestBody := s.newBodyRecorder(request.Body)
 	out.Body = requestBody
 	transport := s.transport()
@@ -323,8 +326,22 @@ func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) 
 	responseBody := s.newBodyRecorder(response.Body)
 	response.Body = responseBody
 	copyHeaders(writer.Header(), response.Header)
+	for name := range response.Trailer {
+		writer.Header().Add("Trailer", name)
+	}
 	writer.WriteHeader(response.StatusCode)
-	_, copyErr := io.Copy(writer, responseBody)
+	var destination io.Writer = writer
+	// Unknown-length responses and SSE must reach the client while the origin
+	// is still producing data, including small events below net/http's buffer.
+	if response.ContentLength < 0 || strings.EqualFold(strings.TrimSpace(strings.Split(response.Header.Get("Content-Type"), ";")[0]), "text/event-stream") {
+		controller := http.NewResponseController(writer)
+		_ = controller.Flush()
+		destination = flushingResponseWriter{writer: writer, controller: controller}
+	}
+	_, copyErr := io.Copy(destination, responseBody)
+	for name, values := range response.Trailer {
+		writer.Header()[name] = append([]string(nil), values...)
+	}
 	tx := s.cfg.Interceptor.Transaction(Exchange{
 		Client: parseAddr(request.RemoteAddr), Request: request, Response: response,
 		Started: started, Ended: s.cfg.Now(),
@@ -342,6 +359,25 @@ func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) 
 		}
 	}
 	s.emit(tx)
+	if copyErr != nil {
+		// Returning normally would let net/http append a successful terminating
+		// chunk after an upstream failure. Preserve the failed transfer for the
+		// downstream client as well as in the captured transaction.
+		panic(http.ErrAbortHandler)
+	}
+}
+
+type flushingResponseWriter struct {
+	writer     io.Writer
+	controller *http.ResponseController
+}
+
+func (w flushingResponseWriter) Write(data []byte) (int, error) {
+	n, err := w.writer.Write(data)
+	if err == nil {
+		err = w.controller.Flush()
+	}
+	return n, err
 }
 
 // newBodyRecorder wraps a message body with the session's body-capture policy.

@@ -1,0 +1,8 @@
+--- FAIL: TestTransferInterruptedBodyIsNeverComplete (0.04s)
+    --- FAIL: TestTransferInterruptedBodyIsNeverComplete/tls=false (0.04s)
+        transfer_test.go:291: interrupted response claimed complete: read=<nil> state=failed storage=truncated
+    --- FAIL: TestTransferInterruptedBodyIsNeverComplete/tls=true (0.01s)
+        transfer_test.go:291: interrupted response claimed complete: read=unexpected EOF state=failed storage=inline
+FAIL
+FAIL	github.com/aurakimjh/archscope/apps/engine-native/internal/capture/proxy	1.111s
+FAIL

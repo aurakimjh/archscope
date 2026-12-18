@@ -66,6 +66,10 @@ func normalizeBodyLimit(limit int) int {
 func (r *bodyRecorder) Read(data []byte) (int, error) {
 	n, err := r.ReadCloser.Read(data)
 	r.n += int64(n)
+	if err != nil && err != io.EOF {
+		// A short/chunk-framing failure leaves a prefix, even below the cap.
+		r.truncated = true
+	}
 	if r.capture && n > 0 {
 		remaining := r.limit - r.buffer.Len()
 		if remaining <= 0 {

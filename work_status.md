@@ -6,6 +6,17 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Chunked and streaming transfer defects reproduced and fixed
+
+Actual HTTP/TLS regressions fix buffered SSE, lost request/response trailers,
+false downstream completion after upstream truncation, and incomplete TLS body
+labeling. Five tests/twelve transport subcases pass; guarded x86 proxy/session/
+store/sessionfile suites pass. Production SEC-10/caps remain unchanged. Native
+transfer/readback, Chrome routing/TLS diagnosis and ordinary memory revalidation
+continue; all numbered states and prior failures remain.
+See [transfer fixes](docs/review/evidence/2026-12-18-http-transfer-fixes/README.md).
+Publication is held until the requested batch completes.
+
 ## 2026-12-18 - Final Chrome retry and timed proxy recovery
 
 Updated native verifier completes: Chrome HTTPS capture FAIL (no tagged MITM

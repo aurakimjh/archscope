@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "8e80e294a21692f34ddac1f72f629c0d18f51980",
+  "scope": "real loopback HTTP and verified TLS proxy regression tests; test-local verified body-policy fixture, not native SEC-10 acceptance",
+  "topLevelTests": 5,
+  "transportSubcases": 12,
+  "passed": [
+    "TestTransferStreamArrivesBeforeOriginCompletes/tls=false",
+    "TestTransferStreamArrivesBeforeOriginCompletes/tls=true",
+    "TestTransferStreamArrivesBeforeOriginCompletes",
+    "TestTransferChunkedUploadAndDownload/tls=false",
+    "TestTransferChunkedUploadAndDownload/tls=true",
+    "TestTransferChunkedUploadAndDownload",
+    "TestTransferMultipartBinaryUploadAndAttachment/tls=false",
+    "TestTransferMultipartBinaryUploadAndAttachment/tls=true",
+    "TestTransferMultipartBinaryUploadAndAttachment",
+    "TestTransferChunkedGzipAndBodyLimit/tls=false/gzip=false",
+    "TestTransferChunkedGzipAndBodyLimit/tls=false/gzip=true",
+    "TestTransferChunkedGzipAndBodyLimit/tls=true/gzip=false",
+    "TestTransferChunkedGzipAndBodyLimit/tls=true/gzip=true",
+    "TestTransferChunkedGzipAndBodyLimit",
+    "TestTransferInterruptedBodyIsNeverComplete/tls=false",
+    "TestTransferInterruptedBodyIsNeverComplete/tls=true",
+    "TestTransferInterruptedBodyIsNeverComplete"
+  ],
+  "amd64": "PASS",
+  "guarded386SelectedPackages": [
+    "proxy",
+    "session",
+    "store",
+    "sessionfile"
+  ],
+  "guarded386": "PASS",
+  "nativeProductionTransferRun": "PENDING",
+  "failuresReproduced": [
+    "plain HTTP SSE buffered before origin completion",
+    "plain HTTP upload trailer lost by Request.Clone",
+    "plain HTTP response trailers not forwarded",
+    "interrupted plain HTTP response reported successful to client",
+    "interrupted TLS response body reported inline/complete"
+  ],
+  "files": [
+    {
+      "path": "apps/engine-native/internal/capture/proxy/server.go",
+      "sha256": "38e32e65697e6152567e383c4efa430600a4b084b26caf1df9de06cf65931671"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/body.go",
+      "sha256": "a4fc36ba671134d2a30f93b0ea4db02c0c1637c7f683e63fd6e748d6c7588d0b"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/transfer_test.go",
+      "sha256": "bb8847cd04c899c6e76b515d9d6190e6edaf7f35f5ebf310385793813e87b9f2"
+    }
+  ]
+}

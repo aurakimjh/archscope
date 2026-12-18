@@ -1,0 +1,9 @@
+--- FAIL: TestTransferStreamArrivesBeforeOriginCompletes (1.54s)
+    --- FAIL: TestTransferStreamArrivesBeforeOriginCompletes/tls=false (1.53s)
+        transfer_test.go:74: first stream event buffered until origin completion
+--- FAIL: TestTransferChunkedUploadAndDownload (0.04s)
+    --- FAIL: TestTransferChunkedUploadAndDownload/tls=false (0.02s)
+        transfer_test.go:102: response/trailer mismatch: 400 "upload mismatch\n" map[]
+FAIL
+FAIL	github.com/aurakimjh/archscope/apps/engine-native/internal/capture/proxy	2.572s
+FAIL
