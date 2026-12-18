@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "preInventoryCommit": "492f5024b8d8fbfce129ded3a7f19c55f86434bd",
+  "scope": "changed tracked files plus final batch README; receipt excludes its own digest",
+  "checks": {
+    "json": 24,
+    "javascriptSyntax": 4,
+    "pythonSyntax": 1,
+    "powershellSyntax": 3
+  },
+  "diffWhitespace": "PASS",
+  "nodeRegressionTests": {
+    "tests": 114,
+    "pass": 114,
+    "fail": 0,
+    "exitCode": 0
+  },
+  "numberedTaskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "numberedTasks": 251,
+  "acceptanceStatesChanged": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "e7e6c69844e4e3ba3ca15a8925c065c01ab3456dcc504bbba19effbbe20ef7e7"
+    },
+    {
+      "path": "apps/engine-native/cmd/archscope-app/frontend/src/components/LiveHttpCapturePanel.tsx",
+      "sha256": "8a9e58338b92e98a32127c5c695b8f6ffba728ff858d74e74fe6b5c5678f74a6"
+    },
+    {
+      "path": "apps/engine-native/internal/cases/cases_test.go",
+      "sha256": "99b49cf57923e969f1f38f4d83724d2b59a01b766b7f70359c220d02c472d391"
+    },
+    {
+      "path": "docs/en/USER_GUIDE.md",
+      "sha256": "69ef3424da9efe9c4e72c426beea646573f8b24c9161537fbff24ac0864038f1"
+    },
+    {
+      "path": "docs/ko/USER_GUIDE.md",
+      "sha256": "618173d1dd257877f1dd45bb8115f7d099d415c428ffed004a335fc0a9274683"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-batch/README.md",
+      "sha256": "11b28e8853c0178ef89aaebc2fd11a46be44dfd24365c116b5994a47c4d3cadf"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/README.md",
+      "sha256": "94ad4851482eb023e66a7e8292598b3c8324be437b950859690564930b32d890"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-body-386.json",
+      "sha256": "0eb2f679ae3930bd3c95ceae0c6329aa9e46078dde628e24e8864c1ce799a316"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-body-amd64.json",
+      "sha256": "3e427abfa08aeba83fcad80caedd30a090e11b2119aa3292a3461e7612a0c003"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-final-386.json",
+      "sha256": "ba3571b295fdd676746f7f91f239579e06b58e123998814550535738dc7b4220"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-final-amd64.json",
+      "sha256": "2e86344a35d6a1155503ed8362f7ca8b9adebe8980942bac0230b4a690d8fa64"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-fixed-amd64.json",
+      "sha256": "70385180fa012f7ca2f779bef96435942e2f4640343850f3418aea5b7570fe04"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/desktop-metadata-amd64.json",
+      "sha256": "7b3be277009069cd46fd4de5b067fa15fc9a37690c94d460227a8dee55e757b8"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/recording-386.png",
+      "sha256": "aa0ebcc531ac5d01c6414569f39f3e08b047d4ba1d80d907216d8fbd21bde613"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/recording-amd64.png",
+      "sha256": "db7dd028fc2c70f07cf0c0777f0448991f0b2e6f5da0bd74dfae3be640dbe51f"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-capture-completion/validation.json",
+      "sha256": "3d507470db4d34963fd181a0d4b629558dfaf0dec462581fbc5b3ab2d8849111"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/README.md",
+      "sha256": "5203031e7d3e671d692f4d999296347182b1ef32e7c890d4ed153dea888b3343"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/cleanup-confirmed.json",
+      "sha256": "78193a6c4524dbe3d35a4de63117a3dfbc52f48c578cb2658ce9023f31b7f3d3"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/final-interactive.json",
+      "sha256": "42e979f25fef5b2c36796302e7bd9d2d1a81c7981e6fa06d58250c13d2d8ef2a"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/final-observation.json",
+      "sha256": "423198d85cc82c3857a051b6c9dce191ad1dbdb496287856bb44255046e913d3"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/initial-interactive.json",
+      "sha256": "f7d82683f2adca9555e1a31b75b2785baaa754c746e8def13bcaafb4cb06b53f"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-https-completion/validation.json",
+      "sha256": "62be3d2df0544f22f7c42971667c977fb18dc00b22489ae915b9f610d03672af"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-completion/README.md",
+      "sha256": "cef131d678cd0360f48a25453146a0048274f7b77628ff4d9af9cc3174caf4ee"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-completion/analysis-386.json",
+      "sha256": "cdc9d3bdf897fbdb14b06a3652b544bd3ed68056fb1a70b36dde25087a0a1990"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-completion/analysis-amd64.json",
+      "sha256": "1210b34436e1a91fc719a877509b0df0f571aa37f58f62775d81bcd13c6e386f"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-completion/body-rich-386.json",
+      "sha256": "3c2bf7fe167c4362fbae373dc5754988854d4aa822a95ecfe28cacf6e9c3ca67"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-completion/body-rich-amd64.json",
+      "sha256": "fd572da4fea9c07ff52a2d9f00bee01f836d4ef9e375807ed6b26f87f85a8b52"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-diagnosis/README.md",
+      "sha256": "454ad59f2bc43312dcf9a0b8b52d2e0a9839cb8e1417f43d39ce5588e73599dd"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-diagnosis/analysis.json",
+      "sha256": "1da2dc14a34d1d64af38cd670140681245de966f1dd4b24bdfb7402496646195"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-memory-diagnosis/numeric-capture.json",
+      "sha256": "f171e184c63613b0c0e4411ee351cf81291f3084aed20545a67c55c512176c24"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-native-completion/README.md",
+      "sha256": "72ff7daee1423889b30d4316ca047298cd46473d35ff0a54f4fb188dbe213bd2"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-native-completion/native-suites.json",
+      "sha256": "b98ab2eb9b03bb97868de7602c9d5d5daa3892b18182c7295fc43af0414b69ce"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/README.md",
+      "sha256": "508933de5e4bc01fc034d027c0a6174946a19561d20c67ca229199e56e4d4fc6"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/final-office.json",
+      "sha256": "e97d3273dc6a16c4749c4982390c06692ec6b95601ac39dcaca968f6712384fd"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/initial-byte-identity.json",
+      "sha256": "ac99577aec3e1bd9c4eea27616658ace1f8ec5eb00bc73bf79ad4ae982bf5afc"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/microseconds-png-office.png",
+      "sha256": "05c55b9233dd541bd0aa1b8b68149707382be718a5a092c36e7fb9b250b01cc5"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/microseconds-svg-office.png",
+      "sha256": "8d6f548df7ad1d49768545e899c78c305c6f543498139281431cb0b4cae0e0aa"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-office-completion/validation.json",
+      "sha256": "7d48fc6180a6617fb1f0181d7a1733e321449a5179c58b00e0a840c8a2f39a85"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-reference-completion/README.md",
+      "sha256": "eaf84bc2d3419d3b0e9a7d9bb50f55988a6bd25e43b277912702a1ea395488c9"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-reference-completion/interop.json",
+      "sha256": "c8a5411d437703ff9bbd4843cbf76433253497fa5706908c04ca050f3916d422"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-windows-reference-completion/validation.json",
+      "sha256": "1a55af8d2495b4ac9f475e8d9fecf20eec71cb9eb87fc8a10cb86f68e499c5dc"
+    },
+    {
+      "path": "scripts/diagnose-windows-import-memory.mjs",
+      "sha256": "c9a087ef37063b12b9a0e0e526522ce20321325c9993159604d61e5da6ae8a93"
+    },
+    {
+      "path": "scripts/readback-office-images.py",
+      "sha256": "63169768b77d5bf49e29f96b62b5f142e890cc5324dc9ee3eb85c49e5da68d90"
+    },
+    {
+      "path": "scripts/test-windows-system-proxy.mjs",
+      "sha256": "298d4285330163e7ad90c9d98b4fec967568bd68cf36f3ac98b0c71519fee93f"
+    },
+    {
+      "path": "scripts/trace-windows-import-heap.ps1",
+      "sha256": "b7e593183dc0dc3ecdec552c786f8f4d3f41f19cf003db2a3c8f6c3cebcca913"
+    },
+    {
+      "path": "scripts/verify-halog-codec.ps1",
+      "sha256": "706134e5f4ecf8c0268577857efd12691f873dad3f8015de7a7ea2af3e1260ec"
+    },
+    {
+      "path": "scripts/verify-http-desktop.mjs",
+      "sha256": "feffa42340b59d1fd6ac466ca226bba0f87c808acf053eba52fb0836cecffbd7"
+    },
+    {
+      "path": "scripts/verify-windows-office-images.ps1",
+      "sha256": "36f98bccbed31137e9c8f939f42160ff78b078988e479cb0a3a2d3adcd7cb8fa"
+    },
+    {
+      "path": "scripts/verify-windows-system-proxy.mjs",
+      "sha256": "04e6ff4e2516f56d74300ce306fc8c178e7941a8b6fdc036e982696e080f60fe"
+    },
+    {
+      "path": "work_status.md",
+      "sha256": "8f5841c55f261c29df948ea46e6d96f0d3c4bd3587540f8217c15937a8a9722c"
+    }
+  ],
+  "observedAt": "2026-12-18T11:54:34.655493+00:00",
+  "powershellParseErrors": 0,
+  "finalSummaryLinks": "PASS"
+}
