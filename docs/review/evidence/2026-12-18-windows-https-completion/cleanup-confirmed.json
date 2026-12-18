@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:44:12Z",
+  "previousTestCAAbsent": true,
+  "persistentTrustRecordAbsent": true,
+  "removalBackend": "production certstore Lifecycle.Remove",
+  "operatorApprovedNativeDeletion": true,
+  "proxyFlags": 9,
+  "proxyServerConfigured": false,
+  "PACConfigured": false,
+  "recoveryJournalExists": false,
+  "privateProfilesPublished": false
+}

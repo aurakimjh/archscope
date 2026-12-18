@@ -1,6 +1,11 @@
 # Chrome HTTPS / certificate-removal follow-up — 2026-12-18
 
 Status at this checkpoint: **LOCAL_FIX_VERIFIED / OPERATOR_CLEANUP_PENDING**.
+The later [cleanup confirmation](cleanup-confirmed.json) records actual deletion
+after the operator approves the Windows dialog: the exact previous CA and its
+trust record are absent; proxy flags9, no server/PAC and no journal are observed.
+The original pending/failure checkpoint below is retained as history. A fresh
+production build of `dab8ace8` is prepared for the final native retry.
 The ordinary Chrome test reaches confirmed temporary CA trust and activates
 the automatic Windows proxy. Its tagged200HTTPS Chrome request is not found
 within the original90second operator-navigation window; finalized persisted

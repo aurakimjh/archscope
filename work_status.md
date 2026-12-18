@@ -6,6 +6,16 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Previous test CA cleanup confirmed
+
+The operator approves the pending native deletion. The production certstore
+backend returns absent; exact previous test CA and persisted trust record are
+both absent. WinINet flags9, no configured proxy/PAC and no recovery journal
+are confirmed. Historical failed/pending receipts remain unchanged. A fresh
+production amd64 build of dab8ace8 is ready for the updated final Chrome test.
+See [cleanup confirmation](docs/review/evidence/2026-12-18-windows-https-completion/cleanup-confirmed.json).
+Final batch push remains held until the requested retry and evidence are complete.
+
 ## 2026-12-18 - Chrome HTTPS attempt and Windows CA-removal consent
 
 Actual operator installation reaches trusted CA and active automatic proxy, but
