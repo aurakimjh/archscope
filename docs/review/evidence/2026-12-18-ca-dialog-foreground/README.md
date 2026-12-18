@@ -46,3 +46,26 @@ service now emits `capture:ca-status` after install/removal actually finishes,
 and the panel subscribes with matching cleanup. Existing labels and security
 decisions remain. A native stopped-UI checkpoint is added to the verifier so
 the actual absent label can be inspected before forced-exit testing.
+
+## Latest native retry: capture passes, deletion consent still pending
+
+The [48b8cceb native retry](native-ca-refresh.json) passes actual owned Chrome
+HTTPS capture and body capture: tagged GET200, confirmed Chrome process identity,
+16 request/10 response headers, 89.179ms, gzip37703 transferred/235394 decoded
+bytes, and a230650-byte redacted inline preview. The independent Chrome
+observation confirms HTTP200 with cache disabled and no service-worker response.
+
+The control request times out while Windows is still showing the separate
+root-store deletion consent for SHA1
+`8C9EA4D3CE3053F446CDB727B37CF4674BF11FA7`. Normal stop is FAIL and forced exit
+is NOT_RUN; this receipt is not an all-cases PASS. The CA is still present at
+this checkpoint. Proxy flags9/no server/PAC and absent recovery journal are
+independently observed, without inventing a timed recovery value lost by the
+failed request. The verifier now retains independently completed recovery in
+its report even when the stop request fails; the stop failure remains a failure.
+Its ten focused regression cases pass.
+
+The deletion dialog is initially behind Codex and is explicitly raised for
+the operator without pressing a consent button. Foreground placement remains
+best effort under Windows focus restrictions. Final CA absence and native
+absent-badge inspection remain pending manual deletion at this checkpoint.

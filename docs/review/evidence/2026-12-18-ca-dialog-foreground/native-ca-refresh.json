@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T13:14:51.726Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "48b8ccebe4452611a8c1a45dd4dfde9e88d56ef8",
+  "binarySha256": "99a7638fa5640753bb1cc88791095a6317d2facfb5efa6c0098109e35364bb9d",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "navigationMode": "owned_chrome_cdp",
+  "cases": {
+    "chromeCapture": "PASS",
+    "normalStop": "FAIL",
+    "forcedExit": "NOT_RUN",
+    "chromeBody": "PASS"
+  },
+  "preflight": {
+    "chromeDetected": true,
+    "caRecordTrusted": true,
+    "caConfirmationAttempts": 1
+  },
+  "chromeBaseline": {
+    "response": {
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false
+    },
+    "failure": null,
+    "cacheDisabled": true,
+    "profile": "fresh_owned",
+    "mode": "headless_actual_chrome"
+  },
+  "capture": {
+    "sessionId": "cap-20261218T140226.319296400Z-7f68a6a1da127e3c",
+    "transactionId": "live-dnnwx89cgj4s-9",
+    "chromePid": 43436,
+    "method": "GET",
+    "statusCode": 200,
+    "httpVersion": "HTTP/1.1",
+    "totalMs": 89.179,
+    "requestHeaders": 16,
+    "responseHeaders": 10,
+    "activeAddress": "127.0.0.1:10014",
+    "responseBody": {
+      "storage": "inline",
+      "encoding": "gzip",
+      "transferredBytes": 37703,
+      "decodedBytes": 235394,
+      "previewBytes": 230650,
+      "previewSha256": "aac7259e189eb33d85c95eb5b7558604831704cea3c406b5d9a1b2c268b477ef"
+    }
+  },
+  "chromeObservation": {
+    "response": {
+      "status": 200,
+      "protocol": "http/1.1",
+      "fromDiskCache": false,
+      "fromServiceWorker": false
+    },
+    "failure": null,
+    "cacheDisabled": true,
+    "profile": "fresh_owned",
+    "mode": "headless_actual_chrome"
+  },
+  "error": "The operation was aborted due to timeout",
+  "cleanupError": "ArchScope window close timed out",
+  "passed": false
+}

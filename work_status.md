@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Latest Chrome/body PASS; separate CA deletion awaiting operator
+
+The48b8cceb retry confirms tagged actual Chrome GET200/HTTPS and gzip body
+capture. The session manifest is finalized and proxy flags9/no server/PAC plus
+absent journal are independently observed. Windows root-store deletion consent
+is still open, so the stop control request times out: normalStop FAIL and
+forcedExit NOT_RUN. The exact test CA/trust record remain present. Native
+absent-label proof and final push await the operator's separate deletion click.
+The dialog is raised without operating its security buttons. The verifier now
+retains independently measured recovery even on stop failure; focused10tests
+pass. [Latest receipt](docs/review/evidence/2026-12-18-ca-dialog-foreground/README.md)
+preserves the timeout and previous successful receipts separately. Numbered
+acceptance states, memory FAIL and thresholds remain unchanged.
+
 ## 2026-12-18 - Foreground install confirmed; stale remote CA badge corrected
 
 Operator confirms the 76df4dca install warning appears in front and personally

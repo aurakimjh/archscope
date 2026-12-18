@@ -367,7 +367,13 @@ async function main() {
     console.log("정상 중지 중 테스트 CA를 제거합니다. Windows '루트 인증서 저장소' 삭제 확인이 나타나면 해당 테스트 CA의 예(Y)를 직접 누르세요. 프록시 복구는 별도의 원래 15초 제한으로 확인합니다.");
     const normalEnd = await stopWithProxyRecovery(
       () => control("stop", { sessionId: normal.sessionId }, 180000),
-      () => restoreCheck(endedAt),
+      async () => {
+        const recovery = await restoreCheck(endedAt);
+        // Keep independently measured recovery even if native CA consent
+        // outlasts the control request. The stop case still fails normally.
+        report.normalStop = recovery;
+        return recovery;
+      },
     );
     const stopped = normalEnd.session;
     report.normalStop = normalEnd.recovery;

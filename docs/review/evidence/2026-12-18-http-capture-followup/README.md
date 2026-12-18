@@ -7,7 +7,7 @@
 | Actual installed Chrome HTTPS/body/readback/recovery | All four cases PASS in an owned fresh profile; existing profile settings unchanged |
 | Ordinary body-rich memory | Candidate still FAILs 4.186 MiB/cycle against original 4; rejected, no speculative memory patch shipped |
 | Certificate warning visibility | Operator confirms install warning appears in front; actual trust/deletion verified; amd64/x86 tests and vet PASS |
-| CA-status badge after remote cleanup | Stale trusted badge reproduced and corrected with completed-mutation events; final native label recheck pending |
+| CA-status badge after remote cleanup | Completed-mutation fix built/tested; latest Chrome/body PASS, stop timeout while native deletion consent remains pending; native absent-label recheck pending |
 
 Detailed evidence: [transfers](../2026-12-18-http-transfer-fixes/README.md),
 [Chrome](../2026-12-18-chrome-https-cause/README.md),
@@ -29,10 +29,13 @@ a timed-stop PASS. The operator's foreground-install observation is confirmed.
 The stale badge exposed by that cleanup is fixed in 48b8cceb: authoritative CA
 status is emitted only after trust mutation finishes and applied by the panel.
 Fresh amd64/guarded-x86 builds, frontend state/build, 114 Node cases, amd64 app
-38.756s, guarded-x86 app44.206s and app vet pass. The new single 48b8cceb window
-is waiting before CA installation. No active capture, test CA or proxy journal
-is present. Its process list is collapsed and the CA instructions are visible.
-The final runner pauses after normal stop for an actual 'absent' label check.
+38.756s, guarded-x86 app44.206s and app vet pass. The latest single 48b8cceb
+window passes Chrome HTTPS/body capture after actual operator-approved trust.
+The separate native CA deletion consent remains open; the stop control request
+times out, so normal stop is FAIL and forced exit NOT_RUN. The session manifest
+is finalized and the proxy/journal are independently restored/absent. The test
+CA/trust record remain present until that separate operator deletion approval.
+See the [latest receipt and distinction](../2026-12-18-ca-dialog-foreground/README.md).
 No security dialog is approved or dismissed automatically. Batch push remains
-held until this final native check/cleanup. Earlier successful Chrome/transfer
-receipts remain valid and pinned to their exact production build.
+held until cleanup and the native absent-label check. Earlier successful
+Chrome/transfer receipts remain pinned to their exact production build.
