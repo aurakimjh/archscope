@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T11:45:14.566Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "dab8ace8ff4ff75a7e07b7d64a44d3967b8ad8cb",
+  "binarySha256": "ebdf2a0e00dfe3de57b8a04f9bfc225aaa276bdbf0ad00bee55c82ee99060d84",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "navigationMode": "chrome_cli",
+  "cases": {
+    "chromeCapture": "FAIL",
+    "normalStop": "PASS",
+    "forcedExit": "PASS"
+  },
+  "preflight": {
+    "chromeDetected": true,
+    "caRecordTrusted": true,
+    "caConfirmationAttempts": 2
+  },
+  "captureError": "Chrome HTTPS 요청 캡처 timed out",
+  "normalStop": {
+    "elapsedMs": 1459,
+    "matched": {
+      "flags": true,
+      "server": true,
+      "bypass": true,
+      "pac": true
+    },
+    "stopIncludingCAConsentMs": 14438,
+    "chromePageConfirmed": true
+  },
+  "forcedExit": {
+    "activeAddress": "127.0.0.1:8911",
+    "desktopPid": 23924,
+    "elapsedMs": 1831,
+    "matched": {
+      "flags": true,
+      "server": true,
+      "bypass": true,
+      "pac": true
+    },
+    "chromePageConfirmed": true
+  },
+  "passed": false
+}

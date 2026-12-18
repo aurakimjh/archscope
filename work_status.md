@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Final Chrome retry and timed proxy recovery
+
+Updated native verifier completes: Chrome HTTPS capture FAIL (no tagged MITM
+GET200 within90seconds), normal stop PASS, forced exit PASS. All four original
+WinINet settings and absent recovery journal match in1459ms/1831ms respectively,
+within the unchanged15second budget. Actual Chrome pages and exact probe links
+are visually/accessibility checked after each recovery. Native test-CA deletion
+is operator-approved; current/previous test CAs and all ArchScope CurrentUser
+Root CAs are absent, and the owned app exits. No successful HTTPS/readback or
+failure-cause claim. The full114Node regressions pass again.
+See [final native Chrome receipt](docs/review/evidence/2026-12-18-windows-https-completion/README.md).
+T-601 REVIEW and all numbered states remain unchanged. Final batch publication
+follows evidence/inventory reconciliation; earlier held-push entries are history.
+
 ## 2026-12-18 - Previous test CA cleanup confirmed
 
 The operator approves the pending native deletion. The production certstore

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:52:18.1781951Z",
+  "currentTestCAAbsent": true,
+  "previousTestCAAbsent": true,
+  "archscopeCurrentUserRootCACount": 0,
+  "ownedDesktopExited": true,
+  "recoveryJournalAbsent": true,
+  "operatorApprovedNativeDeletion": true,
+  "browserPageConfirmation": "agent inspected actual Chrome screenshot and accessibility probe URL before answering each verifier prompt",
+  "normalStopProbe": "8f22b964-77f8-468d-a04b-d4ecd0acab7e",
+  "forcedExitProbe": "f93dc23e-5cb2-45af-bb34-d89f6e61d37a",
+  "browserCacheScope": "operator reported Disable cache ready; this was not independently verified on the auto-opened tab",
+  "attemptedCaptureProbe": "9aacaf19-c6ea-4e28-9c42-903db3dc0867",
+  "captureFailureCause": "not established",
+  "chromeProxyOverrideFlagsDetected": false,
+  "privateProfilesPublished": false,
+  "nodeTests": {
+    "exitCode": 0,
+    "fail": 0,
+    "pass": 114,
+    "tests": 114
+  }
+}

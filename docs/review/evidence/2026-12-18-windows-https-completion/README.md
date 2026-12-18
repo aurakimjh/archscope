@@ -1,5 +1,34 @@
 # Chrome HTTPS / certificate-removal follow-up — 2026-12-18
 
+## Final native retry
+
+The updated verifier completes with **chromeCapture FAIL / normalStop PASS /
+forcedExit PASS**, overall **FAIL**. The unchanged 90-second capture deadline
+expires without the tagged Chrome GET200 MITM transaction. The Chrome launcher
+opens the intended probe and the real page is visible, but this is not decoded
+capture evidence. The cause is not established; no speculative product fix or
+relaxed capture predicate is applied. The operator reported Disable cache ready;
+this was not independently verified on the automatically opened tab.
+
+Normal stop restores all four original WinINet fields (flags, server, bypass,
+PAC) and removes the recovery journal in **1,459 ms**. Its complete stop response,
+including the operator's actual Windows test-CA deletion consent, takes
+**14,438 ms**. Forced termination restores all four fields and removes the journal
+in **1,831 ms**. Both meet the original 15-second recovery budget. The agent
+checks the actual Chrome screenshot and probe-bearing accessibility links after
+each recovery before answering the verifier's page-confirmation prompt.
+
+The production amd64 executable identifies build `dab8ace8ff4ff75a7e07b7d64a44d3967b8ad8cb`.
+Its exact receipt is [final-interactive.json](final-interactive.json). The owned
+desktop exits, both previous/current test CA fingerprints are absent, no
+ArchScope CA remains in CurrentUser Root, and no recovery journal remains.
+[Final observation](final-observation.json) records cleanup and browser scope.
+All 114 Node regressions pass again. T-601 remains REVIEW: HTTPS capture and the
+separate driver/reach/vendor gates remain open. This retry qualifies recovery;
+it does not qualify successful Chrome HTTPS capture or saved-request readback.
+
+## Historical checkpoint
+
 Status at this checkpoint: **LOCAL_FIX_VERIFIED / OPERATOR_CLEANUP_PENDING**.
 The later [cleanup confirmation](cleanup-confirmed.json) records actual deletion
 after the operator approves the Windows dialog: the exact previous CA and its
