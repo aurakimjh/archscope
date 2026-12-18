@@ -6,6 +6,22 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Windows 386 ordinary body-rich memory rerun
+
+The guarded x86 production app completes36cycles/108opens alone, with original
+28warmup/8measured and no operator input. Independent readback matches tree
+delta4.406MiB and slope4.043MiB/cycle: still FAIL at4MiB/cycle. Renderer-private
+slope4.107MiB/cycle; app/handle/thread budgets pass and measured identities are
+stable. No forcedGC, trim, window adjustment or threshold relaxation.
+
+Post-receipt actual Windows UI shows128rows, first-row selection, both final
+body markers, checked star and exact Hangul note. Workspace accessibility
+exposes34recent distinct files; exact80native cards remain unqualified. The
+owned executable/start identity is verified and the app closes normally.
+See [x86 memory evidence](docs/review/evidence/2026-12-18-windows-memory-completion/README.md).
+Earlier amd64 interaction limits and both historical FAILs remain preserved.
+Numeric/allocator diagnosis follows; T-613 and all numbered states are unchanged.
+
 ## 2026-12-18 - Windows amd64 body-rich memory observation
 
 Production c5c2ba6c completes36cycles/108opens with original28warmup/8measured,

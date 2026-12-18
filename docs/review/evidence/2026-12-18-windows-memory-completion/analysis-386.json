@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "architecture": "386",
+  "buildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "passed": false,
+  "workloadStatus": "COMPLETED",
+  "cycles": 36,
+  "opens": 108,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "forcedGC": false,
+  "trim": false,
+  "overlappingOwnedNativeWorkloads": false,
+  "operatorInteractionDuringRun": false,
+  "exactOriginalBudgets": true,
+  "independentBudgetReadbackMatches": true,
+  "metrics": {
+    "treePrivateBytes": {
+      "delta": 4620288,
+      "slopePerCycle": 4239594.057142857
+    },
+    "rootPrivateBytes": {
+      "delta": 749568,
+      "slopePerCycle": 128000
+    },
+    "rootHandles": {
+      "delta": 0,
+      "slopePerCycle": 0
+    },
+    "rootThreads": {
+      "delta": 1,
+      "slopePerCycle": 0.15476190476190477
+    }
+  },
+  "roleMetrics": {
+    "app": {
+      "delta": 749568,
+      "slopePerCycle": 128000
+    },
+    "browser": {
+      "delta": -28672,
+      "slopePerCycle": -5666.133333333333
+    },
+    "crashpad": {
+      "delta": 4096,
+      "slopePerCycle": 633.9047619047619
+    },
+    "gpu": {
+      "delta": 118784,
+      "slopePerCycle": 28330.666666666664
+    },
+    "utility": {
+      "delta": 135168,
+      "slopePerCycle": 35737.6
+    },
+    "renderer": {
+      "delta": 2420736,
+      "slopePerCycle": 4306124.800000001
+    }
+  },
+  "stableMeasuredProcessIdentities": true,
+  "elapsedSeconds": 960.0004123,
+  "functionalPassed": true,
+  "sourceFilesUnchanged": true,
+  "rawReceiptSha256": "3c2bf7fe167c4362fbae373dc5754988854d4aa822a95ecfe28cacf6e9c3ca67",
+  "nativeObservationAfterReceipt": {
+    "rows": 128,
+    "selectedRow": 0,
+    "rawRequestMarker": "synthetic-request-107-0",
+    "rawResponseMarker": "synthetic-response-107-0",
+    "starChecked": true,
+    "comment": "메모리 재열기 synthetic note body-rich 107",
+    "distinctAccessibleWorkspaceFiles": 34,
+    "accessibleFileRange": [
+      74,
+      107
+    ],
+    "exact80CardsCounted": false
+  },
+  "cleanup": {
+    "ownedExecutableAndStartTimeMatched": true,
+    "appClosedNormallyAfterReceiptAndUIRead": true
+  }
+}
