@@ -6,6 +6,24 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Windows native suite and attribution completion
+
+The prior Windows source/evidence bundle is published as `c5c2ba6c`.
+This session has working CIM, TCP owner lookup and per-user COM access.
+Actual full native suites now pass 132 packages on amd64 and guarded 386,
+with four packages without tests. Native COM registration/remoting passes;
+real TCP resolver measurements confirm all 50 samples per architecture.
+
+The first amd64 run retained one failure: the optional sibling shared-asset
+checkout has CRLF files whose LF content matches the embedded contract.
+The test now accepts Git's checkout conversion only for that optional
+comparison; exact embedded manifest digests and all product guarantees remain.
+Both complete final suites pass. The sibling repository is unchanged.
+See [native suite evidence](docs/review/evidence/2026-12-18-windows-native-completion/README.md).
+Physical/reference-client/installer/driver/independent gates and all numbered
+task states remain open as before. Further capture and memory runs are ongoing;
+this task is committed separately, with one final push after the batch.
+
 ## 2026-12-18 - Remaining Windows acceptance rerun and operator batch
 
 Latest baseline remains `e607699e` (remote main identical). Fresh guarded

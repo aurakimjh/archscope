@@ -489,7 +489,9 @@ func TestT630AssetBundleIdentityAndExclusiveOwnership(t *testing.T) {
 			t.Fatal(name, e)
 		}
 		shared := filepath.Join("../../../../../projects-assets", name)
-		if body2, e := os.ReadFile(shared); e == nil && !bytes.Equal(body, body2) {
+		// The optional sibling checkout may use Git's Windows CRLF conversion.
+		// Embedded bytes above still have to match the exact manifest digest.
+		if body2, e := os.ReadFile(shared); e == nil && !bytes.Equal(body, bytes.ReplaceAll(body2, []byte("\r\n"), []byte("\n"))) {
 			t.Fatal("shared bundle drift", name)
 		}
 	}

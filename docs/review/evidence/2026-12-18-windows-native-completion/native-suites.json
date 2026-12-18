@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "scope": "Actual Windows native tests; working-tree test-only CRLF comparison fix; no numbered acceptance closure",
+  "initialAmd64": {
+    "packages": {
+      "pass": 131,
+      "fail": 1,
+      "skip": 4
+    },
+    "failedTests": [
+      {
+        "package": "internal/cases",
+        "test": "TestT630AssetBundleIdentityAndExclusiveOwnership"
+      }
+    ],
+    "skippedTests": [
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsBodyCaptureE2E"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsCaptureClientHelper"
+      },
+      {
+        "package": "internal/capture/dumppolicy",
+        "test": "TestCurrentIsUnavailableOffWindows"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestReferencePresetFiltersWhenProvided"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestInstalledReferenceTypeLibrary"
+      },
+      {
+        "package": "internal/capture/procmap",
+        "test": "TestWindowsResolverCostMeasurement"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestExplicitRegistrationLifecycleOnCleanHost"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestCOMRemotingHelper"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestNativeOutOfProcessDispatchAndTypeInfo"
+      },
+      {
+        "package": "internal/capture/halog",
+        "test": "TestPrivateReferenceSample"
+      },
+      {
+        "package": "internal/capture/proxy",
+        "test": "TestSEC10ForcedCrashProbe"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestCaptureLifecyclePostGCMemory"
+      },
+      {
+        "package": "internal/capture/sessionfile",
+        "test": "TestLargeXLSIndependentReader"
+      },
+      {
+        "package": "internal/capture/transparent",
+        "test": "TestOfficialDriverFingerprints"
+      },
+      {
+        "package": "internal/capture/store",
+        "test": "TestActualDiskReserveAndRetryOnBoundedTmpfs"
+      },
+      {
+        "package": "internal/cases",
+        "test": "TestR606LargePageMeasurement"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsTransparentDirectClientE2E"
+      },
+      {
+        "package": "internal/visuals",
+        "test": "TestVisualFixtureForRealBrowserRaster"
+      },
+      {
+        "package": "cmd/archscope-engine",
+        "test": "TestWritePrivateJSONAnyUsesOwnerOnlyPermissions"
+      }
+    ],
+    "COM": [
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/discard",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/reentrant-stop",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop",
+      "TestCOMControlPreservesScopeIdentityAndOwnSession",
+      "TestCOMLogSnapshotCaseAndEnumeration",
+      "TestCOMLoadedClearDoesNotMutateRunningCapture",
+      "TestCOMCacheCommandsUsePreviewedPlanOnly",
+      "TestReferenceDispatchIDsEnumsAndTimeUnits",
+      "TestCOMSaveAndRecordedCleanupUseOwnedSource",
+      "TestCOMBodyCaptureIsAnExplicitRequestThroughExistingGate",
+      "TestDualDeclarationsPreserveInheritanceAndReturnShapes",
+      "TestSingleURLCleanupUsesPlanAndReportsActualDeletion",
+      "TestEventPrimeUpdateDiscardAndSessionReset",
+      "TestNormalizedGroupsAndUnknownAreNotNegatedIntoMatches",
+      "TestNormalizedOperatorsAndUnicode",
+      "TestNormalizedRejectsAmbiguousUnboundedAndUnsupportedConditions",
+      "TestFilterMatchesActualValueAndRejectsUnknownData",
+      "TestControllerFilterAndLatestRowLimitApplyToLogAndSave",
+      "TestHiddenCaptureOnlyResumesItsOwnAutomaticPause",
+      "TestOwnedMetadataMappingsAndForeignPreservation",
+      "TestBothArchitectureTypeLibrariesDescribeTargetOffsets",
+      "TestNativeDispatchObjectVariantAndReferenceABI",
+      "TestConnectionPointIdentityAndLifetime",
+      "TestNativeEventVariantOrderAndByRefCancel",
+      "TestNativeDualPrefixAndTypeInformation",
+      "TestRegistrationUsesOwnedTemporaryKeys"
+    ]
+  },
+  "finalAmd64": {
+    "packages": {
+      "pass": 132,
+      "fail": 0,
+      "skip": 4
+    },
+    "failedTests": [],
+    "skippedTests": [
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsBodyCaptureE2E"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsCaptureClientHelper"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestCaptureLifecyclePostGCMemory"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsTransparentDirectClientE2E"
+      },
+      {
+        "package": "cmd/archscope-engine",
+        "test": "TestWritePrivateJSONAnyUsesOwnerOnlyPermissions"
+      },
+      {
+        "package": "internal/capture/dumppolicy",
+        "test": "TestCurrentIsUnavailableOffWindows"
+      },
+      {
+        "package": "internal/capture/halog",
+        "test": "TestPrivateReferenceSample"
+      },
+      {
+        "package": "internal/capture/procmap",
+        "test": "TestWindowsResolverCostMeasurement"
+      },
+      {
+        "package": "internal/capture/proxy",
+        "test": "TestSEC10ForcedCrashProbe"
+      },
+      {
+        "package": "internal/capture/store",
+        "test": "TestActualDiskReserveAndRetryOnBoundedTmpfs"
+      },
+      {
+        "package": "internal/capture/transparent",
+        "test": "TestOfficialDriverFingerprints"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestReferencePresetFiltersWhenProvided"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestInstalledReferenceTypeLibrary"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestExplicitRegistrationLifecycleOnCleanHost"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestCOMRemotingHelper"
+      },
+      {
+        "package": "internal/capture/sessionfile",
+        "test": "TestLargeXLSIndependentReader"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestNativeOutOfProcessDispatchAndTypeInfo"
+      },
+      {
+        "package": "internal/visuals",
+        "test": "TestVisualFixtureForRealBrowserRaster"
+      },
+      {
+        "package": "internal/cases",
+        "test": "TestR606LargePageMeasurement"
+      }
+    ],
+    "COM": [
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/discard",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/reentrant-stop",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop",
+      "TestCOMControlPreservesScopeIdentityAndOwnSession",
+      "TestCOMLogSnapshotCaseAndEnumeration",
+      "TestCOMLoadedClearDoesNotMutateRunningCapture",
+      "TestCOMCacheCommandsUsePreviewedPlanOnly",
+      "TestReferenceDispatchIDsEnumsAndTimeUnits",
+      "TestCOMSaveAndRecordedCleanupUseOwnedSource",
+      "TestCOMBodyCaptureIsAnExplicitRequestThroughExistingGate",
+      "TestDualDeclarationsPreserveInheritanceAndReturnShapes",
+      "TestSingleURLCleanupUsesPlanAndReportsActualDeletion",
+      "TestEventPrimeUpdateDiscardAndSessionReset",
+      "TestNormalizedGroupsAndUnknownAreNotNegatedIntoMatches",
+      "TestNormalizedOperatorsAndUnicode",
+      "TestNormalizedRejectsAmbiguousUnboundedAndUnsupportedConditions",
+      "TestFilterMatchesActualValueAndRejectsUnknownData",
+      "TestControllerFilterAndLatestRowLimitApplyToLogAndSave",
+      "TestHiddenCaptureOnlyResumesItsOwnAutomaticPause",
+      "TestOwnedMetadataMappingsAndForeignPreservation",
+      "TestBothArchitectureTypeLibrariesDescribeTargetOffsets",
+      "TestNativeDispatchObjectVariantAndReferenceABI",
+      "TestConnectionPointIdentityAndLifetime",
+      "TestNativeEventVariantOrderAndByRefCancel",
+      "TestNativeDualPrefixAndTypeInformation",
+      "TestRegistrationUsesOwnedTemporaryKeys"
+    ]
+  },
+  "final386": {
+    "packages": {
+      "pass": 132,
+      "fail": 0,
+      "skip": 4
+    },
+    "failedTests": [],
+    "skippedTests": [
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsBodyCaptureE2E"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestReferencePresetFiltersWhenProvided"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestInstalledReferenceTypeLibrary"
+      },
+      {
+        "package": "internal/capture/dumppolicy",
+        "test": "TestCurrentIsUnavailableOffWindows"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestExplicitRegistrationLifecycleOnCleanHost"
+      },
+      {
+        "package": "internal/capture/comautomation",
+        "test": "TestCOMRemotingHelper"
+      },
+      {
+        "package": "internal/capture/procmap",
+        "test": "TestWindowsResolverCostMeasurement"
+      },
+      {
+        "package": "internal/capture/halog",
+        "test": "TestPrivateReferenceSample"
+      },
+      {
+        "package": "internal/capture/proxy",
+        "test": "TestSEC10ForcedCrashProbe"
+      },
+      {
+        "package": "internal/capture/sessionfile",
+        "test": "TestLargeXLSIndependentReader"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsCaptureClientHelper"
+      },
+      {
+        "package": "internal/capture/transparent",
+        "test": "TestOfficialDriverFingerprints"
+      },
+      {
+        "package": "internal/capture/store",
+        "test": "TestActualDiskReserveAndRetryOnBoundedTmpfs"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestCaptureLifecyclePostGCMemory"
+      },
+      {
+        "package": "internal/cases",
+        "test": "TestR606LargePageMeasurement"
+      },
+      {
+        "package": "cmd/archscope-app",
+        "test": "TestWindowsTransparentDirectClientE2E"
+      },
+      {
+        "package": "internal/visuals",
+        "test": "TestVisualFixtureForRealBrowserRaster"
+      },
+      {
+        "package": "cmd/archscope-engine",
+        "test": "TestWritePrivateJSONAnyUsesOwnerOnlyPermissions"
+      }
+    ],
+    "COM": [
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/discard",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop/reentrant-stop",
+      "TestAdmissionSTARejectsDiscardAndReentrantStop",
+      "TestCOMControlPreservesScopeIdentityAndOwnSession",
+      "TestCOMLogSnapshotCaseAndEnumeration",
+      "TestCOMLoadedClearDoesNotMutateRunningCapture",
+      "TestCOMCacheCommandsUsePreviewedPlanOnly",
+      "TestReferenceDispatchIDsEnumsAndTimeUnits",
+      "TestCOMSaveAndRecordedCleanupUseOwnedSource",
+      "TestCOMBodyCaptureIsAnExplicitRequestThroughExistingGate",
+      "TestDualDeclarationsPreserveInheritanceAndReturnShapes",
+      "TestSingleURLCleanupUsesPlanAndReportsActualDeletion",
+      "TestEventPrimeUpdateDiscardAndSessionReset",
+      "TestNormalizedGroupsAndUnknownAreNotNegatedIntoMatches",
+      "TestNormalizedOperatorsAndUnicode",
+      "TestNormalizedRejectsAmbiguousUnboundedAndUnsupportedConditions",
+      "TestFilterMatchesActualValueAndRejectsUnknownData",
+      "TestControllerFilterAndLatestRowLimitApplyToLogAndSave",
+      "TestHiddenCaptureOnlyResumesItsOwnAutomaticPause",
+      "TestOwnedMetadataMappingsAndForeignPreservation",
+      "TestBothArchitectureTypeLibrariesDescribeTargetOffsets",
+      "TestNativeOutOfProcessDispatchAndTypeInfo",
+      "TestNativeDispatchObjectVariantAndReferenceABI",
+      "TestConnectionPointIdentityAndLifetime",
+      "TestNativeEventVariantOrderAndByRefCancel",
+      "TestNativeDualPrefixAndTypeInformation",
+      "TestRegistrationUsesOwnedTemporaryKeys"
+    ]
+  },
+  "tcpOwner": {
+    "amd64": {
+      "schema_version": "archscope.resolver-cost.v1",
+      "os": "windows",
+      "architecture": "amd64",
+      "connection_scope": "accepted_loopback_tcp_connection",
+      "owner_table_reads_per_sample": 2,
+      "samples": 50,
+      "confirmed_samples": 50,
+      "mean_ms": 8.045,
+      "p50_ms": 7.704,
+      "p95_ms": 10.719,
+      "max_ms": 12.216,
+      "acceptance_policy": "measurement_only_no_predeclared_product_slo"
+    },
+    "x86": {
+      "schema_version": "archscope.resolver-cost.v1",
+      "os": "windows",
+      "architecture": "386",
+      "connection_scope": "accepted_loopback_tcp_connection",
+      "owner_table_reads_per_sample": 2,
+      "samples": 50,
+      "confirmed_samples": 50,
+      "mean_ms": 7.848,
+      "p50_ms": 7.717,
+      "p95_ms": 9.579,
+      "max_ms": 10.314,
+      "acceptance_policy": "measurement_only_no_predeclared_product_slo"
+    }
+  },
+  "sharedContract": {
+    "embeddedSha256": "ffa475072245596bfb0f9c67e6b1711c2392afaee68e7e9b6467ffeeb89316b4",
+    "siblingWorkingTreeSha256": "82fc687489e3eaaeb3bae0a64282246978bae33f384ab15af4ffb45fd8439b17",
+    "siblingCanonicalLFSha256": "ffa475072245596bfb0f9c67e6b1711c2392afaee68e7e9b6467ffeeb89316b4",
+    "sameCanonicalContent": true,
+    "siblingRepositoryModified": false,
+    "embeddedHashValidationUnchanged": true
+  },
+  "testSourceSha256": "99b49cf57923e969f1f38f4d83724d2b59a01b766b7f70359c220d02c472d391",
+  "remaining": [
+    "vendor early-bound reference client",
+    "physical input/DPI/IME",
+    "official signer and installed upgrade",
+    "natural memory pressure and swap",
+    "independent review"
+  ]
+}
