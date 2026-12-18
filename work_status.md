@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Controlled actual Chrome HTTPS/body capture passes
+
+An owned fresh Chrome profile with explicit document navigation, cache-disabled
+network observation, verified listener ownership and warmed exact PID/start
+selection captures tagged Naver GET200 MITM plus readable gzip body. Saved
+canonical body SHA256 matches. Normal-stop/forced-exit restore all4original
+settings and remove the journal in1886ms/1487ms; HTTP200 pages return. Test CA,
+owned Chrome/app and journal are absent afterward. Existing profile extension
+PAC configuration is observed but unchanged; negative CLI-only probes lack
+independent navigation confirmation, so no sole historical cause is asserted.
+Native file/chunk/gzip/SSE/save-open checks pass8each (x86 bodies/x64 metadata).
+See [actual Chrome receipt](docs/review/evidence/2026-12-18-chrome-https-cause/README.md).
+T-601 REVIEW/T-613 PENDING and other full acceptance states stay unchanged.
+
 ## 2026-12-18 - Body-rich snapshot candidate rejected after native revalidation
 
 An ordinary amd64 36-cycle/108-open candidate run keeps all original timing,

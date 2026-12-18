@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T12:31:43.418Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "7a4b8582953ba8a2e497873d567c7c839175e207",
+  "binarySha256": "d42e4392eff78497e3f018160f39d20b7ebc451aa87d758dc24bd2130d5ad60f",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "navigationMode": "owned_chrome_cdp",
+  "cases": {
+    "chromeCapture": "PASS",
+    "normalStop": "PASS",
+    "forcedExit": "PASS",
+    "chromeBody": "PASS"
+  },
+  "preflight": {
+    "chromeDetected": true,
+    "caRecordTrusted": true,
+    "caConfirmationAttempts": 2
+  },
+  "chromeBaseline": {
+    "response": {
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false
+    },
+    "failure": null,
+    "cacheDisabled": true,
+    "profile": "fresh_owned",
+    "mode": "headless_actual_chrome"
+  },
+  "capture": {
+    "sessionId": "cap-20261218T123315.880572700Z-f118bb73210b5996",
+    "transactionId": "live-dnnv0yngv2sg-g",
+    "chromePid": 28876,
+    "method": "GET",
+    "statusCode": 200,
+    "httpVersion": "HTTP/1.1",
+    "totalMs": 87.651,
+    "requestHeaders": 16,
+    "responseHeaders": 10,
+    "activeAddress": "127.0.0.1:2234",
+    "responseBody": {
+      "storage": "inline",
+      "encoding": "gzip",
+      "transferredBytes": 35481,
+      "decodedBytes": 256364,
+      "previewBytes": 256309,
+      "previewSha256": "93c55733f354102b3178b179feb3636ee710f3f4ada88ac7f787f395535bf114"
+    }
+  },
+  "normalStop": {
+    "elapsedMs": 1886,
+    "matched": {
+      "flags": true,
+      "server": true,
+      "bypass": true,
+      "pac": true
+    },
+    "stopIncludingCAConsentMs": 6225,
+    "savedRequestVerified": true,
+    "savedBodyVerified": true,
+    "chromePageConfirmed": true,
+    "browser": {
+      "response": {
+        "status": 200,
+        "protocol": "h2",
+        "fromDiskCache": false,
+        "fromServiceWorker": false
+      },
+      "failure": null,
+      "cacheDisabled": true,
+      "profile": "fresh_owned",
+      "mode": "headless_actual_chrome"
+    }
+  },
+  "forcedExit": {
+    "activeAddress": "127.0.0.1:11299",
+    "desktopPid": 45632,
+    "elapsedMs": 1487,
+    "matched": {
+      "flags": true,
+      "server": true,
+      "bypass": true,
+      "pac": true
+    },
+    "chromePageConfirmed": true,
+    "browser": {
+      "response": {
+        "status": 200,
+        "protocol": "h2",
+        "fromDiskCache": false,
+        "fromServiceWorker": false
+      },
+      "failure": null,
+      "cacheDisabled": true,
+      "profile": "fresh_owned",
+      "mode": "headless_actual_chrome"
+    }
+  },
+  "passed": true
+}

@@ -10,17 +10,21 @@ import { createInterface } from "node:readline/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
+import { launchOwnedChrome } from "./lib/owned-chrome.mjs";
 
 const backend = "windows_system_proxy";
 const activeProxyFlags = 3;
 const recoveryTimeoutMs = 15000;
 const proxyFields = ["flags", "server", "bypass", "pac"];
 const settingsScript = fileURLToPath(new URL("./read-windows-user-proxy.ps1", import.meta.url));
+const browserSettingsScript = fileURLToPath(new URL("./read-windows-browser-proxy.ps1", import.meta.url));
 const exec = promisify(execFile);
 
 const usage = `node scripts/verify-windows-system-proxy.mjs --exe C:\\path\\archscope.exe
   [--url https://en.wikipedia.org/wiki/Main_Page] [--out output/http-system-proxy]
   [--chrome-exe C:\\path\\chrome.exe]
+  [--isolated-chrome]
+  [--require-bodies]
 Run in a Windows terminal with Node.js 22+ and an already-open Chrome window.
 The default target is https://www.naver.com/.`;
 
@@ -198,6 +202,8 @@ async function main() {
     exe: { type: "string" }, url: { type: "string", default: "https://www.naver.com/" },
     out: { type: "string", default: "output/http-system-proxy" }, help: { type: "boolean", short: "h" },
     "chrome-exe": { type: "string" },
+    "isolated-chrome": { type: "boolean", default: false },
+    "require-bodies": { type: "boolean", default: false },
   } });
   if (values.help) { console.log(usage); return; }
   assert(process.platform === "win32" && process.stdin.isTTY, "Use an interactive terminal on Windows");
@@ -205,6 +211,7 @@ async function main() {
   const exe = resolve(values.exe);
   const chromeExe = values["chrome-exe"] ? await realpath(resolve(values["chrome-exe"])) : null;
   if (chromeExe) assert(basename(chromeExe).toLowerCase() === "chrome.exe", "--chrome-exe must identify an installed Chrome executable");
+  assert(!values["isolated-chrome"] || chromeExe, "--isolated-chrome requires --chrome-exe");
   const site = targetURL(values.url);
   const journal = join(process.env.LOCALAPPDATA, "ArchScope", "captures", "system-proxy.json");
   const binarySha256 = await sha256(exe);
@@ -214,10 +221,11 @@ async function main() {
     schemaVersion: 1, startedAt: new Date().toISOString(), platform: process.platform,
     osRelease: release(), buildCommit: null, binarySha256,
     site: site.href, recoveryTimeoutMs, baseline: null,
-    navigationMode: chromeExe ? "chrome_cli" : "operator",
+    navigationMode: values["isolated-chrome"] ? "owned_chrome_cdp" : chromeExe ? "chrome_cli" : "operator",
     cases: { chromeCapture: "NOT_RUN", normalStop: "NOT_RUN", forcedExit: "NOT_RUN" },
   };
-  let stage, baseline, work, caRecord, app, control, touchedProxy = false;
+  if (values["require-bodies"]) report.cases.chromeBody = "NOT_RUN";
+  let stage, baseline, work, caRecord, app, control, ownedChrome, touchedProxy = false;
   const terminal = createVerificationTerminal();
   const cancel = new AbortController();
   const interrupt = () => cancel.abort(new Error("검증이 중단되었습니다."));
@@ -226,6 +234,7 @@ async function main() {
   process.on("SIGINT", interrupt);
   const ask = message => terminal.question(message, { signal: cancel.signal });
   const openChrome = async url => {
+    if (ownedChrome) { await ownedChrome.navigate(url); return; }
     assert(chromeExe, "Automatic Chrome navigation was not requested");
     await new Promise((resolve, reject) => {
       const child = spawn(chromeExe, [url.href], { stdio: "ignore", windowsHide: true });
@@ -239,6 +248,8 @@ async function main() {
     assert(session.backend === backend && session.state === "running", "Automatic proxy capture is not running");
     assert(/^127\.0\.0\.1:[1-9]\d*$/.test(session.listenAddress) && settings.flags === activeProxyFlags
       && settings.server === session.listenAddress && await exists(journal), "Expected ArchScope loopback route and recovery journal");
+    const { stdout } = await exec("powershell.exe", ["-NoProfile", "-File", browserSettingsScript], { timeout: 6000, windowsHide: true });
+    assert.equal(JSON.parse(stdout).server, session.listenAddress, "Browser-facing WinHTTP proxy differs from the active listener");
     return session.listenAddress;
   };
   const restoreCheck = async startedAt => {
@@ -252,17 +263,23 @@ async function main() {
   const confirmBrowser = async () => {
     const url = targetURL(site.href, randomUUID());
     if (chromeExe) await openChrome(url);
+    if (ownedChrome) {
+      assert(await ownedChrome.confirm(url), "Owned Chrome did not load an HTTP200 document after proxy recovery");
+      return;
+    }
     const answer = await ask(`${chromeExe ? "Chrome에 자동으로 연 테스트 페이지를 확인하세요." : "같은 Chrome에서 아래 주소를 열어 페이지를 확인하세요."}\n${url.href}\n정상 표시되면 y를 입력하세요 [y/N] `);
     assert(answer.trim().toLowerCase() === "y", "Chrome에서 복구 후 페이지 표시가 확인되지 않았습니다.");
   };
   const start = async () => {
     cancel.signal.throwIfAborted();
+    const ownedIds = ownedChrome ? await ownedChrome.processIds() : null;
     const chrome = (await control("processes")).filter(process =>
       isChrome(process) && process.key?.pid > 0 && process.key.startTime);
-    assert(chrome.length > 0, "먼저 Chrome을 열어 두세요.");
+    const selected = ownedIds ? chrome.filter(process => ownedIds.includes(process.key.pid)) : chrome;
+    assert(selected.length > 0, "먼저 Chrome을 열어 두세요.");
     touchedProxy = true;
     return control("start", { backend, processScope: "selected",
-      allowedProcesses: chrome.map(process => process.key), captureBodies: false });
+      allowedProcesses: selected.map(process => process.key), captureBodies: values["require-bodies"] });
   };
 
   try {
@@ -271,18 +288,21 @@ async function main() {
     assert((baseline.flags & 6) === 0, "활성 프록시 서버나 PAC가 있는 환경에서는 자동 프록시 검증을 시작할 수 없습니다.");
     report.baseline = describeFlags(baseline.flags);
     work = await mkdtemp(join(tmpdir(), "archscope-system-proxy-check-"));
+    if (values["isolated-chrome"]) ownedChrome = await launchOwnedChrome(chromeExe, join(work, "chrome-profile"));
     const descriptor = join(work, "control.json");
     caRecord = join(work, ".archscope-captures", "ca-trust.json");
     app = spawn(exe, ["--automation-descriptor", descriptor], { stdio: "ignore" });
     control = await controller(descriptor, app, cancel.signal);
     const capabilities = await control("capabilities");
     report.buildCommit = capabilities.buildCommit;
+    if (values["require-bodies"]) assert(capabilities.contract?.bodyCaptureAvailable, "SEC-10 body capture is unavailable; no policy override is permitted");
     assert(capabilities.backends?.some(item => item.name === backend && item.available),
       "자동 Windows 프록시가 포함된 ArchScope 빌드가 필요합니다.");
     assert((await control("processes")).some(isChrome), "먼저 Chrome을 열어 두세요.");
 
     report.preflight = {chromeDetected: true, caRecordTrusted: false};
-    report.preflight.caConfirmationAttempts = await waitForOperatorCA(ask, async () => {
+    const askCA = message => ask(ownedChrome ? message.replace("4. Chrome의 현재 테스트 탭에서 DevTools Network의 Disable cache를 켜세요.", "4. 별도 테스트 Chrome의 Disable cache는 검증기가 자동으로 설정합니다.") : message);
+    report.preflight.caConfirmationAttempts = await waitForOperatorCA(askCA, async () => {
       const current = await control("status");
       if (["starting", "running", "stopping"].includes(current?.state)) {
         return {ready: false, reason: "캡처가 실행 중입니다. 이 검증용 창에서 정상 중지한 뒤 CA를 설치하세요. 직접 시작하지 마세요."};
@@ -296,12 +316,19 @@ async function main() {
       return {ready: false, reason: "테스트 인스턴스의 신뢰된 임시 CA 기록이 아직 없습니다. 안전 안내 체크 후 CA 설치를 누르고 '신뢰됨' 상태를 확인하세요."};
     });
     report.preflight.caRecordTrusted = true;
+    if (ownedChrome) {
+      // Warm the owned network process before selecting exact PID/start keys.
+      // This avoids selecting a browser shell before its network service exists.
+      await openChrome(site);
+      assert(await ownedChrome.confirm(site), "Owned Chrome baseline HTTP200 page failed before capture");
+      report.chromeBaseline = ownedChrome.observation();
+    }
     stage = "chromeCapture";
     const normal = await start();
     const activeAddress = await assertActive(normal);
     const probe = randomUUID();
     const target = targetURL(site.href, probe);
-    console.log(`${chromeExe ? "Chrome 실행기를 통해 아래 테스트 URL을 자동으로 엽니다." : "이미 열려 있는 Chrome 주소창에 아래 URL을 입력하세요."}\n${target.href}`);
+    console.log(`${ownedChrome ? "별도 Chrome 프로필에서 캐시를 끄고 아래 URL로 이동합니다." : chromeExe ? "Chrome 실행기를 통해 아래 테스트 URL을 자동으로 엽니다." : "이미 열려 있는 Chrome 주소창에 아래 URL을 입력하세요."}\n${target.href}`);
     if (chromeExe) await openChrome(target);
     try {
       const captured = await waitFor("Chrome HTTPS 요청 캡처", 90000, async () => {
@@ -317,8 +344,15 @@ async function main() {
         method: detail.method, statusCode: detail.statusCode, httpVersion: detail.httpVersion,
         totalMs: detail.totalMs, requestHeaders: detail.request.headers.length,
         responseHeaders: detail.response.headers.length, activeAddress,
+        responseBody: { storage: detail.response.bodyStorage, encoding: detail.response.bodyEncoding ?? "",
+          transferredBytes: detail.response.transferSize, decodedBytes: detail.response.bodyDecoded,
+          previewBytes: Buffer.byteLength(detail.response.bodyPreview ?? ""),
+          previewSha256: createHash("sha256").update(detail.response.bodyPreview ?? "").digest("hex") },
       };
       report.cases.chromeCapture = "PASS";
+      if (values["require-bodies"]) {
+        report.cases.chromeBody = ["inline", "truncated"].includes(detail.response.bodyStorage) && detail.response.bodyPreview?.length > 0 ? "PASS" : "FAIL";
+      }
     } catch (error) {
       cancel.signal.throwIfAborted();
       report.cases.chromeCapture = "FAIL";
@@ -343,9 +377,14 @@ async function main() {
       assert(isCapturedNavigation(stored, target) && stored.request?.headers?.length > 0 &&
         stored.response?.headers?.length > 0, "저장된 Chrome 요청 또는 헤더를 다시 읽을 수 없습니다.");
       report.normalStop.savedRequestVerified = true;
+      if (values["require-bodies"]) {
+        assert.equal(createHash("sha256").update(stored.response.bodyPreview ?? "").digest("hex"), report.capture.responseBody.previewSha256, "Saved Chrome body differs from its captured preview");
+        report.normalStop.savedBodyVerified = true;
+      }
     }
     await confirmBrowser();
     report.normalStop.chromePageConfirmed = true;
+    if (ownedChrome) report.normalStop.browser = ownedChrome.observation();
     report.cases.normalStop = "PASS";
 
     stage = "forcedExit";
@@ -356,9 +395,11 @@ async function main() {
     Object.assign(report.forcedExit, await restoreCheck(endedAt));
     await confirmBrowser();
     report.forcedExit.chromePageConfirmed = true;
+    if (ownedChrome) report.forcedExit.browser = ownedChrome.observation();
     report.cases.forcedExit = "PASS";
   } catch (error) {
     if (stage) report.cases[stage] = "FAIL";
+    if (ownedChrome) report.chromeObservation = ownedChrome.observation();
     report.error = error.message;
     process.exitCode = 1;
   } finally {
@@ -366,6 +407,7 @@ async function main() {
     // the test CA. Preserve the failure, then still attempt the cleanup.
     try { terminal.close(); }
     catch (error) { report.error ??= error.message; process.exitCode = 1; }
+    if (ownedChrome) await ownedChrome.close().catch(error => { report.cleanupError = error.message; process.exitCode = 1; });
     try {
       if (app?.pid && app.exitCode === null && app.signalCode === null) {
         if (control) {

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "diagnosticProbes": [
+    {
+      "probe": "route-diagnosis.json",
+      "wininetListenerMatched": true,
+      "browserProxyConfigured": true,
+      "observed": 0,
+      "persisted": 0,
+      "allFourWininetFieldsRestored": true,
+      "browserDocumentNavigationIndependentlyVerified": false
+    },
+    {
+      "probe": "route-isolated.json",
+      "wininetListenerMatched": true,
+      "browserProxyConfigured": true,
+      "observed": 0,
+      "persisted": 0,
+      "allFourWininetFieldsRestored": true,
+      "browserDocumentNavigationIndependentlyVerified": false
+    },
+    {
+      "probe": "route-warmed.json",
+      "wininetListenerMatched": true,
+      "browserProxyConfigured": true,
+      "observed": 0,
+      "persisted": 0,
+      "allFourWininetFieldsRestored": true,
+      "browserDocumentNavigationIndependentlyVerified": false
+    }
+  ],
+  "standardProfileExtensionPACConfigurationObserved": true,
+  "userProfileChanged": false,
+  "rawPACPublished": false,
+  "ownedHeadlessChromeProxyConnectionsConfirmed": true,
+  "negativeCLINavigationScope": "A launcher invocation alone does not verify document navigation or effective per-browser routing. Negative probes lack independent browser document confirmation.",
+  "causeScope": "Windows proxy and process resolver work. Existing-profile extension PAC is a routing override configuration; sole historical failure cause is not proven. Owned-profile CDP navigation, network-process warmup and cache-disabled HTTP200 observation make the successful retry reviewable.",
+  "securityOverrides": false,
+  "testCAAbsentAfterRun": true,
+  "recoveryJournalAbsentAfterRun": true,
+  "ownedDesktopAndChromeExited": true,
+  "bodyScope": "gzip decoded inline within original 256KiB cap; retained preview is redacted canonical text; no original-wire body identity claim",
+  "toolFiles": [
+    {
+      "path": "scripts/verify-windows-system-proxy.mjs",
+      "sha256": "b28b4d74fb51ed8a090ffbeabb4e792c469b02b4f0891bc360fa6a62459d9187"
+    },
+    {
+      "path": "scripts/lib/owned-chrome.mjs",
+      "sha256": "958b67cf5c1dced2ec82eeb2a6dd70d3aa7d116b2294c3eacc6ba134973bc8f1"
+    },
+    {
+      "path": "scripts/inspect-owned-chrome.ps1",
+      "sha256": "76c8e2ada7833a085f49cace6cf6c23c865360841e49de7a7d4e3cd3bf623100"
+    },
+    {
+      "path": "scripts/read-windows-browser-proxy.ps1",
+      "sha256": "4d70c5a280a6d4d894ef8f4b2dafa35e35db9e8c0394daa0375bacdf7273ef57"
+    }
+  ]
+}
