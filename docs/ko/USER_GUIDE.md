@@ -486,6 +486,13 @@ node scripts/verify-windows-system-proxy.mjs --exe "C:\path\archscope.exe" --url
 복구되는지 확인합니다. 복구 뒤 같은 Chrome에서 페이지가 다시 열리는지는 직접 확인해 입력합니다.
 `output/http-system-proxy` 아래 실행별 `result.json`에 항목별 결과를 남깁니다.
 
+`--chrome-exe "C:\path\chrome.exe"`에 설치된 Chrome 경로를 지정하면 검증 URL을
+자동으로 엽니다. 시작 전 Chrome을 열어 두어야 하며, 실제 PID·시작 시각 귀속과
+복구 후 페이지 표시 확인은 그대로 수행합니다. 중지할 때 Windows **루트 인증서
+저장소**에서 제거 승인을 요구할 수 있습니다. 해당 임시 테스트 CA의 제거를
+Windows 창에서 직접 승인하세요. 프록시 복구는 기존15초 제한으로 병행 확인하고,
+별도 CA 제거 동작에는 최대3분을 허용합니다. 인증서 확인을 자동 승인하지 않습니다.
+
 일반 Windows PowerShell에서 여러 검증을 이어서 실행하려면
 `scripts/verify-windows-operator.mjs`에 `--x64`, `--x86` 제품 실행 파일과
 새 `--out` 경로를 지정합니다. `--ui-x64`, `--ui-x86`에는 검증 전용 CDP

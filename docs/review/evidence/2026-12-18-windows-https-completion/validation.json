@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "phase": "LOCAL_FIX_VERIFIED_OPERATOR_CLEANUP_PENDING",
+  "originalCases": {
+    "chromeCapture": "FAIL",
+    "normalStop": "FAIL",
+    "forcedExit": "NOT_RUN"
+  },
+  "initialFinalizedStore": {
+    "persisted": 0
+  },
+  "observedAfterFailure": {
+    "proxyFlags": 9,
+    "proxyServerConfigured": false,
+    "PACConfigured": false,
+    "recoveryJournalExists": false,
+    "fullOriginalBypassComparisonQualified": false
+  },
+  "CA": {
+    "installationConfirmed": true,
+    "removalConsentDialogObserved": true,
+    "exactTestCertificateMatched": true,
+    "cleanupPendingOperatorConsent": true
+  },
+  "fixes": {
+    "proxyRecoveryDeadlineMs": 15000,
+    "stopIncludingCAConsentTimeoutMs": 180000,
+    "concurrentRecoveryObservation": true,
+    "optionalChromeCLINavigation": true,
+    "strictChromeIdentityAndHTTPSChecksUnchanged": true,
+    "securityDialogsAutomaticallyApproved": false
+  },
+  "nodeRegressions": {
+    "pass": 114,
+    "fail": 0
+  },
+  "nativeRerun": "PENDING_CA_CLEANUP",
+  "sourceSha256": {
+    "scripts/verify-windows-system-proxy.mjs": "04e6ff4e2516f56d74300ce306fc8c178e7941a8b6fdc036e982696e080f60fe",
+    "scripts/test-windows-system-proxy.mjs": "298d4285330163e7ad90c9d98b4fec967568bd68cf36f3ac98b0c71519fee93f"
+  }
+}

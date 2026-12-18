@@ -5,7 +5,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { access, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { release, tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,7 @@ const exec = promisify(execFile);
 
 const usage = `node scripts/verify-windows-system-proxy.mjs --exe C:\\path\\archscope.exe
   [--url https://en.wikipedia.org/wiki/Main_Page] [--out output/http-system-proxy]
+  [--chrome-exe C:\\path\\chrome.exe]
 Run in a Windows terminal with Node.js 22+ and an already-open Chrome window.
 The default target is https://www.naver.com/.`;
 
@@ -48,6 +49,14 @@ export function isCapturedNavigation(tx, target) {
 
 export function restoredSettings(before, after) {
   return Object.fromEntries(proxyFields.map(field => [field, before[field] === after[field]]));
+}
+
+// CA removal can wait for a native Windows consent dialog after the route has
+// already been restored. Observe restoration concurrently, within its original
+// deadline, instead of charging operator consent time to proxy recovery.
+export async function stopWithProxyRecovery(stop, observeRecovery) {
+  const [session, recovery] = await Promise.all([stop(), observeRecovery()]);
+  return { session, recovery };
 }
 
 // These prompts only need complete lines. Avoid opening or closing the TTY in
@@ -145,14 +154,14 @@ async function controller(path, app, signal) {
     && endpoint.protocol === "http:" && endpoint.hostname === "127.0.0.1" && endpoint.port
     && endpoint.pathname === "/v1/control" && !endpoint.search && !endpoint.hash
     && !endpoint.username && !endpoint.password, "Unexpected controller descriptor");
-  return async (command, params = {}) => {
+  return async (command, params = {}, timeoutMs = 15000) => {
     const id = randomUUID();
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + info.token },
       body: JSON.stringify({ id, command, params }),
       redirect: "error",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     assert(response.ok, "Controller HTTP status " + response.status);
     const reply = await response.json();
@@ -188,11 +197,14 @@ async function main() {
   const { values } = parseArgs({ options: {
     exe: { type: "string" }, url: { type: "string", default: "https://www.naver.com/" },
     out: { type: "string", default: "output/http-system-proxy" }, help: { type: "boolean", short: "h" },
+    "chrome-exe": { type: "string" },
   } });
   if (values.help) { console.log(usage); return; }
   assert(process.platform === "win32" && process.stdin.isTTY, "Use an interactive terminal on Windows");
   assert(values.exe && process.env.LOCALAPPDATA, "--exe and LOCALAPPDATA are required");
   const exe = resolve(values.exe);
+  const chromeExe = values["chrome-exe"] ? await realpath(resolve(values["chrome-exe"])) : null;
+  if (chromeExe) assert(basename(chromeExe).toLowerCase() === "chrome.exe", "--chrome-exe must identify an installed Chrome executable");
   const site = targetURL(values.url);
   const journal = join(process.env.LOCALAPPDATA, "ArchScope", "captures", "system-proxy.json");
   const binarySha256 = await sha256(exe);
@@ -202,6 +214,7 @@ async function main() {
     schemaVersion: 1, startedAt: new Date().toISOString(), platform: process.platform,
     osRelease: release(), buildCommit: null, binarySha256,
     site: site.href, recoveryTimeoutMs, baseline: null,
+    navigationMode: chromeExe ? "chrome_cli" : "operator",
     cases: { chromeCapture: "NOT_RUN", normalStop: "NOT_RUN", forcedExit: "NOT_RUN" },
   };
   let stage, baseline, work, caRecord, app, control, touchedProxy = false;
@@ -212,6 +225,14 @@ async function main() {
   terminal.on("SIGINT", interrupt);
   process.on("SIGINT", interrupt);
   const ask = message => terminal.question(message, { signal: cancel.signal });
+  const openChrome = async url => {
+    assert(chromeExe, "Automatic Chrome navigation was not requested");
+    await new Promise((resolve, reject) => {
+      const child = spawn(chromeExe, [url.href], { stdio: "ignore", windowsHide: true });
+      child.once("error", reject);
+      child.once("spawn", () => { child.unref(); resolve(); });
+    });
+  };
 
   const assertActive = async session => {
     const settings = await readSettings();
@@ -230,7 +251,8 @@ async function main() {
   };
   const confirmBrowser = async () => {
     const url = targetURL(site.href, randomUUID());
-    const answer = await ask(`같은 Chrome에서 아래 주소를 열어 페이지를 확인하세요.\n${url.href}\n정상 표시되면 y를 입력하세요 [y/N] `);
+    if (chromeExe) await openChrome(url);
+    const answer = await ask(`${chromeExe ? "Chrome에 자동으로 연 테스트 페이지를 확인하세요." : "같은 Chrome에서 아래 주소를 열어 페이지를 확인하세요."}\n${url.href}\n정상 표시되면 y를 입력하세요 [y/N] `);
     assert(answer.trim().toLowerCase() === "y", "Chrome에서 복구 후 페이지 표시가 확인되지 않았습니다.");
   };
   const start = async () => {
@@ -279,7 +301,8 @@ async function main() {
     const activeAddress = await assertActive(normal);
     const probe = randomUUID();
     const target = targetURL(site.href, probe);
-    console.log(`이미 열려 있는 Chrome 주소창에 아래 URL을 입력하세요.\n${target.href}`);
+    console.log(`${chromeExe ? "Chrome 실행기를 통해 아래 테스트 URL을 자동으로 엽니다." : "이미 열려 있는 Chrome 주소창에 아래 URL을 입력하세요."}\n${target.href}`);
+    if (chromeExe) await openChrome(target);
     try {
       const captured = await waitFor("Chrome HTTPS 요청 캡처", 90000, async () => {
         const page = await control("list", { sessionId: normal.sessionId, limit: 50,
@@ -305,8 +328,14 @@ async function main() {
 
     stage = "normalStop";
     let endedAt = performance.now();
-    const stopped = await control("stop", { sessionId: normal.sessionId });
-    report.normalStop = await restoreCheck(endedAt);
+    console.log("정상 중지 중 테스트 CA를 제거합니다. Windows '루트 인증서 저장소' 삭제 확인이 나타나면 해당 테스트 CA의 예(Y)를 직접 누르세요. 프록시 복구는 별도의 원래 15초 제한으로 확인합니다.");
+    const normalEnd = await stopWithProxyRecovery(
+      () => control("stop", { sessionId: normal.sessionId }, 180000),
+      () => restoreCheck(endedAt),
+    );
+    const stopped = normalEnd.session;
+    report.normalStop = normalEnd.recovery;
+    report.normalStop.stopIncludingCAConsentMs = Math.round(performance.now() - endedAt);
     assert(stopped.state === "finalized", "정상 중지 후 세션이 finalized 상태가 아닙니다.");
     assert(!await exists(caRecord), "정상 중지 후 테스트용 CA 기록이 남았습니다.");
     if (report.capture) {

@@ -1,7 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { PassThrough, Writable } from "node:stream";
-import { caSetupPrompt, createVerificationTerminal, isCapturedNavigation, isTrustedCARecord, restoredSettings, targetURL, waitForOperatorCA } from "./verify-windows-system-proxy.mjs";
+import { caSetupPrompt, createVerificationTerminal, isCapturedNavigation, isTrustedCARecord, restoredSettings, stopWithProxyRecovery, targetURL, waitForOperatorCA } from "./verify-windows-system-proxy.mjs";
+
+test("proxy recovery is observed while stop waits for Windows CA removal consent", { timeout: 1000 }, async () => {
+  let approveRemoval;
+  const result = await stopWithProxyRecovery(
+    () => new Promise(resolve => { approveRemoval = () => resolve({ state: "finalized" }); }),
+    async () => { assert(approveRemoval); approveRemoval(); return { elapsedMs: 20, matched: true }; },
+  );
+  assert.equal(result.session.state, "finalized");
+  assert.equal(result.recovery.elapsedMs, 20);
+});
+
+test("matching proxy settings cannot conceal a CA removal failure", async () => {
+  await assert.rejects(stopWithProxyRecovery(async () => { throw Error("CA removal refused"); }, async () => ({ matched: true })), /CA removal refused/);
+});
+
+test("a finalized session cannot conceal a proxy recovery failure", async () => {
+  await assert.rejects(stopWithProxyRecovery(async () => ({ state: "finalized" }), async () => { throw Error("original recovery deadline"); }), /original recovery deadline/);
+});
 
 test("operator prompts work without changing Windows console raw mode", async () => {
   const input = new PassThrough();

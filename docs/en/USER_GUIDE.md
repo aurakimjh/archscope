@@ -475,6 +475,15 @@ session readback. It checks that the previous user proxy settings return within
 Use the same Chrome window to confirm that the page loads after each recovery.
 Each run writes a `result.json` under `output/http-system-proxy`.
 
+Optionally add `--chrome-exe "C:\path\chrome.exe"` to open the probe URLs
+automatically through your installed Chrome launcher. Keep Chrome open before
+starting; confirmed PID/start-time attribution and page-display checks remain.
+Windows may show **Root Certificate Store** removal consent when capture stops.
+Approve removal of the temporary test CA directly in that Windows dialog.
+Proxy restoration is observed concurrently under the original15second limit,
+while the separate CA-removal operation can wait up to three minutes. The tool
+does not approve certificate dialogs on your behalf.
+
 For a combined operator-assisted verification, use
 `scripts/verify-windows-operator.mjs` with `--x64` and `--x86` production
 executables, optional `--ui-x64` / `--ui-x86` guarded CDP builds and a new

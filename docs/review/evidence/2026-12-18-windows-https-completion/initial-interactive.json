@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T09:49:50.432Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "binarySha256": "a145c51262be66d83d031c4ae3dbfea3d8aa57e0ac40de3837cc88a10783afab",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "cases": {
+    "chromeCapture": "FAIL",
+    "normalStop": "FAIL",
+    "forcedExit": "NOT_RUN"
+  },
+  "preflight": {
+    "chromeDetected": true,
+    "caRecordTrusted": true,
+    "caConfirmationAttempts": 2
+  },
+  "captureError": "Chrome HTTPS 요청 캡처 timed out",
+  "error": "The operation was aborted due to timeout",
+  "cleanupError": "ArchScope에서 테스트용 CA를 제거하세요. 복구용 프로필을 보존했습니다.",
+  "passed": false,
+  "privateCleanupProfileRetained": true
+}

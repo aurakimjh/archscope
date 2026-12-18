@@ -6,6 +6,25 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Chrome HTTPS attempt and Windows CA-removal consent
+
+Actual operator installation reaches trusted CA and active automatic proxy, but
+the taggedChromeGET200 is not found within90seconds; finalized rows0. Original
+chromeCapture FAIL/normalStop FAIL/forcedExit NOT_RUN is preserved. Afterward
+WinINet flags9, no proxy/PAC and no recovery journal are observed; exact original
+bypass/timed recovery is not qualified by that run. Test CA removal is pending
+the native Root Certificate Store consent, verified against the exact test DER
+and fingerprint using the same production certstore backend. No auto approval.
+
+The verifier now observes proxy recovery concurrently within the original15second
+deadline while allowing separate CA-removal consent up to180seconds; removal
+guidance is explicit. Optional installed-Chrome CLI navigation avoids operator
+typing delay without weakening actual Chrome/PID/MITM/header/readback checks.
+All114Node regressions pass, including three new ordering/failure cases. Native
+retry waits for cleanup confirmation; no HTTPS/restore PASS is claimed yet.
+See [HTTPS checkpoint](docs/review/evidence/2026-12-18-windows-https-completion/README.md).
+T-601/all numbered states remain unchanged. Final batch push is still held.
+
 ## 2026-12-18 - Actual installed V7.6.4 codec interoperability
 
 Current Go codec preserves the public2201byte genuine fixture exactly. Actual
