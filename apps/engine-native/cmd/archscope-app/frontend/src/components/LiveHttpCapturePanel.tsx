@@ -190,6 +190,11 @@ export function LiveHttpCapturePanel({
   const [analysisBusy, setAnalysisBusy] = useState(false);
 
   const active = isLiveSessionActive(state.session);
+  useEffect(() => {
+    // Keep the request grid and selected detail visible once recording starts.
+    // The process list can still be expanded for read-only inspection.
+    if (active) setProcessPreviewOpen(false);
+  }, [active]);
   const selectedBackend = backends.find((method) => method.name === backend);
   const processListMode = selectedBackend?.available ? liveProcessListMode(backend, processScope) : null;
   const selectingProcesses = processListMode === "select";
@@ -220,6 +225,7 @@ export function LiveHttpCapturePanel({
 
   function chooseProcessScope(scope: string) {
     setProcessScope(scope);
+    if (scope === "selected") setProcessPreviewOpen(true);
     if (scope !== "selected") setSelectedProcesses([]);
   }
 
@@ -614,12 +620,10 @@ export function LiveHttpCapturePanel({
               className="min-w-0 basis-full rounded border px-2 pb-2 text-xs">
               <legend>{t(selectingProcesses ? "httpCaptureSelectedProcesses" : "httpCaptureDetectedProcesses")}</legend>
               <div className="flex flex-wrap items-center gap-2">
-                {!selectingProcesses && (
                   <Button type="button" size="sm" variant="outline" aria-expanded={processPreviewOpen}
                     onClick={() => setProcessPreviewOpen((open) => !open)}>
                     {t(processPreviewOpen ? "httpCaptureHideProcesses" : "httpCaptureShowProcesses")}
                   </Button>
-                )}
                 <Button type="button" size="sm" variant="outline" data-process-refresh disabled={processListStatus === "loading"}
                   onClick={() => void loadProcesses()}>{t("httpCaptureRefreshProcesses")}</Button>
                 <span role="status" data-process-status={processListStatus}>
@@ -649,7 +653,7 @@ export function LiveHttpCapturePanel({
               {selectingProcesses && missingSelectedCount > 0 && processListStatus === "ready" && !active && <p role="alert" className="mt-1 text-amber-600">{t("httpCaptureMissingSelection")}</p>}
               {selectingProcesses && selectedProcesses.length > 1024 && <p role="alert" className="mt-1 text-amber-600">{t("httpCaptureSelectionLimit")}</p>}
               {processListStatus === "error" && <p role="alert" className="mt-1 break-words text-red-600">{processListError}</p>}
-              {(selectingProcesses || processPreviewOpen) && processListStatus === "ready" && (
+              {processPreviewOpen && processListStatus === "ready" && (
                 <>
                 <input className="mt-2 w-full rounded border bg-background px-2 py-1" type="search" aria-label={t("httpCaptureSearchProcesses")} placeholder={t("httpCaptureSearchProcesses")} value={processQuery} onChange={event => setProcessQuery(event.target.value)} />
                 <div className="mt-2 max-h-44 overflow-auto">

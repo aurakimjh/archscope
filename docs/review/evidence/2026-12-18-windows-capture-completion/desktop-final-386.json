@@ -1,0 +1,40 @@
+{
+  "platform": "win32",
+  "backend": "explicit_proxy",
+  "processScope": "selected",
+  "bodyQualification": "NOT_RUN",
+  "requestedMode": "metadata_only",
+  "checks": [
+    "live capture loaded",
+    "English HTTP workspace ready",
+    "manual proxy and selected process scope",
+    "selectable owned fixture process 1",
+    "selectable owned fixture process 2",
+    "ready to record both fixture processes",
+    "manual proxy listening on loopback",
+    "process list collapses while recording",
+    "recording process inspection stays locked",
+    "first request",
+    "selected headers",
+    "selection stable during capture",
+    "process-scoped display",
+    "both processes visible after clearing the filter",
+    "second process headers",
+    "stopped inspection available",
+    "finalized grid",
+    "reopened selected detail"
+  ],
+  "passed": true,
+  "bodyCaptureAvailable": true,
+  "geometry": {
+    "width": 1264,
+    "height": 761,
+    "panelTop": 562.5,
+    "panelBottom": 722.5,
+    "panelHeight": 160,
+    "gridTop": 406.15625,
+    "gridBottom": 555.5,
+    "rowTop": 475.15625,
+    "rowBottom": 501.15625
+  }
+}

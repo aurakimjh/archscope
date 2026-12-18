@@ -6,6 +6,25 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Windows local HTTP fixture completion
+
+Actual standalone exact two-response/two-store-row checks, confirmed PID/start
+identity, redirect/103 and save/open selection now pass: amd64 four automated
+contract cases, guarded 386 five including retained bodies. Other parity cases
+remain UNVERIFIED. Actual WebView2 two-client metadata checks pass 18/18 on both
+architectures; 386 body-required checks pass 19/19. amd64 body capture remains
+NOT_RUN_SEC10_UNAVAILABLE, with no machine dump-policy override.
+
+Recording now collapses the process list, with a toggle for locked inspection.
+The desktop runner's initial geometry failure also exposed a false assumption:
+scrollable tab content need not fit wholly inside the viewport. Validate the
+visible detail pane, its original minimum height and the selected grid row.
+Initial/intermediate failures are retained; both final 1264x761 native panes
+fit. Frontend state/build, all111Node cases and2218phrase locale checks pass.
+See [local capture evidence](docs/review/evidence/2026-12-18-windows-capture-completion/README.md).
+Actual Chrome HTTPS/operator trust and ordinary memory runs remain in progress.
+All numbered states are unchanged; this task has its own commit before final push.
+
 ## 2026-12-18 - Windows native suite and attribution completion
 
 The prior Windows source/evidence bundle is published as `c5c2ba6c`.

@@ -1,0 +1,14 @@
+{
+  "platform": "win32",
+  "backend": "explicit_proxy",
+  "processScope": "selected",
+  "bodyQualification": "NOT_RUN_SEC10_UNAVAILABLE",
+  "requestedMode": "body_required",
+  "checks": [
+    "live capture loaded",
+    "English HTTP workspace ready"
+  ],
+  "passed": false,
+  "bodyCaptureAvailable": false,
+  "error": "Error: Body capture is unavailable: required SEC-10 preflight was not met; no policy change attempted"
+}

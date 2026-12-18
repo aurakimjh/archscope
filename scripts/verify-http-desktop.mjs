@@ -176,6 +176,18 @@ async function verify() {
     await check("manual proxy listening on loopback", readProxy);
     await evaluate("document.querySelector('.http-live-panel .http-capture-options').open = false;");
     const proxy = await evaluate(readProxy);
+    await check("process list collapses while recording", `
+      const list = document.querySelector('[data-process-list]');
+      return list.querySelector('button[aria-expanded="false"]') && !list.querySelector('input[type="search"]');
+    `);
+    await click("Show process list");
+    await check("recording process inspection stays locked", `
+      const list = document.querySelector('[data-process-list]');
+      return list.querySelector('input[type="search"]') &&
+        list.querySelector('[data-selected-process-count="2"]') &&
+        [...list.querySelectorAll('input[type="checkbox"]')].every(input => input.disabled);
+    `);
+    await click("Hide process list");
     const send = async (index, path) => {
       const response = once(workers[index], "message");
       workers[index].send({ proxy, target: target + path, value: "synthetic-" + index });
@@ -200,12 +212,16 @@ async function verify() {
     await check("selection stable during capture", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-a') && [...document.querySelectorAll('tbody td')].some(c=>c.textContent.trim()==='/fixture-b');");
     await screenshot("recording-selected");
     const geometry = await evaluate(`
-      const panel=document.querySelector('[role=tabpanel]').getBoundingClientRect();
+      // Tab contents can exceed the pane and scroll. Measure the visible split
+      // pane, rather than mistaking its scrollable content for viewport overflow.
+      const panel=document.querySelector('[data-http-detail]').getBoundingClientRect();
+      const grid=document.querySelector('[data-http-grid]').getBoundingClientRect();
       const row=[...document.querySelectorAll('tbody tr')].find(r=>r.textContent.includes('/fixture-a')).getBoundingClientRect();
-      return {width:innerWidth,height:innerHeight,panelTop:panel.top,panelBottom:panel.bottom,rowTop:row.top};
+      return {width:innerWidth,height:innerHeight,panelTop:panel.top,panelBottom:panel.bottom,panelHeight:panel.height,gridTop:grid.top,gridBottom:grid.bottom,rowTop:row.top,rowBottom:row.bottom};
     `);
     evidence.geometry = geometry;
-    assert(geometry.rowTop >= 0 && geometry.panelBottom <= geometry.height, "grid and body must fit together");
+    assert(geometry.rowTop >= geometry.gridTop && geometry.rowBottom <= geometry.gridBottom &&
+      geometry.panelHeight >= 160 && geometry.panelBottom <= geometry.height, "grid and detail pane must fit together");
     await evaluate(`
       const selector=document.querySelector('.http-live-analyzer select[aria-label="Process"]');
       selector.value=[...selector.options].find(o=>o.textContent.includes("[${workers[0].pid}]")).value;

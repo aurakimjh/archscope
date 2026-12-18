@@ -1,0 +1,29 @@
+{
+  "platform": "win32",
+  "backend": "explicit_proxy",
+  "processScope": "selected",
+  "bodyQualification": "NOT_RUN",
+  "requestedMode": "metadata_only",
+  "checks": [
+    "live capture loaded",
+    "English HTTP workspace ready",
+    "manual proxy and selected process scope",
+    "selectable owned fixture process 1",
+    "selectable owned fixture process 2",
+    "ready to record both fixture processes",
+    "manual proxy listening on loopback",
+    "first request",
+    "selected headers",
+    "selection stable during capture"
+  ],
+  "passed": false,
+  "bodyCaptureAvailable": false,
+  "geometry": {
+    "width": 1264,
+    "height": 761,
+    "panelTop": 616.5,
+    "panelBottom": 782,
+    "rowTop": 475.15625
+  },
+  "error": "AssertionError [ERR_ASSERTION]: grid and body must fit together"
+}

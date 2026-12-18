@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+  "workingTreeBuildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b+live-layout",
+  "sourceSha256": {
+    "apps/engine-native/cmd/archscope-app/frontend/src/components/LiveHttpCapturePanel.tsx": "8a9e58338b92e98a32127c5c695b8f6ffba728ff858d74e74fe6b5c5678f74a6",
+    "scripts/verify-http-desktop.mjs": "feffa42340b59d1fd6ac466ca226bba0f87c808acf053eba52fb0836cecffbd7"
+  },
+  "binaries": {
+    "386": "47d58c54d797ecec37b2746a3ca99047d71555fc47925545668341c2704f64f1",
+    "amd64": "a5c7733a31e46678b3cf143607a30678a0e35d727c19f1018ccbb53cdcec89a0"
+  },
+  "receipts": {
+    "initial": {
+      "receipt": "desktop-metadata-amd64.json",
+      "passed": false,
+      "checks": 10,
+      "bodyQualification": "NOT_RUN"
+    },
+    "intermediate": {
+      "receipt": "desktop-fixed-amd64.json",
+      "passed": false,
+      "checks": 10,
+      "bodyQualification": "NOT_RUN"
+    },
+    "metadataAmd64": {
+      "receipt": "desktop-final-amd64.json",
+      "passed": true,
+      "checks": 18,
+      "bodyQualification": "NOT_RUN"
+    },
+    "metadata386": {
+      "receipt": "desktop-final-386.json",
+      "passed": true,
+      "checks": 18,
+      "bodyQualification": "NOT_RUN"
+    },
+    "bodyAmd64": {
+      "receipt": "desktop-body-amd64.json",
+      "passed": false,
+      "checks": 2,
+      "bodyQualification": "NOT_RUN_SEC10_UNAVAILABLE"
+    },
+    "body386": {
+      "receipt": "desktop-body-386.json",
+      "passed": true,
+      "checks": 19,
+      "bodyQualification": "PASS"
+    }
+  },
+  "standalone": {
+    "386": {
+      "sourceCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+      "buildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+      "binarySha256": "594deaa33401139264787dfab2ecd1d808d63b8390321705cbd3d285115dda84",
+      "fixture": {
+        "passed": true,
+        "reason": "fixture_verified",
+        "replyMatches": true,
+        "stateFinalized": true,
+        "counts": {
+          "observed": 2,
+          "captured": 2,
+          "persisted": 2,
+          "unattributed": 0,
+          "dropped": 0,
+          "kernelDropped": 0,
+          "parseFailed": 0,
+          "passthrough": 0
+        },
+        "rowCount": 2,
+        "exactRows": true
+      },
+      "cases": [
+        {
+          "id": "CONTROL-01",
+          "task": "T-611",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "Authenticated commands and fixture exchange reads completed",
+          "artifacts": [
+            "50e2de7e7096197f088c88a167f84b02a0faa7b5681a4c1a09ee84ce57031ecf"
+          ]
+        },
+        {
+          "id": "PROCESS-01",
+          "task": "T-601",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "PID/start-time identity compared on every fixture exchange",
+          "artifacts": [
+            "50e2de7e7096197f088c88a167f84b02a0faa7b5681a4c1a09ee84ce57031ecf"
+          ]
+        },
+        {
+          "id": "EXCHANGE-01",
+          "task": "T-602",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "103, redirect target and final response compared",
+          "artifacts": [
+            "50e2de7e7096197f088c88a167f84b02a0faa7b5681a4c1a09ee84ce57031ecf"
+          ]
+        },
+        {
+          "id": "BODY-01",
+          "task": "T-606",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "Retained fixture markers and duplicate cookie attributes compared",
+          "artifacts": [
+            "50e2de7e7096197f088c88a167f84b02a0faa7b5681a4c1a09ee84ce57031ecf"
+          ]
+        },
+        {
+          "id": "SESSION-01",
+          "task": "T-607",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "Native stored IDs/selection compared after open",
+          "artifacts": [
+            "2c6562a1454a097db69b68a71c97ad1b08e4190e2a652eafbaf4c1f032fe09e7"
+          ]
+        },
+        {
+          "id": "WINDOW-01",
+          "task": "T-594",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "GRID-01",
+          "task": "T-604",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "TIMING-01",
+          "task": "T-605",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "CONTENT-01",
+          "task": "T-606",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "NOTES-01",
+          "task": "T-609",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "BUILDER-01",
+          "task": "T-610",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "LEGACY-VIEW-01",
+          "task": "T-612",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "COVERAGE-01",
+          "task": "T-601",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "HALOG-01",
+          "task": "T-608",
+          "status": "UNVERIFIED",
+          "evidenceType": "reference_interop",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "COM-01",
+          "task": "T-611",
+          "status": "UNVERIFIED",
+          "evidenceType": "reference_interop",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "LONG-01",
+          "task": "T-613",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        }
+      ],
+      "assessment": {
+        "status": "UNVERIFIED",
+        "errors": []
+      }
+    },
+    "amd64": {
+      "sourceCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+      "buildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b",
+      "binarySha256": "a145c51262be66d83d031c4ae3dbfea3d8aa57e0ac40de3837cc88a10783afab",
+      "fixture": {
+        "passed": true,
+        "reason": "fixture_verified",
+        "replyMatches": true,
+        "stateFinalized": true,
+        "counts": {
+          "observed": 2,
+          "captured": 2,
+          "persisted": 2,
+          "unattributed": 0,
+          "dropped": 0,
+          "kernelDropped": 0,
+          "parseFailed": 0,
+          "passthrough": 0
+        },
+        "rowCount": 2,
+        "exactRows": true
+      },
+      "cases": [
+        {
+          "id": "CONTROL-01",
+          "task": "T-611",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "Authenticated commands and fixture exchange reads completed",
+          "artifacts": [
+            "abb02eb1b34b871f2a19f550d4d24b355087c632045218ec529153f8ce0c424f"
+          ]
+        },
+        {
+          "id": "PROCESS-01",
+          "task": "T-601",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "PID/start-time identity compared on every fixture exchange",
+          "artifacts": [
+            "abb02eb1b34b871f2a19f550d4d24b355087c632045218ec529153f8ce0c424f"
+          ]
+        },
+        {
+          "id": "EXCHANGE-01",
+          "task": "T-602",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "103, redirect target and final response compared",
+          "artifacts": [
+            "abb02eb1b34b871f2a19f550d4d24b355087c632045218ec529153f8ce0c424f"
+          ]
+        },
+        {
+          "id": "BODY-01",
+          "task": "T-606",
+          "status": "UNVERIFIED",
+          "evidenceType": "automation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "SESSION-01",
+          "task": "T-607",
+          "status": "PASS",
+          "evidenceType": "automation",
+          "reason": "Native stored IDs/selection compared after open",
+          "artifacts": [
+            "82326bdc96e4f4536045500f44ea28720d020242b0bb16a9b5116c72343fc6bf"
+          ]
+        },
+        {
+          "id": "WINDOW-01",
+          "task": "T-594",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "GRID-01",
+          "task": "T-604",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "TIMING-01",
+          "task": "T-605",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "CONTENT-01",
+          "task": "T-606",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "NOTES-01",
+          "task": "T-609",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "BUILDER-01",
+          "task": "T-610",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "LEGACY-VIEW-01",
+          "task": "T-612",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "COVERAGE-01",
+          "task": "T-601",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "HALOG-01",
+          "task": "T-608",
+          "status": "UNVERIFIED",
+          "evidenceType": "reference_interop",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "COM-01",
+          "task": "T-611",
+          "status": "UNVERIFIED",
+          "evidenceType": "reference_interop",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        },
+        {
+          "id": "LONG-01",
+          "task": "T-613",
+          "status": "UNVERIFIED",
+          "evidenceType": "native_observation",
+          "reason": "Not observed by this run",
+          "artifacts": []
+        }
+      ],
+      "assessment": {
+        "status": "UNVERIFIED",
+        "errors": []
+      }
+    }
+  },
+  "frontend": {
+    "state": "PASS",
+    "productionBuild": "PASS",
+    "nodeRegressionPassed": 111,
+    "translationCheck": {
+      "locales": [
+        "ja",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "requiredPhrases": 2218
+    }
+  },
+  "machineDumpPolicyOverride": false,
+  "actualSystemProxyHTTPS": "OPERATOR_SETUP_PENDING",
+  "nativePhysicalInput": false,
+  "fullParity": false
+}

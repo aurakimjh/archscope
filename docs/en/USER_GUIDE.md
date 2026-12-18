@@ -440,6 +440,10 @@ Detection does not guarantee that an application's traffic can be captured.
 - **Manual HTTP proxy** accepts traffic from a browser or custom app configured to use the displayed loopback address. Restore settings you changed manually after the session.
 - **Transparent Windows capture (experimental)** requires the configured WinDivert driver and administrator rights. It can observe eligible new IPv4 TCP connections on ports 80/443 even when a client ignores proxies. Existing connections, loopback, IPv6, and QUIC are outside its scope.
 
+The process list collapses when recording starts to leave room for the request
+grid and details. Use **Show process list** to inspect it again; process choices
+stay locked until recording stops.
+
 Bodies are omitted by default. A per-session opt-in appears only when supported preconditions
 are met. Windows trust and JVM/NSS trust can differ. Unattributed metadata retention is an
 explicit choice and defaults to drop.
