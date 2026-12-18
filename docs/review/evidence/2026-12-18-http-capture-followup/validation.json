@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T12:47:36.486025+00:00",
+  "baselineCommit": "8e80e294a21692f34ddac1f72f629c0d18f51980",
+  "checkpointCommit": "76df4dcaee72d63a99ca75cdea8e71932c538ea2",
+  "nodeRegressionTests": {
+    "pass": 114,
+    "fail": 0
+  },
+  "applicationRegression": {
+    "amd64": "PASS 37.955s",
+    "guarded386": "PASS 43.104s"
+  },
+  "capturePackagesAmd64": "24 PASS",
+  "selectedCapturePackages386": "proxy/session/store/sessionfile PASS",
+  "consentTests": "amd64 and guarded386 PASS; amd64 vet PASS",
+  "frontendStateAndProductionBuild": "PASS restored committed workspace source",
+  "newPowerShellScriptsSyntax": {
+    "pass": 3,
+    "fail": 0
+  },
+  "validJSONFiles": 12,
+  "numberedTaskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "numberedTaskStatesChanged": false,
+  "ownedChromeHTTPSAndBody": "PASS on 7a4b8582 production x86",
+  "nativeTransfers": "8 PASS per architecture; x86 bodies / amd64 metadata",
+  "memoryCandidate": "FAIL 4.186MiB/cycle against4; candidate rejected, production workspace unchanged",
+  "foregroundConsentNativeObservation": "PENDING operator action in newly built 76df4dca app",
+  "push": "HELD pending final native consent check",
+  "files": [
+    {
+      "path": "apps/engine-native/internal/capture/certstore/backend_windows.go",
+      "sha256": "95f474a7398ba5988ab64c1dd846102a3dcd4bcfbeb81079d248662e25989bce"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/certstore/consent_windows.go",
+      "sha256": "3f52444cd11dd812051c26f5ef1da2862cc17415dd11232af5050d570d0a4d0e"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/certstore/consent_windows_test.go",
+      "sha256": "5cee239c923567b32707fb8fb76a4d88768ea4b0462d776485f8e95429edae24"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/body.go",
+      "sha256": "a4fc36ba671134d2a30f93b0ea4db02c0c1637c7f683e63fd6e748d6c7588d0b"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/server.go",
+      "sha256": "38e32e65697e6152567e383c4efa430600a4b084b26caf1df9de06cf65931671"
+    },
+    {
+      "path": "apps/engine-native/internal/capture/proxy/transfer_test.go",
+      "sha256": "bb8847cd04c899c6e76b515d9d6190e6edaf7f35f5ebf310385793813e87b9f2"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-ca-dialog-foreground/README.md",
+      "sha256": "a92113a0b599ce8d4c3d0eee4b01a2c25c62a3764f06b3020a29f50ad56c88dc"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-chrome-https-cause/README.md",
+      "sha256": "8cd0bfb0fecb662378c332cd52a0c89dc061fc2b00661101e4c5309e1f9991e2"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-chrome-https-cause/analysis.json",
+      "sha256": "8af6a054c54febb57b04fbbf0935cea6a49f98c96832d6aafd4b3d74cae2e0c1"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-chrome-https-cause/native-chrome.json",
+      "sha256": "225054391383f415c5117d67068722c6cba417cba420be8c4e30eba37966a957"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/README.md",
+      "sha256": "61c5ea53c8afb48db25fdf7cb5875472c4f5051f6b786d0a06ff6bb1593ceb4e"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/interrupted-before.txt",
+      "sha256": "f07814ecc527b516101c906547e1eaa346bce3e4d90ae582ee45d5f729aed415"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/native-386.json",
+      "sha256": "a5ff451ceaf07ee44588750ce66b89bed379e2f90a344e14e292167544152bcc"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/native-amd64-metadata.json",
+      "sha256": "b5350b5a2afda2b65acd0ad905aec0351a1a35a661ad5db4076899509aa958d1"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/regressions.json",
+      "sha256": "c327c9972c178803625218482a1aadd59aadc839ecdd819a48d2085cf85e4905"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-http-transfer-fixes/transfer-before.txt",
+      "sha256": "ee35147a36d2ac11d95dd1de35d7c76c3ab30c9f17cd5966fa68d261c9df1314"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/README.md",
+      "sha256": "18832fe379d80e4a6feaef67a63a364c5ab55ba416b3d149155611fb3d2dec78"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/allocation-candidate.json",
+      "sha256": "dd83a39ed697ff8a9432e903eb7f19674ec05aacacb8c50cf7598981310e8452"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/allocation-original.json",
+      "sha256": "32c19710598add3f806c2af4980e7364694fd21d2b35918b7db09b94950e2c12"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/analysis.json",
+      "sha256": "4105cdedb50c30bece517b401dc835cd8519e9388a89a8c355ec03c58cba5c2e"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/rejected-candidate-amd64.json",
+      "sha256": "c8f61b43f89ecda3b335a608a69a7e111d40afcd069f930a471f3fb4b8053e96"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/rejected-candidate.patch",
+      "sha256": "c543a9071d1b935468d8ba20acaf4dc3900560d4dfc026c89088de723f4c5df1"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/renderer-regions.json",
+      "sha256": "67ad753e73ad5706f68515466017e14043c41c547e762042770e7d1919b28550"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/retention-candidate.json",
+      "sha256": "94bde2a280596cf01948fa533143d96678dd84d4cffd1a95fe302000d54e55d6"
+    },
+    {
+      "path": "docs/review/evidence/2026-12-18-memory-cause-followup/retention-original.json",
+      "sha256": "63c766277c4249e463739b0867d3ed326af90b0cb07e95c231000d25b2436313"
+    },
+    {
+      "path": "scripts/diagnose-http-snapshot-allocation.mjs",
+      "sha256": "d9b15fd3498ac2c2ce381c2aaa5b4d40885f00bd168b9c475d00ab3714e4c0d2"
+    },
+    {
+      "path": "scripts/inspect-owned-chrome.ps1",
+      "sha256": "76c8e2ada7833a085f49cace6cf6c23c865360841e49de7a7d4e3cd3bf623100"
+    },
+    {
+      "path": "scripts/inspect-owned-renderer-memory.ps1",
+      "sha256": "7208c7fbfad52b754e55eedcc9cdfe5e35642c29033f20e115405f404b6bfa07"
+    },
+    {
+      "path": "scripts/lib/owned-chrome.mjs",
+      "sha256": "958b67cf5c1dced2ec82eeb2a6dd70d3aa7d116b2294c3eacc6ba134973bc8f1"
+    },
+    {
+      "path": "scripts/read-windows-browser-proxy.ps1",
+      "sha256": "4d70c5a280a6d4d894ef8f4b2dafa35e35db9e8c0394daa0375bacdf7273ef57"
+    },
+    {
+      "path": "scripts/verify-http-transfers.mjs",
+      "sha256": "b1dc97f100480965a823f9b93d147f1f3eb2667113e0b9598d8a2b1544173720"
+    },
+    {
+      "path": "scripts/verify-windows-system-proxy.mjs",
+      "sha256": "b28b4d74fb51ed8a090ffbeabb4e792c469b02b4f0891bc360fa6a62459d9187"
+    },
+    {
+      "path": "work_status.md",
+      "sha256": "2ca8800d8414e18adfc93090813ef98f50fe0071339da08237bd4602041f7dfe"
+    }
+  ]
+}
