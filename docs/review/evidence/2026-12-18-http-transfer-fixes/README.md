@@ -23,10 +23,28 @@ The guarded x86 proxy/session/store/sessionfile suites also pass.
 Original failures remain in [initial stream/chunk log](transfer-before.txt) and
 [interrupted-response log](interrupted-before.txt).
 
-These tests use the existing test-local verified body-policy fixture; they do
-not override production dump policy or qualify native SEC-10. The production
-native transfer runner and saved-message readback follow separately. The active
-memory run is kept free of another validation GUI.
+The unit tests use the existing test-local verified body-policy fixture; they
+do not override production dump policy or qualify native SEC-10.
+
+## Production native transfer recheck
+
+The new `scripts/verify-http-transfers.mjs` runs against production builds of
+`7a4b8582953ba8a2e497873d567c7c839175e207`. Each architecture passes eight checks
+over six actual transactions, with exactly six captured/persisted rows and zero
+drops/unattributed requests. [x86 bodies](native-386.json) pass under the actual
+`sec10_verified` gate. [amd64 metadata](native-amd64-metadata.json) verifies the
+same full client transfers and explicit body omission; its `sec10_unavailable`
+gate is retained and no body-retention PASS is claimed there.
+
+The origin checks every uploaded byte; downloaded file bytes match SHA256.
+SSE's first data event arrives before the origin is allowed to finish. Unicode
+chunk payloads and trailers survive. A 340,000-byte download and an 877-byte gzip
+stream both reach the client unchanged, while the x86 captured decoded text is
+explicitly capped to its 256 KiB prefix. An interrupted chunk stream fails at
+the client and is stored as failed/truncated. Saved request/response message
+objects compare exactly to the captured canonical objects and reopen with the
+selected request. Both owned apps exit. All traffic and files are synthetic
+loopback fixtures; no CA installation or global proxy mutation is involved.
 
 The capture model retains bounded decoded text and semantic HTTP messages.
 Its Raw view reconstructs start lines/headers/body; original header order,

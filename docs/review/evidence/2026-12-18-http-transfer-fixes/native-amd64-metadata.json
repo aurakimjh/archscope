@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "binarySha256": "0e0cabf10b6176a2c824f57fc4b40fc6c42ed9543cfe3b260590d8add0f6140a",
+  "captureBodies": false,
+  "cases": [
+    {
+      "name": "chunked UTF8 upload/download and trailers",
+      "status": "PASS",
+      "payloadSha256": "8d627dab664d684465030b568ff23268fd018f4794c1199aafc6470080b0d306"
+    },
+    {
+      "name": "first SSE event arrives before origin completion",
+      "status": "PASS",
+      "payloadSha256": "aa80118362ca1e4c59acefad6138be222035546357ec550c7980c6a2bf6d0c22"
+    },
+    {
+      "name": "multipart binary upload and attachment download",
+      "status": "PASS",
+      "uploadSha256": "e0d250fa98e2a09a19fefdd1ed96545d9b2f2434f3e2a6594c962ab28fe60235",
+      "downloadSha256": "460406ec4a2289eb17503450678b73b7efbeb5abd0c05e149dd32d0db6f59867"
+    },
+    {
+      "name": "/large delivered complete despite capture prefix cap",
+      "status": "PASS",
+      "wireSha256": "faddd3b4f4f99f8be7073901b4e78953b5ad91dc877d9ac5cd006e1f5faaea8f",
+      "wireBytes": 340000
+    },
+    {
+      "name": "/gzip delivered complete despite capture prefix cap",
+      "status": "PASS",
+      "wireSha256": "8c03ac3240ddf4f1885393ef0ddd30c4f76656ba0847d773b7cecdc36e48596b",
+      "wireBytes": 877
+    },
+    {
+      "name": "interrupted chunk stream remains a client-visible failure",
+      "status": "PASS"
+    },
+    {
+      "name": "native capture identity, sizes, state, body/prefix and semantic provenance match on every request",
+      "status": "PASS"
+    },
+    {
+      "name": "saved session preserves exact canonical messages and reopens selected request",
+      "status": "PASS"
+    }
+  ],
+  "passed": true,
+  "rawScope": "semantic reconstruction; original header ordering and chunk framing are not retained",
+  "binaryScope": "transferred bytes verified by SHA256; capture retains binary size/status rather than arbitrary binary payload",
+  "buildCommit": "7a4b8582953ba8a2e497873d567c7c839175e207",
+  "bodyGate": "sec10_unavailable",
+  "stats": {
+    "captured": 6,
+    "persisted": 6,
+    "dropped": 0,
+    "unattributed": 0
+  },
+  "ownedDesktopExited": true
+}
