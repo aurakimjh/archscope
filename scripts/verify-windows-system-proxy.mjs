@@ -25,6 +25,7 @@ const usage = `node scripts/verify-windows-system-proxy.mjs --exe C:\\path\\arch
   [--chrome-exe C:\\path\\chrome.exe]
   [--isolated-chrome]
   [--require-bodies]
+  [--inspect-stopped-ui]
 Run in a Windows terminal with Node.js 22+ and an already-open Chrome window.
 The default target is https://www.naver.com/.`;
 
@@ -204,6 +205,7 @@ async function main() {
     "chrome-exe": { type: "string" },
     "isolated-chrome": { type: "boolean", default: false },
     "require-bodies": { type: "boolean", default: false },
+    "inspect-stopped-ui": { type: "boolean", default: false },
   } });
   if (values.help) { console.log(usage); return; }
   assert(process.platform === "win32" && process.stdin.isTTY, "Use an interactive terminal on Windows");
@@ -386,6 +388,12 @@ async function main() {
     report.normalStop.chromePageConfirmed = true;
     if (ownedChrome) report.normalStop.browser = ownedChrome.observation();
     report.cases.normalStop = "PASS";
+
+    if (values["inspect-stopped-ui"]) {
+      const answer = await ask("중지 후 실제 ArchScope 창의 CA 표시가 '미설치'로 갱신됐는지 확인하고 y를 입력하세요 [y/N] ");
+      assert.equal(answer.trim().toLowerCase(), "y", "Native stopped UI CA status was not confirmed");
+      report.normalStop.nativeCAAbsentLabelConfirmed = true;
+    }
 
     stage = "forcedExit";
     const force = await start();

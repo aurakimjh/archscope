@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T12:42:00.285Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "76df4dcaee72d63a99ca75cdea8e71932c538ea2",
+  "binarySha256": "f0fcd0296b2d64a9be112f9cc2fe2a8b3ef0f12ada11e802f57e742783e3943d",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "navigationMode": "owned_chrome_cdp",
+  "cases": {
+    "chromeCapture": "NOT_RUN",
+    "normalStop": "NOT_RUN",
+    "forcedExit": "NOT_RUN",
+    "chromeBody": "NOT_RUN"
+  },
+  "preflight": {
+    "chromeDetected": true,
+    "caRecordTrusted": false
+  },
+  "chromeObservation": {
+    "response": null,
+    "failure": null,
+    "cacheDisabled": true,
+    "profile": "fresh_owned",
+    "mode": "headless_actual_chrome"
+  },
+  "error": "\uc6b4\uc601\uc790\uac00 CA \uc124\uce58 \uac80\uc99d\uc744 \ucde8\uc18c\ud588\uc2b5\ub2c8\ub2e4.",
+  "passed": false
+}

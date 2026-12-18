@@ -343,6 +343,13 @@ export function LiveHttpCapturePanel({
       const data = eventData<LiveCaptureSession>(event);
       if (data) dispatch({ type: "stopped", session: data });
     });
+    // The session's stopped event precedes separate native CA-removal consent.
+    // Apply trust only after the backend reports the completed mutation, also
+    // when stop/install/remove came from another desktop automation client.
+    const offCAStatus = Events.On("capture:ca-status", (event: unknown) => {
+      const data = eventData<CAStatus>(event);
+      if (data && typeof data.state === "string" && Array.isArray(data.stores)) setCAStatus(data);
+    });
     const offError = Events.On("capture:error", (event: unknown) => {
       const data = eventData<{ sessionId: string; message: string }>(event);
       if (data) dispatch({ type: "error", message: data.message });
@@ -357,6 +364,7 @@ export function LiveHttpCapturePanel({
       offTransactions?.();
       offStats?.();
       offStopped?.();
+      offCAStatus?.();
       offError?.();
     };
   }, [hydrate]);

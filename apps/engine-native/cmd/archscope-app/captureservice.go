@@ -291,7 +291,8 @@ func (s *CaptureService) stopCaptureLocked(sessionID string) (capture.Session, e
 	if stopped.ID == "" {
 		return stopped, stopErr
 	}
-	_, trustErr := s.trust.Remove()
+	trustStatus, trustErr := s.trust.Remove()
+	emitEvent("capture:ca-status", trustStatus)
 	s.manager.ReleaseAuthority()
 	return stopped, errors.Join(stopErr, trustErr)
 }
@@ -432,7 +433,9 @@ func (s *CaptureService) InstallCaptureCA() (certstore.Status, error) {
 	if err != nil {
 		return certstore.Status{}, err
 	}
-	return s.trust.Install(der, expiresAt)
+	status, err := s.trust.Install(der, expiresAt)
+	emitEvent("capture:ca-status", status)
+	return status, err
 }
 
 func (s *CaptureService) RemoveCaptureCA() (certstore.Status, error) {
@@ -443,6 +446,7 @@ func (s *CaptureService) RemoveCaptureCA() (certstore.Status, error) {
 		return s.trust.Status(), fmt.Errorf("stop capture before removing its authority")
 	}
 	status, err := s.trust.Remove()
+	emitEvent("capture:ca-status", status)
 	s.manager.ReleaseAuthority()
 	return status, err
 }
