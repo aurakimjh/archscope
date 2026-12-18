@@ -6,6 +6,21 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Foreground install confirmed; stale remote CA badge corrected
+
+Operator confirms the 76df4dca install warning appears in front and personally
+approves trust. A non-Chrome selected capture is already running before the
+automatic preflight; those cases correctly remain NOT_RUN. Cleanup verifies
+zero rows, actual CA/record absence and restored flags9/no server/PAC/journal;
+the ad-hoc response failure/recoverable state is retained without a timed PASS.
+The UI incorrectly kept its trusted badge after remote removal. 48b8cceb now
+publishes/applies authoritative CA status only after completed trust mutations.
+Fresh both-architecture builds, state/build, 114Node tests, app38.756s/44.206s and
+amd64 app vet pass. A single new window waits for CA installation; final normal
+stop includes an actual native absent-label checkpoint before forced-exit test.
+See [follow-up checkpoint](docs/review/evidence/2026-12-18-http-capture-followup/README.md).
+Push is held for that manual security step; numbered acceptance states unchanged.
+
 ## 2026-12-18 - Certificate warning visibility follow-up
 
 User-requested warning visibility is implemented as bounded presentation of a
