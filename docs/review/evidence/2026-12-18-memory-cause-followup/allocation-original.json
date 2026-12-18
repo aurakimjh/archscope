@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "scope": "isolated Node synthetic snapshot allocation; not native leak/acceptance",
+  "node": "v22.15.1",
+  "forcedGC": true,
+  "nativeAcceptance": false,
+  "projectionSha256": "c031d9037f0ce14432d29b833e8b24a08a8a4dbe1f471d6b09df3fac0b1a60fa",
+  "moduleSha256": "d26ed2f4aad25ef97818d359cf9bd21446a22eee92ec02d75cab07e30bce3f63",
+  "samples": [
+    {
+      "iteration": 0,
+      "allocatedBytes": 1132192,
+      "elapsedMs": 4.303100000000001
+    },
+    {
+      "iteration": 1,
+      "allocatedBytes": 991320,
+      "elapsedMs": 2.8241000000000014
+    },
+    {
+      "iteration": 2,
+      "allocatedBytes": 996488,
+      "elapsedMs": 2.3940999999999946
+    },
+    {
+      "iteration": 3,
+      "allocatedBytes": 990432,
+      "elapsedMs": 2.270700000000005
+    },
+    {
+      "iteration": 4,
+      "allocatedBytes": 996904,
+      "elapsedMs": 2.4081000000000046
+    },
+    {
+      "iteration": 5,
+      "allocatedBytes": 989784,
+      "elapsedMs": 2.478199999999987
+    },
+    {
+      "iteration": 6,
+      "allocatedBytes": 988776,
+      "elapsedMs": 2.315400000000011
+    },
+    {
+      "iteration": 7,
+      "allocatedBytes": 988704,
+      "elapsedMs": 2.3204000000000065
+    },
+    {
+      "iteration": 8,
+      "allocatedBytes": 1002976,
+      "elapsedMs": 2.5101999999999975
+    },
+    {
+      "iteration": 9,
+      "allocatedBytes": 988840,
+      "elapsedMs": 2.269299999999987
+    },
+    {
+      "iteration": 10,
+      "allocatedBytes": 989128,
+      "elapsedMs": 2.2649999999999864
+    },
+    {
+      "iteration": 11,
+      "allocatedBytes": 980440,
+      "elapsedMs": 2.2386999999999944
+    },
+    {
+      "iteration": 12,
+      "allocatedBytes": 979328,
+      "elapsedMs": 2.239699999999999
+    },
+    {
+      "iteration": 13,
+      "allocatedBytes": 633464,
+      "elapsedMs": 1.8847000000000094
+    },
+    {
+      "iteration": 14,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9098999999999933
+    },
+    {
+      "iteration": 15,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.840299999999985
+    },
+    {
+      "iteration": 16,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.956499999999977
+    },
+    {
+      "iteration": 17,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.8763000000000147
+    },
+    {
+      "iteration": 18,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9119000000000028
+    },
+    {
+      "iteration": 19,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.8549999999999613
+    },
+    {
+      "iteration": 20,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9483000000000175
+    },
+    {
+      "iteration": 21,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9343999999999824
+    },
+    {
+      "iteration": 22,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9312000000000467
+    },
+    {
+      "iteration": 23,
+      "allocatedBytes": 633968,
+      "elapsedMs": 2.1111999999999966
+    },
+    {
+      "iteration": 24,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.866800000000012
+    },
+    {
+      "iteration": 25,
+      "allocatedBytes": 633968,
+      "elapsedMs": 2.4295999999999935
+    },
+    {
+      "iteration": 26,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9128000000000043
+    },
+    {
+      "iteration": 27,
+      "allocatedBytes": 634208,
+      "elapsedMs": 2.005100000000027
+    },
+    {
+      "iteration": 28,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9396999999999593
+    },
+    {
+      "iteration": 29,
+      "allocatedBytes": 633968,
+      "elapsedMs": 1.9307999999999765
+    }
+  ],
+  "medianAllocatedBytes": 633968,
+  "medianElapsedMs": 2.058150000000012
+}

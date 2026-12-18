@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "scope": "VirtualQueryEx committed-region metadata only; no process-memory bytes or allocator attribution",
+  "rendererPrivateBytes": 370765824,
+  "regions": {
+    "private_other_protection": 1642496,
+    "image_other_protection": 97374208,
+    "image_executable": 329175040,
+    "image_read_write": 6840320,
+    "private_read_write": 355663872,
+    "mapped_read_write": 8589312,
+    "mapped_other_protection": 186310656,
+    "private_executable": 3244032,
+    "regions": 3012
+  },
+  "processMemoryRead": false
+}

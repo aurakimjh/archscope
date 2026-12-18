@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "candidateAccepted": false,
+  "productionWorkspaceSourceUnchanged": true,
+  "nativeCycles": 36,
+  "nativeOpens": 108,
+  "functionalPassed": true,
+  "stableMeasuredProcessIdentities": true,
+  "sourceFilesUnchanged": true,
+  "treeSlopeMiBPerCycle": 4.186104910714286,
+  "originalTreeBudgetMiBPerCycle": 4,
+  "originalBudgetsPreserved": true,
+  "rootPrivateHandlesThreadsWithinBudgets": true,
+  "otherValidationGUIDuringRun": false,
+  "forcedGCInNativeRun": false,
+  "trim": false,
+  "ownedAppExited": true,
+  "testCACountAtCleanup": 0,
+  "nativeRawObservation": {
+    "rows": 128,
+    "selectedRequestMarker": "synthetic-request-107-0-",
+    "selectedResponseMarker": "synthetic-response-107-0-",
+    "semanticReconstructionDisclosurePresent": true
+  },
+  "conclusion": "Copying immutable body strings differently does not resolve native growth. Retained JS snapshots are bounded and clear. Native allocator cause is not established; candidate rejected."
+}

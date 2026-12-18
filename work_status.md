@@ -6,6 +6,18 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Body-rich snapshot candidate rejected after native revalidation
+
+An ordinary amd64 36-cycle/108-open candidate run keeps all original timing,
+history and budget rules, passes functional/identity/source checks, and still
+fails tree slope at4.186MiB/cycle against4. App/handles/threads pass. Isolated
+retention remains bounded, while small-body snapshot allocation increases;
+the speculative workspace change is reverted. Owned post-run VirtualQueryEx
+metadata observes private read/write commitment without reading memory bytes,
+but cannot identify the allocator cause. The app exits with no test CA present.
+See [memory cause follow-up](docs/review/evidence/2026-12-18-memory-cause-followup/README.md).
+T-613 remains PENDING; original failures and thresholds stay unchanged.
+
 ## 2026-12-18 - Chunked and streaming transfer defects reproduced and fixed
 
 Actual HTTP/TLS regressions fix buffered SSE, lost request/response trailers,

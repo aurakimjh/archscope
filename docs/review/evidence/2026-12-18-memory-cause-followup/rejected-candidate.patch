@@ -1,0 +1,49 @@
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
+@@ -116,18 +116,35 @@
+   }
+   if (!canonical) {
+     // Never freeze the caller's current view. History owns an immutable copy.
+-    canonical = structuredClone(rows);
+-    const pending: object[] = [canonical];
+-    const seen = new WeakSet<object>();
+-    while (pending.length) {
+-      const value = pending.pop()!;
+-      if (seen.has(value)) continue;
+-      seen.add(value);
+-      for (const child of Object.values(value)) if (child !== null && typeof child === "object") pending.push(child);
+-      Object.freeze(value);
++    canonical = immutableHttpRows(rows);
++  }
++  return {...input.result, tables: {...input.result.tables, transactions: canonical}};
++}
++
++// Capture rows are JSON projections. Copy their mutable containers, retaining
++// immutable string values (notably bodies) instead of serializing those strings
++// into structuredClone's intermediate buffer and allocating them again.
++function immutableHttpRows(rows: unknown[]): unknown[] {
++  const copies = new WeakMap<object, object>();
++  const pending: Array<{source: object; copy: Record<string, unknown>}> = [];
++  function copyValue(value: unknown): unknown {
++    if (value === null || typeof value !== "object") return value;
++    const existing = copies.get(value);
++    if (existing) return existing;
++    const copy = (Array.isArray(value) ? new Array(value.length) : {}) as Record<string, unknown>;
++    copies.set(value, copy);
++    pending.push({source: value, copy});
++    return copy;
++  }
++  const result = copyValue(rows) as unknown[];
++  while (pending.length) {
++    const {source, copy} = pending.pop()!;
++    for (const key of Object.keys(source)) {
++      Object.defineProperty(copy, key, {value: copyValue((source as Record<string, unknown>)[key]), enumerable: true, configurable: true, writable: true});
+     }
+-  }
+-  return {...input.result, tables: {...input.result.tables, transactions: canonical}};
++    Object.freeze(copy);
++  }
++  return result;
+ }
+ 
+ export function selectWorkspaceResult(id: string | null): void {
