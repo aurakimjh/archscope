@@ -1,0 +1,115 @@
+{
+  "scope": "Owned Windows WebView2 and isolated Chrome profile; read-only process listing; no CA or proxy mutation",
+  "checks": [
+    {
+      "name": "native process list returns owned process",
+      "passed": true,
+      "evidence": {
+        "count": 4,
+        "ownedAppVisible": true,
+        "ownedChromeVisible": false,
+        "chromeCount": 0,
+        "chromeLaunchError": null
+      }
+    },
+    {
+      "name": "current-session scope intentionally hides picker",
+      "passed": true,
+      "evidence": {
+        "scope": "current_session",
+        "method": "windows_system_proxy",
+        "fieldPresent": false,
+        "rows": 0,
+        "chromeRows": 0,
+        "chromeLabels": [],
+        "ownedChromeRow": false,
+        "ownedAppRow": false,
+        "optionsOpen": false,
+        "caInstallDisabled": true
+      }
+    },
+    {
+      "name": "selected-process list populated before CA consent",
+      "passed": true,
+      "evidence": {
+        "scope": "selected",
+        "method": "windows_system_proxy",
+        "fieldPresent": true,
+        "rows": 11,
+        "chromeRows": 1,
+        "chromeLabels": [
+          "chrome.exe [37764] · 2026-12-18T06:00:52.9499478Z"
+        ],
+        "ownedChromeRow": true,
+        "ownedAppRow": true,
+        "optionsOpen": false,
+        "caInstallDisabled": true
+      }
+    },
+    {
+      "name": "refresh retains process list",
+      "passed": true,
+      "evidence": {
+        "scope": "selected",
+        "method": "windows_system_proxy",
+        "fieldPresent": true,
+        "rows": 12,
+        "chromeRows": 2,
+        "chromeLabels": [
+          "chrome.exe [26644] · 2026-12-18T06:00:53.0134951Z",
+          "chrome.exe [37764] · 2026-12-18T06:00:52.9499478Z"
+        ],
+        "ownedChromeRow": true,
+        "ownedAppRow": true,
+        "optionsOpen": false,
+        "caInstallDisabled": true
+      }
+    }
+  ],
+  "passed": true,
+  "buildCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "native": {
+    "count": 4,
+    "ownedAppVisible": true,
+    "ownedChromeVisible": false,
+    "chromeCount": 0,
+    "chromeLaunchError": null
+  },
+  "defaultState": {
+    "scope": "current_session",
+    "method": "windows_system_proxy",
+    "fieldPresent": false,
+    "rows": 0,
+    "chromeRows": 0,
+    "chromeLabels": [],
+    "ownedChromeRow": false,
+    "ownedAppRow": false,
+    "optionsOpen": false,
+    "caInstallDisabled": true
+  },
+  "ownedChromeDetectedAfterUIReady": true,
+  "chromeVerifiedAtSelection": true,
+  "afterRefresh": {
+    "ui": {
+      "scope": "selected",
+      "method": "windows_system_proxy",
+      "fieldPresent": true,
+      "rows": 12,
+      "chromeRows": 2,
+      "chromeLabels": [
+        "chrome.exe [26644] · 2026-12-18T06:00:53.0134951Z",
+        "chrome.exe [37764] · 2026-12-18T06:00:52.9499478Z"
+      ],
+      "ownedChromeRow": true,
+      "ownedAppRow": true,
+      "optionsOpen": false,
+      "caInstallDisabled": true
+    },
+    "nativeCount": 10,
+    "nativeChromeCount": 0,
+    "nativeOwnedChromeVisible": false,
+    "chromeExitCode": 4294930433,
+    "chromeSignal": null
+  },
+  "chromeVerified": true
+}

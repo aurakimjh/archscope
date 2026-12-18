@@ -1,0 +1,12 @@
+{
+  "arch": "386",
+  "scope": "Owned Windows WebView2 and isolated Chrome; multi-selection and CA status; no CA or system proxy mutation",
+  "checks": [],
+  "passed": false,
+  "error": "Unguarded Go build did not publish controller descriptor; Wails 386 callback panic (exit 2).",
+  "appError": null,
+  "appExitCode": 2,
+  "compileCallbackPanic": true,
+  "chromeError": null,
+  "chromeExitCode": null
+}

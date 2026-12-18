@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "remoteMainMatchesBaseline": true,
+  "environment": "Managed Windows amd64 host; actual WebView2 x64 and x86 builds, owned profiles; CDP, not physical input",
+  "builds": {
+    "386": {
+      "buildTags": "production,t581e2e",
+      "binarySha256": "3fb3be1a2bdddefba866900ab2e9e439585565f5bdff6625c1f3d107b984fb18",
+      "bytes": 54974464,
+      "gcTooltipChecks": 9,
+      "keyboardChecks": 6,
+      "trustedKeyEvents": 6,
+      "receipt": "gc-386.json",
+      "result": "PASS_SCOPED"
+    },
+    "amd64": {
+      "buildTags": "production,t581e2e",
+      "binarySha256": "2a7a07cf28e4b32467b6b55c0d34c640974efdcc7bd46e8fc9de23c9b4424471",
+      "bytes": 56925696,
+      "gcTooltipChecks": 9,
+      "keyboardChecks": 6,
+      "trustedKeyEvents": 6,
+      "receipt": "gc-amd64.json",
+      "result": "PASS_SCOPED"
+    }
+  },
+  "harnessSha256": "eebe8bf363b04e131aa5feaafa706faa9d043f7cf30967c29cfcaa7c63e9e13d",
+  "fixtureSha256": "9f45262dd241eef50d0ef24d3210c0d2544b2197660b3c34ad7c301d377c85a1",
+  "earlierAttempts": [
+    "gc-386-initial.json",
+    "gc-386-keyboard-initial.json"
+  ],
+  "blocked": {
+    "nativeSampler": "Get-CimInstance Win32_Process denied; no qualifying memory rerun",
+    "physicalDesktop": "Native desktop helper initialization failed: usable CODEX_CLI_PATH required; fallback inventory not usable",
+    "chromeSystemProxy": "Not re-run; prior NOT_RUN, no proxy/CA mutation",
+    "installerAndDriver": "Not run; no authorized native installation context",
+    "gitFetch": ".git/FETCH_HEAD Permission denied",
+    "gitAdd": ".git/index.lock Permission denied",
+    "githubBlob": "403 Resource not accessible by integration",
+    "commit": "NOT_CREATED",
+    "push": "NOT_PERFORMED"
+  },
+  "numberedTaskStates": {
+    "DONE": 243,
+    "REVIEW": 5,
+    "PENDING": 1,
+    "TODO": 2
+  }
+}

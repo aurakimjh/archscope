@@ -284,6 +284,31 @@ export type LiveCaptureProcess = {
   attribution: string;
 };
 
+// Process discovery is read-only; displaying it must not change recording scope.
+export function liveProcessListMode(backend: string, scope: string): "select" | "inspect" | null {
+  if (scope === "selected") return "select";
+  return backend === "windows_system_proxy" ? "inspect" : null;
+}
+
+export function captureProcessIdentity(process: LiveCaptureProcess): string {
+  return `${process.key.pid}:${process.key.startTime}`;
+}
+
+// Add groups without replacing prior choices; PID reuse never matches an old selection.
+export function updateCaptureProcessSelection(current: LiveCaptureProcess[], targets: LiveCaptureProcess[], checked: boolean): LiveCaptureProcess[] {
+  const next = new Map(current.map(process => [captureProcessIdentity(process), process]));
+  for (const process of targets) {
+    const identity = captureProcessIdentity(process);
+    if (checked) next.set(identity, process);
+    else next.delete(identity);
+  }
+  return [...next.values()];
+}
+
+export function captureSelectedProcessKeys(scope: string, selected: LiveCaptureProcess[]): LiveCaptureProcess["key"][] {
+  return scope === "selected" ? updateCaptureProcessSelection([], selected, true).map(process => process.key) : [];
+}
+
 export type LiveCaptureTransaction = {
   generation?: number;
   id: string;

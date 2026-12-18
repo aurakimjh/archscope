@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "architecture": "amd64",
+    "managedSandbox": true,
+    "go": "1.26.10",
+    "node": "22.15.1",
+    "npm": "10.9.2",
+    "jdk": "25.0.1"
+  },
+  "builds": {
+    "archscope-386.exe": {
+      "sha256": "c6f29ddfbdc833f800939d6ecc4238abdbd4d84a0091c45a21190df806b9b887",
+      "bytes": 54972928
+    },
+    "archscope-amd64.exe": {
+      "sha256": "75dbc41e003762e8514be3949a90541b9a33faeeb8b6c467a31e49262fbcd9b0",
+      "bytes": 56925696
+    },
+    "archscope-cdp-amd64.exe": {
+      "sha256": "2a7a07cf28e4b32467b6b55c0d34c640974efdcc7bd46e8fc9de23c9b4424471",
+      "bytes": 56925696
+    },
+    "archscope-layout-386.exe": {
+      "sha256": "0a0b798510bfa68899231bb89904fe1dfa8f1a11887e82605ed59f40b794f958",
+      "bytes": 54999040
+    },
+    "archscope-layout-amd64.exe": {
+      "sha256": "0b0bc66c4cae319de8db1b9c1707dcbe5a73e25bdea73e38ec012d5c2492334c",
+      "bytes": 56952832
+    }
+  },
+  "frontend": {
+    "state": "PASS",
+    "build": "PASS"
+  },
+  "amd64Go": {
+    "vet": "PASS",
+    "fullSuite": "FAIL",
+    "passingPackages": 119,
+    "failingPackages": 13,
+    "noTestPackages": 4,
+    "failedPackages": [
+      "cmd/archscope-app",
+      "cmd/archscope-engine",
+      "internal/analysis",
+      "internal/capture/comautomation",
+      "internal/cases",
+      "internal/catalog",
+      "internal/distribution",
+      "internal/inputassist",
+      "internal/localconvert",
+      "internal/localfiles",
+      "internal/packs",
+      "internal/parsers/jfr",
+      "internal/visuals"
+    ]
+  },
+  "x86Go": {
+    "targetedPackages": 14,
+    "verdict": "PASS",
+    "taggedReceiptAndRepeatedDump": "PASS"
+  },
+  "nodeRegression": {
+    "tests": 94,
+    "passed": 94,
+    "failed": 0,
+    "systemProxyCases": 4
+  },
+  "systemProxy": {
+    "initialFailure": "setRawMode EPERM",
+    "retry": {
+      "passed": false,
+      "baseline": {
+        "flags": 9,
+        "proxyEnabled": false,
+        "setupScriptEnabled": false,
+        "autoDetect": true
+      },
+      "cases": {
+        "chromeCapture": "NOT_RUN",
+        "normalStop": "NOT_RUN",
+        "forcedExit": "NOT_RUN"
+      },
+      "buildCommit": "unknown",
+      "binarySha256": "75dbc41e003762e8514be3949a90541b9a33faeeb8b6c467a31e49262fbcd9b0",
+      "site": "https://www.naver.com/",
+      "error": "먼저 Chrome을 열어 두세요.",
+      "cleanupError": null,
+      "caInstalled": false,
+      "settingsChanged": false
+    },
+    "goFakeSystemTests": "PASS",
+    "nativeResolver": "FAIL: GetExtendedTcpTable IPv4: Access is denied"
+  },
+  "filesystemProbe": {
+    "domains": [
+      "sandbox Temp",
+      "project scratch"
+    ],
+    "rootRename": "The handle is invalid",
+    "normalRename": "PASS",
+    "rootLink": "Access is denied",
+    "ordinaryLink": "Access is denied"
+  },
+  "jvm": {
+    "actualAttach": "jcmd timed out after 12 seconds; owned Java child terminated",
+    "amd64": {
+      "cases": [
+        {
+          "dumps": 20,
+          "firstLabel": "jcmd.log#1",
+          "lastLabel": "jcmd.log#20",
+          "name": "jcmd.log",
+          "rows": 20
+        },
+        {
+          "dumps": 20,
+          "firstLabel": "jstack.log#1",
+          "lastLabel": "jstack.log#20",
+          "name": "jstack.log",
+          "rows": 20
+        },
+        {
+          "name": "async-profiler-v2.html",
+          "samples": 10
+        },
+        {
+          "name": "async-profiler-v3.html",
+          "samples": 10
+        }
+      ],
+      "passed": true,
+      "scope": "Actual Windows WebView2; synthetic producer-shaped input and file-drop events; no physical drag or live JDK evidence"
+    },
+    "386": {
+      "cases": [
+        {
+          "dumps": 20,
+          "firstLabel": "jcmd.log#1",
+          "lastLabel": "jcmd.log#20",
+          "name": "jcmd.log",
+          "rows": 20
+        },
+        {
+          "dumps": 20,
+          "firstLabel": "jstack.log#1",
+          "lastLabel": "jstack.log#20",
+          "name": "jstack.log",
+          "rows": 20
+        },
+        {
+          "name": "async-profiler-v2.html",
+          "samples": 10
+        },
+        {
+          "name": "async-profiler-v3.html",
+          "samples": 10
+        }
+      ],
+      "passed": true,
+      "scope": "Actual Windows WebView2; synthetic producer-shaped input and file-drop events; no physical drag or live JDK evidence"
+    }
+  },
+  "gc": {
+    "syntheticMouseEventInitial": "Error: tooltip missing Pause Remark; observed=",
+    "firstCdpAttempt": "Error: Timed out",
+    "successfulCdp": {
+      "scope": "Native Windows WebView2; synthetic fixture file drop; CDP mouse movement, not physical OS pointer",
+      "cases": [
+        {
+          "chart": "pause",
+          "overlay": null,
+          "phase": "Pause Remark",
+          "time": "2026-11-19T10:00:02.123+09:00",
+          "duration": "1.2345 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+        },
+        {
+          "chart": "pause",
+          "overlay": null,
+          "phase": "Pause Cleanup",
+          "time": "2026-11-19T10:00:03.123+09:00",
+          "duration": "0 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n"
+        },
+        {
+          "chart": "pause",
+          "overlay": null,
+          "phase": "Pause Full",
+          "time": "2026-11-19T10:00:04.123+09:00",
+          "duration": "250 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n"
+        },
+        {
+          "chart": "heap",
+          "overlay": false,
+          "phase": "Pause Remark",
+          "time": "2026-11-19T10:00:02.123+09:00",
+          "duration": "1.2345 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+        },
+        {
+          "chart": "heap",
+          "overlay": false,
+          "phase": "Pause Cleanup",
+          "time": "2026-11-19T10:00:03.123+09:00",
+          "duration": "0 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n\nHeap committed (MB): 200 MB\nHeap before (MB): 51 MB\nHeap after (MB): 49 MB"
+        },
+        {
+          "chart": "heap",
+          "overlay": false,
+          "phase": "Pause Full",
+          "time": "2026-11-19T10:00:04.123+09:00",
+          "duration": "250 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n\nHeap committed (MB): 200 MB\nHeap before (MB): 100 MB\nHeap after (MB): 45 MB"
+        },
+        {
+          "chart": "heap",
+          "overlay": true,
+          "phase": "Pause Remark",
+          "time": "2026-11-19T10:00:02.123+09:00",
+          "duration": "1.2345 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+        },
+        {
+          "chart": "heap",
+          "overlay": true,
+          "phase": "Pause Cleanup",
+          "time": "2026-11-19T10:00:03.123+09:00",
+          "duration": "0 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n\nHeap committed (MB): 200 MB\nHeap before (MB): 51 MB\nHeap after (MB): 49 MB"
+        },
+        {
+          "chart": "heap",
+          "overlay": true,
+          "phase": "Pause Full",
+          "time": "2026-11-19T10:00:04.123+09:00",
+          "duration": "250 ms",
+          "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n\nHeap committed (MB): 200 MB\nHeap before (MB): 100 MB\nHeap after (MB): 45 MB"
+        }
+      ],
+      "passed": true
+    },
+    "successfulHarnessSHA256": "5ef842e7865b04e3a84449f5fca6c0e71f7deb8dd4717780f6c0b2cf369ee448"
+  },
+  "ribbon": {
+    "amd64": {
+      "passed": true,
+      "binarySha256": "0b0bc66c4cae319de8db1b9c1707dcbe5a73e25bdea73e38ec012d5c2492334c",
+      "scriptSha256": "13700707d2aed83f41251cb857e4c1102031acc6ffd8192e0b00b837b06c19b2",
+      "runs": [
+        {
+          "name": "wide",
+          "requested": {
+            "width": 1280,
+            "height": 800,
+            "zoom": 1
+          },
+          "zoom": 1,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 761,
+              "pixelRatio": 1,
+              "width": 1264
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        },
+        {
+          "name": "compact",
+          "requested": {
+            "width": 1024,
+            "height": 768,
+            "zoom": 1.25
+          },
+          "zoom": 1.25,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 806
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        },
+        {
+          "name": "narrow",
+          "requested": {
+            "width": 900,
+            "height": 768,
+            "zoom": 1.25
+          },
+          "zoom": 1.25,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 707
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        }
+      ]
+    },
+    "386": {
+      "passed": true,
+      "binarySha256": "0a0b798510bfa68899231bb89904fe1dfa8f1a11887e82605ed59f40b794f958",
+      "scriptSha256": "13700707d2aed83f41251cb857e4c1102031acc6ffd8192e0b00b837b06c19b2",
+      "runs": [
+        {
+          "name": "wide",
+          "requested": {
+            "width": 1280,
+            "height": 800,
+            "zoom": 1
+          },
+          "zoom": 1,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 761,
+              "pixelRatio": 1,
+              "width": 1264
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        },
+        {
+          "name": "compact",
+          "requested": {
+            "width": 1024,
+            "height": 768,
+            "zoom": 1.25
+          },
+          "zoom": 1.25,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 806
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        },
+        {
+          "name": "narrow",
+          "requested": {
+            "width": 900,
+            "height": 768,
+            "zoom": 1.25
+          },
+          "zoom": 1.25,
+          "osScale": 1,
+          "report": {
+            "passed": true,
+            "locales": 5,
+            "themes": 3,
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 707
+            },
+            "checks": [
+              "all 21 route commands reachable and all six tabs fit in all five locales without remounting",
+              "capture commands disabled outside the HTTP page",
+              "tab ArrowRight/Home keyboard focus navigation",
+              "File screen preserves the mounted settings page",
+              "collapse, temporary expansion, Escape, outside pointer, hide and restore preserve page and saved mode"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "chartRenderer": {
+    "amd64": {
+      "cases": [
+        {
+          "axis": "samples",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "samples"
+        },
+        {
+          "axis": "ns",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "nanoseconds"
+        },
+        {
+          "axis": "µs",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "microseconds"
+        },
+        {
+          "axis": "ms",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "milliseconds"
+        },
+        {
+          "axis": "s",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "seconds"
+        },
+        {
+          "axis": "bytes",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "bytes"
+        },
+        {
+          "axis": "Unknown",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "unknown"
+        }
+      ],
+      "exports": [],
+      "passed": true,
+      "scope": "Actual Windows profiler and Chart Studio Canvas/SVG rendering only; no native Save dialogs"
+    },
+    "386": {
+      "cases": [
+        {
+          "axis": "samples",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "samples"
+        },
+        {
+          "axis": "ns",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "nanoseconds"
+        },
+        {
+          "axis": "µs",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "microseconds"
+        },
+        {
+          "axis": "ms",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "milliseconds"
+        },
+        {
+          "axis": "s",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "seconds"
+        },
+        {
+          "axis": "bytes",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "bytes"
+        },
+        {
+          "axis": "Unknown",
+          "canvasObserved": true,
+          "nativeSaveCompleted": true,
+          "saves": [],
+          "svgAxisObserved": true,
+          "unit": "unknown"
+        }
+      ],
+      "exports": [],
+      "passed": true,
+      "scope": "Actual Windows profiler and Chart Studio Canvas/SVG rendering only; no native Save dialogs"
+    }
+  },
+  "memory": {
+    "samplerPreflight": "AuthorizationManager UnauthorizedAccess",
+    "ordinaryRerun": "NOT_RUN",
+    "originalTreeSlopeMiBPerCycle": {
+      "amd64": 4.801,
+      "386": 8.764
+    },
+    "originalBudgetMiBPerCycle": 4
+  },
+  "com": "Native registration/remoting denied",
+  "rawLocalEvidenceSHA256": {
+    "go-tests-amd64.log": "283a111af58de9cc101e0ad21695e0ea3652cf41a2345f42c744ca7c3098a009",
+    "node-regressions-final.log": "97e61f46aec34b55ba99b04f46cccb38848762e7da50701c4590ac21619ae504",
+    "fs-probe.log": "e7b6959b245c56298d59c6bbf4d34f0a8ad5cf108a8e76c4e1acd728619cc704",
+    "procmap-native-cost.log": "b6eaf45c494ce204a7b8aaf2c192a543cb2a1b78059504c788541c986ec4f569",
+    "jvm-native.json": "d4fb853e6bfd13646c0a9da164f80def07c7448db888bc343b282c01f5377cad",
+    "jvm-native-386.json": "d4fb853e6bfd13646c0a9da164f80def07c7448db888bc343b282c01f5377cad",
+    "gc-cdp-2.json": "c129b6b53bd7dcfb3cefb7bb04ca7da9125347180a14c7c70b97eebca7f06341",
+    "chart-render-amd64.json": "329984dbcf1a5ce16d2922375c7773c1906029b5171fa3d1306993440883b8bb",
+    "chart-render-386.json": "329984dbcf1a5ce16d2922375c7773c1906029b5171fa3d1306993440883b8bb",
+    "ribbon-amd64/result.json": "2bab5fae5aaefb570228c1950a7f99ddc0b715fe82e23a8ca4ef4540dd93a8c8",
+    "ribbon-386/result.json": "cbfebc39854dd4dafe48c467179021dac7c6f4f51c6706a905686b29c936a1e0"
+  },
+  "numberedStates": {
+    "DONE": 243,
+    "REVIEW": 5,
+    "PENDING": 1,
+    "TODO": 2
+  },
+  "independentVerdict": "CONDITIONAL",
+  "rawLocalSourceSHA256": {
+    "scripts/verify-windows-system-proxy.mjs": "33e62c85dd0eee6b9398fb792bd091e33a72fdc521fa9d051c1e0dd20bac2186",
+    "scripts/test-windows-system-proxy.mjs": "a445ea1af8fd7e871278112969e143e9561303bcab15fd3097dc63d6537329b1",
+    "scripts/verify-windows-ribbon.mjs": "a41325746493ae159489d2e0eaa5a1b33439e64033622278f954991a4d8a0a18",
+    "scripts/verify-chart-units-native.js": "71346309ce5ccff4a7c068a8944f98585fc579cf8ac49a37bca452e1a7dff58c"
+  },
+  "canonicalSourceSHA256": {
+    "scripts/verify-windows-system-proxy.mjs": "f63fd1d54b65326e3d5568ad1e290ea63f2c442d826a1c030a11a4a5f7b72348",
+    "scripts/test-windows-system-proxy.mjs": "bb2a49b3835571c019c62e89a78322fe345b9784bb9eb3dea5241ff89093033c",
+    "scripts/verify-windows-ribbon.mjs": "bde1ca8f6e24e11964b0628dbe535aa184edca6522a3f20397981157bf22e73c",
+    "scripts/verify-chart-units-native.js": "71346309ce5ccff4a7c068a8944f98585fc579cf8ac49a37bca452e1a7dff58c"
+  }
+}

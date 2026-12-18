@@ -1,0 +1,4 @@
+[2026-11-19T10:00:01.123+0900][1.123s][info][gc] GC(0) Pause Young (Normal) 100M->50M(200M) 10.000ms
+[2026-11-19T10:00:02.123+0900][2.123s][info][gc] GC(1) Pause Remark 1.2345ms
+[2026-11-19T10:00:03.123+0900][3.123s][info][gc] GC(1) Pause Cleanup 51M->49M(200M) 0.000ms
+[2026-11-19T10:00:04.123+0900][4.123s][info][gc] GC(2) Pause Full (System.gc()) 100M->45M(200M) 250.000ms

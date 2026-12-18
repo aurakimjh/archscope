@@ -1,0 +1,7 @@
+{
+  "scope": "Native Windows WebView2; synthetic fixture file drop; CDP mouse movement, not physical OS pointer",
+  "arch": "386",
+  "cases": [],
+  "passed": false,
+  "error": "locale: Error: Timed out"
+}

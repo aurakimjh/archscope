@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "scope": "Working-tree changes; no qualified system proxy or CA installation; isolated UI and fixtures",
+  "sourceSha256": {
+    "apps/engine-native/cmd/archscope-app/frontend/src/components/LiveHttpCapturePanel.tsx": "936f347d819db83f50957f78b64bfc2a9193b97a8a8007f05228f2cb236be3ea",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/ja.ts": "69cb1402e25a1aec319ef27b2f2ec0993b5b72a38164c629fb4d52397e83eda4",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/messages.ts": "bfd21ba59458f7d92be64d8773af6981cf0cb3d26ce64a2f87a6f66ab5a2db86",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/zh-CN.ts": "90e438b58417cdd7899c314b80608f036a27a15a50e792302d99a153f55de1ce",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/zh-TW.ts": "447ea5010acbdf9724d1f5e5380dd0a5e3f1be9299c60ad9e6c01d10a4c0e0ec",
+    "apps/engine-native/cmd/archscope-app/frontend/src/state/liveHttpCapture.ts": "ba66a425b7d86d13441e4a3d17955229fbd909267ce3583a13b5632e0c6a4481",
+    "apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts": "f794642fceb32093b3244d90fe90c4f5082980fa4ba9b28d208a5822eeacfa3a",
+    "docs/en/USER_GUIDE.md": "4245d1a5f67a427e739d608ca06b0f636d4281799be2e4cb534c7ae3d1cb9c55",
+    "docs/ko/USER_GUIDE.md": "d65ce00b5cbfe1da9890fa1b5df58ec93bc95e3c5c28b077db4ce590f6c2f427",
+    "scripts/test-windows-system-proxy.mjs": "5401947e4cd44ab100b298042373c6f9e71fa047b0435ea25ab8206cfd763d8a",
+    "scripts/verify-windows-system-proxy.mjs": "01b71c2a6afa14756da042d595f9a3c2ec6631777f46a982291d2fd214797ea7"
+  },
+  "harnessSha256": "8b6a484d120d6edd910d6f41de0ce0309326b5bb1de39b454d0112e21a7b985f",
+  "builds": {
+    "amd64": {
+      "productionSha256": "5f076e7ccab13cabb292df41b3c000266bb448f5b807b9b5317c40dadc5bd333",
+      "uiSha256": "4bec8bb4dab030c8cbfbb849ba8307dcad7268e6bd89762b7c38d07c7dd0b30d",
+      "productionBytes": 56937984,
+      "uiChecks": 14,
+      "uiPassed": true,
+      "guarded386": false,
+      "receipt": "selection-amd64.json"
+    },
+    "386": {
+      "productionSha256": "8979261345f16a0a4c244bdf48286320e8181a715d4a69bcaeb5f5588fe52d3e",
+      "uiSha256": "ae29f8921f5fbeeb411f72d6b519403bda57087220c57508c748a1f6c8de31a5",
+      "productionBytes": 54985216,
+      "uiChecks": 14,
+      "uiPassed": true,
+      "guarded386": true,
+      "receipt": "selection-386.json"
+    }
+  },
+  "frontend": {
+    "state": "PASS",
+    "build": "PASS",
+    "localeCatalogs": [
+      "en",
+      "ko",
+      "ja",
+      "zh-CN",
+      "zh-TW"
+    ],
+    "actualNativeLocale": "ko"
+  },
+  "node": {
+    "pass": 103,
+    "fail": 0
+  },
+  "go": {
+    "amd64Full": {
+      "pass": 119,
+      "fail": 13,
+      "noTests": 4,
+      "failedPackages": [
+        "cmd/archscope-app",
+        "cmd/archscope-engine",
+        "internal/analysis",
+        "internal/capture/comautomation",
+        "internal/cases",
+        "internal/catalog",
+        "internal/distribution",
+        "internal/inputassist",
+        "internal/localconvert",
+        "internal/localfiles",
+        "internal/packs",
+        "internal/parsers/jfr",
+        "internal/visuals"
+      ]
+    },
+    "amd64Vet": "PASS",
+    "x86ScopedPackagesPass": 16,
+    "amd64ScopeAdmission": "PASS",
+    "x86ScopeAdmission": "PASS",
+    "amd64FocusedChartExport": "PASS",
+    "x86UnguardedChartExport": "Wails compileCallback panic; official Windows wrapper required",
+    "x86GuardedFocusedChartExport": "PASS"
+  },
+  "preCAUIRibbon": {
+    "amd64": {
+      "binarySha256": "e52d004900d4e74b01facc196332501f7556a147311584ea71ab2eff27e04926",
+      "passed": true,
+      "runs": [
+        {
+          "name": "wide",
+          "viewport": {
+            "height": 761,
+            "pixelRatio": 1,
+            "width": 1264
+          },
+          "osScale": 1,
+          "webviewZoom": 1,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        },
+        {
+          "name": "compact",
+          "viewport": {
+            "height": 583,
+            "pixelRatio": 1.25,
+            "width": 806
+          },
+          "osScale": 1,
+          "webviewZoom": 1.25,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        },
+        {
+          "name": "narrow",
+          "viewport": {
+            "height": 583,
+            "pixelRatio": 1.25,
+            "width": 707
+          },
+          "osScale": 1,
+          "webviewZoom": 1.25,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        }
+      ]
+    },
+    "386": {
+      "binarySha256": "be85e8576e06a92d28d4f383a3ee072f5490855bb5813c90ed099812460e0dfc",
+      "passed": true,
+      "runs": [
+        {
+          "name": "wide",
+          "viewport": {
+            "height": 761,
+            "pixelRatio": 1,
+            "width": 1264
+          },
+          "osScale": 1,
+          "webviewZoom": 1,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        },
+        {
+          "name": "compact",
+          "viewport": {
+            "height": 583,
+            "pixelRatio": 1.25,
+            "width": 806
+          },
+          "osScale": 1,
+          "webviewZoom": 1.25,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        },
+        {
+          "name": "narrow",
+          "viewport": {
+            "height": 583,
+            "pixelRatio": 1.25,
+            "width": 707
+          },
+          "osScale": 1,
+          "webviewZoom": 1.25,
+          "locales": 5,
+          "themes": 3,
+          "checks": 5,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "operator": {
+    "actualChromeDetected": true,
+    "previousCApreflight": "FAIL",
+    "chromeCapture": "FAIL",
+    "normalStop": "NOT_RUN",
+    "forcedExit": "NOT_RUN",
+    "latestRetry": "no final receipt at evidence time"
+  },
+  "standalone": {
+    "status": "FAIL",
+    "qualifiedCases": 0,
+    "total": 16,
+    "diagnostic": "fixture store mismatch"
+  },
+  "memory": {
+    "sampler": "UNAVAILABLE",
+    "previousBodyRich": "FAIL"
+  },
+  "taskCounts": {
+    "DONE": 243,
+    "REVIEW": 5,
+    "PENDING": 1,
+    "TODO": 2
+  },
+  "publication": {
+    "gitAdd": "FAIL: .git/index.lock permission denied",
+    "commit": "NOT_RUN",
+    "push": "NOT_RUN"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Native Windows WebView2; synthetic fixture file drop; CDP mouse movement, not physical OS pointer",
+  "arch": "386",
+  "cases": [],
+  "keyboard": [
+    "ArrowRight: File -> Home",
+    "Home: Home -> File",
+    "End: File -> help",
+    "ArrowRight: last -> File"
+  ],
+  "passed": false,
+  "error": "keyboard: Error: Timed out",
+  "diagnostics": {
+    "lang": "ko",
+    "ready": "complete",
+    "visibility": "visible",
+    "route": "http_capture",
+    "backstage": false,
+    "focused": "ribbon-tab ribbon-file",
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "trusted": true
+      },
+      {
+        "key": "Home",
+        "trusted": true
+      },
+      {
+        "key": "End",
+        "trusted": true
+      },
+      {
+        "key": "ArrowRight",
+        "trusted": true
+      },
+      {
+        "key": "Enter",
+        "trusted": true
+      }
+    ]
+  }
+}

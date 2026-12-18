@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "scope": "Managed Windows; ordinary operator acceptance remains unqualified",
+  "sourceSha256": {
+    "scripts/verify-http-standalone.mjs": "7cd2b7d7c7404fef4c4f8559239f8731cf1db5958090052ef2e566b8f0cfe78f",
+    "scripts/lib/http-standalone-fixture.mjs": "12fef08bfd57065e11740d23e7c7d9b445b465cbcdb2ddd2b2dc3bf901833082",
+    "scripts/test-http-standalone-fixture.mjs": "149e3d1fa06e32e0c07f3b03ae13c5241852357200aacc7b8f86034d20ac08f6",
+    "scripts/verify-http-desktop.mjs": "29ce0b09ef87b09847a068c443d32ae178de269b09465f69a020e4b3d35abab6",
+    "scripts/verify-windows-import-memory.mjs": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+    "scripts/lib/windows-memory-preflight.mjs": "d96a3eb7eb31ac4c5c1aa3d9e356f15c6223b6504738ff1ac1955ce6c9523c21",
+    "scripts/test-windows-memory-preflight.mjs": "d2e9c00b5bff8d5a60c4183e29ad7521c41698a1bb131ab6edbae4aaacdafc1c",
+    "scripts/verify-windows-operator.mjs": "95554efa15a51b8550f111e04ec5e12edfb88ec378aa26b15ee83f97ef48cda2",
+    "scripts/lib/windows-operator-plan.mjs": "51b63ff010b68bfc5c04342980feab84d4dd72c1626262dd9d056b45aac9373e",
+    "scripts/test-windows-operator-plan.mjs": "5e78dda6277b00e5cbc1c9d4e258119fb4fa1b87aa8e9605573da2ce35167bc8"
+  },
+  "architectures": {
+    "amd64": {
+      "ribbon": {
+        "sha256": "542b48406f129d61c337310cae1ecbda13162d1a2852a2d4ee06d6ea5fae8e42",
+        "passed": true,
+        "runs": [
+          {
+            "name": "wide",
+            "viewport": {
+              "height": 761,
+              "pixelRatio": 1,
+              "width": 1264
+            },
+            "osScale": 1,
+            "zoom": 1,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          },
+          {
+            "name": "compact",
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 806
+            },
+            "osScale": 1,
+            "zoom": 1.25,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          },
+          {
+            "name": "narrow",
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 707
+            },
+            "osScale": 1,
+            "zoom": 1.25,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          }
+        ]
+      },
+      "captureGo": {
+        "packagesPass": 24,
+        "packagesFail": 1,
+        "failure": "comautomation: registry access denied"
+      },
+      "nativeOwnerLookup": "FAIL: GetExtendedTcpTable IPv4: Access is denied",
+      "standalone": {
+        "assessment": "FAIL",
+        "fixture": {
+          "passed": false,
+          "reason": "capture_counter_mismatch",
+          "replyMatches": true,
+          "stateFinalized": true,
+          "counts": {
+            "observed": 2,
+            "captured": 0,
+            "persisted": 0,
+            "unattributed": 0,
+            "dropped": 2,
+            "kernelDropped": 0,
+            "parseFailed": 0,
+            "passthrough": 0
+          },
+          "rowCount": 0,
+          "exactRows": false
+        },
+        "casesPassed": 0,
+        "casesTotal": 16
+      },
+      "desktopMetadata": {
+        "passed": false,
+        "checks": [
+          "live capture loaded",
+          "English HTTP workspace ready",
+          "manual proxy and selected process scope",
+          "selectable owned fixture process",
+          "selectable owned fixture process",
+          "ready to record both fixture processes",
+          "manual proxy listening on loopback"
+        ],
+        "failed": "first request did not appear",
+        "bodyQualification": "NOT_RUN"
+      },
+      "desktopBodies": {
+        "passed": false,
+        "bodyQualification": "NOT_RUN_SEC10_UNAVAILABLE",
+        "available": false
+      },
+      "memory": {
+        "passed": false,
+        "workloadStatus": "NOT_RUN",
+        "preflight": {
+          "ready": false,
+          "reason": "native_process_snapshot_unavailable"
+        },
+        "cycles": 0,
+        "protocol": {
+          "cycles": 36,
+          "warmupCycles": 28,
+          "workspaceCapacity": 80,
+          "openSizes": [
+            128,
+            128,
+            128
+          ],
+          "settleAfterOpenSeconds": 3,
+          "postCycleIdleSeconds": 15
+        },
+        "screeningPolicy": {
+          "measuredCycles": 8,
+          "window": 3,
+          "treePrivateBytes": {
+            "delta": 67108864,
+            "perCycle": 4194304
+          },
+          "rootPrivateBytes": {
+            "delta": 16777216,
+            "perCycle": 1048576
+          },
+          "rootHandles": {
+            "delta": 24,
+            "perCycle": 2
+          },
+          "rootThreads": {
+            "delta": 4,
+            "perCycle": 0.5
+          }
+        }
+      }
+    },
+    "386": {
+      "ribbon": {
+        "sha256": "f5258be23835a1d7e89b04bc0cfea652e9304768315714088017b62ccd1481c1",
+        "passed": true,
+        "runs": [
+          {
+            "name": "wide",
+            "viewport": {
+              "height": 761,
+              "pixelRatio": 1,
+              "width": 1264
+            },
+            "osScale": 1,
+            "zoom": 1,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          },
+          {
+            "name": "compact",
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 806
+            },
+            "osScale": 1,
+            "zoom": 1.25,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          },
+          {
+            "name": "narrow",
+            "viewport": {
+              "height": 583,
+              "pixelRatio": 1.25,
+              "width": 707
+            },
+            "osScale": 1,
+            "zoom": 1.25,
+            "locales": 5,
+            "themes": 3,
+            "passed": true
+          }
+        ]
+      },
+      "captureGo": {
+        "packagesPass": 24,
+        "packagesFail": 1,
+        "failure": "comautomation: registry access denied"
+      },
+      "nativeOwnerLookup": "FAIL: GetExtendedTcpTable IPv4: Access is denied",
+      "standalone": {
+        "assessment": "FAIL",
+        "fixture": {
+          "passed": false,
+          "reason": "capture_counter_mismatch",
+          "replyMatches": true,
+          "stateFinalized": true,
+          "counts": {
+            "observed": 2,
+            "captured": 0,
+            "persisted": 0,
+            "unattributed": 0,
+            "dropped": 2,
+            "kernelDropped": 0,
+            "parseFailed": 0,
+            "passthrough": 0
+          },
+          "rowCount": 0,
+          "exactRows": false
+        },
+        "casesPassed": 0,
+        "casesTotal": 16
+      },
+      "desktopMetadata": {
+        "passed": false,
+        "checks": [
+          "live capture loaded",
+          "English HTTP workspace ready",
+          "manual proxy and selected process scope",
+          "selectable owned fixture process",
+          "selectable owned fixture process",
+          "ready to record both fixture processes",
+          "manual proxy listening on loopback"
+        ],
+        "failed": "first request did not appear",
+        "bodyQualification": "NOT_RUN"
+      },
+      "desktopBodies": {
+        "passed": false,
+        "bodyQualification": "NOT_RUN_SEC10_UNAVAILABLE",
+        "available": false
+      },
+      "memory": {
+        "passed": false,
+        "workloadStatus": "NOT_RUN",
+        "preflight": {
+          "ready": false,
+          "reason": "native_process_snapshot_unavailable"
+        },
+        "cycles": 0,
+        "protocol": {
+          "cycles": 36,
+          "warmupCycles": 28,
+          "workspaceCapacity": 80,
+          "openSizes": [
+            128,
+            128,
+            128
+          ],
+          "settleAfterOpenSeconds": 3,
+          "postCycleIdleSeconds": 15
+        },
+        "screeningPolicy": {
+          "measuredCycles": 8,
+          "window": 3,
+          "treePrivateBytes": {
+            "delta": 67108864,
+            "perCycle": 4194304
+          },
+          "rootPrivateBytes": {
+            "delta": 16777216,
+            "perCycle": 1048576
+          },
+          "rootHandles": {
+            "delta": 24,
+            "perCycle": 2
+          },
+          "rootThreads": {
+            "delta": 4,
+            "perCycle": 0.5
+          }
+        }
+      }
+    }
+  },
+  "nodeRegression": {
+    "pass": 111,
+    "fail": 0
+  },
+  "latestOperatorProxy": {
+    "preflight": {
+      "chromeDetected": true,
+      "caRecordTrusted": false
+    },
+    "cases": {
+      "chromeCapture": "NOT_RUN",
+      "normalStop": "NOT_RUN",
+      "forcedExit": "NOT_RUN"
+    },
+    "operatorCancelledCA": true,
+    "cleanupErrorPresent": false
+  },
+  "operatorBatch": {
+    "planSteps": 9,
+    "planTestsPass": 2,
+    "ordinaryRun": "pending",
+    "physicalTests": "NOT_RUN"
+  },
+  "remoteMain": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "githubWrite": "403 Resource not accessible by integration",
+  "taskCounts": {
+    "DONE": 243,
+    "REVIEW": 5,
+    "PENDING": 1,
+    "TODO": 2
+  },
+  "publication": {
+    "localStage": "FAIL: .git/index.lock permission denied",
+    "gitNetwork": "DNS unavailable",
+    "githubBlob": "403",
+    "commit": "NOT_RUN",
+    "push": "NOT_RUN"
+  }
+}

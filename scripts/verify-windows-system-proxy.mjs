@@ -50,6 +50,47 @@ export function restoredSettings(before, after) {
   return Object.fromEntries(proxyFields.map(field => [field, before[field] === after[field]]));
 }
 
+// These prompts only need complete lines. Avoid opening or closing the TTY in
+// raw mode: some Windows terminal hosts forbid SetConsoleMode, which can emit
+// an unhandled error during readline.close() before proxy/CA cleanup runs.
+export function createVerificationTerminal(input = process.stdin, output = process.stdout) {
+  return createInterface({ input, output, terminal: false });
+}
+
+export const caSetupPrompt = [
+  "CA 설치는 자동 팝업이 아닙니다. 이 검증 프로그램이 연 ArchScope 창에서 진행하세요.",
+  "임시 CA는 ArchScope가 생성합니다. 구매한 인증서는 필요하지 않습니다.",
+  "1. HTTP 캡처 화면의 '임시 캡처 CA' 상태를 클릭하거나 '캡처 설정 확인 (Review capture settings)'을 펼치세요.",
+  "2. '내용을 이해했으며 캡처 제어를 활성화합니다'에 체크하세요.",
+  "3. '임시 캡처 CA (Temporary capture CA)'의 'CA 설치 (Install CA)'를 누르고 '신뢰됨 (trusted)'을 확인하세요.",
+  "4. Chrome의 현재 테스트 탭에서 DevTools Network의 Disable cache를 켜세요.",
+  "캡처 시작은 이 프로그램이 담당합니다. 직접 시작하지 마세요.",
+  "CA 설치 및 신뢰 확인이 끝나면 Enter를 누르세요. 취소하려면 N을 입력하세요. ",
+].join("\n");
+
+// An accidental Enter before the operator completes the trust setup is not a
+// capture failure. Retry only the preflight; never start capture without the
+// owned instance's trusted CA record and a stopped session.
+export async function waitForOperatorCA(ask, readiness) {
+  let attempts = 0;
+  let prompt = caSetupPrompt;
+  for (;;) {
+    const answer = (await ask(prompt)).trim().toLowerCase();
+    if (answer === "n" || answer === "no") throw new Error("운영자가 CA 설치 검증을 취소했습니다.");
+    attempts++;
+    const status = await readiness();
+    if (status.ready) return attempts;
+    prompt = `${status.reason}\n같은 ArchScope 창의 설치 상태를 확인한 후 Enter로 다시 확인하거나 N으로 취소하세요. `;
+  }
+}
+
+export function isTrustedCARecord(record, now = Date.now()) {
+  const status = record?.status;
+  return typeof record?.certificateDer === "string" && record.certificateDer.length > 0 &&
+    status?.state === "trusted" && Array.isArray(status.stores) && status.stores.includes("current-user-root") &&
+    Number.isFinite(Date.parse(status.expiresAt)) && Date.parse(status.expiresAt) > now;
+}
+
 function isRestored(before, after) {
   return Object.values(restoredSettings(before, after)).every(Boolean);
 }
@@ -164,9 +205,10 @@ async function main() {
     cases: { chromeCapture: "NOT_RUN", normalStop: "NOT_RUN", forcedExit: "NOT_RUN" },
   };
   let stage, baseline, work, caRecord, app, control, touchedProxy = false;
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
+  const terminal = createVerificationTerminal();
   const cancel = new AbortController();
   const interrupt = () => cancel.abort(new Error("검증이 중단되었습니다."));
+  terminal.on("error", error => cancel.abort(error));
   terminal.on("SIGINT", interrupt);
   process.on("SIGINT", interrupt);
   const ask = message => terminal.question(message, { signal: cancel.signal });
@@ -217,9 +259,22 @@ async function main() {
       "자동 Windows 프록시가 포함된 ArchScope 빌드가 필요합니다.");
     assert((await control("processes")).some(isChrome), "먼저 Chrome을 열어 두세요.");
 
+    report.preflight = {chromeDetected: true, caRecordTrusted: false};
+    report.preflight.caConfirmationAttempts = await waitForOperatorCA(ask, async () => {
+      const current = await control("status");
+      if (["starting", "running", "stopping"].includes(current?.state)) {
+        return {ready: false, reason: "캡처가 실행 중입니다. 이 검증용 창에서 정상 중지한 뒤 CA를 설치하세요. 직접 시작하지 마세요."};
+      }
+      try {
+        const record = JSON.parse(await readFile(caRecord, "utf8"));
+        if (isTrustedCARecord(record)) return {ready: true};
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+      }
+      return {ready: false, reason: "테스트 인스턴스의 신뢰된 임시 CA 기록이 아직 없습니다. 안전 안내 체크 후 CA 설치를 누르고 '신뢰됨' 상태를 확인하세요."};
+    });
+    report.preflight.caRecordTrusted = true;
     stage = "chromeCapture";
-    await ask("ArchScope의 캡처 설정에서 CA를 설치하고 신뢰 상태를 확인하세요. Chrome은 기존 창을 유지하고 DevTools Network의 Disable cache를 켜세요. 준비되면 Enter를 누르세요. ");
-    assert(await exists(caRecord), "테스트 인스턴스에 설치된 캡처 CA를 확인할 수 없습니다.");
     const normal = await start();
     const activeAddress = await assertActive(normal);
     const probe = randomUUID();
@@ -278,7 +333,10 @@ async function main() {
     report.error = error.message;
     process.exitCode = 1;
   } finally {
-    terminal.close();
+    // A console failure must not prevent restoring the user proxy or removing
+    // the test CA. Preserve the failure, then still attempt the cleanup.
+    try { terminal.close(); }
+    catch (error) { report.error ??= error.message; process.exitCode = 1; }
     try {
       if (app?.pid && app.exitCode === null && app.signalCode === null) {
         if (control) {

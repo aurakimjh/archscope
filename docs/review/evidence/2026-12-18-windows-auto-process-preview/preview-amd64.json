@@ -1,0 +1,176 @@
+{
+  "arch": "amd64",
+  "scope": "Owned Windows WebView2 and isolated Chrome; read-only discovery; no CA or system proxy mutation",
+  "checks": [
+    {
+      "name": "default automatic current-session process discovery before CA consent",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "collapse preserves count and scope; expand restores rows",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "actual owned Chrome displayed in unchanged default recording scope",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 11개",
+        "rows": 11,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "chromeRows": 1,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "refresh removes exited Chrome and retains owned app",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "all-sessions remains inspect-only",
+      "passed": true,
+      "detail": {
+        "scope": "all_sessions",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "selected scope preserves explicit process-selection controls",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 1,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": null,
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "return to current-session remains read-only",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 0,
+        "checked": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": "true",
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "explicit proxy retains selected scope only",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "explicit_proxy",
+        "mode": "select",
+        "status": "ready",
+        "statusText": "감지된 프로세스 10개",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 1,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "chromeRows": 0,
+        "show": null,
+        "caDisabled": true,
+        "optionsOpen": false
+      }
+    },
+    {
+      "name": "no capture session started or changed",
+      "passed": true,
+      "detail": {
+        "state": "",
+        "sessionIdPresent": false
+      }
+    }
+  ],
+  "passed": true,
+  "embeddedBase": "e607699e6d6ff0c86f12f27b551d2e760c63e72c"
+}

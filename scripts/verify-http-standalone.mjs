@@ -6,6 +6,7 @@ import {readFile,writeFile,mkdir,rm,stat} from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import {createReport,setCase,assessReport} from './http-parity-report.mjs';
+import {assessStandaloneFixture} from './lib/http-standalone-fixture.mjs';
 const args=process.argv.slice(2);const options={};for(let i=0;i<args.length;i++){if(!['--exe','--out','--require-bodies'].includes(args[i]))throw new Error('unknown harness option');if(args[i]==='--require-bodies')options.bodies=true;else options[args[i].slice(2)]=args[++i]}
 if(process.platform!=='win32')throw new Error('Native Windows execution required; use the report-contract tests on macOS');
 if(!options.exe||!options.out)throw new Error('--exe and --out are required');
@@ -32,9 +33,13 @@ try{
  const processes=await control('processes');const own=processes.find(item=>item.key.pid===process.pid&&item.key.startTime);if(!own)throw new Error('fixture process identity unavailable');await control('attach',{processes:[own.key]});
  origin=http.createServer((req,res)=>{if(req.url==='/redirect'){res.writeEarlyHints({link:'</fixture.css>; rel=preload'});res.writeHead(302,{Location:'/final'});res.end('fixture-redirect');return};const chunks=[];req.on('data',data=>chunks.push(data));req.on('end',()=>{res.writeHead(201,{'Content-Type':'application/json','Set-Cookie':['fixture=one; Path=/a; HttpOnly; SameSite=Lax','fixture=two; Path=/b; Secure']});res.end(JSON.stringify({marker:'fixture-response',received:Buffer.concat(chunks).toString('utf8')}))})});await new Promise(resolve=>origin.listen(0,'127.0.0.1',resolve));const target=`http://127.0.0.1:${origin.address().port}`;
  const started=await control('start',{listenAddress:'127.0.0.1:0',captureBodies:bodies});activeSession=started.sessionId;
- await request(started.listenAddress,`${target}/redirect`);await request(started.listenAddress,`${target}/final?a=1&a=2`,'POST','x=one&x=two&marker=fixture-request');
- await control('pause');await control('resume');await control('stop');activeSession='';
- const page=await control('list',{sessionId:started.sessionId,limit:100});if(page.total!==2||page.items.some(item=>new URL(item.transaction.url).hostname!=='127.0.0.1'))throw new Error('fixture store mismatch');
+ const replies=[await request(started.listenAddress,`${target}/redirect`),await request(started.listenAddress,`${target}/final?a=1&a=2`,'POST','x=one&x=two&marker=fixture-request')];
+ await control('pause');await control('resume');const stopped=await control('stop');if(stopped.state==='finalized')activeSession='';
+ const stats=await control('stats',{sessionId:started.sessionId});
+ const page=await control('list',{sessionId:started.sessionId,limit:100});
+ const fixtureCheck=assessStandaloneFixture({origin:target,replies,stopped,stats,page});
+ report.fixtureCheck=fixtureCheck;await artifact('fixture-check.json',fixtureCheck);
+ if(!fixtureCheck.passed)throw new Error(`fixture check failed: ${fixtureCheck.reason}`);
  const detail=[];for(const row of page.items)detail.push(await control('detail',{sessionId:started.sessionId,id:row.transaction.id}));
  const controlHash=await artifact('control-evidence.json',{sessionId:started.sessionId,transactions:detail.map(tx=>({id:tx.id,state:tx.state,statusCode:tx.statusCode,sequence:tx.sequence,process:tx.process?{key:tx.process.key,attribution:tx.process.attribution}:null,informational:(tx.informational??[]).map(item=>item.status)})),events:(await control('events')).items.map(item=>({kind:item.kind,sequence:item.sequence,sessionId:item.sessionId}))});
  setCase(report,'CONTROL-01','PASS','Authenticated commands and fixture exchange reads completed',[controlHash]);

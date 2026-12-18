@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T05:51:10.850Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "binarySha256": "b04b42a818455f0ea8f55ab8c17f50cb97b047790c7ea3511ad75c2d90c42a90",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "cases": {
+    "chromeCapture": "FAIL",
+    "normalStop": "NOT_RUN",
+    "forcedExit": "NOT_RUN"
+  },
+  "error": "테스트 인스턴스에 설치된 캡처 CA를 확인할 수 없습니다.",
+  "passed": false
+}

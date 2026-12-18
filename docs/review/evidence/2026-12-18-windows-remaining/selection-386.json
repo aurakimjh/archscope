@@ -1,0 +1,302 @@
+{
+  "arch": "386",
+  "scope": "Owned Windows WebView2 and isolated Chrome; multi-selection and CA status; no CA or system proxy mutation",
+  "checks": [
+    {
+      "name": "default shows selectable processes and explicit absent CA before consent",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": true,
+        "optionsOpen": false,
+        "startDisabled": true
+      }
+    },
+    {
+      "name": "CA badge opens consent/settings without installing",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": true,
+        "optionsOpen": true,
+        "startDisabled": true
+      }
+    },
+    {
+      "name": "user consent enables CA install without changing trust",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": true,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "actual owned Chrome discovered without changing scope",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "rows": 11,
+        "checkboxes": 11,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "two directly checked PIDs accumulate, scope narrows and Start enables",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 11,
+        "checkboxes": 11,
+        "checked": 2,
+        "selectedCount": 2,
+        "chips": 2,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "PID search preserves hidden selections",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 1,
+        "checkboxes": 1,
+        "checked": 1,
+        "selectedCount": 2,
+        "chips": 2,
+        "ownedApp": false,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "browser group adds to prior selection without duplicates",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 11,
+        "checkboxes": 11,
+        "checked": 2,
+        "selectedCount": 2,
+        "chips": 2,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "refresh retains selected process identities",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 12,
+        "checkboxes": 12,
+        "checked": 2,
+        "selectedCount": 2,
+        "chips": 2,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "deselect one keeps other checked PIDs",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 12,
+        "checkboxes": 12,
+        "checked": 1,
+        "selectedCount": 1,
+        "chips": 1,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "clear cannot silently broaden capture and disables Start",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 12,
+        "checkboxes": 12,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": true,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": true
+      }
+    },
+    {
+      "name": "exited PID remains visible as selection but blocks Start",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "windows_system_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 11,
+        "checkboxes": 11,
+        "checked": 0,
+        "selectedCount": 1,
+        "chips": 1,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": true
+      }
+    },
+    {
+      "name": "explicit broader scope clears previous selections",
+      "passed": true,
+      "detail": {
+        "scope": "current_session",
+        "backend": "windows_system_proxy",
+        "mode": "inspect",
+        "status": "ready",
+        "rows": 11,
+        "checkboxes": 11,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "explicit proxy supports selected processes",
+      "passed": true,
+      "detail": {
+        "scope": "selected",
+        "backend": "explicit_proxy",
+        "mode": "select",
+        "status": "ready",
+        "rows": 10,
+        "checkboxes": 10,
+        "checked": 0,
+        "selectedCount": 0,
+        "chips": 0,
+        "ownedApp": true,
+        "ownedChrome": false,
+        "caState": "absent",
+        "caTextPresent": true,
+        "caDisabled": false,
+        "optionsOpen": false,
+        "startDisabled": true
+      }
+    },
+    {
+      "name": "no capture started, CA installed or system proxy changed",
+      "passed": true,
+      "detail": {
+        "state": "",
+        "sessionIdPresent": false
+      }
+    }
+  ],
+  "passed": true,
+  "embeddedBase": "e607699e6d6ff0c86f12f27b551d2e760c63e72c"
+}

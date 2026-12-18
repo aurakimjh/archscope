@@ -124,6 +124,10 @@ import {
   LIVE_TRANSACTION_ROW_CAP,
   liveFidelityTone,
   liveHttpCaptureReducer,
+  liveProcessListMode,
+  captureProcessIdentity,
+  captureSelectedProcessKeys,
+  updateCaptureProcessSelection,
   resolveLiveAttribution,
   resolveLiveCAState,
   resolveLiveCaptureContract,
@@ -163,6 +167,21 @@ for (const host of [{ chrome: { webview: { postMessage() {} } } },
 function assert(condition: unknown, message: string): void {
   if (!condition) throw new Error(message);
 }
+
+assert(liveProcessListMode("windows_system_proxy", "current_session") === "inspect", "automatic proxy discovers processes without changing the default scope");
+assert(liveProcessListMode("windows_system_proxy", "all_sessions") === "inspect", "automatic proxy discovers processes without changing all-sessions scope");
+assert(liveProcessListMode("windows_system_proxy", "selected") === "select", "automatic proxy keeps explicit process selection");
+assert(liveProcessListMode("explicit_proxy", "selected") === "select", "explicit proxy keeps explicit process selection");
+assert(liveProcessListMode("explicit_proxy", "current_session") === null && liveProcessListMode("windows_transparent", "launch") === null, "other recording scopes retain their existing UI");
+const captureProcessA = {key:{pid:100,startTime:"2026-12-18T00:00:00Z"},name:"chrome.exe",attribution:"confirmed"};
+const captureProcessB = {key:{pid:101,startTime:"2026-12-18T00:00:00Z"},name:"msedge.exe",attribution:"confirmed"};
+const captureProcessReused = {...captureProcessA,key:{pid:100,startTime:"2026-12-18T01:00:00Z"}};
+const captureProcessSelection = updateCaptureProcessSelection([captureProcessA], [captureProcessA,captureProcessB], true);
+assert(captureProcessSelection.length === 2, "adding a browser group must accumulate and deduplicate selected processes");
+assert(captureSelectedProcessKeys("selected", captureProcessSelection).map(k=>k.pid).join(",") === "100,101", "capture request includes every selected PID and its start time");
+assert(captureSelectedProcessKeys("current_session", captureProcessSelection).length === 0, "broad scope must not propagate stale selections");
+assert(updateCaptureProcessSelection(captureProcessSelection,[captureProcessA],false)[0] === captureProcessB, "deselecting one process must not remove other choices");
+assert(captureProcessIdentity(captureProcessA) !== captureProcessIdentity(captureProcessReused), "reused PID must not be mistaken for an earlier process");
 
 const chartCSV = chartRowsToCSV([{label: 'first,\r"line"', value: 0}, {label: "missing", value: null}], {
   template: "access.p95", unit: "ms", resultType: "access_log", sourceFiles: ["first.json", "second.json"],

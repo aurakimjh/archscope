@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "buildSource": "working-tree UI changes on the baseline; not a published commit",
+  "sourceSha256": {
+    "apps/engine-native/cmd/archscope-app/frontend/src/components/LiveHttpCapturePanel.tsx": "aa9b7894f6388efa26d282f709ab003ad0b0ff2824b140edb75ff1161cf83a8d",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/messages.ts": "06fad6371d0ab92c3f0d7f1d4955454348eb4a3d205a8c5b94ae0566e0cb127b",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/ja.ts": "d0a7efe63aed6f0a704f55a5b477626e9db913a69ca6039f6724a2d89df286e7",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/zh-CN.ts": "699b5b7ec4eb4f61ef2038f8696f9d8318fb14282979f353da8051b5f610e617",
+    "apps/engine-native/cmd/archscope-app/frontend/src/i18n/zh-TW.ts": "4dc3aa8b5c2fea625f5221600c41c5dc69f6ccf0b70edf395625ae33cca28b58",
+    "apps/engine-native/cmd/archscope-app/frontend/src/state/liveHttpCapture.ts": "dbab5b693a43808d8ba1223d647b4e808fccd1b6d28a3b979e4b9d7d0d064299",
+    "apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts": "ab423bf80ae4f5d855111908c5551086c3f1337b56741f297d1749500e6b82e7"
+  },
+  "harnessSha256": "fa7408c869fbfabecee8484714c6abc925f2c4cf1e27331ef9875426d2c438d8",
+  "builds": {
+    "amd64": {
+      "sha256": "f7bad9519bca7fc924531620da71f21f673771757127297f67ffd063feb0966f",
+      "bytes": 56930304,
+      "tags": "production,t581e2e",
+      "checks": 9,
+      "previewReceipt": "preview-amd64.json",
+      "screenshot": "automatic-preview-amd64.png"
+    },
+    "386": {
+      "sha256": "a796d128b579b24d0a90d9846c0b5a846373e29dd6740256eb8772d11d0c505f",
+      "bytes": 54979072,
+      "tags": "production,t581e2e",
+      "checks": 9,
+      "previewReceipt": "preview-386.json",
+      "screenshot": "automatic-preview-386.png"
+    }
+  },
+  "frontend": {
+    "stateRegression": "PASS",
+    "productionBuild": "PASS",
+    "locales": [
+      "en",
+      "ko",
+      "ja",
+      "zh-CN",
+      "zh-TW"
+    ],
+    "nativeLocalesObserved": [
+      "ko"
+    ]
+  },
+  "systemProxyVerifierRegressions": {
+    "pass": 5,
+    "fail": 0
+  },
+  "captureStarted": false,
+  "caInstalled": false,
+  "proxyChanged": false,
+  "T601": "REVIEW",
+  "numberedTaskStates": {
+    "DONE": 243,
+    "REVIEW": 5,
+    "PENDING": 1,
+    "TODO": 2
+  },
+  "git": {
+    "remoteMainMatchesBaseline": true,
+    "fetch": ".git/FETCH_HEAD Permission denied",
+    "add": ".git/index.lock Permission denied",
+    "githubCreateBlob": "403 Resource not accessible by integration",
+    "commit": "NOT_CREATED",
+    "push": "NOT_PERFORMED"
+  },
+  "ordinaryProductionBuilds": {
+    "amd64": {
+      "result": "PASS",
+      "tags": "production",
+      "bytes": 56930304,
+      "sha256": "cea239e5cc019216a4524d2749af9813701c8d1612a9daa190cfd1906e2dd3c3"
+    },
+    "386": {
+      "result": "PASS",
+      "tags": "production",
+      "bytes": 54977024,
+      "sha256": "937b6b0946a1512d43ba2134bc982af7d10b1027f797cde0c8bed261bf0655ad"
+    }
+  }
+}

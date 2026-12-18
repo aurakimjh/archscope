@@ -1,0 +1,115 @@
+{
+  "scope": "Native Windows WebView2; synthetic fixture file drop; CDP mouse and key input, not physical OS input",
+  "arch": "386",
+  "cases": [
+    {
+      "chart": "pause",
+      "overlay": null,
+      "phase": "Pause Remark",
+      "time": "2026-11-19T10:00:02.123+09:00",
+      "duration": "1.2345 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+    },
+    {
+      "chart": "pause",
+      "overlay": null,
+      "phase": "Pause Cleanup",
+      "time": "2026-11-19T10:00:03.123+09:00",
+      "duration": "0 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n"
+    },
+    {
+      "chart": "pause",
+      "overlay": null,
+      "phase": "Pause Full",
+      "time": "2026-11-19T10:00:04.123+09:00",
+      "duration": "250 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n"
+    },
+    {
+      "chart": "heap",
+      "overlay": false,
+      "phase": "Pause Remark",
+      "time": "2026-11-19T10:00:02.123+09:00",
+      "duration": "1.2345 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+    },
+    {
+      "chart": "heap",
+      "overlay": false,
+      "phase": "Pause Cleanup",
+      "time": "2026-11-19T10:00:03.123+09:00",
+      "duration": "0 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n\nHeap committed (MB): 200 MB\nHeap before (MB): 51 MB\nHeap after (MB): 49 MB"
+    },
+    {
+      "chart": "heap",
+      "overlay": false,
+      "phase": "Pause Full",
+      "time": "2026-11-19T10:00:04.123+09:00",
+      "duration": "250 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n\nHeap committed (MB): 200 MB\nHeap before (MB): 100 MB\nHeap after (MB): 45 MB"
+    },
+    {
+      "chart": "heap",
+      "overlay": true,
+      "phase": "Pause Remark",
+      "time": "2026-11-19T10:00:02.123+09:00",
+      "duration": "1.2345 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:02.123+09:00\nUptime (s): 2.123\nGC type: Pause Remark\nPause (ms): 1.2345 ms\n"
+    },
+    {
+      "chart": "heap",
+      "overlay": true,
+      "phase": "Pause Cleanup",
+      "time": "2026-11-19T10:00:03.123+09:00",
+      "duration": "0 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:03.123+09:00\nUptime (s): 3.123\nGC type: Pause Cleanup\nPause (ms): 0 ms\n\nHeap committed (MB): 200 MB\nHeap before (MB): 51 MB\nHeap after (MB): 49 MB"
+    },
+    {
+      "chart": "heap",
+      "overlay": true,
+      "phase": "Pause Full",
+      "time": "2026-11-19T10:00:04.123+09:00",
+      "duration": "250 ms",
+      "tooltip": "Timestamp: 2026-11-19T10:00:04.123+09:00\nUptime (s): 4.123\nGC type: Pause Full\nPause (ms): 250 ms\nCause: System.gc()\n\nHeap committed (MB): 200 MB\nHeap before (MB): 100 MB\nHeap after (MB): 45 MB"
+    }
+  ],
+  "keyboard": [
+    "ArrowRight: File -> Home",
+    "Home: Home -> File",
+    "End: File -> help",
+    "ArrowRight: last -> File",
+    "Enter: File screen opened",
+    "Escape: File screen closed, focus restored"
+  ],
+  "passed": true,
+  "keyEvents": [
+    {
+      "key": "ArrowRight",
+      "trusted": true
+    },
+    {
+      "key": "Home",
+      "trusted": true
+    },
+    {
+      "key": "End",
+      "trusted": true
+    },
+    {
+      "key": "ArrowRight",
+      "trusted": true
+    },
+    {
+      "key": "Enter",
+      "trusted": true
+    },
+    {
+      "key": "Escape",
+      "trusted": true
+    }
+  ],
+  "keyboardPassed": true,
+  "gcPassed": true
+}

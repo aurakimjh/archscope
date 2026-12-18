@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { assessMemoryPlateau, memoryPlateauPolicy } from './lib/desktop-memory-checks.mjs';
 import { importMemoryDocuments } from './lib/import-memory-fixtures.mjs';
+import { probeWindowsMemorySampler } from './lib/windows-memory-preflight.mjs';
 
 const args = {};
 for (let i=2;i<process.argv.length;i+=2) {
@@ -27,14 +28,23 @@ const sha=raw=>createHash('sha256').update(raw).digest('hex');
 const source=await readFile(fixture), seed=JSON.parse(source).transactions[0];
 assert(seed && seed.request.bodyStorage==='omitted' && seed.response.bodyStorage==='omitted');
 const files=[];
+const report={schemaVersion:1,scenario,scope:`Windows production offline file-open/import; synthetic ${scenario} workload; no universal leak-free claim`,
+  binarySha256:sha(await readFile(exe)),sourceFixtureSha256:sha(source),passed:false,
+  protocol:{cycles,warmupCycles,workspaceCapacity:80,openSizes:scenario==='repeated'?[4096,512,32]:Array(3).fill(scenario==='unique'?512:128),settleAfterOpenSeconds:3,...(scenario==='repeated'?{matchedSmallFileIdleSeconds:15}:{postCycleIdleSeconds:15})},
+  screeningPolicy:memoryPlateauPolicy,files:[],cycles:[],samples:[]};
+report.preflight=probeWindowsMemorySampler();
+if (!report.preflight.ready) {
+  report.failure='Native Win32_Process sampler unavailable; no memory workload was started';
+  report.workloadStatus='NOT_RUN';
+  await writeFile(path.join(out,'result.json'),JSON.stringify(report,null,2));
+  console.error(JSON.stringify({passed:false,workloadStatus:report.workloadStatus,preflight:report.preflight}));
+  process.exit(1);
+}
 for (const {name,doc} of importMemoryDocuments(seed,scenario,cycles)) {
   const file=path.join(out,name);
   const raw=JSON.stringify(doc);await writeFile(file,raw);files.push({path:file,...(scenario==='repeated'?{}:{fileName:name}),rows:doc.transactions.length,selectedId:doc.selectedId,sha256:sha(raw)});
 }
-const report={schemaVersion:1,scenario,scope:`Windows production offline file-open/import; synthetic ${scenario} workload; no universal leak-free claim`,
-  binarySha256:sha(await readFile(exe)),sourceFixtureSha256:sha(source),passed:false,
-  protocol:{cycles,warmupCycles,workspaceCapacity:80,openSizes:scenario==='repeated'?[4096,512,32]:Array(3).fill(scenario==='unique'?512:128),settleAfterOpenSeconds:3,...(scenario==='repeated'?{matchedSmallFileIdleSeconds:15}:{postCycleIdleSeconds:15})},
-  screeningPolicy:memoryPlateauPolicy,files:files.map(({path:_private,...publicFields})=>publicFields),cycles:[],samples:[]};
+report.files=files.map(({path:_private,...publicFields})=>publicFields);
 const begin=performance.now(), descriptorPath=path.join(out,'.private-controller.json'),identities=new Map();
 let child,descriptor,rootStartTime='',command=0;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -80,9 +90,11 @@ try {
   report.stableMeasuredProcessIdentities=stableSets.every(s=>s===stableSets[0]);
   for(const file of files)assert.equal(sha(await readFile(file.path)),file.sha256);
   report.sourceFilesUnchanged=true;report.functionalPassed=true;
+  report.workloadStatus='COMPLETED';
   report.passed=report.memoryAssessment.withinBudget && report.stableMeasuredProcessIdentities;
   if(!report.passed)process.exitCode=1;
 } catch(error) {
+  report.workloadStatus='FAILED';
   report.failure='Import memory harness failed; details remain private';await writeFile(path.join(out,'.private-failure.txt'),String(error));process.exitCode=1;
 } finally {
   report.elapsedSeconds=(performance.now()-begin)/1000;report.desktopAliveAtEnd=child?.exitCode===null && child?.signalCode===null;

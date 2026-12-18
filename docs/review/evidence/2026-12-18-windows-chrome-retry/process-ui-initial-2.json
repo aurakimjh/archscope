@@ -1,0 +1,41 @@
+{
+  "scope": "Owned Windows WebView2 and isolated Chrome profile; read-only process listing; no CA or proxy mutation",
+  "checks": [
+    {
+      "name": "native process list returns owned process",
+      "passed": true,
+      "evidence": {
+        "count": 5,
+        "ownedAppVisible": true,
+        "ownedChromeVisible": true,
+        "chromeCount": 1,
+        "chromeLaunchError": null,
+        "chromeExitCode": null,
+        "chromeSignal": null
+      }
+    }
+  ],
+  "passed": false,
+  "buildCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "native": {
+    "count": 5,
+    "ownedAppVisible": true,
+    "ownedChromeVisible": true,
+    "chromeCount": 1,
+    "chromeLaunchError": null,
+    "chromeExitCode": null,
+    "chromeSignal": null
+  },
+  "defaultState": {
+    "scope": "current_session",
+    "method": "windows_system_proxy",
+    "fieldPresent": true,
+    "rows": 0,
+    "chromeRows": 0,
+    "ownedAppRow": false,
+    "optionsOpen": false,
+    "caInstallDisabled": true
+  },
+  "error": "HTTP page: Error: Unexpected default process scope: {\"scope\":\"current_session\",\"method\":\"windows_system_proxy\",\"fieldPresent\":true,\"rows\":0,\"chromeRows\":0,\"ownedAppRow\":false,\"optionsOpen\":false,\"caInstallDisabled\":true}",
+  "appError": null
+}

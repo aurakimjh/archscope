@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T05:44:20.203Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "buildCommit": "unknown",
+  "binarySha256": "75dbc41e003762e8514be3949a90541b9a33faeeb8b6c467a31e49262fbcd9b0",
+  "site": "https://www.naver.com/",
+  "recoveryTimeoutMs": 15000,
+  "baseline": {
+    "flags": 9,
+    "proxyEnabled": false,
+    "setupScriptEnabled": false,
+    "autoDetect": true
+  },
+  "cases": {
+    "chromeCapture": "NOT_RUN",
+    "normalStop": "NOT_RUN",
+    "forcedExit": "NOT_RUN"
+  },
+  "error": "먼저 Chrome을 열어 두세요.",
+  "passed": false
+}

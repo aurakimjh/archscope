@@ -422,10 +422,19 @@ See [HTTP capture](SYSTEM_HTTP_CAPTURE.md) for feature and protocol limits.
 
 Use supported Windows environments; macOS file analysis does not provide Windows collection.
 
-1. Choose a capture method and a process scope independently. The current Windows session includes proxy-aware browsers and apps. Under **Selected processes**, select a running browser to pick its current processes together, or choose individual processes.
-2. Review capture settings. Install the temporary CA when you need HTTPS request details.
+1. Choose a capture method. In Automatic Windows proxy, check multiple rows directly to switch to **Selected processes**; search by name/PID or add a browser group without losing existing selections. Review the selected count and names before starting.
+2. Review the visible temporary CA status. Click it to open the capture settings, acknowledge the consent, and install the self-generated CA if HTTPS request details are needed. No purchased certificate is required.
 3. Start capture, then reload the site in your existing browser or generate requests in the app. Inspect status, attribution, drops, and persistence.
 4. Stop capture, confirm finalization, then analyze the stored session.
+
+With **Automatic Windows proxy**, the **Detected processes** list
+is available before CA installation in both current-user-session and all-sessions
+scopes. Refresh the list to discover newly launched processes or remove exited
+ones. Hide or show the list without changing the recording scope. Checking
+a process explicitly narrows the scope; clearing the selection leaves it
+narrowed and disables Start. If a selected process exits, refresh and remove
+the unavailable selection before starting. Selections cannot be edited during capture.
+Detection does not guarantee that an application's traffic can be captured.
 
 - **Automatic Windows proxy** applies to apps that follow the current user's Windows proxy settings. It temporarily pauses Windows proxy auto-detection and restores the previous settings on stop, with recovery after process exit. An active proxy or PAC URL blocks automatic setup. HTTPS stays encrypted until the capture CA is installed.
 - **Manual HTTP proxy** accepts traffic from a browser or custom app configured to use the displayed loopback address. Restore settings you changed manually after the session.
@@ -461,6 +470,18 @@ session readback. It checks that the previous user proxy settings return within
 15 seconds after a normal stop and after forced termination of the launched app.
 Use the same Chrome window to confirm that the page loads after each recovery.
 Each run writes a `result.json` under `output/http-system-proxy`.
+
+For a combined operator-assisted verification, use
+`scripts/verify-windows-operator.mjs` with `--x64` and `--x86` production
+executables, optional `--ui-x64` / `--ui-x86` guarded CDP builds and a new
+`--out` directory. `--plan-only` lists the tests without launching them.
+Add `--include-proxy` only when you can interactively approve temporary CA
+setup and restore the test account's proxy; add `--include-memory` for
+the two 36-cycle body-rich memory screens. Close each owned offline
+test window after its final receipt. The summary requires review of the
+individual results and explicitly lists tests needing separate physical,
+reference-client, installer/driver or independent review. No body-capture
+security policy is changed by this runner.
 
 #### Comparison, correlation, and request composition
 

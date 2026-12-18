@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "remoteMatchesLocal": true,
+  "baseline": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "productionBuild": {
+    "architecture": "amd64",
+    "sha256": "b04b42a818455f0ea8f55ab8c17f50cb97b047790c7ea3511ad75c2d90c42a90",
+    "bytes": 56925696,
+    "embeddedCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c"
+  },
+  "chromeProcessVisibility": {
+    "beforeOperatorOpen": 0,
+    "operatorConfirmedOpenOnPhysicalPC": true,
+    "afterOperatorOpen": 0
+  },
+  "managedWinINetFlagsBefore": 9,
+  "managedWinINetFlagsAfter": 9,
+  "managedRecoveryJournalExistsAfter": false,
+  "testCAInstalled": false,
+  "proxyMutated": false,
+  "nodeRegressionTests": {
+    "pass": 5,
+    "fail": 0
+  },
+  "managedCases": {
+    "chromeCapture": "NOT_RUN",
+    "normalStop": "NOT_RUN",
+    "forcedExit": "NOT_RUN"
+  },
+  "operatorRun": "FIRST_ATTEMPT_FAIL_CA_NOT_INSTALLED; RETRY_PENDING",
+  "git": {
+    "fetch": ".git/FETCH_HEAD Permission denied",
+    "add": ".git/index.lock Permission denied",
+    "createBlob": "403 Resource not accessible by integration",
+    "commit": "NOT_CREATED",
+    "push": "NOT_PERFORMED"
+  },
+  "operatorFirstReceipt": "operator-ca-not-installed.json",
+  "operatorChromeDetection": "PASS: verifier passed its process availability assertion and reached chromeCapture CA precondition",
+  "managedProcessProbe": {
+    "powershellTotal": 3,
+    "powershellChrome": 0,
+    "tasklist": "exit 1",
+    "CIM": "access denied"
+  },
+  "operatorPromptImprovement": "Explicit collapsed capture settings, consent checkbox, CA install/trusted, disable cache, no manual start",
+  "nativeProcessUI": {
+    "result": "PASS_SCOPED",
+    "sourceCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+    "cdpBuildSha256": "2a7a07cf28e4b32467b6b55c0d34c640974efdcc7bd46e8fc9de23c9b4424471",
+    "checks": 5,
+    "defaultScope": "current_session",
+    "selectedScopeShowsActualOwnedChromeBeforeCA": true,
+    "selectedRows": 11,
+    "caConsentNotGiven": true,
+    "refreshRemovesExitedOwnedChrome": true,
+    "sandboxChromeExitCode": 4294930433,
+    "receipt": "process-ui-final.json",
+    "screenshot": "selected-processes.png",
+    "harnessSha256": "4feb50052877c00ce27a712cfa68ddd22413c14977cfa30dbf6944387021254b",
+    "httpsCapture": "NOT_RUN",
+    "proxyChanged": false,
+    "caInstalled": false
+  }
+}

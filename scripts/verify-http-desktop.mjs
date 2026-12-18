@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Run on Windows with Node 22+ and a production Wails build using -tags t581e2e.
-// node scripts/verify-http-desktop.mjs --exe <archscope.exe> --out <evidence-dir>
+// node scripts/verify-http-desktop.mjs --exe <archscope.exe> --out <evidence-dir> [--metadata-only]
+// Default requires bodies/SEC-10. Metadata-only is an explicit narrower test,
+// never a claim that body recording is available or qualified.
 // The existing t581e2e build tag exposes WebView2 debugging only on loopback.
 import assert from "node:assert/strict";
 import { fork, spawn } from "node:child_process";
@@ -34,6 +36,7 @@ async function verify() {
   assert.equal(process.platform, "win32", "T-603 requires a native Windows run");
   const arg = (name) => process.argv[process.argv.indexOf(name) + 1];
   assert(process.argv.includes("--exe"), "--exe is required");
+  const metadataOnly = process.argv.includes("--metadata-only");
   const output = resolve(process.argv.includes("--out") ? arg("--out") : "output/http-desktop");
   const executable = resolve(arg("--exe"));
   await mkdir(output, { recursive: true });
@@ -51,7 +54,7 @@ async function verify() {
   let app;
   let cdp;
   let captureStarted = false;
-  const evidence = { platform: process.platform, backend: "explicit_proxy", processScope: "selected", checks: [], passed: false };
+  const evidence = { platform: process.platform, backend: "explicit_proxy", processScope: "selected", bodyQualification: "NOT_RUN", requestedMode: metadataOnly ? "metadata_only" : "body_required", checks: [], passed: false };
   try {
     for (let index = 0; index < 2; index++) {
       const worker = fork(fileURLToPath(import.meta.url), ["--fixture-client"], { stdio: ["ignore", "ignore", "inherit", "ipc"] });
@@ -112,7 +115,7 @@ async function verify() {
         !!document.querySelector('.http-live-panel option[value="explicit_proxy"]:not(:disabled)');
     `);
     await screenshot("idle");
-    await evaluate(`
+    const bodyAvailable = await evaluate(`
       const capture = document.querySelector(".http-live-panel");
       const options = capture.querySelector(".http-capture-options");
       options.open = true;
@@ -122,13 +125,23 @@ async function verify() {
         option.parentElement.value = value;
         option.parentElement.dispatchEvent(new Event("change", { bubbles: true }));
       }
-      for (const text of ["I understand and want to enable capture controls.", "Capture request and response bodies"]) {
+      for (const text of ["I understand and want to enable capture controls."]) {
         const label = [...options.querySelectorAll("label")].find(label => label.textContent.includes(text));
         const input = label?.querySelector('input[type="checkbox"]:not(:disabled)');
         if (!input) throw new Error("Required capture checkbox unavailable: " + text);
         if (!input.checked) input.click();
       }
+      const bodyLabel = [...options.querySelectorAll("label")].find(label => label.textContent.includes("Capture request and response bodies"));
+      const bodyInput = bodyLabel?.querySelector('input[type="checkbox"]:not(:disabled)');
+      if (bodyInput && !${metadataOnly} && !bodyInput.checked) bodyInput.click();
+      if (bodyInput && ${metadataOnly} && bodyInput.checked) bodyInput.click();
+      return !!bodyInput;
     `);
+    evidence.bodyCaptureAvailable = bodyAvailable;
+    if (!metadataOnly && !bodyAvailable) {
+      evidence.bodyQualification = "NOT_RUN_SEC10_UNAVAILABLE";
+      throw new Error("Body capture is unavailable: required SEC-10 preflight was not met; no policy change attempted");
+    }
     await check("manual proxy and selected process scope", `
       return ["explicit_proxy", "selected"].every(value =>
         document.querySelector('.http-live-panel select option[value="' + value + '"]')?.selected
@@ -179,8 +192,10 @@ async function verify() {
     await selectRequest("/fixture-a");
     await click("Headers");
     await check("selected headers", "return document.querySelector('[role=tabpanel]')?.textContent.includes('X-Fixture');");
-    await click("Body");
-    await check("selected body", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-a');");
+    if (!metadataOnly) {
+      await click("Body");
+      await check("selected body", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-a');");
+    }
     await send(1, "/fixture-b");
     await check("selection stable during capture", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-a') && [...document.querySelectorAll('tbody td')].some(c=>c.textContent.trim()==='/fixture-b');");
     await screenshot("recording-selected");
@@ -210,8 +225,13 @@ async function verify() {
       return cells.includes("/fixture-a") && cells.includes("/fixture-b");
     `);
     await selectRequest("/fixture-b");
-    await click("Body");
-    await check("second process body", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-b');");
+    if (!metadataOnly) {
+      await click("Body");
+      await check("second process body", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-b');");
+    } else {
+      await click("Headers");
+      await check("second process headers", "return document.querySelector('[role=tabpanel]')?.textContent.includes('/fixture-b');");
+    }
     await click("Stop capture");
     await check("stopped inspection available", "return [...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Load finalized analysis'&&!b.disabled);");
     captureStarted = false;
@@ -225,6 +245,7 @@ async function verify() {
     await click("Headers");
     await check("reopened selected detail", "return document.querySelector('[role=tabpanel]')?.textContent.includes('X-Fixture');");
     await screenshot("finalized-selected");
+    evidence.bodyQualification = metadataOnly ? "NOT_RUN" : "PASS";
     evidence.passed = true;
   } catch (error) {
     evidence.error = error.stack;

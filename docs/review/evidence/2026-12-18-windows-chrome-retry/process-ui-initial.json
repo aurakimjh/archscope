@@ -1,0 +1,31 @@
+{
+  "scope": "Owned Windows WebView2 and isolated Chrome profile; read-only process listing; no CA or proxy mutation",
+  "checks": [
+    {
+      "name": "native process list returns owned process",
+      "passed": true,
+      "evidence": {
+        "count": 6,
+        "ownedAppVisible": true,
+        "ownedChromeVisible": true,
+        "chromeCount": 2,
+        "chromeLaunchError": null,
+        "chromeExitCode": null,
+        "chromeSignal": null
+      }
+    }
+  ],
+  "passed": false,
+  "buildCommit": "e607699e6d6ff0c86f12f27b551d2e760c63e72c",
+  "native": {
+    "count": 6,
+    "ownedAppVisible": true,
+    "ownedChromeVisible": true,
+    "chromeCount": 2,
+    "chromeLaunchError": null,
+    "chromeExitCode": null,
+    "chromeSignal": null
+  },
+  "error": "HTTP page: Error: Unexpected default process scope",
+  "appError": null
+}

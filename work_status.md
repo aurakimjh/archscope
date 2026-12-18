@@ -1,10 +1,221 @@
 # ArchScope Work Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-18
 
 This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
+
+## 2026-12-18 - Remaining Windows acceptance rerun and operator batch
+
+Latest baseline remains `e607699e` (remote main identical). Fresh guarded
+Windows x64/x86 layout builds and three actual native ribbon viewports each
+pass (5 locales, 3 themes, OS scale 100%); 111 Node regressions PASS.
+Native capture packages: 24 PASS/1 FAIL per architecture (COM registry/
+remoting access denied). Real opt-in TCP owner resolution on both
+architectures fails with GetExtendedTcpTable IPv4 access denied; isolated
+stand-alone origin replies succeed but both observed transactions are
+dropped, captured/persisted zero. Desktop metadata-only fixture reaches
+selected two-PID loopback listening, then first captured row times out
+(7 scoped checks each). Strict body fixture reports SEC-10 unavailable
+on both architectures, without modifying security policy.
+
+Standalone fixture diagnostics now distinguish exact responses, finalized
+state, counters and rows; body-required/metadata-only checks are separate.
+Offline body-rich memory preflight explicitly reports NOT_RUN on CIM denial
+before opening files; original memory thresholds and prior FAILs retained.
+Latest ordinary Chrome retry detected Chrome but the operator cancelled CA
+setup (HTTPS/normal/forced all NOT_RUN, no reported cleanup error).
+New operator-assisted nine-step batch has tested planning/explicit proxy
+and memory switches; actual ordinary run pending. Independent physical,
+driver, official signer, reference-client/Office and fault gates remain.
+
+See [rerun evidence and operator handoff](docs/review/evidence/2026-12-18-windows-rerun/README.md).
+No acceptance states promoted. GitHub blob write denied (403); Git
+targeted staging denied (.git/index.lock); no commit/push was run. Publication
+remains blocked in the managed session.
+
+## 2026-12-18 - Remaining Windows tests and T-601 multi-process selection
+
+User-requested UI follow-up: show the temporary capture CA status at all
+times (including not installed), open the consent/install instructions from
+that status, and directly check multiple target processes in automatic
+proxy mode. Checking a row explicitly narrows the scope to the selected
+PID/start-time pairs; browser groups add rather than replace selections,
+search/refresh preserve choices, chips/count reflect the effective selection,
+and clearing/exited selections cannot silently broaden recording.
+No CA is installed automatically. Frontend state/build and 103 Node
+regressions pass; focused native stream/proxy admission tests pass on both
+architectures. Actual Windows x64 and guarded x86 WebView2 checks: 14/14 each, including a newly
+launched owned Chrome and absent CA before consent, without starting capture.
+
+Remaining Windows scope: fresh native ribbon wide/compact/narrow runs on
+both architectures pass (renderer zoom, not OS-DPI qualification), focused PNG/SVG/CSV chart export passes on x64/guarded x86, 16
+scoped 386 Go packages and amd64 vet pass; full amd64 119 pass/13 fail/4
+no-test packages retains the filesystem/TCP owner/COM limitations. The
+ordinary x64 stand-alone fixture did not qualify (fixture store mismatch);
+no successful parity or real HTTPS capture/restoration is asserted.
+The existing operator retry has no final receipt at the time of this check.
+T-601, T-627, T-663, T-664, T-611 remain REVIEW; T-613 remains PENDING,
+including the prior body-rich memory FAIL and unavailable ordinary memory
+sampler. No numbered acceptance state is promoted.
+The local staging attempt failed because the managed session cannot create
+`.git/index.lock`; no commit or push has been made.
+
+See [remaining Windows verification and multi-selection evidence](docs/review/evidence/2026-12-18-windows-remaining/README.md).
+
+## 2026-12-18 — Windows latest-source follow-up in managed sandbox
+
+The actual remote main and tested baseline were identical at `e607699e`.
+Windows amd64/386 production and layoutaudit builds, frontend state/build,
+amd64 vet, 94 Node regressions and the scoped 386 Go/receipt tests passed.
+The full amd64 Go run retained 119 passing, 13 failing and 4 no-test packages;
+root-relative rename, hardlink, TCP owner lookup and COM registration failures
+were observed. A minimal filesystem probe reproduced the rename/hardlink
+failures outside ArchScope; native TCP lookup and COM registration were denied.
+Do not weaken the filesystem or attribution guarantees or treat the incomplete
+full suite as PASS.
+
+Under T-627, actual Windows WebView2 x64/x86 each returned 10 samples from
+two producer-shaped HTML inputs and 20 labeled rows from each synthetic
+repeated JVM dump. The x64 owned WebView2 CDP mouse-movement follow-up verified
+all nine exact GC timestamp/duration tooltips (Pause and Heap overlay off/on).
+The earlier synthetic mouse-event failure and first CDP timeout are retained.
+Both architectures returned seven correct Chart Studio SVG axes and Canvas
+renderings; native Save/Office and physical file drop were not requalified.
+The owned JDK25 attach timed out; synthetic data is not live JVM proof.
+
+Under T-663/T-664, the changed native receipt publisher/runner passed all
+three wide/compact/narrow viewport scenarios on both architectures with five
+locales, three themes and 21 route commands. This is scoped WebView2 acceptance,
+not physical OS-DPI/IME/keyboard or independent linguistic acceptance.
+
+Under T-601, the new Chrome/system-proxy verifier reproduced Windows terminal
+raw-mode EPERM before cleanup. The line-oriented prompt fix and regression
+are locally verified; the retry produced a complete NOT_RUN receipt because
+Chrome was not visible to the sandbox. No CA or system proxy settings were
+changed. Actual Chrome capture, normal-stop and forced-exit recovery remain
+open. T-611 registration and T-613 ordinary memory reruns remain blocked in
+this environment (mandatory PowerShell sampler denied); the historical 4 MiB
+per cycle limits and body-rich FAILs remain unchanged. Official installer,
+driver, signer, independent review and isolated fault gates are not closed.
+
+All 251 numbered states remain 243 DONE / 5 REVIEW / 1 PENDING / 2 TODO.
+See [scoped Windows verification and remaining work](docs/review/evidence/2026-12-18-windows-sandbox/README.md)
+and [validation receipt](docs/review/evidence/2026-12-18-windows-sandbox/validation.json).
+
+## 2026-12-18 - Additional Windows x86 GC and keyboard follow-up
+
+T-627: the fresh x86 tagged production executable passed nine exact GC
+tooltips through owned WebView2 CDP mouse movement. The x64 rerun passed
+the same nine. T-663/T-664: each architecture also passed six CDP keyboard
+checks (ArrowRight, Home, End, wrap, Enter to open File, Escape to close
+File and restore focus); all six observed keydown events were trusted.
+The initial locale timeout and incomplete rawKeyDown-only Enter attempt
+remain recorded. The harness now uses ordinary ribbon commands and the
+CDP keyDown text for Enter. These are scoped native-renderer checks, not
+physical OS keyboard, IME, drag/drop or DPI acceptance. No new product
+defect was established by the two initial harness failures.
+
+Latest remote main was rechecked against the same e607699e baseline.
+The Windows process sampler remains blocked (Win32_Process access denied),
+and the desktop control helper could not initialize in this managed session.
+T-601, T-611, T-613 and installer/driver gates remain open, with prior
+capture NOT_RUN and body-rich memory FAIL evidence unchanged. No proxy
+or CA settings were changed in this follow-up. Numbered task states and
+independent review verdict are unchanged.
+
+See [additional Windows evidence](docs/review/evidence/2026-12-18-windows-followup/README.md)
+and [validation receipt](docs/review/evidence/2026-12-18-windows-followup/validation.json).
+The previous local test-runner fix and both evidence directories remain
+uncommitted: Git fetch/add denied writes to `.git/FETCH_HEAD` and
+`.git/index.lock`, and the retried GitHub create-blob request returned 403.
+
+## 2026-12-18 - T-601 Chrome HTTPS operator handoff
+
+The latest remote main still matches e607699e. A fresh Windows amd64
+production binary embeds that exact commit. The four verifier regressions
+pass, and the managed WinINet flags remain9 before/after preflight, with
+no recovery journal. Chrome is installed, and the operator confirmed it
+was open on the physical PC; the managed process list still found zero
+Chrome processes. Both actual verifier attempts stop before the CA
+prompt/automatic proxy start, with Chrome capture, normal-stop recovery
+and forced-exit recovery all NOT_RUN. No proxy/CA mutation or cleanup
+error occurred. An operator-run test in ordinary Windows PowerShell was
+requested; its receipt is pending. This does not close T-601.
+
+See [Chrome operator handoff](docs/review/evidence/2026-12-18-windows-chrome-retry/README.md)
+and [validation](docs/review/evidence/2026-12-18-windows-chrome-retry/validation.json).
+Git fetch/add and GitHub blob creation still deny writes; no commit/push.
+All numbered-task states remain unchanged.
+
+## 2026-12-18 - T-601 operator Chrome detection and CA setup guidance
+
+The first ordinary Windows PowerShell receipt reaches the CA precondition,
+proving its Chrome process selection is available. It stops with
+chromeCapture FAIL (test CA not installed), normalStop/forcedExit NOT_RUN.
+The managed PowerShell sees only three processes, no Chrome, and CIM is
+denied. The user reported that no CA installation guidance was visible.
+The verifier now explicitly directs the operator to HTTP Capture > Review
+capture settings, the consent checkbox, Install CA and trusted state,
+Disable cache, then Enter; it warns not to start capture manually.
+Five verifier regressions pass. The actual operator retry remains pending;
+no successful capture or restored proxy is claimed. The evidence is under
+[Chrome operator handoff](docs/review/evidence/2026-12-18-windows-chrome-retry/README.md).
+T-601 remains REVIEW.
+
+## 2026-12-18 - T-601 native process picker verification
+
+A read-only Windows CDP follow-up used the same source commit and an
+isolated owned Chrome profile. Five native renderer checks pass: owned
+process enumeration, current-session scope hides the picker, selected
+scope displays real Chrome name/PID/start time with CA consent not given,
+refresh retains valid process rows, and refresh excludes the exited Chrome.
+The final renderer displays 11 selectable rows (including the owned
+Chrome) before it exits and 10 afterward. A screenshot shows the automatic
+Windows proxy and selected-process scope. The short-lived sandbox Chrome
+exit and earlier selector/timing attempts remain recorded; in the actual
+ordinary PowerShell run Chrome availability already passed. The default
+scope UI is not a CA-dependent process-list defect.
+
+Evidence: [process picker receipt](docs/review/evidence/2026-12-18-windows-chrome-retry/process-ui-final.json)
+and [screenshot](docs/review/evidence/2026-12-18-windows-chrome-retry/selected-processes.png).
+CA setup prompt regression passes, but the actual HTTPS capture and
+normal/forced proxy-restoration gates remain open pending the operator
+retry. No proxy/CA mutation in the managed process-picker run. T-601 stays
+REVIEW; task counts unchanged.
+
+## 2026-12-18 - T-601 automatic capture process preview UI
+
+User-approved usability enhancement: LOCALLY_VERIFIED. Automatic Windows
+proxy now loads a read-only detected-process list on page entry and when
+recording scope changes, including the default current user session and
+all sessions. It shows count/name/PID/start time, loading/empty/error
+states, refresh and a collapse/expand control. Selected-process scope
+retains the checkbox/browser-selection controls; other backends retain
+their existing scope behavior. Read-only discovery is independent of CA
+consent and does not modify the recording scope or start capture.
+Stale asynchronous responses are ignored; labels are supplied for all
+five locales.
+
+Frontend TypeScript/state regressions and production build pass; ordinary
+Windows amd64/386 production-only builds also pass; five
+verifier regressions pass. Guarded actual Windows amd64/386 CDP builds
+each pass nine scoped native checks: default list before CA consent,
+collapse/expand without scope change, actual owned Chrome shown in
+current-session scope, refresh after Chrome exit, read-only all sessions,
+selected checkboxes, return to read-only, explicit proxy compatibility,
+and no capture session mutation. Native Korean screenshots show Chrome
+and count11 with the default scope unchanged. These checks do not
+establish HTTPS capture, CA trust or proxy-restoration acceptance.
+
+Evidence: [automatic preview verification](docs/review/evidence/2026-12-18-windows-auto-process-preview/README.md)
+and [validation](docs/review/evidence/2026-12-18-windows-auto-process-preview/validation.json).
+The English and Korean user guides describe the detected-process preview.
+Git fetch/add denied metadata writes; the remote GitHub create-blob
+retry returned 403. Changes remain local, no commit or push was created.
+This completed UI follow-up does not close T-601 REVIEW. Other numbered
+task states and independent review verdict remain unchanged.
 
 ## 2026-12-13 — macOS GC and JVM input follow-up
 
@@ -721,12 +932,12 @@ T-629 is DONE after independent R2 confirmed R4 remediation and allowed closure;
 
 | Order | ID | Priority | Status | Why it is not `DONE` / next action |
 |---:|---|---|---|---|
-| 1 | T-601 | P1 | `REVIEW` | Windows capture entry points and reach measurement. |
-| 2 | T-627 | P2 | `REVIEW` | Current Windowsx64/x86 seven profiler unit SVG-axis/nativeCSV Save cases pass with identical saved bytes; scoped responsive ribbon receipts are linked at2026-11-16-windows-validation. Earlier21route/173case and528artifact/34source review receipts remain unchanged. Full original/reference, other renderer/export/Office, actual OS-DPI/locale/density/keyboard matrix and independent review remain. |
-| 3 | T-663 | P2 | `REVIEW` | Actual Windowsx64/x86 responsive ribbon180locale/tab layouts,18theme selections,selected contrast>=4.5 pass; Settings shortcut/contrast defects fixed and physical selected shortcuts verified. Remaining independent review, full physical keyboard/provider/state and actual OS-DPI conditions remain. |
-| 4 | T-664 | P2 | `REVIEW` | Five-locale Windows geometry and selected KO/JA/Chinese glyph screenshots pass;2197phrases per added locale/placeholder checks pass under native WindowsPython after UTF8 correction. Independent fluent-speaker review, actual IME and full font/language/DPI/physical-keyboard conditions remain. |
-| 5 | T-611 | P3 | `REVIEW` | Physical retention, pre-storage admission cancellation, owned custom-IID registration, nested normalized filters and common-engine soak tooling implemented. Mac and hosted race/vet/frontend/package plus both GUI cross-builds pass; amd64-race/386 native COM, including custom-IID RPC and explicit registration replacement/cleanup, pass. Current vendor early-bound compatibility, unobserved native filter/cache-origin evidence and foreign-process in-memory session-cookie integration remain. |
-| 6 | T-613 | P3 | `PENDING` | Baseline635512cf ordinaryx64/x86 unique512row36cycle screens PASS. Body-rich128row screens bothFAIL tree slope (x64 4.801MiB/cycle,x86 8.764), original4MiB budget preserved; root/handles/threads pass.216actual projections match3hosts; explicit-GC80array/Clear diagnostics are separate. Native bodies/annotations survive; renderer private/JS-heap cause, repetitions/longer runs and full original/client/IME/drag/driver/isolated-fault/official-signer gates remain. Evidence: docs/review/evidence/2026-11-16-windows-additional/. |
+| 1 | T-601 | P1 | `REVIEW` | Windows capture entry points and reach measurement. 2026-12-18: terminal raw-mode regression fixed and verified locally; actual Chrome/HTTPS/restore NOT_RUN because Chrome is not visible to the managed sandbox. Operator Chrome detection verified by ordinary Windows receipt; CA not installed, capture FAIL and recovery NOT_RUN; explicit CA setup prompt fixed, retry pending. Actual WebView2 process-picker 5/5 PASS, including Chrome PID before CA consent and refresh after exit. Historical automatic process preview amd64/386 9/9 each; user-requested CA-status and direct multi-PID scope now verified by final x64/guarded x86 WebView2 14/14 each, frontend/state PASS and both native backend scope tests PASS. Latest ordinary CA setup cancelled; all HTTPS/restore cases NOT_RUN. Native TCP owner lookup denied on both architectures; explicit fixture observed 2/dropped 2/captured 0. Gates remain open. |
+| 2 | T-627 | P2 | `REVIEW` | Current Windowsx64/x86 seven profiler unit SVG-axis/nativeCSV Save cases pass with identical saved bytes; scoped responsive ribbon receipts are linked at2026-11-16-windows-validation. Earlier21route/173case and528artifact/34source review receipts remain unchanged. Full original/reference, other renderer/export/Office, actual OS-DPI/locale/density/keyboard matrix and independent review remain. 2026-12-18: x64/x86 CDP GC tooltip 9/9 each; fresh focused chart export PASS x64/guarded x86; latest three native viewport runs each PASS; synthetic drop, physical input and full export gates remain open. |
+| 3 | T-663 | P2 | `REVIEW` | Actual Windowsx64/x86 responsive ribbon180locale/tab layouts,18theme selections,selected contrast>=4.5 pass; Settings shortcut/contrast defects fixed and physical selected shortcuts verified. Remaining independent review, full physical keyboard/provider/state and actual OS-DPI conditions remain. 2026-12-18: x64/x86 CDP six trusted keyboard navigation/File focus checks each and three latest-source native ribbon viewport runs each; not physical keyboard or OS-DPI acceptance. |
+| 4 | T-664 | P2 | `REVIEW` | Five-locale Windows geometry and selected KO/JA/Chinese glyph screenshots pass;2197phrases per added locale/placeholder checks pass under native WindowsPython after UTF8 correction. Independent fluent-speaker review, actual IME and full font/language/DPI/physical-keyboard conditions remain. 2026-12-18: scoped CDP input evidence and latest-source native five-locale/three-theme ribbon viewport runs PASS; physical IME, DPI and linguistic acceptance remain open. |
+| 5 | T-611 | P3 | `REVIEW` | Physical retention, pre-storage admission cancellation, owned custom-IID registration, nested normalized filters and common-engine soak tooling implemented. Mac and hosted race/vet/frontend/package plus both GUI cross-builds pass; amd64-race/386 native COM, including custom-IID RPC and explicit registration replacement/cleanup, pass. Current vendor early-bound compatibility, unobserved native filter/cache-origin evidence and foreign-process in-memory session-cookie integration remain. 2026-12-18: standalone fixture rerun exact origin replies but 2 drops/0 retained on both; native TCP owner lookup denied, 24 capture Go packages pass/COM registration fails per architecture. |
+| 6 | T-613 | P3 | `PENDING` | Baseline635512cf ordinaryx64/x86 unique512row36cycle screens PASS. Body-rich128row screens bothFAIL tree slope (x64 4.801MiB/cycle,x86 8.764), original4MiB budget preserved; root/handles/threads pass.216actual projections match3hosts; explicit-GC80array/Clear diagnostics are separate. Native bodies/annotations survive; renderer private/JS-heap cause, repetitions/longer runs and full original/client/IME/drag/driver/isolated-fault/official-signer gates remain. Evidence: docs/review/evidence/2026-11-16-windows-additional/. 2026-12-18: mandatory Win32_Process sampler denied on both architectures, preflight NOT_RUN before fixture creation; no new qualifying memory result; existing FAIL retained. |
 
 Latest2026-11-16 receipt/code recheck is recorded in the current stable-release
 queue. The fourteen native CSV outputs and original x86 budgets are verified;
