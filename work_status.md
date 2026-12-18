@@ -6,6 +6,16 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Certificate warning visibility follow-up
+
+User-requested warning visibility is implemented as bounded presentation of a
+new visible native dialog on the exact CryptoAPI calling OS thread. Existing,
+hidden, non-dialog and already-presented windows are excluded; Windows focus
+restrictions remain and consent buttons are never operated automatically.
+amd64/x86 selector/lifecycle tests and amd64 vet pass. Actual operator warning
+observation follows; this checkpoint does not claim native foreground PASS.
+See [CA dialog follow-up](docs/review/evidence/2026-12-18-ca-dialog-foreground/README.md).
+
 ## 2026-12-18 - Controlled actual Chrome HTTPS/body capture passes
 
 An owned fresh Chrome profile with explicit document navigation, cache-disabled

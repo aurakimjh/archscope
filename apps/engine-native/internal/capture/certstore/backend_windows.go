@@ -16,6 +16,8 @@ const certificateEncoding = windows.X509_ASN_ENCODING | windows.PKCS_7_ASN_ENCOD
 type systemBackend struct{}
 
 func (systemBackend) Install(storeName string, certificateDER []byte) error {
+	finishPresentation := prepareConsentPresentation()
+	defer finishPresentation()
 	store, err := openStore(storeName)
 	if err != nil {
 		return err
@@ -30,6 +32,8 @@ func (systemBackend) Install(storeName string, certificateDER []byte) error {
 }
 
 func (systemBackend) Remove(storeName string, certificateDER []byte) error {
+	finishPresentation := prepareConsentPresentation()
+	defer finishPresentation()
 	store, err := openStore(storeName)
 	if err != nil {
 		return err
