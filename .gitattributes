@@ -1,5 +1,16 @@
 docs/review/evidence/*.json text eol=lf
 docs/review/evidence/*.sha256 text eol=lf
+# Keep the continued Windows receipts and their pinned diagnostic source exact.
+docs/review/evidence/2026-12-18-windows-native-completion/*.json text eol=lf
+docs/review/evidence/2026-12-18-windows-capture-completion/*.json text eol=lf
+docs/review/evidence/2026-12-18-windows-memory-completion/*.json text eol=lf
+docs/review/evidence/2026-12-18-windows-office-completion/*.json text eol=lf
+docs/review/evidence/2026-12-18-windows-memory-diagnosis/*.json text eol=lf
+docs/review/evidence/2026-12-18-windows-https-completion/*.json text eol=lf
+scripts/diagnose-windows-import-memory.mjs text eol=lf
+scripts/trace-windows-import-heap.ps1 text eol=lf
+scripts/verify-windows-office-images.ps1 text eol=lf
+scripts/readback-office-images.py text eol=lf
 # Embedded contracts are verified against byte-level SHA-256 manifests.
 apps/engine-native/internal/catalog/contracts/* text eol=lf
 apps/engine-native/internal/cases/contracts/* text eol=lf

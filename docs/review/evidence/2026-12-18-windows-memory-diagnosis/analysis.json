@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "scope": "Instrumented diagnostic only; ordinary x64/x86 FAILs unchanged",
+  "completed": true,
+  "cycles": 36,
+  "opens": 108,
+  "forcedGC": false,
+  "trim": false,
+  "nativeAcceptance": false,
+  "sourceFilesUnchanged": true,
+  "ownedAppStopped": true,
+  "measuredCycles": [
+    29,
+    36
+  ],
+  "metrics": {
+    "rendererPrivate": {
+      "minimum": 364687360,
+      "maximum": 410824704,
+      "firstMedian": 390385664,
+      "lastMedian": 384516096,
+      "medianPairwiseSlopePerCycle": 2031616
+    },
+    "treePrivate": {
+      "minimum": 611438592,
+      "maximum": 658214912,
+      "firstMedian": 636698624,
+      "lastMedian": 630669312,
+      "medianPairwiseSlopePerCycle": 1788342.8571428573
+    },
+    "heapUsed": {
+      "minimum": 72561284,
+      "maximum": 79095012,
+      "firstMedian": 78575652,
+      "lastMedian": 72622916,
+      "medianPairwiseSlopePerCycle": -220126
+    },
+    "heapTotal": {
+      "minimum": 73924608,
+      "maximum": 93585408,
+      "firstMedian": 90963968,
+      "lastMedian": 74186752,
+      "medianPairwiseSlopePerCycle": -983040
+    },
+    "embedder": {
+      "minimum": 8016120,
+      "maximum": 45322240,
+      "firstMedian": 33179384,
+      "lastMedian": 8212312,
+      "medianPairwiseSlopePerCycle": -2058903.3333333333
+    },
+    "backingStorage": {
+      "minimum": 1248005,
+      "maximum": 2732218,
+      "firstMedian": 2721022,
+      "lastMedian": 1248014,
+      "medianPairwiseSlopePerCycle": -1255.75
+    },
+    "DOMNodes": {
+      "minimum": 4499,
+      "maximum": 21992,
+      "firstMedian": 16169,
+      "lastMedian": 4499,
+      "medianPairwiseSlopePerCycle": -595.25
+    },
+    "listeners": {
+      "minimum": 573,
+      "maximum": 4174,
+      "firstMedian": 3028,
+      "lastMedian": 573,
+      "medianPairwiseSlopePerCycle": -197
+    }
+  },
+  "sampleSpanMs": {
+    "minimum": 3151,
+    "maximum": 3418,
+    "firstMedian": 3228,
+    "lastMedian": 3247,
+    "medianPairwiseSlopePerCycle": -11.4
+  },
+  "trace": {
+    "schemaVersion": 1,
+    "scope": "Single descriptor-owned diagnostic renderer, Windows heap allocation/reallocation stacks only",
+    "nativeAcceptance": false,
+    "registryChanged": false,
+    "kernelTrace": false,
+    "rawTracePublished": false,
+    "startAfterCycle": 28,
+    "stopAfterCycle": 35,
+    "maximumFileMiB": 256,
+    "traceStarted": true,
+    "traceStopped": true,
+    "expectedBuildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b+live-layout",
+    "scriptSha256": "b7e593183dc0dc3ecdec552c786f8f4d3f41f19cf003db2a3c8f6c3cebcca913",
+    "ownedRootAndRendererVerified": true,
+    "rendererFileVersion": "159.0.4402.55",
+    "startedAt": "2026-12-18T09:43:35.3343902Z",
+    "startExitCode": 0,
+    "lastCompletedCycleAtStop": 35,
+    "stopExitCode": 0,
+    "stoppedAt": "2026-12-18T09:46:05.5593714Z",
+    "traceBytes": 4194304,
+    "traceSha256": "0c65a5ffdacaaf91302b2391461a421ab12fbd8ef7cb92e7b7bc39e2de7cbfdc",
+    "allocationAttributionQualified": false,
+    "usableDecodedAllocationRows": 0,
+    "decodedAllocationBytes": null,
+    "fullKernelMetadataCollected": false
+  },
+  "initialTraceFailure": {
+    "schemaVersion": 1,
+    "scope": "Single descriptor-owned diagnostic renderer, Windows heap allocation/reallocation stacks only",
+    "nativeAcceptance": false,
+    "registryChanged": false,
+    "kernelTrace": false,
+    "rawTracePublished": false,
+    "startAfterCycle": 28,
+    "stopAfterCycle": 35,
+    "maximumFileMiB": 256,
+    "traceStarted": false,
+    "traceStopped": false,
+    "expectedBuildCommit": "c5c2ba6c8fe95df80dc0f9be62b1898bd2a89c8b+live-layout",
+    "scriptSha256": "b7e593183dc0dc3ecdec552c786f8f4d3f41f19cf003db2a3c8f6c3cebcca913",
+    "ownedRootAndRendererVerified": true,
+    "rendererFileVersion": "159.0.4402.55",
+    "startedAt": "2026-12-18T09:42:52.4911518Z",
+    "startExitCode": -2147024713,
+    "failure": "Scoped trace did not complete; local private details retained",
+    "stopExitCode": -2147020695,
+    "stoppedAt": "2026-12-18T09:42:53.7195459Z",
+    "reason": "Owned allocation-control trace overlapped the heap logger; ERROR_ALREADY_EXISTS 0xb7. Sequential retry succeeded."
+  },
+  "initialHarnessAttempts": [
+    {
+      "completed": false,
+      "cycles": 0,
+      "ownedAppStopped": true,
+      "sourceSha256": {
+        "scripts/diagnose-windows-import-memory.mjs": "4ed90245515bb9ef23a0dda6e84968f532a3f6ee8e1b9c3c0da25a9d7799a47e",
+        "scripts/lib/renderer-memory-probe.mjs": "3ab99da3c6da57b2d481e201164cdedfdc0fe8d2b18c4719d8603731e173a3ca",
+        "scripts/lib/import-memory-fixtures.mjs": "bc37cb75621d2134cf2a85b94cc55c375ac4f3f0914c80b548b53f2f0852820c",
+        "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "4c61b3c169f3004bb2089c58ca8b1bc0a67088e6bed5fcb061c005d8932a9e89",
+        "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4"
+      },
+      "reason": "Hidden native window did not satisfy the exact ownership guard",
+      "startupWaitBeforeOwnershipSeconds": 0
+    },
+    {
+      "completed": false,
+      "cycles": 0,
+      "ownedAppStopped": true,
+      "sourceSha256": {
+        "scripts/diagnose-windows-import-memory.mjs": "a66eece928f23535386858f354db53821d8e73128d6999657b17d9ce0f3fc555",
+        "scripts/lib/renderer-memory-probe.mjs": "3ab99da3c6da57b2d481e201164cdedfdc0fe8d2b18c4719d8603731e173a3ca",
+        "scripts/lib/import-memory-fixtures.mjs": "bc37cb75621d2134cf2a85b94cc55c375ac4f3f0914c80b548b53f2f0852820c",
+        "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "4c61b3c169f3004bb2089c58ca8b1bc0a67088e6bed5fcb061c005d8932a9e89",
+        "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4"
+      },
+      "reason": "Hidden native window did not satisfy the exact ownership guard",
+      "startupWaitBeforeOwnershipSeconds": 10
+    }
+  ],
+  "conclusion": "Numeric domains show reclamation and different commitment trends; no allocator cause or speculative product fix. ETW start/stop success is not validated allocation coverage.",
+  "documentation": "https://learn.microsoft.com/en-us/windows-hardware/test/wpt/enabling-heap-data-capture",
+  "stableMeasuredOwnedOrdinals": true,
+  "rendererOrdinalStable": true,
+  "performanceCountersUnavailable": true
+}

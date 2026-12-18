@@ -6,6 +6,25 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-18 - Actual Windows numeric and scoped heap diagnosis
+
+Owned instrumented amd64 completes36cycles/108opens with original body-rich
+inputs, no forcedGC/trim/snapshot/evaluation, exact root/listener/renderer/build
+ownership and stable measured identities. Source files and selected IDs match;
+the owned app stops. WebView2 version159.0.4402.55. Measured renderer-private
+slope1.938MiB/cycle versus V8used slope-0.210; DOM4499–21992 returns4499 and
+listeners573–4174 returns573 at36. Performance counters staynull when unavailable.
+This instrumented trend does not replace either ordinary FAIL or prove a cause.
+
+A single owned renderer heap ETW session starts/stops after warmup, bounded256MiB,
+retaining a4MiB private trace. Initial owned-logger overlap0xb7 and two zero-cycle
+hidden-window guard failures are preserved. Sequential retry and strict visible
+ownership succeed. Heap decoding yields no usable allocation rows; allocation
+bytes remain unknown. Full elevated BASE metadata/allocator attribution is not
+performed, no product memory patch is invented and no acceptance gate closes.
+See [Windows diagnosis](docs/review/evidence/2026-12-18-windows-memory-diagnosis/README.md).
+T-613 remainsPENDING, other numbered states unchanged; originalFAIL budgets stay.
+
 ## 2026-12-18 - Installed PowerPoint SVG/PNG consumer verification
 
 PowerPoint16.0.10417.20251 inserts retained amd64/386 seven-unit SVG/PNG exports
