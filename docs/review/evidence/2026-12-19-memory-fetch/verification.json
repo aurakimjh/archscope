@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19T09:18:48.461060+00:00",
+  "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "originalCriteriaAndWorkloadUnchanged": true,
+  "ordinaryProductionInstrumentation": false,
+  "forcedGC": false,
+  "trim": false,
+  "cases": [
+    {
+      "case": "unique-amd64",
+      "passed": true,
+      "cycles": 36,
+      "distinctFiles": 108,
+      "rows": 512,
+      "elapsedSeconds": 915.0641017,
+      "treeSlopeMiBPerCycle": 2.0662109375,
+      "treeDeltaMiB": 2.0,
+      "allOriginalResourceGatesPass": true,
+      "sourceReportSha256": "776210069e6053e6963a304035562060e87c34e6639c7e296a41b53c028244e6",
+      "binarySha256": "6b57411d530661a5ede82f0076fb24cbf79a3b0444fc38c9db8ac0db4755a3ec"
+    },
+    {
+      "case": "body-rich-amd64",
+      "passed": true,
+      "cycles": 36,
+      "distinctFiles": 108,
+      "rows": 128,
+      "elapsedSeconds": 924.4671786,
+      "treeSlopeMiBPerCycle": 0.9923502604166667,
+      "treeDeltaMiB": 22.3359375,
+      "allOriginalResourceGatesPass": true,
+      "sourceReportSha256": "bb60e5acbfc36b28c129e1543bd21d82ba6d23f38708846d7c9df8bdb10e449e",
+      "binarySha256": "6b57411d530661a5ede82f0076fb24cbf79a3b0444fc38c9db8ac0db4755a3ec"
+    },
+    {
+      "case": "unique-386",
+      "passed": true,
+      "cycles": 36,
+      "distinctFiles": 108,
+      "rows": 512,
+      "elapsedSeconds": 917.5102818,
+      "treeSlopeMiBPerCycle": 2.249348958333333,
+      "treeDeltaMiB": 36.85546875,
+      "allOriginalResourceGatesPass": true,
+      "sourceReportSha256": "52bb7f3c71219b85368c2a41fc5e6a608c153d20e566c8b4e57bd3e4a447c01b",
+      "binarySha256": "aa4378c1989a1b2200b1e2edf9c01a6e896cd3144623b9af6ed6ef6cb1af28a2"
+    },
+    {
+      "case": "body-rich-386",
+      "passed": true,
+      "cycles": 36,
+      "distinctFiles": 108,
+      "rows": 128,
+      "elapsedSeconds": 927.6599045,
+      "treeSlopeMiBPerCycle": 0.46663411458333337,
+      "treeDeltaMiB": 21.88671875,
+      "allOriginalResourceGatesPass": true,
+      "sourceReportSha256": "103f151c648a8050dff9f4a5a3668f76b659bafce0cc0a92843660b792bcaa67",
+      "binarySha256": "aa4378c1989a1b2200b1e2edf9c01a6e896cd3144623b9af6ed6ef6cb1af28a2"
+    }
+  ],
+  "totalSuccessfulImports": 432,
+  "priorFailedEvidenceUnchanged": true,
+  "productSourceUnchangedDuringQualification": true,
+  "taskStatesUnchanged": true,
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "T613": "PENDING",
+  "checks": {
+    "schemaVersion": 1,
+    "testedAt": "2026-12-19T09:17:23.3202431Z",
+    "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+    "completed": true,
+    "commands": [
+      {
+        "name": "owned-http",
+        "exitCode": 0,
+        "elapsedSeconds": 1.4274804,
+        "privateLogSha256": "2658f9ecb6124d56de0280235650e16e40bc3d9368781658b7dbffe6aac7c8a4"
+      },
+      {
+        "name": "go-app-amd64",
+        "exitCode": 0,
+        "elapsedSeconds": 39.8029013,
+        "privateLogSha256": "8cea6e9b49554c2bb4426ab980f822cbe6c0e2e49cb91f6b210256d86e7a44e5"
+      },
+      {
+        "name": "go-app-guarded-386",
+        "exitCode": 0,
+        "elapsedSeconds": 60.615357,
+        "privateLogSha256": "39f59cbad4afcc0df59ec192c1dba9be1c377507eea223744e2e26f721471661"
+      },
+      {
+        "name": "frontend-state",
+        "exitCode": 0,
+        "elapsedSeconds": 1.9546193,
+        "privateLogSha256": "ab5c92037db935c894bbce641106a9099cc717462dd829b62c9653b5eaf52ed9"
+      },
+      {
+        "name": "frontend-build",
+        "exitCode": 0,
+        "elapsedSeconds": 4.0592807,
+        "privateLogSha256": "93790c4cda69b3cb3c615316d742be68d8193fff7ac0b6165d5050daae0997ca"
+      }
+    ]
+  },
+  "scope": "Four finite ordinary production Windows offline import screens on the shared host, plus native functional readback; not universal leak proof or full Stand-alone parity closure",
+  "retainingOwnerSymbolicallyIdentified": false
+}

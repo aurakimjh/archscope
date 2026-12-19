@@ -6,6 +6,57 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-19 - PDB-free complete response ownership passes the unchanged Windows memory matrix
+
+Source `55b607a8` passes original body-rich and unique file-import screens on
+amd64 and guarded 386. Every case completes 36 cycles/108 distinct files,
+28 warmup/8 measured cycles, 128 body-rich or 512 unique rows, full bodies,
+80-entry history, 3 seconds/open, 15 seconds/cycle and all original resource
+budgets. Independent readback reproduces every gate, measured process identity,
+fixture hash and selected ID. No forced GC, trim, heap tuning, debugger or provider
+is present in ordinary qualification.
+
+| Case | Original verdict | Tree slope MiB/cycle | Tree delta MiB |
+|---|---|---:|---:|
+| unique-amd64 | PASS | 2.066211 | 2.000000 |
+| body-rich-amd64 | PASS | 0.992350 | 22.335938 |
+| unique-386 | PASS | 2.249349 | 36.855469 |
+| body-rich-386 | PASS | 0.466634 | 21.886719 |
+
+PDB-free bounded prefix reads and representation interventions locate a
+response-sized native JSON storage path without proving an exact C++ retaining
+owner. Representation-only, response-width/row-transfer and parser-only Worker
+candidates all fail an original case; their complete original reports remain
+unchanged and their product integrations are reverted.
+
+The accepted candidate owns file-import fetch, Response and standard parsing
+together in one disposable Worker. Complete values return through structured
+cloning; close/terminate ends that temporary response realm. Backend reply
+representation and page/workspace row ownership are the baseline. Full body,
+Unicode/numeric/unknown values, sources, annotations, selected IDs and history
+capacity are preserved. The exact-SHA-pinned integration retains upstream
+headers, UTF-8 request chunks, errors/causes, remaining default runtime path,
+custom transport and cancellation protocol. Installed dependencies, CSP and
+WebView2 filters remain unchanged. Actual Worker/HTTP regressions, state tests,
+native interoperability and final builds pass.
+
+Post-measurement native readback confirms complete body-rich request/response
+bodies on both architectures, selected rows, checked stars and exact Korean
+notes. Unique readback confirms 512/512 rows and omitted-body status. History
+capacity is source/state evidence, not a count from truncated accessibility.
+All exact owned apps/descendants stop; test CurrentUser Root CAs are zero and
+actual trust/proxy recovery records are absent.
+
+Matched Edge PDBs are not a prerequisite for this tested lifetime fix. Exact
+C++ retaining-owner attribution remains open. Finite memory qualification does
+not close full Stand-alone parity or the separate reference/vendor/client/IME/
+drag/driver/fault/signer/independent/longer-soak gates. T-613 remains PENDING;
+all numbered task states and earlier failed receipts are preserved.
+
+[Current qualification](docs/review/evidence/2026-12-19-memory-fetch/README.md),
+[rejected parser-only worker](docs/review/evidence/2026-12-19-memory-worker/README.md),
+[PDB-free diagnosis](docs/review/evidence/2026-12-19-memory-ascii-json/README.md).
+
 ## 2026-12-19 - Body-rich memory remains FAIL; native allocation sites captured
 
 The original 36-cycle/108-file, 28-warmup/8-measured, 128-row, 80-history,
@@ -1239,7 +1290,7 @@ T-629 is DONE after independent R2 confirmed R4 remediation and allowed closure;
 | 3 | T-663 | P2 | `REVIEW` | 2026-12-18 latest: six CDP navigation/File-focus checks per architecture and three native ribbon viewport runs each PASS. Live capture process list now collapses on start and permits locked inspection; native metadata18/18 each PASS. These are scoped native/CDP observations; full physical keyboard/provider/state, actual OS-DPI and independent review remain. |
 | 4 | T-664 | P2 | `REVIEW` | 2026-12-18 latest: native five-locale/three-theme ribbon viewport and scoped CDP input evidence PASS; translation checker2218required phrases for each added locale PASS. Fluent-speaker review, actual IME, full font/language/DPI/physical-keyboard acceptance remains. |
 | 5 | T-611 | P3 | `REVIEW` | 2026-12-18 latest ordinary Windows execution supersedes historical sandbox denials: full native Go suites132passing packages each, native COM26tests each and actual TCP resolver50/50 each PASS. Installed reference7.6.4.508 COM original public fixture plus7derived save/reimport cases PASS after preserving COM-server lifetime in the harness. Vendor early-bound ABI, complete filter/cache-origin and foreign-process in-memory session-cookie acceptance remain. |
-| 6 | T-613 | P3 | `PENDING` | Latest body-rich 36-cycle/108-open snapshot candidate still FAILs tree slope at 4.186 MiB/cycle against original 4; functional, identities and source checks PASS, app/handles/threads within budgets. Candidate rejected and product workspace source restored. Isolated retained JS snapshots remain bounded; post-run owned VirtualQueryEx reads private-region metadata only and does not locate allocator cause. Original amd64/x86 FAILs, source/timing/history/budgets and full vendor/client/IME/drag/driver/fault/signer/independent gates remain. See docs/review/evidence/2026-12-18-memory-cause-followup/README.md. |
+| 6 | T-613 | P3 | `PENDING` | Source 55b607a8 passes all four original finite Windows body-rich/unique memory screens on amd64 and guarded 386 with unchanged full data, workload, history, timings and budgets. Complete import fetch/Response/parser lifetime is scoped to one Worker; baseline reply representation and row ownership remain. Independent original-gate/fixture/identity checks, native full body/selection/star/Korean-note readback and cleanup pass. All earlier FAILs remain. Full reference/vendor/client/IME/drag/driver/fault/signer/independent and longer-soak gates remain. See docs/review/evidence/2026-12-19-memory-fetch/README.md. |
 
 The latest2026-12-18 ordinary Windows batch supersedes earlier sandbox-denied
 execution descriptions in this current queue. Historical receipts and original
@@ -2795,7 +2846,7 @@ deferred until explicitly promoted.
 | T-610 | P2 | DONE | Add the Stand-alone HTTP Request Builder | T-594 | Desktop Request Builder supports fresh requests, selected-row copies and a fixed drag/drop target, editable headers/raw/form/multipart files, explicit send/cancel and separate response inspection. Local raw/form/multipart/redirect/timeout/TLS/gzip fixtures, race detector, browser mouse copy/edit/send/drag with original-row preservation, Go suite/vet/build and frontend state/build pass; native Windows acceptance remains T-613. |
 | T-611 | P3 | REVIEW | Support Stand-alone automation and desktop launch switches | T-596, T-607 | Physical retention, pre-storage admission cancellation, owned custom-IID registration, nested normalized filters and common-engine soak tooling implemented. Mac and hosted race/vet/frontend/package plus both GUI cross-builds pass; amd64-race/386 native COM, including custom-IID RPC and explicit registration replacement/cleanup, pass. Current vendor early-bound compatibility, unobserved native filter/cache-origin evidence and foreign-process in-memory session-cookie integration remain. Follow-up hosted evidence: docs/review/evidence/2026-11-11-five-followups/ci.json. |
 | T-612 | P3 | DONE | Restore legacy content inspectors | T-606 | Added bounded inert AMF0/AMF3 and remoting-packet readers, ViewState v1 token trees/text, references/traits/vectors/dictionaries, form/HTML chunk extraction and explicit invalid/limited/unsupported states. Classes/converters/binary objects are never instantiated; MAC/encryption remain unverified, opaque bytes omitted and secret trees/raw ViewState sources masked. Capture/HAR/Builder/portable paths, known-byte fixtures and 15-second fuzz pass; native/reference-EXE visual interoperability remains T-613. |
-| T-613 | P3 | PENDING | Verify complete Stand-alone parity on Windows | T-601, T-602, T-603, T-604, T-605, T-606, T-607, T-608, T-609, T-610, T-611, T-612 | Prior2hour/clear soak and six private-file readbacks retained. New Windows corrupt-store/reserve/export retry, Unicode notes, post-mask limit and redacted provenance fixes, Builder/format boundaries and actual approved386body cases reviewed. Eight memory receipts independently reproduce: capture2pass, import initial2fail/history36x64fail/history36x86pass/x64continuationpass, body3862470.27s/5120requests passes finite fixed budgets. No universal leak-free verdict; diagnose/repeat retained import-growth failures. Actual x64body remains SEC10 gated. Full originalV7.6.4/reference parity, IME/drag, body/format/locale/DPI, T-601driver/service and T-611vendor/cookie/clean-host plus isolated Windows disk/power-loss remain. Receipt: docs/review/evidence/2026-11-15-windows-review/; original raw evidence unchanged. Mac/Docker stable preparation now verifies219matching backend projections and repeated/unique/body-rich/unshared retained-object scenarios; explicit diagnosticGC only, no new Windows ordinary-memory or independent closure. Receipt: docs/review/evidence/2026-11-15-stable-preparation/.  Received x8636cycle/108open arithmetic and7stable process ordinals independently rechecked locally; native80history observation remains PARTIAL and private source fixtures/EXE are not reopened here. Audit: docs/review/evidence/2026-11-16-windows-review/. 2026-12-19: original body-rich gate still FAIL; matched native allocation sites captured but exact Edge PDB unavailable. Receipt: docs/review/evidence/2026-12-19-native-allocation-sampling/. |
+| T-613 | P3 | PENDING | Verify complete Stand-alone parity on Windows | T-601, T-602, T-603, T-604, T-605, T-606, T-607, T-608, T-609, T-610, T-611, T-612 | Prior2hour/clear soak and six private-file readbacks retained. New Windows corrupt-store/reserve/export retry, Unicode notes, post-mask limit and redacted provenance fixes, Builder/format boundaries and actual approved386body cases reviewed. Eight memory receipts independently reproduce: capture2pass, import initial2fail/history36x64fail/history36x86pass/x64continuationpass, body3862470.27s/5120requests passes finite fixed budgets. No universal leak-free verdict; diagnose/repeat retained import-growth failures. Actual x64body remains SEC10 gated. Full originalV7.6.4/reference parity, IME/drag, body/format/locale/DPI, T-601driver/service and T-611vendor/cookie/clean-host plus isolated Windows disk/power-loss remain. Receipt: docs/review/evidence/2026-11-15-windows-review/; original raw evidence unchanged. Mac/Docker stable preparation now verifies219matching backend projections and repeated/unique/body-rich/unshared retained-object scenarios; explicit diagnosticGC only, no new Windows ordinary-memory or independent closure. Receipt: docs/review/evidence/2026-11-15-stable-preparation/.  Received x8636cycle/108open arithmetic and7stable process ordinals independently rechecked locally; native80history observation remains PARTIAL and private source fixtures/EXE are not reopened here. Audit: docs/review/evidence/2026-11-16-windows-review/. 2026-12-19 latest: PDB-free complete import fetch/Response/parser ownership source 55b607a8 passes all four original ordinary Windows body-rich/unique memory screens with unchanged criteria, baseline reply representation and baseline row ownership. Native complete bodies, selected rows, stars/Korean notes and cleanup pass. Earlier raw FAILs remain; full parity and longer-soak gates keep T-613 PENDING. Receipt: docs/review/evidence/2026-12-19-memory-fetch/. |
 | T-589 | P1 | DONE | Restore unified GC uptime/date coordinates and valid throughput/allocation/promotion rate denominators; define observation-window rules, expose unavailable values honestly, and align absolute versus elapsed UI axes. | None; existing GC parser/analyzer and AnalysisResult envelope | Completed 2026-11-09: unified date/uptime parsing, monotonic observed-window accounting, nullable unavailable metrics with reasons, elapsed/absolute axes and EN/KO disclosure. GC parser/analyzer regressions, frontend state suite and production build passed; local source review completed (no independent or desktop E2E claim). |
 | T-590 | P1 | DONE | Preserve internal-frame self samples in the shared Canvas flamegraph so totals, widths, tooltips, and search use the original inclusive weights without double counting. | None; coordinate hidden-weight fixtures with T-591 | Completed 2026-11-09: Canvas derives self weights from inclusive nodes; shared layout/search helpers preserve prefix-stack totals and union recursive matches. Prefix, leaf, recursion, focus/search and synthetic-hidden-weight regressions plus frontend state suite/build passed; local source review completed. |
 | T-591 | P1 | DONE | Apply profiler drilldown filters to canonical evidence before display pruning; conserve/disclose omitted subtree weight while keeping every result stage within node/payload limits. | None; coordinate Canvas accounting with T-590 | Completed 2026-11-09: filters consume canonical Go-only evidence before each bounded display stage; pruning preserves explicit hidden-descendant weight without mutating later filter input. Service tests verify rare=10 at node budgets 1, 3 and 100; profiler budget/accounting tests, app tests, generated Wails bindings and frontend state/build passed; local source review completed. |

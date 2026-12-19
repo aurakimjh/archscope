@@ -1,6 +1,6 @@
 # Complete file-import HTTP response ownership — 2026-12-19
 
-Candidate `55b607a8`; original ordinary memory qualification is pending.
+Source `55b607a8` passes all four original finite ordinary Windows memory screens.
 No PASS from a different source or pilot is reused.
 
 The preceding [parser-only worker](../2026-12-19-memory-worker/README.md)
@@ -48,3 +48,37 @@ Every original 36-cycle/108-file, 28-warmup/8-measured, 3-import/cycle,
 memory/handle/thread budget remains. Runs are sequential on fresh profiles,
 stopping at the first original-gate failure while retaining its full receipt.
 A finite PASS does not close full Stand-alone parity or universal leak freedom.
+
+## Original ordinary qualification
+
+| Case | Original verdict | Tree slope MiB/cycle | Tree delta MiB |
+|---|---|---:|---:|
+| unique-amd64 | PASS | 2.066211 | 2.000000 |
+| body-rich-amd64 | PASS | 0.992350 | 22.335938 |
+| unique-386 | PASS | 2.249349 | 36.855469 |
+| body-rich-386 | PASS | 0.466634 | 21.886719 |
+
+Each case completes 36 cycles/108 distinct files with the original timings,
+row counts, complete bodies, annotations, eighty-entry retention and every
+resource budget. Independent readback reproduces all original gates, stable
+measured identities, selected IDs and all 108 fixture hashes per case. No
+earlier PASS, pilot or different source qualifies this result. Original
+memory reports and independent readbacks remain separate and complete.
+
+Native readback after all measurement confirms both complete body-rich final
+request/response bodies (1,048/1,049 ASCII bytes), selected first rows, visually
+checked stars and exact Korean notes. Unique readback confirms 512/512 rows,
+selection, omitted-body status and annotations. Eighty-entry capacity is
+unchanged source/state-regression evidence (101 imports); truncated native
+history accessibility is not represented as a full count. Exact owned apps
+and descendants stop; test CurrentUser Root CAs count zero and actual trust/
+proxy recovery records are absent. See [final audit](verification.json) and
+[cleanup](final-cleanup.json).
+
+The complete fetch/Response/parser lifetime intervention passes this finite
+matrix without PDBs. The exact C++ retaining owner is not symbolically
+identified. Earlier representation, row-transfer and parser-only candidates
+retain their own complete PASS/FAIL records and are reverted. Full Stand-alone
+parity and separate reference/vendor/client/IME/drag/driver/fault/signer/
+independent/longer-soak gates remain; T-613 stays PENDING. A finite PASS is not
+universal leak proof.
