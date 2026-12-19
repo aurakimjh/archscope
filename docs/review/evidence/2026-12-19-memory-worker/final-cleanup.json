@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T07:55:57.9144467Z",
+  "cases": [
+    "body-rich-386",
+    "unique-386",
+    "body-rich-amd64",
+    "unique-amd64"
+  ],
+  "method": "Read-only final recheck of exact case-owned process creation identities and actual trust/recovery paths",
+  "caseOwnedIdentitiesChecked": 28,
+  "ownedProcessesRemaining": 0,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "rawProcessInventoryPublic": false,
+  "securitySettingsChangedByThisCheck": false
+}

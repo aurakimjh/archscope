@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "case": "unique-amd64",
+  "observedAfterAll36MeasuredCycles": true,
+  "method": "Owned native accessibility and visual checked-star observation; no CDP",
+  "rows": 512,
+  "selectedRowZero": true,
+  "starCheckedVisually": true,
+  "exactSyntheticNoteObserved": true,
+  "bodyOmittedBadgeObserved": true,
+  "workspaceCapacityUnchanged": 80,
+  "workspaceCapacityEvidence": "State regressions cover 108 imports/eighty retained entries; no native history count claimed",
+  "caBadgeAbsentObserved": true,
+  "rawProcessInventoryPublic": false
+}
