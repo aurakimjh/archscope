@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T07:05:09.0136916Z",
+  "case": "body-rich-386",
+  "originalCyclesCompleted": 36,
+  "ownedRootExecutableAndStartVerifiedBeforeStop": true,
+  "ownedProcessesRemaining": 0,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "ordinaryResultPreserved": true
+}

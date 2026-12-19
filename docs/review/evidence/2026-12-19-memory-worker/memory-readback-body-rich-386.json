@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "One finite ordinary production offline import screen; shared Windows host, no forced GC or trim; not universal leak proof",
+  "arch": "386",
+  "scenario": "body-rich",
+  "metrics": {
+    "treePrivateBytes": {
+      "firstMedian": 558825472,
+      "lastMedian": 587362304,
+      "delta": 28536832,
+      "slopePerCycle": 2887168.0,
+      "withinBudget": true
+    },
+    "rootPrivateBytes": {
+      "firstMedian": 68976640,
+      "lastMedian": 69136384,
+      "delta": 159744,
+      "slopePerCycle": 50556.34285714286,
+      "withinBudget": true
+    },
+    "rootHandles": {
+      "firstMedian": 680,
+      "lastMedian": 680,
+      "delta": 0,
+      "slopePerCycle": 0.0,
+      "withinBudget": true
+    },
+    "rootThreads": {
+      "firstMedian": 35,
+      "lastMedian": 36,
+      "delta": 1,
+      "slopePerCycle": 0.0,
+      "withinBudget": true
+    }
+  },
+  "stableMeasuredIdentities": true,
+  "distinctFiles": 108,
+  "rowsPerFile": 128,
+  "sourceReportSha256": "918805663bf1750f62711dcc0dcc94dc8c06cffa2a09320aee55557655e08a94",
+  "binarySha256": "f824ba03a99cdd17ca9f765bc4fd97daa3c1b649d54e8b4e506a803a94f70264",
+  "elapsedSeconds": 927.232549
+}
