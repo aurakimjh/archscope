@@ -1,5 +1,8 @@
 # Combined response width and imported-row ownership — 2026-12-19
 
+**Rejected after the final body-rich guarded 386 screen FAILs.** The three
+PASS results belong only to source `ce47e1f6`, not a complete qualified fix.
+
 New candidate source `ce47e1f6`; ordinary qualification is pending. Earlier
 PASS/FAIL receipts remain bound to their exact original builds and are not
 reused to qualify this source.
@@ -36,3 +39,29 @@ and 8 measured cycles, 3 imports/cycle, 3 seconds/open, 15 seconds/cycle,
 sequential with fresh isolated native app profiles. Stop qualification on the
 first original-gate failure; preserve all raw verdicts and recompute them
 independently. Finite memory PASS does not close full Stand-alone parity.
+
+## Original ordinary outcomes
+
+| Case | Verdict | Tree slope MiB/cycle | Tree delta MiB |
+|---|---|---:|---:|
+| Unique amd64 | PASS | 3.671875 | 23.191406 |
+| Body-rich amd64 | PASS | 3.369531 | 17.570313 |
+| Unique guarded 386 | PASS | 2.603516 | -8.246094 |
+| Body-rich guarded 386 | FAIL | 6.914551 | 36.210938 |
+
+All four complete 36 cycles/108 imports and every original input/timing/history
+condition. Independent readback reproduces each original resource verdict.
+The final case exceeds the original 4 MiB/cycle tree slope; its tree delta,
+Go-app private memory, handles, threads, measured identities and functional/
+fixture checks pass. Native readback after measurement confirms the complete
+final body-rich request/response bodies, selected first row, visually checked
+star and exact Korean note on both architectures, and 512/512 rows with
+omitted-body status/annotations on both unique cases. No full native history
+count is claimed from truncated accessibility; source/state retention remains
+eighty entries. Exact root identity is verified before stopping each test;
+owned descendants and test CurrentUser Root CAs count zero, and actual user
+trust/proxy recovery records are absent. Each original receipt is preserved.
+
+The combined product candidate is reverted. Native input-buffer lifetime and
+renderer graph allocation still require a further cause-specific fix; no
+threshold, timing, history or original result is changed to accept this build.
