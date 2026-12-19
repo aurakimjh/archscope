@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "141858fb585e41d2b1cd35ba3b765a2967550a02",
+  "order": [
+    "body-rich-amd64",
+    "body-rich-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Two ordinary production body-rich screens for loading-view lifecycle fix; original body-rich workload, timings, history and budgets unchanged",
+  "binaries": {
+    "amd64": "6fa0c99db32bba35d9eefea70b3b57a334fa4dc44e6350bfcb33d57ec0dccda2",
+    "386": "d4ebf8e5df6cd327729cd317c1b33e0d19403e786dbee6b317f8d20dd2282d36"
+  },
+  "declaredAt": "2026-12-19T02:15:49.1489734+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745"
+}
