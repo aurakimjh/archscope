@@ -17,6 +17,7 @@ const { values } = parseArgs({ options: {
   exe: { type: 'string' }, out: { type: 'string' }, commit: { type: 'string' },
   'allocator-dumps': { type: 'boolean', default: false },
   'post-cycle-idle-ms': { type: 'string', default: '15000' },
+  'allocator-smoke': { type: 'boolean', default: false },
 }, strict: true });
 assert.equal(process.platform, 'win32');
 assert(values.exe && values.out && /^[a-f0-9]{7,40}(?:[-+][\w.-]+)?$/.test(values.commit ?? ''),
@@ -24,6 +25,8 @@ assert(values.exe && values.out && /^[a-f0-9]{7,40}(?:[-+][\w.-]+)?$/.test(value
 const exe = path.resolve(values.exe), out = path.resolve(values.out);
 const postCycleIdleMs=Number(values['post-cycle-idle-ms']);
 assert(Number.isInteger(postCycleIdleMs)&&postCycleIdleMs>=1000&&postCycleIdleMs<=15000);
+assert(!values['allocator-smoke']||values['allocator-dumps'],'allocator-smoke requires allocator-dumps');
+const cycleCount=values['allocator-smoke']?2:36;
 await mkdir(out, { recursive: false });
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 const seedFile = path.join(root, 'docs/review/evidence/2026-11-16-windows-additional/memory-seed.httpsession');
@@ -40,7 +43,7 @@ const port = portProbe.address().port;
 await new Promise(resolve => portProbe.close(resolve));
 const descriptorPath = path.join(out, '.private-controller.json');
 const report = {
-  schemaVersion: 1, scope: values['allocator-dumps'] ? 'Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance' : 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
+  schemaVersion: 1, scope: values['allocator-smoke'] ? 'Two-cycle allocator provider smoke only; not saturated history or native acceptance' : values['allocator-dumps'] ? 'Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance' : 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
   instrumented: true, nativeAcceptance: false, forcedGC: false, trim: false,
   nodeVersion: process.version,
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
@@ -50,9 +53,10 @@ const report = {
     'scripts/acceptance/layout/sample-owned-process-tree.ps1',
   ].map(async file => [file, hash(await readFile(path.join(root, file)))]))),
   binarySha256: hash(await readFile(exe)), buildCommit: values.commit,
-  sourceFixtureSha256: hash(source), protocol: { cycles: 36, warmupCycles: 28, measuredCycles: 8,
+  sourceFixtureSha256: hash(source), protocol: { cycles: cycleCount, warmupCycles: values['allocator-smoke']?0:28, measuredCycles: values['allocator-smoke']?2:8,
     opensPerCycle: 3, rowsPerFile: 128, workspaceCapacity: 80, settleAfterOpenSeconds: 3, postCycleIdleSeconds: postCycleIdleMs/1000 },
   allocatorDumps: values['allocator-dumps'],
+  allocatorSmoke: values['allocator-smoke'],
   files: files.map(({ file: _private, ...publicFields }) => publicFields), cycles: [], completed: false,
 };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -133,7 +137,8 @@ try {
   const rendererPID=Number(rendererIdentity.split('/')[0]);
   call = values['allocator-dumps'] ? await connectAllocatorMemoryProbe(ws.href,rendererPID) : await connectMemoryProbe(ws.href);
   report.baseline = await sample();
-  for (let cycle = 1; cycle <= 36; cycle++) {
+  if(values['allocator-smoke']){await call.startTrace();await call.requestDump('baseline');}
+  for (let cycle = 1; cycle <= cycleCount; cycle++) {
     const opens = [];
     for (const file of files.slice((cycle - 1) * 3, cycle * 3)) {
       const opened = await control('open', { path: file.file });
@@ -142,9 +147,10 @@ try {
     }
     await delay(postCycleIdleMs);
     const settled = await sample();
-    if(values['allocator-dumps']&&cycle===28){await call.startTrace();await call.requestDump('cycle-28');}
-    if(values['allocator-dumps']&&cycle===36){await call.requestDump('cycle-36');report.allocator=await call.stopTrace();}
-    report.cycles.push({ cycle, warmup: cycle <= 28, opens, settled });
+    if(values['allocator-dumps']&&!values['allocator-smoke']&&cycle===28){await call.startTrace();await call.requestDump('cycle-28');}
+    if(values['allocator-dumps']&&cycle===cycleCount){await call.requestDump('cycle-'+cycle);report.allocator=await call.stopTrace();
+      if(values['allocator-smoke'])await writeFile(path.join(out,'.private-dump-identifiers.json'),JSON.stringify(call.privateDumpIdentifiers(),null,2));}
+    report.cycles.push({ cycle, warmup: !values['allocator-smoke']&&cycle <= 28, opens, settled });
     await writeFile(path.join(out, 'progress.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ cycle, instrumented: true, heapUsed: settled.heap?.used ?? null,
       nodes: settled.dom?.nodes ?? null, rendererPrivateBytes: settled.members.find(m => m.role === 'renderer')?.privateBytes ?? null }));
