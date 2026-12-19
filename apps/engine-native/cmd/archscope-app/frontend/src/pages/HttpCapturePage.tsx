@@ -422,12 +422,16 @@ function HttpCaptureWorkspace(): React.JSX.Element {
           <p>{t("httpDesktopHelpKeys")}</p><p>{t("httpDesktopHelpLimits")}</p>
         </div>
       </SlideOverPanel>
+      {/* Opening an offline file clears result while running. Do not mount an
+          idle live analyzer that would be destroyed as soon as the file loads. */}
       <LiveHttpCapturePanel
         toolbarSlot={fileTools}
         onStarted={onLiveStarted}
         onFinalized={onLiveFinalized}
-        showAnalyzer={!result}
+        showAnalyzer={!result && !running}
       />
+
+      {running && <p role="status" className="px-2 py-4 text-sm text-muted-foreground">{t("analyzing")}</p>}
 
       {result && (
         <HttpAnalyzerView
