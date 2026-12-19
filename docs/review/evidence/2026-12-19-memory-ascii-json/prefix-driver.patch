@@ -1,0 +1,32 @@
+diff --git a/scripts/diagnose-windows-import-memory.mjs b/.tmp/pdbfree-memory-20261219/driver.mjs
+index 7a30e9d9..d52ed99b 100644
+--- a/scripts/diagnose-windows-import-memory.mjs
++++ b/.tmp/pdbfree-memory-20261219/driver.mjs
+@@ -8,12 +8,12 @@ import { createServer } from 'node:net';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { parseArgs } from 'node:util';
+-import { importMemoryDocuments } from './lib/import-memory-fixtures.mjs';
+-import { connectMemoryProbe, readRendererMemory, verifyOwnedDebugSample } from './lib/renderer-memory-probe.mjs';
+-import { connectAllocatorMemoryProbe } from './lib/renderer-allocator-probe.mjs';
+-import { connectNativeMemoryProbe, summarizeNativeProfile } from './lib/renderer-native-memory-probe.mjs';
++import { importMemoryDocuments } from '../../scripts/lib/import-memory-fixtures.mjs';
++import { connectMemoryProbe, readRendererMemory, verifyOwnedDebugSample } from '../../scripts/lib/renderer-memory-probe.mjs';
++import { connectAllocatorMemoryProbe } from '../../scripts/lib/renderer-allocator-probe.mjs';
++import { connectNativeMemoryProbe, summarizeNativeProfile } from '../../scripts/lib/renderer-native-memory-probe.mjs';
+ 
+-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const root = 'C:/workspace/archscope';
+ const { values } = parseArgs({ options: {
+   exe: { type: 'string' }, out: { type: 'string' }, commit: { type: 'string' },
+   'allocator-dumps': { type: 'boolean', default: false },
+@@ -174,6 +174,9 @@ try {
+       nodes: settled.dom?.nodes ?? null, rendererPrivateBytes: settled.members.find(m => m.role === 'renderer')?.privateBytes ?? null }));
+   }
+   for (const file of files) assert.equal(hash(await readFile(file.file)), file.sha256);
++  await sample();
++  execFileSync('python', [path.join(out, '..', 'read-prefix.py'), String(Number(rendererIdentity.split('/')[0])), path.join(out,'.private-prefix.json')], {timeout:30000,windowsHide:true});
++  await sample();
+   report.sourceFilesUnchanged = true; report.completed = true;
+ } catch (error) {
+   report.failure = 'Owned numeric diagnosis did not complete; private details retained locally';

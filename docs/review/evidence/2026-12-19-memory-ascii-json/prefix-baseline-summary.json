@@ -64,5 +64,8 @@
   "rawPrefixSha256": "28cc6df00b8e4cc3df2bfc8ff5660e31c95ce26ad25e19123bcf3ab458d338a0",
   "allocatorReportSha256": "e9f42090e94c3ec0996c063b715ec32642cf97d64a9989881e74c495c58bfced",
   "privateReadHelperSha256": "c0a856ce402a59d74af827f61600a6f131434dc0c93aac9aa13c5ef6aa1e9b09",
-  "observation": "Each matching region begins with three 32-bit words followed at byte 12 by the full-response JSON UTF-16 prefix and its own synthetic file nonce. Only prefixes were read; whole buffers were not dumped. Layout is consistent with Blink StringImpl, not symbol-proven."
+  "observation": "Each matching region begins with three 32-bit words followed at byte 12 by the full-response JSON UTF-16 prefix and its own synthetic file nonce. Only prefixes were read; whole buffers were not dumped. Layout is consistent with Blink StringImpl, not symbol-proven.",
+  "privateDriverSha256": "56b1037d602c58880a73d1f07d9db64842d5d8ae745374d30c87858e2be9e104",
+  "archivedReadHelper": "prefix-reader.py",
+  "archivedDriverDelta": "prefix-driver.patch"
 }

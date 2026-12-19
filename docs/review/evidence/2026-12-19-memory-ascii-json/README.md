@@ -7,6 +7,16 @@ ownership and the same renderer start are checked before and after reading.
 OpenProcess uses only query/read rights; no write, collection or trim occurs.
 The app is stopped. Raw prefixes, paths and process identities stay private.
 
+The [exact reader](prefix-reader.py) and [owned driver delta](prefix-driver.patch)
+archive the PDB-free method. The reader is called only between the driver's
+same-renderer ownership checks; it is not a stand-alone acceptance runner.
+It queries region metadata with read/query-only access, then reads at most
+1,024 bytes of each matching readable private region, with fixed bounds.
+The delta includes the task workspace and scratch-relative import paths;
+use corresponding fresh scratch paths when reproducing. Output remains
+private and the driver stops the owned diagnostic app. The public summary
+binds both private helper/driver bytes by SHA256.
+
 All six 1,474,560-byte regions contain a UTF-16 JSON response prefix at byte 12,
 each identifying a different one of the six imported synthetic files. Three
 header words precede the text. This is consistent with the buffer-allocated
