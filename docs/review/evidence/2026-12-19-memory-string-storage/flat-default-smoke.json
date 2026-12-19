@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two-cycle allocator provider smoke only; not saturated history or native acceptance",
+  "instrumented": true,
+  "nativeAcceptance": false,
+  "forcedGC": false,
+  "trim": false,
+  "sourceCommit": "9c8b85764266e16b1e36b97233628836020a56ec",
+  "sourceSha256": {
+    "scripts/diagnose-windows-import-memory.mjs": "ccaba646703dbd0ed99d18da2e1bdf391c63ef7f9b0d60511eee84b49798f01d",
+    "scripts/lib/renderer-memory-probe.mjs": "3ab99da3c6da57b2d481e201164cdedfdc0fe8d2b18c4719d8603731e173a3ca",
+    "scripts/lib/renderer-allocator-probe.mjs": "03b2d2ad7ff3937d12442ff37e7464d0e6f910668f5f7a35c23a71da3dcd9d48",
+    "scripts/lib/import-memory-fixtures.mjs": "bc37cb75621d2134cf2a85b94cc55c375ac4f3f0914c80b548b53f2f0852820c",
+    "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "4c61b3c169f3004bb2089c58ca8b1bc0a67088e6bed5fcb061c005d8932a9e89",
+    "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4"
+  },
+  "binarySha256": "63ca21155732cc7981da1e7f3104b6d6e0cf7efb8378b25baceb40da011a9b00",
+  "buildCommit": "9c8b85764266e16b1e36b97233628836020a56ec",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "protocol": {
+    "cycles": 2,
+    "warmupCycles": 0,
+    "measuredCycles": 2,
+    "opensPerCycle": 3,
+    "rowsPerFile": 128,
+    "workspaceCapacity": 80,
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 1
+  },
+  "completed": true,
+  "sourceFilesUnchanged": true,
+  "ownedAppStopped": true,
+  "privateReportSha256": "cb6f838d78f770a5453f4a8185e4ad8b2cd4fdf4b2bbdc1999533cf61a213311",
+  "allocator": {
+    "scope": "Owned renderer allocator counters; overlapping hierarchy nodes are not additive; not allocation stacks or acceptance",
+    "forcedGC": false,
+    "systemTracing": false,
+    "traceBufferKiB": 16384,
+    "dataLossOccurred": false,
+    "coverage": "COUNTERS_AVAILABLE"
+  },
+  "samples": [
+    {
+      "label": "baseline",
+      "requestSucceeded": true,
+      "correlation": "clock-bracket",
+      "bracketValid": true,
+      "bracketDurationUs": 108063,
+      "dumpGroups": 1,
+      "dumpGroupIdentified": true,
+      "matchingRendererEvents": 2,
+      "allocatorNodes": 7075,
+      "duplicateScalars": 0,
+      "conflictingScalars": 0,
+      "bufferAllocatedObjectBytes": 18320944,
+      "bufferDirectMapHistogram": [
+        {
+          "bytes": 13889536,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "label": "cycle-2",
+      "requestSucceeded": true,
+      "correlation": "clock-bracket",
+      "bracketValid": true,
+      "bracketDurationUs": 104935,
+      "dumpGroups": 1,
+      "dumpGroupIdentified": true,
+      "matchingRendererEvents": 2,
+      "allocatorNodes": 7164,
+      "duplicateScalars": 0,
+      "conflictingScalars": 0,
+      "bufferAllocatedObjectBytes": 27471796,
+      "bufferDirectMapHistogram": [
+        {
+          "bytes": 1474560,
+          "count": 6
+        },
+        {
+          "bytes": 13889536,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "interpretation": "Six opens, all still in history. Same 1474560-byte native maps remain. Not an ordinary verdict, not post-eviction collection, and not proof of a decoder/string/cache owner."
+}

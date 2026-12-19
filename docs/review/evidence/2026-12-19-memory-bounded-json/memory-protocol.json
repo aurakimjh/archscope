@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "39c5cb536467f8ab4de63d23a67f1edaf2a66f33",
+  "order": [
+    "body-rich-amd64",
+    "body-rich-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Two original ordinary production body-rich screens: explicit string storage, bounded complete JSON response decoding and dynamic request no-store; original workload/criteria",
+  "binaries": {
+    "amd64": "d43acf3ddaab078e1fba71c4b7fa3f031648a0ec224bacc4098ae01376bb8fae",
+    "386": "5ecfd8ac8fa464acd9ed332d1a59c2f5868688811d553931fe72adfa20d9b737"
+  },
+  "declaredAt": "2026-12-19T03:29:30.802249+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745"
+}

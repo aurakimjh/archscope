@@ -103,7 +103,7 @@
       ]
     }
   ],
-  "interpretation": "Buffer direct maps with identical 1474560-byte allocated object size increase from 84 to 108 alongside completed file opens. This locates retained native memory, but does not prove an owning call stack or JSON/string mechanism. Instrumented 1-second idle is not ordinary 15-second acceptance.",
+  "interpretation": "Buffer direct maps with identical 1474560-byte allocated object size increase from 84 to 108 alongside completed file opens. This locates retained native memory, but does not prove an owning call stack or JSON/string mechanism. Instrumented 1-second idle is not ordinary 15-second acceptance. Reported V8 backing storage remains about1.25MB at both endpoints; that counter does not explain the native buffer increase. No exact native owner is established.",
   "sourceByteReproduction": {
     "scripts/diagnose-windows-import-memory.mjs": "LF; committed bytes match recorded SHA256",
     "scripts/lib/renderer-memory-probe.mjs": "CRLF Windows checkout; committed LF content reproduces recorded SHA256 after LF-to-CRLF conversion only",
@@ -111,5 +111,37 @@
     "scripts/lib/import-memory-fixtures.mjs": "LF; committed bytes match recorded SHA256",
     "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "CRLF Windows checkout; committed LF content reproduces recorded SHA256 after LF-to-CRLF conversion only",
     "scripts/acceptance/layout/sample-owned-process-tree.ps1": "LF; committed bytes match recorded SHA256"
-  }
+  },
+  "numericRendererComparison": [
+    {
+      "cycle": 28,
+      "heap": {
+        "used": 72540640,
+        "total": 76546048,
+        "embedder": 7421912,
+        "backingStorage": 1246587
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 4761,
+        "listeners": 821
+      },
+      "rendererPrivateBytes": 352161792
+    },
+    {
+      "cycle": 36,
+      "heap": {
+        "used": 72749416,
+        "total": 77070336,
+        "embedder": 7491496,
+        "backingStorage": 1246551
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 4761,
+        "listeners": 821
+      },
+      "rendererPrivateBytes": 404336640
+    }
+  ]
 }

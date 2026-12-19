@@ -1,0 +1,7 @@
+# Explicit string storage and bounded response diagnosis — 2026-12-19
+
+No new ordinary memory verdict. These four separate2-cycle/6-open diagnostic runs all complete, retain unchanged synthetic inputs, obtain clock-correlated counters with no trace loss and stop their owned app. They never force collection or trim, keep all six files in history and have nativeAcceptance=false.
+
+Fresh binding reply string values are explicitly reconstructed from unchanged UTF-16 code units, in place, preserving container/prototype/alias identity, negative zero and all body/annotation/unknown metadata values. State regressions cover900KiB bodies,8192-unit boundaries, emoji/lone surrogates/NUL, literal prototype-named metadata and cycles. This differs from earlier manual container copying that shared original strings. Default, byte-input, bounded32KiB streaming text decode and request no-store variants are separate receipts. The six1,474,560-byte native maps remain in every short variant; neither source-size correlation nor these tests prove an owning stack.
+
+[Default](flat-default-smoke.json), [byte input](flat-byte-smoke.json), [bounded decode](flat-chunk-smoke.json), [bounded decode with no-store request](flat-chunk-request-cache-smoke.json). Byte-only and bounded stages have no ordinary runs; a separate predeclared saturated protocol tests the combined bounded candidate. No short result can replace the original gate.
