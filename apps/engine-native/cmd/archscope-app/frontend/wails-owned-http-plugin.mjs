@@ -12,7 +12,7 @@ export function patchOwnedHTTP(source){
   const chunk=source.split('async function sendChunked(')[1].split('\nconst androidBridge')[0];
   if(!copy.includes(http)||!copy.includes('async function sendChunked('+chunk))throw Error('Owned HTTP copy differs from pinned upstream');
   const bindings=readFileSync(new URL('./bindings/github.com/aurakimjh/archscope/apps/engine-native/cmd/archscope-app/captureservice.ts',import.meta.url),'utf8');
-  if(!/function OpenCaptureFile\(path: string\)[\s\S]*?\$Call.ByID\(166476653, path\)/.test(bindings))throw Error('OpenCaptureFile binding identity changed');
+  if(!/function OpenCaptureFile\(path: string\)[^{]*\{\s+return \$Call.ByID\(166476653, path\)/.test(bindings))throw Error('OpenCaptureFile binding identity changed');
   return 'import {requestOwnedHTTP} from '+JSON.stringify(helper)+';\n'+source.replace(anchor,route+anchor);
 }
 export function ownedHTTPPlugin(){let patched=false;return {name:'archscope-owned-http',apply:'build',enforce:'pre',transform(source,id){if(!id.replaceAll('\\','/').split('?')[0].endsWith('/node_modules/@wailsio/runtime/dist/runtime.js'))return null;patched=true;return {code:patchOwnedHTTP(source),map:null};},generateBundle(_options,bundle){if(!patched||!Object.values(bundle).some(f=>/httpResponse\.worker-[^.]+\.js$/.test(f.fileName)))throw Error('Owned HTTP transform or worker missing');}};}
