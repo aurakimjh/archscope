@@ -11,6 +11,7 @@ import { parseArgs } from 'node:util';
 import { importMemoryDocuments } from './lib/import-memory-fixtures.mjs';
 import { connectMemoryProbe, readRendererMemory, verifyOwnedDebugSample } from './lib/renderer-memory-probe.mjs';
 import { connectAllocatorMemoryProbe } from './lib/renderer-allocator-probe.mjs';
+import { connectNativeMemoryProbe, summarizeNativeProfile } from './lib/renderer-native-memory-probe.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: {
@@ -18,6 +19,7 @@ const { values } = parseArgs({ options: {
   'allocator-dumps': { type: 'boolean', default: false },
   'post-cycle-idle-ms': { type: 'string', default: '15000' },
   'allocator-smoke': { type: 'boolean', default: false },
+  'native-sampling': { type: 'boolean', default: false },
 }, strict: true });
 assert.equal(process.platform, 'win32');
 assert(values.exe && values.out && /^[a-f0-9]{7,40}(?:[-+][\w.-]+)?$/.test(values.commit ?? ''),
@@ -26,6 +28,7 @@ const exe = path.resolve(values.exe), out = path.resolve(values.out);
 const postCycleIdleMs=Number(values['post-cycle-idle-ms']);
 assert(Number.isInteger(postCycleIdleMs)&&postCycleIdleMs>=1000&&postCycleIdleMs<=15000);
 assert(!values['allocator-smoke']||values['allocator-dumps'],'allocator-smoke requires allocator-dumps');
+assert(!values['native-sampling']||(values['allocator-dumps']&&values['allocator-smoke']),'native-sampling requires the bounded two-cycle allocator smoke');
 const cycleCount=values['allocator-smoke']?2:36;
 await mkdir(out, { recursive: false });
 const hash = raw => createHash('sha256').update(raw).digest('hex');
@@ -43,13 +46,13 @@ const port = portProbe.address().port;
 await new Promise(resolve => portProbe.close(resolve));
 const descriptorPath = path.join(out, '.private-controller.json');
 const report = {
-  schemaVersion: 1, scope: values['allocator-smoke'] ? 'Two-cycle allocator provider smoke only; not saturated history or native acceptance' : values['allocator-dumps'] ? 'Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance' : 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
+  schemaVersion: 1, scope: values['native-sampling'] ? 'Owned two-cycle native allocation sampling request; not complete allocator coverage or acceptance' : values['allocator-smoke'] ? 'Two-cycle allocator provider smoke only; not saturated history or native acceptance' : values['allocator-dumps'] ? 'Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance' : 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
   instrumented: true, nativeAcceptance: false, forcedGC: false, trim: false,
   nodeVersion: process.version,
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   sourceSha256: Object.fromEntries(await Promise.all([
     'scripts/diagnose-windows-import-memory.mjs', 'scripts/lib/renderer-memory-probe.mjs', 'scripts/lib/renderer-allocator-probe.mjs',
-    'scripts/lib/import-memory-fixtures.mjs', 'scripts/acceptance/layout/sample-owned-debug-tree.ps1',
+    'scripts/lib/import-memory-fixtures.mjs', 'scripts/lib/renderer-native-memory-probe.mjs', 'scripts/acceptance/layout/sample-owned-debug-tree.ps1',
     'scripts/acceptance/layout/sample-owned-process-tree.ps1',
   ].map(async file => [file, hash(await readFile(path.join(root, file)))]))),
   binarySha256: hash(await readFile(exe)), buildCommit: values.commit,
@@ -57,11 +60,12 @@ const report = {
     opensPerCycle: 3, rowsPerFile: 128, workspaceCapacity: 80, settleAfterOpenSeconds: 3, postCycleIdleSeconds: postCycleIdleMs/1000 },
   allocatorDumps: values['allocator-dumps'],
   allocatorSmoke: values['allocator-smoke'],
+  nativeSamplingRequested: values['native-sampling'],
   files: files.map(({ file: _private, ...publicFields }) => publicFields), cycles: [], completed: false,
 };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const identities = new Map();
-let app, descriptor, call, rootStart = '', rendererIdentity = '', sequence = 0, launchError;
+let app, descriptor, call, nativeSampler, nativeSamplingStarted=false, rootStart = '', rendererIdentity = '', sequence = 0, launchError;
 async function control(command, params = {}) {
   const id = `diagnostic-${++sequence}`;
   const response = await fetch(descriptor.url, { method: 'POST', redirect: 'error',
@@ -137,6 +141,11 @@ try {
   const rendererPID=Number(rendererIdentity.split('/')[0]);
   call = values['allocator-dumps'] ? await connectAllocatorMemoryProbe(ws.href,rendererPID) : await connectMemoryProbe(ws.href);
   report.baseline = await sample();
+  if(values['native-sampling']) {
+    nativeSampler=await connectNativeMemoryProbe(ws.href);
+    try {await nativeSampler.start();nativeSamplingStarted=true;}
+    catch(error){report.nativeSampling={availability:'UNKNOWN',forcedGC:false,methodErrorCode:Number.isSafeInteger(error.code)?error.code:null};}
+  }
   if(values['allocator-smoke']){await call.startTrace();await call.requestDump('baseline');}
   for (let cycle = 1; cycle <= cycleCount; cycle++) {
     const opens = [];
@@ -150,6 +159,15 @@ try {
     if(values['allocator-dumps']&&!values['allocator-smoke']&&cycle===28){await call.startTrace();await call.requestDump('cycle-28');}
     if(values['allocator-dumps']&&cycle===cycleCount){await call.requestDump('cycle-'+cycle);report.allocator=await call.stopTrace();
       if(values['allocator-smoke'])await writeFile(path.join(out,'.private-dump-identifiers.json'),JSON.stringify(call.privateDumpIdentifiers(),null,2));}
+    if(nativeSamplingStarted&&cycle===cycleCount) {
+      let profile;
+      try {profile=await nativeSampler.read();report.nativeSampling=summarizeNativeProfile(profile);}
+      catch(error){report.nativeSampling={availability:'UNKNOWN',forcedGC:false,methodErrorCode:Number.isSafeInteger(error.code)?error.code:null};}
+      // Revalidate the same exact renderer after profile collection.
+      await sample();report.nativeSampling.ownedRendererStartVerifiedAfterProfile=true;
+      if(profile){const raw=JSON.stringify(profile);assert(Buffer.byteLength(raw)<=8*1024*1024);
+        await writeFile(path.join(out,'.private-native-sampling.json'),raw);report.nativeSampling.privateProfileSha256=hash(raw);}
+    }
     report.cycles.push({ cycle, warmup: !values['allocator-smoke']&&cycle <= 28, opens, settled });
     await writeFile(path.join(out, 'progress.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ cycle, instrumented: true, heapUsed: settled.heap?.used ?? null,
@@ -161,6 +179,8 @@ try {
   report.failure = 'Owned numeric diagnosis did not complete; private details retained locally';
   await writeFile(path.join(out, '.private-failure.txt'), String(error.stack ?? error)); process.exitCode = 1;
 } finally {
+  try { await nativeSampler?.close(); }
+  catch { report.nativeSamplingCleanupError='Native sampling stop failed; owned app is stopped below'; process.exitCode=1; }
   try { await call?.close(); }
   catch { report.traceCleanupError='Allocator trace completion failed; owned app is still stopped below'; process.exitCode=1; }
   if (app?.pid && app.exitCode === null && app.signalCode === null) {

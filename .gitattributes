@@ -183,3 +183,5 @@ docs/review/evidence/2026-11-16-windows-additional/*.txt -text whitespace=-blank
 
 # Keep the byte-hashed December memory receipts stable on Windows checkouts.
 docs/review/evidence/2026-12-19-*/*.json text eol=lf
+
+scripts/lib/renderer-native-memory-probe.mjs text eol=lf
