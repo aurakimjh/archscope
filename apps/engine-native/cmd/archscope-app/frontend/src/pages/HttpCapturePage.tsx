@@ -129,7 +129,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     const attempt = ++openAttempt.current;
     dispatch({ type: "analyzeStart" });
     try {
-      const opened = await CaptureService.OpenCaptureFile(path);
+      const opened = structuredClone(await CaptureService.OpenCaptureFile(path));
       if (attempt !== openAttempt.current) return;
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       setFile(null);
@@ -195,7 +195,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     dispatch({ type: "analyzeStart" });
     setResultEntryId(null);
     try {
-      const opened = await CaptureService.OpenCaptureFile(file.filePath);
+      const opened = structuredClone(await CaptureService.OpenCaptureFile(file.filePath));
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
       const entry = addWorkspaceResult({
