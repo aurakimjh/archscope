@@ -1,0 +1,94 @@
+diff --git a/apps/engine-native/cmd/archscope-app/main.go b/apps/engine-native/cmd/archscope-app/main.go
+index 55377cb0..005e7e4c 100644
+--- a/apps/engine-native/cmd/archscope-app/main.go
++++ b/apps/engine-native/cmd/archscope-app/main.go
+@@ -111,7 +111,8 @@ func main() {
+ 			application.NewService(captureService),
+ 		},
+ 		Assets: application.AssetOptions{
+-			Handler: desktopAssets(application.AssetFileServerFS(assets)),
++			Handler:    desktopAssets(application.AssetFileServerFS(assets)),
++			Middleware: desktopRuntimeCachePolicy,
+ 		},
+ 		Mac: application.MacOptions{
+ 			ApplicationShouldTerminateAfterLastWindowClosed: true,
+diff --git a/apps/engine-native/cmd/archscope-app/runtimecache.go b/apps/engine-native/cmd/archscope-app/runtimecache.go
+new file mode 100644
+index 00000000..b77dcf6e
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/runtimecache.go
+@@ -0,0 +1,15 @@
++package main
++
++import "net/http"
++
++// Binding responses contain changing analysis data, including captured bodies.
++// They are RPC results, not reusable desktop assets. Keep browser HTTP caches
++// out of their lifetime; renderer/workspace ownership remains unchanged.
++func desktopRuntimeCachePolicy(next http.Handler) http.Handler {
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path == "/wails/runtime" {
++			w.Header().Set("Cache-Control", "no-store")
++		}
++		next.ServeHTTP(w, r)
++	})
++}
+diff --git a/apps/engine-native/cmd/archscope-app/runtimecache_test.go b/apps/engine-native/cmd/archscope-app/runtimecache_test.go
+new file mode 100644
+index 00000000..b12f2f07
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/runtimecache_test.go
+@@ -0,0 +1,53 @@
++package main
++
++import (
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++)
++
++func TestDesktopRuntimeCachePolicyPreservesBindingExchange(t *testing.T) {
++	for _, status := range []int{http.StatusOK, http.StatusUnprocessableEntity} {
++		t.Run(http.StatusText(status), func(t *testing.T) {
++			requestBody := `{"method":0,"args":{"path":"synthetic.httpsession"}}`
++			responseBody := `{"result":{"request":{"bodyPreview":"` + strings.Repeat("x", 256*1024) + `"},"response":{"bodyPreview":"preserved"}}}`
++			calls := 0
++			handler := desktopRuntimeCachePolicy(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				calls++
++				body, err := io.ReadAll(r.Body)
++				if err != nil || string(body) != requestBody || r.Method != http.MethodPost || r.URL.RawQuery != "window=1" || r.Header.Get("X-Wails-Client-ID") != "synthetic-client" {
++					t.Fatal("binding request changed")
++				}
++				w.Header().Set("Content-Type", "application/json")
++				w.WriteHeader(status)
++				_, _ = io.WriteString(w, responseBody)
++			}))
++			request := httptest.NewRequest(http.MethodPost, "/wails/runtime?window=1", strings.NewReader(requestBody))
++			request.Header.Set("X-Wails-Client-ID", "synthetic-client")
++			recorder := httptest.NewRecorder()
++			handler.ServeHTTP(recorder, request)
++			if calls != 1 || recorder.Code != status || recorder.Body.String() != responseBody || recorder.Header().Get("Content-Type") != "application/json" || recorder.Header().Get("Cache-Control") != "no-store" {
++				t.Fatal("binding response changed or remains cacheable")
++			}
++		})
++	}
++}
++
++func TestDesktopRuntimeCachePolicyLeavesAssetCachingAlone(t *testing.T) {
++	for _, path := range []string{"/assets/app.js", "/wails/runtime.js", "/offline-assets/font.woff2"} {
++		recorder := httptest.NewRecorder()
++		handler := desktopRuntimeCachePolicy(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++			if w.Header().Get("Cache-Control") != "" {
++				t.Fatal("asset received RPC cache policy")
++			}
++			w.Header().Set("Cache-Control", "public, max-age=3600")
++			_, _ = io.WriteString(w, "asset")
++		}))
++		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
++		if recorder.Body.String() != "asset" || recorder.Header().Get("Cache-Control") != "public, max-age=3600" {
++			t.Fatal("asset response changed")
++		}
++	}
++}

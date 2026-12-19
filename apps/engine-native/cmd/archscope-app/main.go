@@ -111,8 +111,7 @@ func main() {
 			application.NewService(captureService),
 		},
 		Assets: application.AssetOptions{
-			Handler:    desktopAssets(application.AssetFileServerFS(assets)),
-			Middleware: desktopRuntimeCachePolicy,
+			Handler: desktopAssets(application.AssetFileServerFS(assets)),
 		},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
