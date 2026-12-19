@@ -185,3 +185,5 @@ docs/review/evidence/2026-11-16-windows-additional/*.txt -text whitespace=-blank
 docs/review/evidence/2026-12-19-*/*.json text eol=lf
 
 scripts/lib/renderer-native-memory-probe.mjs text eol=lf
+docs/review/evidence/2026-12-19-memory-ascii-json/prefix-reader.py text eol=lf
+docs/review/evidence/2026-12-19-memory-ascii-json/prefix-driver.patch text eol=lf
