@@ -195,3 +195,5 @@ apps/engine-native/cmd/archscope-app/frontend/wails-owned-http.mjs text eol=lf
 docs/review/evidence/2026-12-19-t613-continuation/rejected-copy-effect.patch text eol=lf whitespace=-blank-at-eol
 # This continuation pins exact source and evidence bytes on Windows checkouts.
 docs/review/evidence/2026-12-19-t613-continuation/** text eol=lf
+docs/review/evidence/2026-12-19-builder-drag/** text eol=lf
+docs/review/evidence/2026-12-19-builder-drag/*.patch whitespace=-blank-at-eol

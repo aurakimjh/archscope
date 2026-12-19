@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "6259044199d9a6a8d0fb518f485ae8e5c719d611",
+  "baselineProductSource": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "diagnosticBuildID": "62590441-trace-baseline",
+  "diagnosticBinarySha256": "3670848488bcf7a6ae8ade60f9355d6785cc607dcba39b7f73836a9315191ec1",
+  "instrumentation": "trace-only.patch adds read-only, pointer-events:none native-event trace UI; no handlers prevent events or synthesize input",
+  "input": "Documented sky.drag from a visible first request row to the visible collapsed Builder summary, outer file tools open",
+  "sourceRows": 12,
+  "sourceBodies": "Original full Unicode request/response markers retained",
+  "observedTrustedEventSequence": [
+    {"type":"dragstart","target":"TR","clientX":551,"clientY":519,"typesAtCapture":[]},
+    {"type":"dragenter","target":"SUMMARY","clientX":235,"clientY":211,"typesAtCapture":["application/x-archscope-http-request"]},
+    {"type":"dragend","target":"TR","clientX":235,"clientY":211,"typesAtCapture":["application/x-archscope-http-request"]}
+  ],
+  "dragoverObserved": false,
+  "dropObserved": false,
+  "draftPopulated": false,
+  "interpretation": "The native automated gesture ends before any drop handler can read the payload. The internal request MIME reaches the destination. Capture-phase dragstart runs before row serialization, so its initially empty types are not proof of missing payload.",
+  "limitations": "This does not establish failure under a physical held-pointer drag. Native manual comparison is pending. Microtask trace defaultPrevented/effect values are not used to infer the final target-handler result.",
+  "priorInconclusiveEvidenceUnchanged": true,
+  "criteriaAndConditionsUnchanged": true,
+  "CAProxyOrSecurityChanged": false
+}
