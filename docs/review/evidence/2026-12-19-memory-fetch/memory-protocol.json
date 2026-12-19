@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "order": [
+    "unique-amd64",
+    "body-rich-amd64",
+    "unique-386",
+    "body-rich-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Original ordinary Windows import screens; one owned Worker scopes the complete file-import fetch/Response/JSON lifetime, with baseline reply representation and baseline row ownership; unchanged full data, workload, retention, timing and budgets",
+  "binaries": {
+    "amd64": "6b57411d530661a5ede82f0076fb24cbf79a3b0444fc38c9db8ac0db4755a3ec",
+    "386": "aa4378c1989a1b2200b1e2edf9c01a6e896cd3144623b9af6ed6ef6cb1af28a2"
+  },
+  "declaredAt": "2026-12-19T08:08:58.371444+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "proceedRule": "Sequential; stop qualification on the first original-gate failure and retain failed data. Start no ordinary case until the prior diagnostic/native app is stopped."
+}

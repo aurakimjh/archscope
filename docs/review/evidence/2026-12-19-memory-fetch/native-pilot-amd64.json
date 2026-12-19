@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two-cycle native worker integration pilot only; not saturated history or memory acceptance",
+  "nativeAcceptance": false,
+  "forcedGC": false,
+  "trim": false,
+  "binarySha256": "e8313e6d42fde6c31c07c682087cd975153370f4dfa2033c772158fe3ff8c69b",
+  "cycles": [
+    {
+      "cycle": 1,
+      "settled": {
+        "treePrivateBytes": 404250624,
+        "rendererPrivateBytes": 129413120,
+        "hasMainWindow": true
+      }
+    },
+    {
+      "cycle": 2,
+      "settled": {
+        "treePrivateBytes": 420601856,
+        "rendererPrivateBytes": 145747968,
+        "hasMainWindow": true
+      }
+    }
+  ],
+  "completed": true,
+  "buildCommit": "601db8a177e5ce8a448547571eb614ad549e88c3",
+  "baseline": {
+    "treePrivateBytes": 386945024,
+    "rendererPrivateBytes": 93560832,
+    "hasMainWindow": true
+  },
+  "ownedAppStopped": true,
+  "nativeUI": {
+    "scope": "Actual native worker HTTP interoperability only; not ordinary memory acceptance",
+    "rows": 128,
+    "fullRequestBody": true,
+    "fullResponseBody": true,
+    "selectedRowZero": true,
+    "starCheckedVisually": true,
+    "exactSyntheticNoteObserved": true,
+    "securityPolicyChanged": false
+  },
+  "prototypeBeforeStricterBuildGuard": true,
+  "oldBinaryPreserved": true,
+  "ownedProcessesRemainingAfterExactIdentityCheck": 0
+}
