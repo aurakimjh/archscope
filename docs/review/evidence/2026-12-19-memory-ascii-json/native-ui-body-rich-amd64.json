@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "case": "body-rich-amd64",
+  "observedAfterAll36MeasuredCycles": true,
+  "method": "Owned native window accessibility plus visual checked-star observation; no CDP",
+  "rows": 128,
+  "selectedRowZero": true,
+  "completeRequestBody1048BytesObserved": true,
+  "completeResponseBody1049BytesObserved": true,
+  "starCheckedVisually": true,
+  "exactSyntheticNoteObserved": true,
+  "workspaceCapacityUnchanged": 80,
+  "workspaceCapacityEvidence": "Unchanged frontend source and state regressions; native accessibility is truncated",
+  "nativeHistoryFixtureNoncesVisible": 35,
+  "nativeHistoryVisibleNonceRange": [
+    73,
+    107
+  ],
+  "nativeHistoryAccessibilityTruncated": true,
+  "caBadgeAbsentObserved": true,
+  "rawProcessInventoryPublic": false
+}
