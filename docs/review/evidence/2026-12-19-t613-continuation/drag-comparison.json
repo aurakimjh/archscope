@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "INCONCLUSIVE",
+  "baselineProductSource": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "candidateBuildID": "7867187f-native-drag-candidate",
+  "candidateBinarySha256": "442c73ec1db64478209bdf92cfe052ebc53a264bff6a69479ced2e514fac16e4",
+  "method": "Native Windows sky drag from a visible request row to a visible collapsed Builder summary, with stable layout and post-gesture readback; no CDP/DOM event injection",
+  "baseline": [
+    {
+      "fixture": "12-row immutable session",
+      "result": "Target overlay appeared but no draft was populated"
+    },
+    {
+      "fixture": "7-row content session",
+      "result": "Stable visible row-to-summary gesture did not replace the existing draft"
+    }
+  ],
+  "candidate": {
+    "change": "Explicit source effectAllowed copy and enter/over copy acceptance; foreign file drops ignored",
+    "stateRegressions": "PASS",
+    "productionBuild": "PASS",
+    "nativeResult": "Same visible row-to-summary gesture did not populate the draft"
+  },
+  "disposition": "Candidate reverted; no product cause identified or native drag PASS inferred; no test condition relaxed",
+  "originalSourceFileUnchanged": true
+}

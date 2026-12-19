@@ -1,0 +1,108 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpAnalyzerView.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpAnalyzerView.tsx
+index d521d454..86674356 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpAnalyzerView.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpAnalyzerView.tsx
+@@ -8,7 +8,7 @@ import type { HttpCaptureFinding } from "@/bridge/types";
+ import { HttpStyledText, HttpHex, HttpPreview, HttpStreamView } from "./HttpContentView";
+ import { HttpSessionSummary } from "./HttpSessionSummary";
+ import { processStartTimes } from "@/state/httpSummary";
+-import { copyToHttpBuilder, HTTP_BUILDER_DRAG } from "@/state/httpRequestBuilder";
++import { copyToHttpBuilder, beginHttpBuilderDrag } from "@/state/httpRequestBuilder";
+ import { HttpSessionFiles, type HttpFileSource } from "./HttpSessionFiles";
+ import { HTTP_COLUMNS, restoreHttpColumns, httpColumnValue, httpColumnMatches, type HttpColumn } from "@/state/httpColumns";
+ import { HttpParameterTable, HttpJsonTree } from "./HttpPayloadView";
+@@ -823,7 +823,7 @@ function GridRow({
+ }):React.JSX.Element {
+  const kind=resourceKindOf(tx);
+  const placement=placeOnSession(tx,span);
+- return <tr style={{height:ROW_HEIGHT}} aria-selected={selected} tabIndex={-1} draggable onDragStart={event=>event.dataTransfer.setData(HTTP_BUILDER_DRAG,JSON.stringify({row:tx,sessionId:builderSessionId}))}
++ return <tr style={{height:ROW_HEIGHT}} aria-selected={selected} tabIndex={-1} draggable onDragStart={event=>beginHttpBuilderDrag(event.dataTransfer,{row:tx,sessionId:builderSessionId})}
+    className={`cursor-pointer border-b border-border/40 ${selected?"bg-primary/15":rowTint(tx)+" hover:bg-accent"}`}
+    onClick={()=>onSelect(tx.id)}
+    onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onSelect(tx.id);}}}>
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+index f2eda520..a0177600 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+@@ -12,6 +12,7 @@ import type { HttpCaptureTransactionRow } from "@/bridge/types";
+ import {
+   HTTP_BUILDER_COPY,
+   HTTP_BUILDER_DRAG,
++  allowHttpBuilderDrop,
+   builderHeaders,
+   parseBuilderHeaders,
+   type BuilderCopy,
+@@ -181,7 +182,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+       {dragActive && (
+         <div
+           className="fixed right-4 top-16 z-50 rounded border-2 border-primary bg-card p-4 shadow-lg"
+-          onDragOver={(event) => event.preventDefault()}
++          onDragEnter={allowHttpBuilderDrop}
++          onDragOver={allowHttpBuilderDrop}
+           onDrop={drop}
+           role="region"
+           aria-label={t("httpBuilderDrop")}
+@@ -192,10 +194,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+       <details
+         ref={panel}
+         className="rounded border bg-card p-2"
+-        onDragOver={(event) => {
+-          if (event.dataTransfer.types.includes(HTTP_BUILDER_DRAG))
+-            event.preventDefault();
+-        }}
++        onDragEnter={allowHttpBuilderDrop}
++        onDragOver={allowHttpBuilderDrop}
+         onDrop={drop}
+       >
+         <summary className="cursor-pointer text-sm font-semibold">
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/httpRequestBuilder.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/httpRequestBuilder.ts
+index 0f00f439..92cdd1f3 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/httpRequestBuilder.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/httpRequestBuilder.ts
+@@ -5,6 +5,16 @@ export type BuilderCopy = {
+   row: HttpCaptureTransactionRow;
+   sessionId?: string;
+ };
++export function beginHttpBuilderDrag(transfer: DataTransfer, value: BuilderCopy): void {
++  transfer.effectAllowed = "copy";
++  transfer.setData(HTTP_BUILDER_DRAG, JSON.stringify(value));
++}
++export function allowHttpBuilderDrop(event: {dataTransfer: DataTransfer | null; preventDefault: () => void}): boolean {
++  if (!event.dataTransfer?.types.includes(HTTP_BUILDER_DRAG)) return false;
++  event.preventDefault();
++  event.dataTransfer.dropEffect = "copy";
++  return true;
++}
+ export function copyToHttpBuilder(value: BuilderCopy): void {
+   window.dispatchEvent(new CustomEvent(HTTP_BUILDER_COPY, { detail: value }));
+ }
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+index 5fdf5be1..7c6b9cee 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+@@ -3237,7 +3237,7 @@ for(const method of ["","GET","POST"])for(const field of ["kind","status","path"
+  }
+ }
+ 
+-import { builderHeaders, parseBuilderHeaders } from "./httpRequestBuilder.js";
++import { builderHeaders, parseBuilderHeaders, beginHttpBuilderDrag, allowHttpBuilderDrop, HTTP_BUILDER_DRAG } from "./httpRequestBuilder.js";
+ const builderOriginal = JSON.stringify(selectedLiveRow);
+ const copiedHeaders=builderHeaders({...selectedLiveRow,request:{...selectedLiveRow.request,headers:[{name:"Content-Length",value:"12"},{name:"X-Test",value:"one"},{name:"X-Test",value:"two"}]}});
+ assert(copiedHeaders === "X-Test: one\nX-Test: two", "builder copy must keep duplicate editable headers and drop transport framing");
+@@ -3245,6 +3245,16 @@ assert(parseBuilderHeaders(copiedHeaders).length === 2, "builder header editor m
+ let invalidBuilderHeader=false;try{parseBuilderHeaders("invalid")}catch{invalidBuilderHeader=true}
+ assert(invalidBuilderHeader, "builder must reject malformed header lines before sending");
+ assert(JSON.stringify(selectedLiveRow) === builderOriginal, "builder copy must keep original exchange unchanged");
++const dragValues=new Map<string,string>();
++const builderTransfer={effectAllowed:"uninitialized",dropEffect:"none",types:[HTTP_BUILDER_DRAG],setData:(type:string,value:string)=>dragValues.set(type,value)} as unknown as DataTransfer;
++beginHttpBuilderDrag(builderTransfer,{row:selectedLiveRow,sessionId:"fixture-session"});
++assert(builderTransfer.effectAllowed==="copy","Builder row dragging is an explicitly non-destructive copy");
++assert(JSON.parse(dragValues.get(HTTP_BUILDER_DRAG)!).row.id===selectedLiveRow.id && JSON.parse(dragValues.get(HTTP_BUILDER_DRAG)!).sessionId==="fixture-session","native drag must retain the complete row and live-session lookup identity");
++let builderDropPrevented=0;
++assert(allowHttpBuilderDrop({dataTransfer:builderTransfer,preventDefault:()=>builderDropPrevented++}) && builderDropPrevented===1 && builderTransfer.dropEffect==="copy","entering an internal Builder target must accept the matching copy operation");
++assert(!allowHttpBuilderDrop({dataTransfer:{types:["Files"],dropEffect:"none"} as unknown as DataTransfer,preventDefault:()=>{throw Error("foreign file drag was intercepted");}}),"Builder targets must leave ordinary OS file drops to their own handlers");
++assert(!allowHttpBuilderDrop({dataTransfer:null,preventDefault:()=>{throw Error("missing transfer accepted");}}),"absent transfer cannot start a Builder copy");
++assert(JSON.stringify(selectedLiveRow)===builderOriginal,"drag serialization must preserve the complete original exchange");
+ 
+ import {summarizeHttpRows,relativeProcessRows,processStartTimes} from "./httpSummary.js";
+ const summaryRows=[{...selectedLiveRow,id:"summary-one",connection_id:"reused",started_at:"2026-11-10T00:00:00Z",ended_at:"",duration_ms:40,status:200,request:{...selectedLiveRow.request,bodySize:10},response:{...selectedLiveRow.response,bodySize:20,bodyDecoded:30}},{...reusedPid,id:"summary-two",connection_id:"reused",started_at:"2026-11-10T00:00:00.050Z",ended_at:"",duration_ms:20,status:503,request:{...selectedLiveRow.request,bodySize:-1},response:{...selectedLiveRow.response,bodySize:-1,bodyDecoded:-1}}];
