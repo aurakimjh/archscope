@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T13:26:26.9404068Z",
+  "method": "Read-only exact owned PID/creation-time and real CurrentUser Root/trust/proxy-journal recheck",
+  "stoppedCases": [
+    "trace-baseline",
+    "layout-baseline-native",
+    "layout-portal-native",
+    "production-amd64",
+    "production-386",
+    "metadata-amd64",
+    "metadata-386"
+  ],
+  "stoppedCaseOwnedIdentitiesChecked": 49,
+  "stoppedCaseOwnedProcessesRemaining": 0,
+  "manualComparisonWindowRetained": true,
+  "retainedCaseOwnedIdentities": 7,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "rawProcessInventoryPublic": false,
+  "captureCAProxyOrSecurityChanged": false
+}

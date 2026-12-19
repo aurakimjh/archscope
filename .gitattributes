@@ -197,3 +197,5 @@ docs/review/evidence/2026-12-19-t613-continuation/rejected-copy-effect.patch tex
 docs/review/evidence/2026-12-19-t613-continuation/** text eol=lf
 docs/review/evidence/2026-12-19-builder-drag/** text eol=lf
 docs/review/evidence/2026-12-19-builder-drag/*.patch whitespace=-blank-at-eol
+# Unified diff context prefixes precede the archived Go tab indentation.
+docs/review/evidence/2026-12-19-builder-drag/trace-portal-only.patch whitespace=-blank-at-eol,-space-before-tab

@@ -1,0 +1,41 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+index f9c055dc..a5515da0 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+@@ -92,6 +92,23 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+   };
+   const loadRef = useRef(load);
+   loadRef.current = load;
++  useEffect(() => {
++    if (!import.meta.env.VITE_T613_DRAG_TRACE) return;
++    const out = document.createElement("pre");
++    out.setAttribute("aria-label", "T613 native drag trace");
++    Object.assign(out.style, {position:"fixed",bottom:"2px",right:"2px",zIndex:"9999",pointerEvents:"none",fontSize:"10px",background:"white",color:"black",maxWidth:"850px",maxHeight:"135px",overflow:"hidden"});
++    document.body.append(out);
++    const lines: string[] = [];
++    const trace = (event: DragEvent) => {
++      const target = event.target as Element;
++      const line = `${event.type} trusted=${event.isTrusted} xy=${event.clientX},${event.clientY} target=${target.tagName}.${target.className.toString().slice(0,55)} types=${Array.from(event.dataTransfer?.types??[]).join(",")} bytes=${event.type==="drop"?event.dataTransfer?.getData(HTTP_BUILDER_DRAG).length:0}`;
++      queueMicrotask(() => { lines.push(`${line} prevented=${event.defaultPrevented} effect=${event.dataTransfer?.dropEffect}`);out.textContent=lines.slice(-9).join("\n"); });
++    };
++    const events = ["dragstart","dragenter","dragover","drop","dragend"] as const;
++    events.forEach(name=>window.addEventListener(name,trace,true));
++    out.textContent="T613 drag trace ready";
++    return ()=>{events.forEach(name=>window.removeEventListener(name,trace,true));out.remove();};
++  }, []);
+   useEffect(() => {
+     const listener = (event: Event) =>
+       void loadRef.current((event as CustomEvent<BuilderCopy>).detail);
+diff --git a/apps/engine-native/cmd/archscope-app/main.go b/apps/engine-native/cmd/archscope-app/main.go
+index 55377cb0..d41942b1 100644
+--- a/apps/engine-native/cmd/archscope-app/main.go
++++ b/apps/engine-native/cmd/archscope-app/main.go
+@@ -136,7 +136,7 @@ func main() {
+ 	app.Menu.Set(menu)
+ 	windowOptions := application.WebviewWindowOptions{
+ 		Windows:        application.WindowsWindow{Menu: menu},
+-		Title:          "ArchScope",
++		Title:          "ArchScope T613 drag verify",
+ 		Width:          1280,
+ 		Height:         800,
+ 		EnableFileDrop: runtime.GOOS == "darwin",

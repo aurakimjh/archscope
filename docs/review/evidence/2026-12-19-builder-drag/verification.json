@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19T13:26:57.507104+00:00",
+  "baselineCommit": "6259044199d9a6a8d0fb518f485ae8e5c719d611",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "onlyProductFileChanged": "apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx",
+  "loadDropAndSendHandlerBodiesUnchanged": true,
+  "diagnosticsAbsentFromProductAndRestoredFrontendBundle": true,
+  "productionBuildMetadataAndHashesVerified": true,
+  "source12RowsAll24FullBodiesUnchanged": true,
+  "closedTargetPlacementCorrection": "PASS scoped native hit-test comparison",
+  "amd64And386ProductionCopyControls": "PASS",
+  "physicalCorrectedTargetDrop": "PENDING",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "originalContractMemoryHarnessAndPriorEvidenceUnchanged": true,
+  "criteriaAndConditionsUnchanged": true,
+  "independentFullAcceptanceClaimed": false,
+  "taskStatesUnchanged": true,
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "T613": "PENDING",
+  "localLinksChecked": 14,
+  "completedCaseCleanupVerified": true,
+  "manualComparisonWindowRetained": true
+}

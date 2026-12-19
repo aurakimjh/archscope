@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "exitCode": 0,
+      "command": "npm run test:state",
+      "privateLogSha256": "ab5c92037db935c894bbce641106a9099cc717462dd829b62c9653b5eaf52ed9"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm run build",
+      "privateLogSha256": "db1b080d3e72d4924f10ec1f217e514b3c5532c37c82588254f9c512507fc55f"
+    },
+    {
+      "exitCode": 0,
+      "command": "node scripts/test-http-parity-report.mjs",
+      "privateLogSha256": "341fb67c6e9a7c24519725814990975f1b9ffd14e7baca3c00200f00ca81f81e"
+    }
+  ],
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "schemaVersion": 1,
+  "completed": true,
+  "productionBinaries": {
+    "amd64": "f509017f8461f168c68a1c95cccf86421d99576633042e183fa39994c5a364a0",
+    "386": "a3e2b7704ca4a80d31a1ab462791987e750f7e98d25995ab2a4fe51635e21805"
+  },
+  "diagnosticsNotRetainedInProduct": true,
+  "fullGoMemoryAndCaptureNotRepeated": true,
+  "criteriaAndConditionsUnchanged": true,
+  "runtimeBuildReadback": {
+    "amd64": {
+      "arch": "amd64",
+      "buildCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+      "binarySha256": "f509017f8461f168c68a1c95cccf86421d99576633042e183fa39994c5a364a0",
+      "method": "Authenticated loopback capabilities read from the exact immutable production executable; no capture or UI commands"
+    },
+    "386": {
+      "arch": "386",
+      "buildCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+      "binarySha256": "a3e2b7704ca4a80d31a1ab462791987e750f7e98d25995ab2a4fe51635e21805",
+      "method": "Authenticated loopback capabilities read from the exact immutable production executable; no capture or UI commands"
+    }
+  }
+}

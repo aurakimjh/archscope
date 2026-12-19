@@ -1,0 +1,22 @@
+{
+  "final-cleanup.json": "18d64cc083528c4f8cab7cbef47881ee5be0f03e6ae0094fceeb05ca915ff0e4",
+  "harness/build.ps1": "2bc571a239f102d9d6d17e314331788090c4d9c2f4fb84a770f441200377987c",
+  "harness/final-audit.py": "50fca51a08e55c12ee7e50738b02cb5f3c69f1e0b529edbcde77490daf3d62fe",
+  "harness/final-cleanup.ps1": "b436f8f5feef005dae3b6a3b2547e0f0496007145805d80ce9f6124a907ab044",
+  "harness/launch-window.mjs": "e8a55114e4379633d21d1219cdd52620ff90c9a7abd49ab47767dd5e602912ea",
+  "harness/layout-probe.py": "f54b64826d4b72c3c6bee926261664eb9ac76ec4a3da25ee6cae7b6b80356619",
+  "harness/README.md": "2eab7f27ba97e50729efe9e314ef2b20a16b23158584dd4666b3e069dc0aa066",
+  "harness/stop-window.ps1": "42161dbe1135e7e3b6dedcdcb20d7bb90a2e0dd11d0132bf61592427efe36aea",
+  "harness/validate.ps1": "272462fbdbaf36a1320816cd21eb667f693576c5ea0418cdb5430485654af867",
+  "harness/verify-build.mjs": "ab9aa83e4f8cc026846e60629f16383643575ea89d298e88178e8681f90aa89a",
+  "manual-comparison.json": "8e1db7407ac313c0d87ba08886bcf8e560252f9bceb83783bb5544ce2c7bc48f",
+  "native-event-diagnosis.json": "7bcad0d5f7e8f1817629eb7992fd6d6cd014b5f8ca52a83f6ad66b72060c144a",
+  "native-layout-comparison.json": "757a5c2e033f374ddb6178e11a85510d0cd4671515794bff26034691d5ec2a28",
+  "native-production-copy.json": "9359ccb505607e929b6a392140b17592fce09115a45aeeedfa972c2747bc4d8c",
+  "README.md": "c2f81c392a971ae8535b7f8af805ef3ff54d5520fb3cc390a51e462064c6c5ac",
+  "remaining.json": "e76fa53878770165a4a02c24ff58eebd7052b057b1102551fc68724056b5756c",
+  "trace-only.patch": "b5b29e3fba6ec17741fde206dfdaa15103ad1972701da965f034d46e63bb4ba8",
+  "trace-portal-only.patch": "bb2129b1bdec5770f69172cbc08bf28ab580eb8d35bd54aadd45008e1c4dae7c",
+  "validation.json": "da0a15f0fe04520615fac5577878b15454959652a7b6f5e18f4e7fb2783ac0f1",
+  "verification.json": "60c07e6dd76f2460e6e4298cda19dfea3097db877c6ec7a958a37dcae2e7bbc2"
+}
