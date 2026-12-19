@@ -20,7 +20,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import wails from "@wailsio/runtime/plugins/vite";
-import { wailsJSONResponsePlugin } from "./wails-json-response.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -49,7 +48,7 @@ function readGitBuild(): string {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [wailsJSONResponsePlugin(), react(), tailwindcss(), wails("./bindings")],
+  plugins: [react(), tailwindcss(), wails("./bindings")],
   define: {
     __APP_VERSION__: JSON.stringify(process.env.VITE_APP_VERSION || readPackageVersion()),
     __APP_BUILD__: JSON.stringify(process.env.VITE_APP_BUILD || readGitBuild()),

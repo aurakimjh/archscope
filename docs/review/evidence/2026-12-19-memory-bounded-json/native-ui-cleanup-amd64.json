@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T03:49:36.256621+00:00",
+  "case": "body-rich-amd64",
+  "afterMemoryMeasurement": true,
+  "observation": "Sky accessibility and native screenshot",
+  "rows": 128,
+  "total": 128,
+  "requestMarker": "synthetic-request-107-0-",
+  "responseMarker": "synthetic-response-107-0-",
+  "note": "메모리 재열기 synthetic note body-rich 107",
+  "starChecked": true,
+  "ownedRootStartAndExecutableRechecked": true,
+  "ownedAppExited": true,
+  "allArchScopeCurrentUserRootCount": 0,
+  "recoveryJournalAbsent": true,
+  "userTrustRecordAbsent": true
+}

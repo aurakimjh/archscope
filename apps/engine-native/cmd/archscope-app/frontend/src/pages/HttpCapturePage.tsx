@@ -57,7 +57,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
 import { addWorkspaceResult } from "@/state/analysisWorkspace";
-import { ownCaptureReplyStrings } from "@/state/ownCaptureReplyStrings";
 import { dispatchHttpCaptureDiff } from "@/state/httpCaptureDiff";
 import { dispatchHttpCorrelation } from "@/state/httpCorrelation";
 import { availableResourceKinds } from "@/state/httpAnalyzer";
@@ -130,7 +129,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     const attempt = ++openAttempt.current;
     dispatch({ type: "analyzeStart" });
     try {
-      const opened = ownCaptureReplyStrings(await CaptureService.OpenCaptureFile(path));
+      const opened = await CaptureService.OpenCaptureFile(path);
       if (attempt !== openAttempt.current) return;
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       setFile(null);
@@ -196,7 +195,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     dispatch({ type: "analyzeStart" });
     setResultEntryId(null);
     try {
-      const opened = ownCaptureReplyStrings(await CaptureService.OpenCaptureFile(file.filePath));
+      const opened = await CaptureService.OpenCaptureFile(file.filePath);
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
       const entry = addWorkspaceResult({

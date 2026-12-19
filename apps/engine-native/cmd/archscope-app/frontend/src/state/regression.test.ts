@@ -1,4 +1,3 @@
-import { ownCaptureReplyStrings } from "./ownCaptureReplyStrings.js";
 import { fileDialogResult } from "./fileDialog.js";
 import { chartRowsToCSV, chartValueUnit } from "./chartStudioExport.js";
 import { loadLiveCaptureBootstrap } from "./liveCaptureBootstrap.js";
@@ -1116,21 +1115,6 @@ assert(s.selectedId === null, "closeDetail clears the open transaction id");
 
 // ── H-RG1 U6: Workspace registration of a populated http_capture result ─
 clearWorkspaceResults();
-// Import strings keep exact code units while fresh binding containers retain
-// their prototypes/aliases. Include payloads crossing both copy chunk boundaries.
-const ownedImportBodies = ["", "a", "\u0000", "\ud800", "\udc00", "한글😀", "a".repeat(8191) + "😀한글" + "b".repeat(8193), "x".repeat(900 * 1024)];
-const ownedImportMetadata = JSON.parse('{"__proto__":{"body":"한글"},"opaque":{"unknown":[null,true,-0,"\\u0000"]}}');
-const ownedImportRows = ownedImportBodies.map((body, i) => ({id: `row-${i}`, request: {bodyPreview: body}, response: {bodyPreview: body}, starred: i === 0, comment: `주석${i}`}));
-const ownedImportReply = Object.assign(Object.create({bindingPrototype: true}), {selectedId: "selected-한글", result: {tables: {transactions: ownedImportRows, slowest: ownedImportRows.slice(0, 3)}, metadata: ownedImportMetadata}});
-const ownedImportBefore = JSON.stringify(ownedImportReply);
-const ownedImportContainer = ownedImportReply.result;
-assert(ownCaptureReplyStrings(ownedImportReply) === ownedImportReply && ownedImportReply.result === ownedImportContainer && ownedImportReply.bindingPrototype === true, "import ownership must preserve generated model prototype and container identity");
-assert(JSON.stringify(ownedImportReply) === ownedImportBefore && ownedImportRows.every((row, i) => row.request.bodyPreview === ownedImportBodies[i] && row.response.bodyPreview === ownedImportBodies[i]), "complete import body, selection, annotations, unknown metadata and UTF-16 code units must remain exact");
-assert(ownedImportReply.result.tables.slowest[0] === ownedImportRows[0] && Object.is(ownedImportMetadata.opaque.unknown[2], -0) && Object.getPrototypeOf(ownedImportMetadata) === Object.prototype, "ownership must retain aliases, negative zero and literal prototype-named metadata without prototype mutation");
-const ownedImportCycle: {text: string; self?: unknown} = {text: "cycle-한글"};
-ownedImportCycle.self = ownedImportCycle;
-assert(ownCaptureReplyStrings(ownedImportCycle).self === ownedImportCycle && ownedImportCycle.text === "cycle-한글", "ownership walk must terminate on aliases/cycles without changing values");
-
 const workspaceResult: any = httpResult({
   source_files: ["chrome.har"],
   summary: { total_transactions: 42, error_rate: 0.1 },

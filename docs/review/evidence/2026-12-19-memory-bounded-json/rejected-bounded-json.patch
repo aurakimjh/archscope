@@ -1,0 +1,265 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+index fcf7da24..5684a511 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+@@ -57,6 +57,7 @@ import { Button } from "@/components/ui/button";
+ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+ import { useI18n, type MessageKey } from "@/i18n/I18nProvider";
+ import { addWorkspaceResult } from "@/state/analysisWorkspace";
++import { ownCaptureReplyStrings } from "@/state/ownCaptureReplyStrings";
+ import { dispatchHttpCaptureDiff } from "@/state/httpCaptureDiff";
+ import { dispatchHttpCorrelation } from "@/state/httpCorrelation";
+ import { availableResourceKinds } from "@/state/httpAnalyzer";
+@@ -129,7 +130,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+     const attempt = ++openAttempt.current;
+     dispatch({ type: "analyzeStart" });
+     try {
+-      const opened = await CaptureService.OpenCaptureFile(path);
++      const opened = ownCaptureReplyStrings(await CaptureService.OpenCaptureFile(path));
+       if (attempt !== openAttempt.current) return;
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+       setFile(null);
+@@ -195,7 +196,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+     dispatch({ type: "analyzeStart" });
+     setResultEntryId(null);
+     try {
+-      const opened = await CaptureService.OpenCaptureFile(file.filePath);
++      const opened = ownCaptureReplyStrings(await CaptureService.OpenCaptureFile(file.filePath));
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+       dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
+       const entry = addWorkspaceResult({
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/ownCaptureReplyStrings.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/ownCaptureReplyStrings.ts
+new file mode 100644
+index 00000000..77a75a7b
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/ownCaptureReplyStrings.ts
+@@ -0,0 +1,30 @@
++// Only freshly decoded, mutable binding replies are accepted here.
++// Preserve every UTF-16 code unit, number, container identity and prototype.
++// Construct string storage explicitly instead of relying on clone internals.
++function copyStringUnits(value: string): string {
++  const pieces: string[] = [];
++  for (let offset = 0; offset < value.length; offset += 8192) {
++    const units = new Array<number>(Math.min(8192, value.length - offset));
++    for (let i = 0; i < units.length; i++) units[i] = value.charCodeAt(offset + i);
++    pieces.push(String.fromCharCode(...units));
++  }
++  return pieces.join("");
++}
++
++export function ownCaptureReplyStrings<T>(reply: T): T {
++  if (reply === null || typeof reply !== "object") return reply;
++  const pending: object[] = [reply];
++  const seen = new WeakSet<object>();
++  while (pending.length) {
++    const container = pending.pop()!;
++    if (seen.has(container)) continue;
++    seen.add(container);
++    const record = container as Record<string, unknown>;
++    for (const key of Object.keys(record)) {
++      const child = record[key];
++      if (typeof child === "string") record[key] = copyStringUnits(child);
++      else if (child !== null && typeof child === "object") pending.push(child);
++    }
++  }
++  return reply;
++}
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+index 5fdf5be1..39cee764 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+@@ -1,3 +1,4 @@
++import { ownCaptureReplyStrings } from "./ownCaptureReplyStrings.js";
+ import { fileDialogResult } from "./fileDialog.js";
+ import { chartRowsToCSV, chartValueUnit } from "./chartStudioExport.js";
+ import { loadLiveCaptureBootstrap } from "./liveCaptureBootstrap.js";
+@@ -1115,6 +1116,21 @@ assert(s.selectedId === null, "closeDetail clears the open transaction id");
+ 
+ // ── H-RG1 U6: Workspace registration of a populated http_capture result ─
+ clearWorkspaceResults();
++// Import strings keep exact code units while fresh binding containers retain
++// their prototypes/aliases. Include payloads crossing both copy chunk boundaries.
++const ownedImportBodies = ["", "a", "\u0000", "\ud800", "\udc00", "한글😀", "a".repeat(8191) + "😀한글" + "b".repeat(8193), "x".repeat(900 * 1024)];
++const ownedImportMetadata = JSON.parse('{"__proto__":{"body":"한글"},"opaque":{"unknown":[null,true,-0,"\\u0000"]}}');
++const ownedImportRows = ownedImportBodies.map((body, i) => ({id: `row-${i}`, request: {bodyPreview: body}, response: {bodyPreview: body}, starred: i === 0, comment: `주석${i}`}));
++const ownedImportReply = Object.assign(Object.create({bindingPrototype: true}), {selectedId: "selected-한글", result: {tables: {transactions: ownedImportRows, slowest: ownedImportRows.slice(0, 3)}, metadata: ownedImportMetadata}});
++const ownedImportBefore = JSON.stringify(ownedImportReply);
++const ownedImportContainer = ownedImportReply.result;
++assert(ownCaptureReplyStrings(ownedImportReply) === ownedImportReply && ownedImportReply.result === ownedImportContainer && ownedImportReply.bindingPrototype === true, "import ownership must preserve generated model prototype and container identity");
++assert(JSON.stringify(ownedImportReply) === ownedImportBefore && ownedImportRows.every((row, i) => row.request.bodyPreview === ownedImportBodies[i] && row.response.bodyPreview === ownedImportBodies[i]), "complete import body, selection, annotations, unknown metadata and UTF-16 code units must remain exact");
++assert(ownedImportReply.result.tables.slowest[0] === ownedImportRows[0] && Object.is(ownedImportMetadata.opaque.unknown[2], -0) && Object.getPrototypeOf(ownedImportMetadata) === Object.prototype, "ownership must retain aliases, negative zero and literal prototype-named metadata without prototype mutation");
++const ownedImportCycle: {text: string; self?: unknown} = {text: "cycle-한글"};
++ownedImportCycle.self = ownedImportCycle;
++assert(ownCaptureReplyStrings(ownedImportCycle).self === ownedImportCycle && ownedImportCycle.text === "cycle-한글", "ownership walk must terminate on aliases/cycles without changing values");
++
+ const workspaceResult: any = httpResult({
+   source_files: ["chrome.har"],
+   summary: { total_transactions: 42, error_rate: 0.1 },
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts b/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
+index 7b5fc31f..9934a0c3 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
+@@ -20,6 +20,7 @@ import tailwindcss from "@tailwindcss/vite";
+ import { defineConfig } from "vite";
+ import react from "@vitejs/plugin-react";
+ import wails from "@wailsio/runtime/plugins/vite";
++import { wailsJSONResponsePlugin } from "./wails-json-response.mjs";
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = path.dirname(__filename);
+@@ -48,7 +49,7 @@ function readGitBuild(): string {
+ 
+ // https://vitejs.dev/config/
+ export default defineConfig({
+-  plugins: [react(), tailwindcss(), wails("./bindings")],
++  plugins: [wailsJSONResponsePlugin(), react(), tailwindcss(), wails("./bindings")],
+   define: {
+     __APP_VERSION__: JSON.stringify(process.env.VITE_APP_VERSION || readPackageVersion()),
+     __APP_BUILD__: JSON.stringify(process.env.VITE_APP_BUILD || readGitBuild()),
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs b/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs
+new file mode 100644
+index 00000000..d5dc8f76
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs
+@@ -0,0 +1,36 @@
++import {createHash} from "node:crypto";
++import {fileURLToPath} from "node:url";
++
++// Pinned Wails 3.1.0 integration patch. Never modify the installed dependency.
++const expectedSHA256 = "2d62e54fdc5e44efaba0699176ac04346613bd0e59e286a081013236cc54e17d";
++const original = "return response.json();";
++export const originalFetch = "response = await fetch(url, { method: 'POST', headers, body: bodyStr });";
++export const replacementFetch = "response = await fetch(url, { method: 'POST', headers, body: bodyStr, cache: 'no-store' });";
++export const replacement = "return readWailsJSONResponse(response);";
++const helper = fileURLToPath(new URL("./wails-response-json.mjs", import.meta.url)).replaceAll("\\", "/");
++export const runtimeJSONImport = `import {readWailsJSONResponse} from ${JSON.stringify(helper)};\n`;
++
++export function patchWailsJSONResponse(source) {
++  if (createHash("sha256").update(source).digest("hex") !== expectedSHA256 || source.split(original).length !== 2 || source.split(originalFetch).length !== 2)
++    throw new Error("Wails JSON response source changed; revalidate the buffer consumption patch");
++  // Bound each native UTF-8 text conversion while preserving the full body.
++  return runtimeJSONImport + source.replace(original, replacement).replace(originalFetch, replacementFetch);
++}
++
++export function wailsJSONResponsePlugin() {
++  let patched = false;
++  return {
++    name: "archscope-wails-json-response",
++    apply: "build",
++    enforce: "pre",
++    transform(code, id) {
++      if (!id.replaceAll("\\", "/").split("?")[0].endsWith("/node_modules/@wailsio/runtime/dist/runtime.js")) return null;
++      const transformed = patchWailsJSONResponse(code);
++      patched = true;
++      return {code: transformed, map: null};
++    },
++    generateBundle() {
++      if (!patched) throw new Error("Wails JSON response patch was not applied to the production bundle");
++    },
++  };
++}
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/wails-response-json.mjs b/apps/engine-native/cmd/archscope-app/frontend/wails-response-json.mjs
+new file mode 100644
+index 00000000..e613d8bf
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/wails-response-json.mjs
+@@ -0,0 +1,28 @@
++// Decode the complete JSON response with bounded native text conversions.
++// This is not a streaming JSON parser and never truncates the response.
++export const JSON_DECODE_CHUNK_BYTES = 32 * 1024;
++
++export async function readWailsJSONResponse(response) {
++  if (response.bodyUsed) throw new TypeError("Response body has already been consumed");
++  if (!response.body) return JSON.parse("");
++  const reader = response.body.getReader();
++  const decoder = new TextDecoder("utf-8");
++  const parts = [];
++  try {
++    while (true) {
++      const {done, value} = await reader.read();
++      if (done) break;
++      for (let offset = 0; offset < value.byteLength; offset += JSON_DECODE_CHUNK_BYTES) {
++        const text = decoder.decode(value.subarray(offset, offset + JSON_DECODE_CHUNK_BYTES), {stream: true});
++        if (text) parts.push(text);
++      }
++    }
++    const tail = decoder.decode();
++    if (tail) parts.push(tail);
++  } finally {
++    reader.releaseLock();
++  }
++  // Joining chunks keeps the full parse input in JS-managed string storage,
++  // rather than asking the native decoder for one large wide-string buffer.
++  return JSON.parse(parts.join(""));
++}
+diff --git a/scripts/test-wails-json-response.mjs b/scripts/test-wails-json-response.mjs
+new file mode 100644
+index 00000000..b24a6def
+--- /dev/null
++++ b/scripts/test-wails-json-response.mjs
+@@ -0,0 +1,65 @@
++import assert from 'node:assert/strict';
++import {test} from 'node:test';
++import {readFile} from 'node:fs/promises';
++import {patchWailsJSONResponse, replacement, originalFetch, replacementFetch, runtimeJSONImport, wailsJSONResponsePlugin} from '../apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs';
++const runtime = await readFile(new URL('../apps/engine-native/cmd/archscope-app/frontend/node_modules/@wailsio/runtime/dist/runtime.js', import.meta.url), 'utf8');
++import {readWailsJSONResponse as consume} from '../apps/engine-native/cmd/archscope-app/frontend/wails-response-json.mjs';
++
++test('pinned transform changes only successful JSON consumption; wrong dependency fails closed',()=>{
++ const patched=patchWailsJSONResponse(runtime);
++ assert.equal(patched.replace(runtimeJSONImport,'').replace(replacement,'return response.json();').replace(replacementFetch,originalFetch),runtime);
++ assert(patched.includes('const json = await response.json();'));
++ assert.throws(()=>patchWailsJSONResponse(runtime+'\n'),/source changed/);
++ const plugin=wailsJSONResponsePlugin();
++ assert.equal(plugin.transform(runtime,'/other/runtime.js'),null);
++ assert.throws(()=>plugin.generateBundle(),/not applied/);
++ assert.equal(plugin.transform(runtime,'C:\\project\\node_modules\\@wailsio\\runtime\\dist\\runtime.js').code,patched);
++ assert.doesNotThrow(()=>plugin.generateBundle());
++});
++
++test('complete body, Unicode, BOM, negative zero and opaque values equal standard Response.json',async()=>{
++ const value={body:'x'.repeat(1024*900),unicode:'한글 😀',zero:-0,unknown:{array:[null,true,false,'\u0000',123.5]}};
++ const json=JSON.stringify(value).replace('"zero":0','"zero":-0');
++ for(const bytes of [new TextEncoder().encode(json),new Uint8Array([239,187,191,...new TextEncoder().encode('{"body":"한글 😀"}')])]){
++  const expected=await new Response(bytes).json();
++  const actual=await consume(new Response(bytes));
++  assert.deepEqual(actual,expected);
++  if('zero' in actual)assert(Object.is(actual.zero,-0));
++ }
++});
++
++test('stream chunks split UTF-8/BOM and malformed UTF-8 retain browser JSON semantics',async()=>{
++ for(const bytes of [new Uint8Array([239,187,191,...new TextEncoder().encode('{"body":"한글 😀"}')]),new Uint8Array([123,34,120,34,58,34,255,34,125])]){
++  const stream=()=>new Response(new ReadableStream({start(c){for(const b of bytes)c.enqueue(new Uint8Array([b]));c.close();}}));
++  assert.deepEqual(await consume(stream()),await stream().json());
++ }
++});
++
++test('invalid, empty, already-consumed and failed stream bodies reject rather than silently truncate',async()=>{
++ for(const body of ['', '{broken', '{"incomplete":'])await assert.rejects(consume(new Response(body)),SyntaxError);
++ const used=new Response('{}');await used.text();await assert.rejects(consume(used),TypeError);
++ const broken=()=>new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('{"x":'));c.error(new TypeError('synthetic read failed'));}}));
++ await assert.rejects(consume(broken()),TypeError);await assert.rejects(broken().json(),TypeError);
++});
++
++
++test('native decode calls remain bounded even when the stream supplies one huge chunk',async()=>{
++ const prefix='{"body":"';
++ const body='x'.repeat(32768-new TextEncoder().encode(prefix).length-2)+'😀한글'+'x'.repeat(900*1024);
++ const bytes=new TextEncoder().encode(JSON.stringify({body}));
++ const response=new Response(new ReadableStream({start(c){c.enqueue(bytes);c.close();}}));
++ const originalDecode=TextDecoder.prototype.decode;const sizes=[];
++ try{
++  TextDecoder.prototype.decode=function(input,options){sizes.push(input?.byteLength??0);return originalDecode.call(this,input,options);};
++  assert.deepEqual(await consume(response),{body});
++ }finally{TextDecoder.prototype.decode=originalDecode;}
++ assert(sizes.length>2&&sizes.every(n=>n<=32768));assert.equal(response.body.locked,false);
++});
++
++test('locked/null/error bodies match rejection behavior and failed reads release the lock',async()=>{
++ await assert.rejects(consume(new Response(null,{status:204})),SyntaxError);
++ const locked=new Response('{}');const reader=locked.body.getReader();
++ await assert.rejects(consume(locked),TypeError);reader.releaseLock();
++ const failed=new Response(new ReadableStream({start(c){c.error(new TypeError('synthetic failure'));}}));
++ await assert.rejects(consume(failed),TypeError);assert.equal(failed.body.locked,false);
++});
