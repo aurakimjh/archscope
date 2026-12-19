@@ -1,17 +1,18 @@
 import {createHash} from "node:crypto";
+import {fileURLToPath} from "node:url";
 
 // Pinned Wails 3.1.0 integration patch. Never modify the installed dependency.
 const expectedSHA256 = "2d62e54fdc5e44efaba0699176ac04346613bd0e59e286a081013236cc54e17d";
 const original = "return response.json();";
-export const replacement = "return JSON.parse(new TextDecoder().decode(await response.arrayBuffer()));";
+export const replacement = "return readWailsJSONResponse(response);";
+const helper = fileURLToPath(new URL("./wails-response-json.mjs", import.meta.url)).replaceAll("\\", "/");
+export const runtimeJSONImport = `import {readWailsJSONResponse} from ${JSON.stringify(helper)};\n`;
 
 export function patchWailsJSONResponse(source) {
   if (createHash("sha256").update(source).digest("hex") !== expectedSHA256 || source.split(original).length !== 2)
     throw new Error("Wails JSON response source changed; revalidate the buffer consumption patch");
-  // Avoid FetchDataLoaderAsString's native StringBuilder for successful JSON.
-  // The consumed ArrayBuffer participates in V8 external-memory accounting.
-  // UTF-8 replacement, BOM handling and JSON value semantics remain standard.
-  return source.replace(original, replacement);
+  // Bound each native UTF-8 text conversion while preserving the full body.
+  return runtimeJSONImport + source.replace(original, replacement);
 }
 
 export function wailsJSONResponsePlugin() {
