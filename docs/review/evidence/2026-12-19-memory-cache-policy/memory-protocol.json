@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "8cfd279eca211375eece2854e682d5db3e5b63a4",
+  "order": [
+    "body-rich-amd64",
+    "body-rich-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Two ordinary production body-rich requalification screens; original body-rich protocol and all budgets unchanged; earlier unique-file results remain separately pinned historical evidence",
+  "binaries": {
+    "amd64": "daf1b873213f0cb54c7a50563f23263dfae9b213111cb71681350ac804a8c4e3",
+    "386": "cb9cdc970f84b4f0a392b9ee939aa1056def4a727406d5da2a844a8d039e3643"
+  },
+  "declaredAt": "2026-12-19T01:19:56.6035554+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745"
+}
