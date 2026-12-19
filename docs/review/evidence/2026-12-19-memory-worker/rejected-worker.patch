@@ -1,0 +1,666 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/bridge/jsonResponse.worker.mjs b/apps/engine-native/cmd/archscope-app/frontend/src/bridge/jsonResponse.worker.mjs
+new file mode 100644
+index 00000000..9b1b32b5
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/bridge/jsonResponse.worker.mjs
+@@ -0,0 +1,13 @@
++// This worker has no imports, fetches or UI access. It owns one full input and
++// closes after returning all standard JSON values through structured cloning.
++self.onmessage = ({data}) => {
++  try {
++    const value = JSON.parse(new TextDecoder().decode(data));
++    self.postMessage({protocol:'archscope-binding-json-v1', ok:true, value});
++  } catch (error) {
++    self.postMessage({protocol:'archscope-binding-json-v1', ok:false,
++      name:error?.name, message:error?.message});
++  } finally {
++    self.close();
++  }
++};
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/bridge/runtimeJSONResponse.ts b/apps/engine-native/cmd/archscope-app/frontend/src/bridge/runtimeJSONResponse.ts
+new file mode 100644
+index 00000000..94c4efb2
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/bridge/runtimeJSONResponse.ts
+@@ -0,0 +1,6 @@
++import {readWailsWorkerJSON} from "../../wails-worker-json.mjs";
++
++export function readWailsJSONResponse(response: Response): Promise<unknown> {
++  return readWailsWorkerJSON(response, () =>
++    new Worker(new URL("./jsonResponse.worker.mjs", import.meta.url), {type:"module"}));
++}
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+index fcf7da24..9ac18f5b 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+@@ -133,15 +133,16 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+       if (attempt !== openAttempt.current) return;
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+       setFile(null);
+-      dispatch({ type: "analyzeSuccess", result: next, source: path });
+-      if (opened.selectedId)
+-        dispatch({ type: "select", id: opened.selectedId });
+       const entry = addWorkspaceResult({
+         result: next,
+         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
++        httpTransactionRowsOwnership: "transfer",
+         title: `http_capture: ${path}`,
+         sourceLabel: path,
+       });
++      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: path });
++      if (opened.selectedId)
++        dispatch({ type: "select", id: opened.selectedId });
+       setResultEntryId(entry.id);
+     } catch (caught) {
+       if (attempt === openAttempt.current)
+@@ -197,13 +198,14 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+     try {
+       const opened = await CaptureService.OpenCaptureFile(file.filePath);
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+-      dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
+       const entry = addWorkspaceResult({
+         result: next,
+         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
++        httpTransactionRowsOwnership: "transfer",
+         title: `http_capture: ${file.originalName}`,
+         sourceLabel: file.originalName,
+       });
++      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: file.filePath });
+       setResultEntryId(entry.id);
+     } catch (caught) {
+       dispatch({
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
+index 53d173d5..d1d15489 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
+@@ -40,6 +40,10 @@ export type AnalysisWorkspaceSnapshot = {
+ type AddWorkspaceResultInput = {
+   // Opt-in only for the exact table fingerprint issued by OpenCaptureFile.
+   httpTransactionRowsFingerprint?: string;
++  // OpenCaptureFile owns a fresh sanitized table. Its caller can surrender
++  // mutation rights so the current view and history share one frozen table.
++  // Other callers retain the defensive copy and their mutable source rows.
++  httpTransactionRowsOwnership?: "transfer";
+   displaySummary?: Array<{ key: string; value: string }>;
+   backendResultHandle?: string;
+   backendLeaseID?: string;
+@@ -115,8 +119,7 @@ function sharedHttpImportRows(input: AddWorkspaceResultInput): WorkspaceAnalysis
+     if (Array.isArray(previous) && previous.length === rows.length) { canonical = previous; break; }
+   }
+   if (!canonical) {
+-    // Never freeze the caller's current view. History owns an immutable copy.
+-    canonical = structuredClone(rows);
++    canonical = input.httpTransactionRowsOwnership === "transfer" ? rows : structuredClone(rows);
+     const pending: object[] = [canonical];
+     const seen = new WeakSet<object>();
+     while (pending.length) {
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+index 5fdf5be1..2369b334 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+@@ -1160,6 +1160,29 @@ const sharedUnsigned=addWorkspaceResult({result:unsignedInput});
+ assert(sharedUnsigned.result===unsignedInput&&sharedUnsigned.result.tables!.transactions!==sharedFirst.result.tables!.transactions,"unversioned legacy results retain independent storage");
+ clearWorkspaceResults();
+ 
++// A freshly imported table can explicitly surrender mutation rights instead
++// of cloning every body. History capacity, exact payload and provenance stay.
++const transferredEntries = Array.from({length:108}, (_, open) => {
++  const rows = [{id:`owned-${open}`,request:{bodyPreview:`request-${open}-`+"x".repeat(1024)},response:{bodyPreview:`response-${open}-`+"y".repeat(1024)},headers:[{name:"x-test",value:String(open)}]}];
++  const result = {type:"http_capture",source_files:[`owned-${open}.httpsession`],tables:{transactions:rows}};
++  const entry = addWorkspaceResult({result,httpTransactionRowsFingerprint:`v1:${open.toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
++  assert(entry.result.tables!.transactions===rows,"explicit ownership transfer must avoid a second row/body graph");
++  assert(Object.isFrozen(rows)&&Object.isFrozen(rows[0].request)&&Object.isFrozen(rows[0].headers[0]),"transferred rows and all nested containers must be immutable");
++  let rejected=false;try{rows[0].response.bodyPreview="mutation";}catch{rejected=true;}
++  assert(rejected&&rows[0].response.bodyPreview.startsWith(`response-${open}-`),"a view cannot mutate transferred historical bodies");
++  return entry;
++});
++assert(transferredEntries.filter(entry=>getWorkspaceEntry(entry.id)!==null).length===80,"ownership transfer must retain the same eighty-entry history");
++assert(transferredEntries.slice(0,28).every(entry=>getWorkspaceEntry(entry.id)===null),"ownership transfer must evict the same old entries");
++const repeatedOwned=addWorkspaceResult({result:{type:"http_capture",source_files:["repeated-owned.httpsession"],tables:{transactions:[{id:"owned-107",request:{bodyPreview:"request-107-"+"x".repeat(1024)},response:{bodyPreview:"response-107-"+"y".repeat(1024)},headers:[{name:"x-test",value:"107"}]}]}},httpTransactionRowsFingerprint:`v1:${(107).toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
++assert(repeatedOwned.result.tables!.transactions===transferredEntries[107].result.tables!.transactions&&repeatedOwned.source_files[0]==="repeated-owned.httpsession","transferred repeated imports must reuse certified rows while keeping their own source");
++clearWorkspaceResults();
++assert(transferredEntries.every(entry=>getWorkspaceEntry(entry.id)===null)&&getWorkspaceEntry(repeatedOwned.id)===null,"clear must release all transferred registry entries");
++const uncertifiedOwned={type:"http_capture",tables:{transactions:[{id:"unsigned"}]}};
++const uncertifiedEntry=addWorkspaceResult({result:uncertifiedOwned,httpTransactionRowsOwnership:"transfer"});
++assert(uncertifiedEntry.result===uncertifiedOwned&&!Object.isFrozen(uncertifiedOwned.tables.transactions),"ownership transfer alone must not bypass the certified-table gate");
++clearWorkspaceResults();
++
+ // ── T-581: live-capture renderer state and recovery contract ─────────
+ const liveSession = {
+   sessionId: "cap-t581",
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts b/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
+index 7b5fc31f..b529c7ad 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/vite.config.ts
+@@ -20,6 +20,7 @@ import tailwindcss from "@tailwindcss/vite";
+ import { defineConfig } from "vite";
+ import react from "@vitejs/plugin-react";
+ import wails from "@wailsio/runtime/plugins/vite";
++import {wailsJSONResponsePlugin} from "./wails-json-response.mjs";
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = path.dirname(__filename);
+@@ -48,7 +49,7 @@ function readGitBuild(): string {
+ 
+ // https://vitejs.dev/config/
+ export default defineConfig({
+-  plugins: [react(), tailwindcss(), wails("./bindings")],
++  plugins: [wailsJSONResponsePlugin(), react(), tailwindcss(), wails("./bindings")],
+   define: {
+     __APP_VERSION__: JSON.stringify(process.env.VITE_APP_VERSION || readPackageVersion()),
+     __APP_BUILD__: JSON.stringify(process.env.VITE_APP_BUILD || readGitBuild()),
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs b/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs
+new file mode 100644
+index 00000000..a8d59cd9
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs
+@@ -0,0 +1,30 @@
++import {createHash} from 'node:crypto';
++import {fileURLToPath} from 'node:url';
++
++const expectedSHA256='2d62e54fdc5e44efaba0699176ac04346613bd0e59e286a081013236cc54e17d';
++export const original='return response.json();';
++export const replacement='return readWailsJSONResponse(response);';
++const helper=fileURLToPath(new URL('./src/bridge/runtimeJSONResponse.ts',import.meta.url)).replaceAll('\\','/');
++export const runtimeJSONImport=`import {readWailsJSONResponse} from ${JSON.stringify(helper)};\n`;
++
++export function patchWailsJSONResponse(source) {
++  if(createHash('sha256').update(source).digest('hex')!==expectedSHA256 || source.split(original).length!==2)
++    throw Error('Wails JSON response source changed; revalidate the owned worker reader');
++  return runtimeJSONImport+source.replace(original,replacement);
++}
++
++export function wailsJSONResponsePlugin() {
++  let patched=false;
++  return {
++    name:'archscope-owned-json-response',apply:'build',enforce:'pre',
++    transform(code,id) {
++      if(!id.replaceAll('\\','/').split('?')[0].endsWith('/node_modules/@wailsio/runtime/dist/runtime.js')) return null;
++      const result=patchWailsJSONResponse(code);patched=true;return {code:result,map:null};
++    },
++    generateBundle(_options,bundle) {
++      if(!patched) throw Error('Owned JSON response reader was not applied');
++      if(!Object.values(bundle).some(file=>/^.*jsonResponse\.worker-[^.]+\.js$/.test(file.fileName)))
++        throw Error('Owned JSON response worker was not emitted');
++    },
++  };
++}
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs b/apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs
+new file mode 100644
+index 00000000..e511e91b
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs
+@@ -0,0 +1,46 @@
++// Transfer the complete input to one short-lived decoder/JSON-parser realm.
++// The retained reply is a structured clone of the values, not a view onto the
++// native full-response input string. No GC, truncation or history cap is used.
++export const jsonWorkerProtocol = 'archscope-binding-json-v1';
++// An execution-path threshold, never a payload limit. Keep small status RPCs
++// cheap; the complete larger replies get an explicitly owned parser lifetime.
++export const inlineJSONBytes = 64 * 1024;
++
++export async function readWailsWorkerJSON(response, createWorker) {
++  const bytes = await response.arrayBuffer();
++  if (bytes.byteLength <= inlineJSONBytes)
++    return JSON.parse(new TextDecoder().decode(bytes));
++  return parseWailsJSONBytesInWorker(bytes, createWorker);
++}
++
++export function parseWailsJSONBytesInWorker(bytes, createWorker) {
++  return new Promise((resolve, reject) => {
++    const worker = createWorker();
++    let settled = false;
++    const finish = (error, value) => {
++      if (settled) return;
++      settled = true;
++      worker.onmessage = worker.onerror = worker.onmessageerror = null;
++      worker.terminate();
++      error ? reject(error) : resolve(value);
++    };
++    worker.onmessage = ({data}) => {
++      if (!data || data.protocol !== jsonWorkerProtocol || typeof data.ok !== 'boolean') {
++        finish(new Error('Invalid binding JSON worker reply'));
++      } else if (data.ok) {
++        finish(null, data.value);
++      } else {
++        const constructors = {SyntaxError, TypeError, RangeError, Error};
++        const ErrorType = Object.hasOwn(constructors, data.name) ? constructors[data.name] : Error;
++        finish(new ErrorType(typeof data.message === 'string' ? data.message : 'Binding JSON parse failed'));
++      }
++    };
++    worker.onerror = event => {
++      event.preventDefault?.();
++      finish(new Error('Binding JSON worker failed'));
++    };
++    worker.onmessageerror = () => finish(new Error('Binding JSON worker reply could not be cloned'));
++    try { worker.postMessage(bytes, [bytes]); }
++    catch (error) { finish(error); }
++  });
++}
+diff --git a/apps/engine-native/cmd/archscope-app/main.go b/apps/engine-native/cmd/archscope-app/main.go
+index 55377cb0..57e62846 100644
+--- a/apps/engine-native/cmd/archscope-app/main.go
++++ b/apps/engine-native/cmd/archscope-app/main.go
+@@ -111,7 +111,8 @@ func main() {
+ 			application.NewService(captureService),
+ 		},
+ 		Assets: application.AssetOptions{
+-			Handler: desktopAssets(application.AssetFileServerFS(assets)),
++			Handler:    desktopAssets(application.AssetFileServerFS(assets)),
++			Middleware: desktopRuntimeJSONRepresentation,
+ 		},
+ 		Mac: application.MacOptions{
+ 			ApplicationShouldTerminateAfterLastWindowClosed: true,
+diff --git a/apps/engine-native/cmd/archscope-app/runtimejson_other.go b/apps/engine-native/cmd/archscope-app/runtimejson_other.go
+new file mode 100644
+index 00000000..69134e87
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/runtimejson_other.go
+@@ -0,0 +1,7 @@
++//go:build !windows
++
++package main
++
++import "net/http"
++
++func desktopRuntimeJSONRepresentation(next http.Handler) http.Handler { return next }
+diff --git a/apps/engine-native/cmd/archscope-app/runtimejson_windows.go b/apps/engine-native/cmd/archscope-app/runtimejson_windows.go
+new file mode 100644
+index 00000000..68df6379
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/runtimejson_windows.go
+@@ -0,0 +1,134 @@
++package main
++
++import (
++	"bytes"
++	"io"
++	"log"
++	"net/http"
++	"strings"
++	"unicode/utf16"
++	"unicode/utf8"
++)
++
++// Observed WebView2 replies retain native backing strings. One non-Latin-1
++// character can widen the entire large JSON reply. JSON Unicode escapes keep
++// the wire text ASCII while JSON.parse restores every original string value.
++// This changes representation only: no body, row, history or metadata is lost.
++func desktopRuntimeJSONRepresentation(next http.Handler) http.Handler {
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Path != "/wails/runtime" {
++			next.ServeHTTP(w, r)
++			return
++		}
++		writer := &asciiRuntimeJSONWriter{ResponseWriter: w}
++		next.ServeHTTP(writer, r)
++		if err := writer.finish(); err != nil {
++			log.Printf("desktop runtime JSON response write failed: %v", err)
++		}
++	})
++}
++
++type asciiRuntimeJSONWriter struct {
++	http.ResponseWriter
++	started bool
++	json    bool
++	status  int
++	body    bytes.Buffer
++}
++
++func (w *asciiRuntimeJSONWriter) WriteHeader(status int) {
++	if w.started {
++		return
++	}
++	w.started = true
++	contentType := strings.TrimSpace(strings.SplitN(w.Header().Get("Content-Type"), ";", 2)[0])
++	w.json = strings.EqualFold(contentType, "application/json") && w.Header().Get("Content-Encoding") == ""
++	w.status = status
++	if !w.json {
++		w.ResponseWriter.WriteHeader(status)
++	}
++}
++
++func (w *asciiRuntimeJSONWriter) Write(p []byte) (int, error) {
++	if !w.started {
++		w.WriteHeader(http.StatusOK)
++	}
++	if !w.json {
++		return w.ResponseWriter.Write(p)
++	}
++	return w.body.Write(p)
++}
++
++func (w *asciiRuntimeJSONWriter) finish() error {
++	if !w.json {
++		return nil
++	}
++	p := w.body.Bytes()
++	output := economicalASCIIJSON(p)
++	if len(output) != len(p) {
++		w.Header().Del("Content-Length")
++	}
++	w.ResponseWriter.WriteHeader(w.status)
++	n, err := w.ResponseWriter.Write(output)
++	if err == nil && n != len(output) {
++		err = io.ErrShortWrite
++	}
++	return err
++}
++
++// Windows' Wails response writer already buffers the complete reply. Choose
++// after all writes so UTF-8 boundaries are safe and Unicode-heavy bodies never
++// grow to a larger native text representation merely to get ASCII storage.
++func economicalASCIIJSON(p []byte) []byte {
++	if !utf8.Valid(p) {
++		return p
++	}
++	var escaped, wide uint64
++	needsWide := false
++	for _, r := range string(p) {
++		if r < utf8.RuneSelf {
++			escaped++
++			wide += 2
++		} else if r <= 0xffff {
++			needsWide = needsWide || r > 255
++			escaped += 6
++			wide += 2
++		} else {
++			needsWide = true
++			escaped += 12
++			wide += 4
++		}
++	}
++	if !needsWide || escaped >= wide || escaped > uint64(^uint(0)>>1) {
++		return p
++	}
++	var out bytes.Buffer
++	out.Grow(int(escaped))
++	for len(p) != 0 {
++		// Copy ASCII runs without changing JSON syntax, escapes or number text.
++		end := 0
++		for end < len(p) && p[end] < utf8.RuneSelf {
++			end++
++		}
++		out.Write(p[:end])
++		p = p[end:]
++		if len(p) == 0 {
++			break
++		}
++		r, size := utf8.DecodeRune(p)
++		if r <= 0xffff {
++			writeJSONCodeUnit(&out, uint16(r))
++		} else {
++			hi, lo := utf16.EncodeRune(r)
++			writeJSONCodeUnit(&out, uint16(hi))
++			writeJSONCodeUnit(&out, uint16(lo))
++		}
++		p = p[size:]
++	}
++	return out.Bytes()
++}
++
++func writeJSONCodeUnit(out *bytes.Buffer, value uint16) {
++	const hex = "0123456789abcdef"
++	out.Write([]byte{'\\', 'u', hex[value>>12], hex[value>>8&15], hex[value>>4&15], hex[value&15]})
++}
+diff --git a/apps/engine-native/cmd/archscope-app/runtimejson_windows_test.go b/apps/engine-native/cmd/archscope-app/runtimejson_windows_test.go
+new file mode 100644
+index 00000000..52d6c1d2
+--- /dev/null
++++ b/apps/engine-native/cmd/archscope-app/runtimejson_windows_test.go
+@@ -0,0 +1,133 @@
++package main
++
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"reflect"
++	"strings"
++	"testing"
++)
++
++func TestRuntimeASCIIJSONPreservesCompleteValuesAndNumberText(t *testing.T) {
++	input := `{"result":{"body":"` + strings.Repeat("synthetic-body-", 65536) + `한글é😀\u0000\ud800","unknown":{"日本語":[-0,9007199254740993,1.20e+03,null,true]},"comment":"메모리 note"},"selectedId":"행-0"}`
++	for _, status := range []int{200, 422} {
++		recorder := httptest.NewRecorder()
++		handler := desktopRuntimeJSONRepresentation(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			if r.Method != "POST" || r.Header.Get("X-Wails-Client-Id") != "unchanged" {
++				t.Fatal("request changed")
++			}
++			w.Header().Set("Content-Type", "application/json; charset=utf-8")
++			w.Header().Set("Content-Length", "obsolete")
++			w.WriteHeader(status)
++			n, err := io.WriteString(w, input)
++			if n != len(input) || err != nil {
++				t.Fatal(n, err)
++			}
++		}))
++		r := httptest.NewRequest("POST", "/wails/runtime", nil)
++		r.Header.Set("X-Wails-Client-Id", "unchanged")
++		handler.ServeHTTP(recorder, r)
++		output := recorder.Body.Bytes()
++		if recorder.Code != status || recorder.Header().Get("Content-Length") != "" || bytes.IndexFunc(output, func(r rune) bool { return r > 127 }) != -1 {
++			t.Fatal("non-ASCII, stale length or status")
++		}
++		decode := func(b []byte) any {
++			d := json.NewDecoder(bytes.NewReader(b))
++			d.UseNumber()
++			var v any
++			if err := d.Decode(&v); err != nil {
++				t.Fatal(err)
++			}
++			return v
++		}
++		if !reflect.DeepEqual(decode([]byte(input)), decode(output)) {
++			t.Fatal("values changed")
++		}
++		if !bytes.Contains(output, []byte(`[-0,9007199254740993,1.20e+03,null,true]`)) || !bytes.Contains(output, []byte(`\ud800`)) {
++			t.Fatal("opaque numeric/escape text changed")
++		}
++	}
++}
++
++func TestRuntimeASCIIJSONAcrossEveryUTF8Boundary(t *testing.T) {
++	input := []byte(`{"한국어":"é😀中", "x":"\uD800"}`)
++	var want bytes.Buffer
++	json.Compact(&want, input)
++	for split := 0; split <= len(input); split++ {
++		r := httptest.NewRecorder()
++		r.Header().Set("Content-Type", "application/json")
++		w := &asciiRuntimeJSONWriter{ResponseWriter: r}
++		for _, p := range [][]byte{input[:split], input[split:]} {
++			if n, e := w.Write(p); n != len(p) || e != nil {
++				t.Fatal(split, n, e)
++			}
++		}
++		if err := w.finish(); err != nil {
++			t.Fatal(err)
++		}
++		var a, b any
++		if json.Unmarshal(input, &a) != nil || json.Unmarshal(r.Body.Bytes(), &b) != nil || !reflect.DeepEqual(a, b) {
++			t.Fatal("split changes values", split)
++		}
++	}
++}
++
++func TestRuntimeASCIIJSONLeavesAssetsNonJSONAndInvalidBytesAlone(t *testing.T) {
++	for _, spec := range []struct{ path, ct, encoding string }{{"/assets/a.js", "application/json", ""}, {"/wails/runtime", "text/plain", ""}, {"/wails/runtime", "application/json", "gzip"}} {
++		r := httptest.NewRecorder()
++		input := []byte("그대로\xff")
++		desktopRuntimeJSONRepresentation(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++			w.Header().Set("Content-Type", spec.ct)
++			w.Header().Set("Content-Encoding", spec.encoding)
++			_, _ = w.Write(input)
++		})).ServeHTTP(r, httptest.NewRequest("POST", spec.path, nil))
++		if !bytes.Equal(r.Body.Bytes(), input) {
++			t.Fatal("non-target changed", spec)
++		}
++	}
++	input := []byte{'"', 0xff, 0xf0, 0x9f}
++	r := httptest.NewRecorder()
++	desktopRuntimeJSONRepresentation(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		for _, b := range input {
++			_, _ = w.Write([]byte{b})
++		}
++	})).ServeHTTP(r, httptest.NewRequest("POST", "/wails/runtime", nil))
++	if !bytes.Equal(r.Body.Bytes(), input) {
++		t.Fatal("invalid UTF-8 dropped")
++	}
++}
++
++type runtimeFailWriter struct {
++	header http.Header
++	err    error
++}
++
++func (w *runtimeFailWriter) Header() http.Header         { return w.header }
++func (w *runtimeFailWriter) WriteHeader(int)             {}
++func (w *runtimeFailWriter) Write(p []byte) (int, error) { return 0, w.err }
++func TestRuntimeASCIIJSONPropagatesWriteFailure(t *testing.T) {
++	for _, expected := range []error{io.ErrClosedPipe, nil} {
++		w := &asciiRuntimeJSONWriter{ResponseWriter: &runtimeFailWriter{header: http.Header{"Content-Type": []string{"application/json"}}, err: expected}}
++		_, _ = w.Write([]byte(`"한글"`))
++		err := w.finish()
++		if expected == nil {
++			expected = io.ErrShortWrite
++		}
++		if !errors.Is(err, expected) {
++			t.Fatal(err)
++		}
++	}
++}
++
++func TestRuntimeASCIIJSONDoesNotAmplifyUnicodeHeavyBodies(t *testing.T) {
++	for _, input := range []string{`{"body":"` + strings.Repeat("한국어😀", 10000) + `"}`, `{"ascii":"unchanged"}`, `{"latin1":"` + strings.Repeat("x", 1000) + `é"}`, string([]byte{'"', 0xff, '"'})} {
++		if !bytes.Equal(economicalASCIIJSON([]byte(input)), []byte(input)) {
++			t.Fatal("unhelpful transformation")
++		}
++	}
++}
+diff --git a/scripts/fixtures/json-worker-node-bootstrap.mjs b/scripts/fixtures/json-worker-node-bootstrap.mjs
+new file mode 100644
+index 00000000..6fd32bd8
+--- /dev/null
++++ b/scripts/fixtures/json-worker-node-bootstrap.mjs
+@@ -0,0 +1,5 @@
++// Test adapter for the actual browser worker source; never part of the app.
++import {parentPort,workerData} from 'node:worker_threads';
++globalThis.self={postMessage:value=>parentPort.postMessage(value),close:()=>parentPort.close()};
++await import(workerData.entry);
++parentPort.on('message',data=>self.onmessage({data}));
+diff --git a/scripts/test-wails-worker-json.mjs b/scripts/test-wails-worker-json.mjs
+new file mode 100644
+index 00000000..7ab0a515
+--- /dev/null
++++ b/scripts/test-wails-worker-json.mjs
+@@ -0,0 +1,104 @@
++import assert from 'node:assert/strict';
++import {test} from 'node:test';
++import {readFile} from 'node:fs/promises';
++import {Worker as NodeWorker} from 'node:worker_threads';
++import {readWailsWorkerJSON as consume,parseWailsJSONBytesInWorker,inlineJSONBytes,jsonWorkerProtocol} from '../apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs';
++import {patchWailsJSONResponse,original,replacement,runtimeJSONImport,wailsJSONResponsePlugin} from '../apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs';
++
++const entry=new URL('../apps/engine-native/cmd/archscope-app/frontend/src/bridge/jsonResponse.worker.mjs',import.meta.url).href;
++const active=new Set();
++class BrowserWorkerAdapter {
++  constructor(){
++    this.terminations=0;active.add(this);
++    this.worker=new NodeWorker(new URL('./fixtures/json-worker-node-bootstrap.mjs',import.meta.url),{workerData:{entry}});
++    this.exited=new Promise(resolve=>this.worker.once('exit',()=>{active.delete(this);resolve();}));
++    this.worker.on('message',data=>this.onmessage?.({data}));
++    this.worker.on('error',()=>this.onerror?.({preventDefault(){}}));
++    this.worker.on('messageerror',()=>this.onmessageerror?.({}));
++  }
++  postMessage(data,transfers){this.input=data;this.worker.postMessage(data,transfers);assert.equal(data.byteLength,0,'complete input ownership must transfer');}
++  terminate(){this.terminations++;void this.worker.terminate();}
++}
++async function parse(response,forceWorker=false){let worker;try{const factory=()=>worker=new BrowserWorkerAdapter();return forceWorker?await parseWailsJSONBytesInWorker(await response.arrayBuffer(),factory):await consume(response,factory);}finally{if(worker){await worker.exited;assert.equal(worker.terminations,1);}assert.equal(active.size,0);}}
++
++test('actual isolated worker preserves full large bodies, opaque fields, Unicode, numeric values and negative zero',async()=>{
++  const raw='{"request":{"body":"'+ 'x'.repeat(900*1024)+'한글😀"},"response":{"body":"'+ 'y'.repeat(900*1024)+'"},"opaque":{"__proto__":{"kept":true},"n":-0,"wide":9007199254740993,"surrogate":"\\ud800","nul":"\\u0000"}}';
++  const expected=await new Response(raw).json();
++  assert.deepEqual(await parse(new Response(raw)),expected);
++  assert(Object.is(expected.opaque.n,-0));
++});
++
++test('actual worker preserves standard BOM, replacement decoding and complete chunked byte streams',async()=>{
++  const normal=new TextEncoder().encode('{"text":"한글é😀","n":-0}');
++  const malformed=new Uint8Array([239,187,191,...new TextEncoder().encode('{"bad":"'),255,...new TextEncoder().encode('"}')]);
++  for(const raw of [normal,malformed])for(const width of [1,2,7]){
++    const response=new Response(new ReadableStream({start(c){for(let i=0;i<raw.length;i+=width)c.enqueue(raw.subarray(i,i+width));c.close();}}));
++    assert.deepEqual(await parse(response,true),await new Response(raw).json());
++  }
++});
++
++test('parse errors and empty bodies terminate their actual worker and retain the standard error class',async()=>{
++  for(const raw of ['',null,'{"broken":','not-json']){
++    let expected;try{await new Response(raw).json();}catch(error){expected=error;}
++    assert(expected instanceof SyntaxError);
++    await assert.rejects(parse(new Response(raw),true),error=>error instanceof SyntaxError&&error.message===expected.message);
++  }
++});
++
++test('consumed, locked and failed streams do not construct a worker or hide input errors',async()=>{
++  let factories=0;const factory=()=>{factories++;throw Error('must not create worker');};
++  const consumed=new Response('{}');await consumed.text();await assert.rejects(consume(consumed,factory),TypeError);
++  const locked=new Response('{}');const reader=locked.body.getReader();await assert.rejects(consume(locked,factory),TypeError);reader.releaseLock();
++  const failure=Error('synthetic stream failure');
++  await assert.rejects(consume(new Response(new ReadableStream({start(c){c.error(failure);}})),factory),error=>error===failure);
++  assert.equal(factories,0);
++});
++
++test('worker startup, transport, protocol and clone failures clean up exactly once',async()=>{
++  const startup=Error('synthetic worker construction failure');
++  await assert.rejects(parseWailsJSONBytesInWorker(new ArrayBuffer(0),()=>{throw startup;}),error=>error===startup);
++  for(const mode of ['post','protocol','error','clone','parse']){
++    let terminations=0;
++    const worker={terminate(){terminations++;},postMessage(){if(mode==='post')throw Error('synthetic post failure');queueMicrotask(()=>{
++      if(mode==='protocol')this.onmessage({data:{ok:true}});
++      if(mode==='error')this.onerror({preventDefault(){}});
++      if(mode==='clone')this.onmessageerror({});
++      if(mode==='parse')this.onmessage({data:{protocol:jsonWorkerProtocol,ok:false,name:'SyntaxError',message:'synthetic parse error'}});
++    });}};
++    await assert.rejects(parseWailsJSONBytesInWorker(new ArrayBuffer(0),()=>worker));assert.equal(terminations,1);
++    assert.equal(worker.onmessage,null);assert.equal(worker.onerror,null);assert.equal(worker.onmessageerror,null);
++  }
++});
++
++test('small status replies use the same complete JSON semantics without creating a worker',async()=>{
++  let factories=0;const factory=()=>{factories++;throw Error('small reply must stay inline');};
++  for(const raw of ['null','true','-0','{"text":"한글😀","opaque":{"n":-0,"escape":"\\ud800"}}',JSON.stringify({body:'x'.repeat(inlineJSONBytes-100)})])
++    assert.deepEqual(await consume(new Response(raw),factory),await new Response(raw).json());
++  await assert.rejects(consume(new Response('invalid'),factory),SyntaxError);
++  assert.equal(factories,0);
++});
++
++test('the byte threshold changes parser ownership without limiting or changing the reply',async()=>{
++  const raw='"'+'x'.repeat(inlineJSONBytes-2)+'"';let factories=0;
++  assert.equal(await consume(new Response(raw),()=>{factories++;throw Error('exact-boundary reply stays inline');}),'x'.repeat(inlineJSONBytes-2));
++  assert.equal(factories,0);
++  for(const text of [raw+' ',JSON.stringify({body:'한'.repeat(22000)})]){
++    let worker;
++    try{const value=await consume(new Response(text),()=>{factories++;return worker=new BrowserWorkerAdapter();});assert.deepEqual(value,JSON.parse(text));}
++    finally{await worker?.exited;assert.equal(worker?.terminations,1);assert.equal(active.size,0);}
++  }
++  assert.equal(factories,2);
++});
++
++test('pinned integration changes only successful JSON reads and requires a bundled worker',async()=>{
++  const runtime=await readFile(new URL('../apps/engine-native/cmd/archscope-app/frontend/node_modules/@wailsio/runtime/dist/runtime.js',import.meta.url),'utf8');
++  const patched=patchWailsJSONResponse(runtime);
++  assert.equal(patched.replace(runtimeJSONImport,'').replace(replacement,original),runtime);
++  assert(patched.includes('const json = await response.json();'));
++  assert.throws(()=>patchWailsJSONResponse(runtime+'\n'),/source changed/);
++  const plugin=wailsJSONResponsePlugin();assert.equal(plugin.transform(runtime,'/other/runtime.js'),null);
++  assert.throws(()=>plugin.generateBundle({},{}),/not applied/);
++  assert.equal(plugin.transform(runtime,'C:\\project\\node_modules\\@wailsio\\runtime\\dist\\runtime.js').code,patched);
++  assert.throws(()=>plugin.generateBundle({},{}),/not emitted/);
++  assert.doesNotThrow(()=>plugin.generateBundle({},{worker:{fileName:'assets/jsonResponse.worker-test.js'}}));
++});

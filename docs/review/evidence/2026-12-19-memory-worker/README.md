@@ -1,6 +1,6 @@
 # Owned JSON parser lifetime — 2026-12-19
 
-Candidate `6451990a`; original ordinary memory qualification is pending.
+Rejected: source `6451990a` fails the original unique amd64 memory slope gate.
 No earlier candidate PASS is reused to qualify this source.
 
 The [preceding combined candidate](../2026-12-19-memory-combined/README.md)
@@ -52,3 +52,32 @@ Every original 36-cycle/108-file, 28-warmup/8-measured, 3-import/cycle,
 memory/handle/thread budget remains. Runs are sequential on fresh profiles.
 Stop on the first original-gate failure and retain its raw result. A finite
 PASS does not imply universal leak freedom or full Stand-alone parity closure.
+
+## Original ordinary result and rejection
+
+| Case | Original verdict | Tree slope MiB/cycle | Tree delta MiB |
+|---|---|---:|---:|
+| body-rich-386 | PASS | 2.753418 | 27.214844 |
+| unique-386 | PASS | 1.445898 | -18.972656 |
+| body-rich-amd64 | PASS | 2.544224 | -2.996094 |
+| unique-amd64 | FAIL | 7.380534 | 32.441406 |
+
+All four original 36-cycle/108-file runs complete. The final unique amd64 tree
+slope exceeds 4 MiB/cycle; tree delta and app-private/handle/thread gates pass.
+Independent readback reproduces every original verdict, fixture digest and
+stable measured identity. No sample is discarded or condition relaxed. The
+three PASS cases cannot qualify this candidate.
+
+After measurement, native body-rich readback confirms both complete 1048/1049-
+byte final bodies on both architectures. Unique readback confirms 512/512 rows
+and omitted-body status. All four confirm selected first rows, visually
+checked stars and exact Korean notes. Eighty-entry capacity remains source/
+state-regression evidence, not a full native history count. All exact owned
+processes stop; CurrentUser Root test CAs are zero and actual trust/proxy
+recovery records are absent. See [final cleanup](final-cleanup.json).
+
+The [complete candidate patch](rejected-worker.patch) is archived. Product
+integration is reverted before subsequent experiments. Disposable parsing
+alone does not establish ownership of the native fetch-response lifetime,
+nor symbolic C++ retaining-owner attribution. T-613 remains PENDING and all
+previous failed evidence is unchanged.
