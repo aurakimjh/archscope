@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19T12:25:18.123944+00:00",
+  "baselineCommit": "7867187fd2590386b755ce3ff8a397095631b1b0",
+  "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+  "cases": [
+    {
+      "arch": "amd64",
+      "nativeBuilderSelectedSlices": "PASS",
+      "nativeContentCasesPass": 7,
+      "drag": "INCONCLUSIVE",
+      "sourceAndUploadUnchanged": true,
+      "independentMIMEAndFormReadback": "PASS"
+    },
+    {
+      "arch": "386",
+      "nativeBuilderSelectedSlices": "PASS",
+      "nativeContentCasesPass": 7,
+      "drag": "INCONCLUSIVE",
+      "sourceAndUploadUnchanged": true,
+      "independentMIMEAndFormReadback": "PASS"
+    }
+  ],
+  "priorEvidenceAndOriginalMemoryHarnessUnchanged": true,
+  "criteriaAndConditionsUnchanged": true,
+  "candidateReverted": true,
+  "productSourceUnchanged": true,
+  "manualNativeObservationsAreProducerEvidence": true,
+  "independentFullAcceptanceClaimed": false,
+  "taskStatesUnchanged": true,
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "T613": "PENDING",
+  "localLinksChecked": 17,
+  "cleanupPassed": true
+}

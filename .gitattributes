@@ -190,3 +190,8 @@ docs/review/evidence/2026-12-19-memory-ascii-json/prefix-driver.patch text eol=l
 
 # This complete worker HTTP body is checked verbatim against pinned Wails source.
 apps/engine-native/cmd/archscope-app/frontend/wails-owned-http.mjs text eol=lf
+
+# Empty diff context lines contain a significant leading space in this archive.
+docs/review/evidence/2026-12-19-t613-continuation/rejected-copy-effect.patch text eol=lf whitespace=-blank-at-eol
+# This continuation pins exact source and evidence bytes on Windows checkouts.
+docs/review/evidence/2026-12-19-t613-continuation/** text eol=lf

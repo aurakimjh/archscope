@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T12:21:53.6007828Z",
+  "cases": [
+    "amd64",
+    "386",
+    "drag-candidate"
+  ],
+  "method": "Read-only final exact owned PID/creation-time identity recheck and actual CurrentUser Root/trust/proxy recovery paths",
+  "caseOwnedIdentitiesChecked": 23,
+  "ownedProcessesRemaining": 0,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "rawProcessInventoryPublic": false,
+  "securitySettingsChangedByThisCheck": false,
+  "captureCAOrSystemProxyMutatedInThisBatch": false
+}

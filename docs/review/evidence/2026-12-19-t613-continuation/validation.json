@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "checks": [
+    {
+      "check": "Restored frontend state regressions",
+      "exitCode": 0,
+      "privateLogSha256": "ab5c92037db935c894bbce641106a9099cc717462dd829b62c9653b5eaf52ed9",
+      "observedBeforeNative386Cases": true
+    },
+    {
+      "check": "Restored frontend production build",
+      "exitCode": 0,
+      "privateLogSha256": "03845d89fcac79c25103cea90c6952effcd6838cf980a1c74cdbabdff0b7fcdf",
+      "observedBeforeNative386Cases": true
+    },
+    {
+      "check": "node scripts/test-http-parity-report.mjs",
+      "exitCode": 0,
+      "observedOutput": "HTTP parity report contract tests passed"
+    }
+  ],
+  "productCandidateReverted": true,
+  "fullGoAndMemoryNotRepeatedInThisEvidenceBatch": true,
+  "originalCriteriaAndConditionsUnchanged": true
+}

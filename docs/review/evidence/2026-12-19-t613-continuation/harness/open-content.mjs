@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const arch=process.argv[2],out=path.join('C:/workspace/archscope/.tmp/t613-windows-20261219',arch);
+const d=JSON.parse(await readFile(path.join(out,'.private-controller.json'))),expected=JSON.parse(await readFile(path.join(out,'content-expected.json')));
+const url=new URL(d.url);assert(url.protocol==='http:'&&url.hostname==='127.0.0.1'&&url.pathname==='/v1/control');
+const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${d.token}`},body:JSON.stringify({id:'open-content',command:'open',params:{path:expected.path}}),signal:AbortSignal.timeout(60000)});
+const result=await response.json();assert(response.ok&&result.ok&&result.result.transactions===7&&result.result.selectedId==='t613-content-html');
+await writeFile(path.join(out,'content-open.json'),JSON.stringify({rows:7,selectedId:result.result.selectedId,fixtureSha256:expected.fixtureSha256}));
+console.log(JSON.stringify({contentOpened:true,rows:7,selectedId:result.result.selectedId}));

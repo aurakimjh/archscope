@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-19T11:42:11.939414+00:00",
+  "observedAt": "2026-12-19T12:23:44.127583+00:00",
   "baselineCommit": "7867187fd2590386b755ce3ff8a397095631b1b0",
   "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
   "contractCasesUnchanged": 16,
@@ -40,8 +40,8 @@
       "evidence": "automation",
       "description": "Retained request/response markers and duplicate cookie attributes",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Approved actual Chrome HTTPS/gzip and scoped native upload/download/chunk/SSE receipts recorded",
-      "remaining": "Full original request/response/cookie/format/limit matrix; amd64 live-body SEC-10 conditions must still be met"
+      "verifiedSlice": "Approved actual Chrome HTTPS/gzip and scoped native upload/download/chunk/SSE receipts; current source55 native Builder preserves complete raw Unicode and a 65571-byte multipart upload on amd64/386",
+      "remaining": "Full original request/response/cookie/format/limit matrix; any new live-body run still requires its real SEC-10 preflight"
     },
     {
       "id": "SESSION-01",
@@ -76,8 +76,8 @@
       "evidence": "native_observation",
       "description": "Summary filters and process-relative waterfall",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Process-relative offset correction and timing model fixtures recorded",
-      "remaining": "Native summary filters, selected waterfall values and delayed/error/reference cases"
+      "verifiedSlice": "Process-relative offset correction, timing model fixtures and Nov15 native compression summary/5xx-filter observation recorded",
+      "remaining": "Remaining summary-filter, selected waterfall, delayed/error and original-reference combinations"
     },
     {
       "id": "CONTENT-01",
@@ -85,8 +85,8 @@
       "evidence": "native_observation",
       "description": "Headers/cookies/streams and inert text/HTML/raster viewers",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Raw/headers/transfer/imported body slices recorded",
-      "remaining": "Native inert HTML/raster/text/error/unsupported/limit combinations and original comparison"
+      "verifiedSlice": "Prior Raw/headers/transfer/compression/unsupported-encoding slices plus current source55 native seven-case HTML/PNG/invalid-PNG/UTF8-Hex/JSON/invalid-JSON/limited-HTML observations on amd64 and 386",
+      "remaining": "Other format/encoding/header/cookie/stream/error/limit combinations and complete original-reference comparison"
     },
     {
       "id": "NOTES-01",
@@ -103,8 +103,8 @@
       "evidence": "native_observation",
       "description": "Copy/drag/edit/explicit send without changing original",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Copy/edit/explicit local send with unchanged original recorded; previous drags inconclusive",
-      "remaining": "Native drag/draft replacement, cancel/error, raw/form/multipart/file/redirect combinations"
+      "verifiedSlice": "Nov15 native386 ordered form/multipart/attachment-picker/mode-transition evidence retained; current source55 amd64/386 copy/edit/raw-send/cancel/invalid-URL/302/65571-byte multipart/form-transition slices pass with original unchanged",
+      "remaining": "Native drag/draft replacement remains INCONCLUSIVE; other method/header/auth/error/timeout/cancel/file/response-limit combinations and original-client comparison remain"
     },
     {
       "id": "LEGACY-VIEW-01",
@@ -153,9 +153,9 @@
     }
   ],
   "currentBatch": [
-    "BUILDER-01 native drag/cancel/error/file-transfer combinations",
-    "CONTENT-01 locally feasible native inert-viewer observations",
-    "Precise source/binary/fixture/readback/cleanup and remaining inventory"
+    "amd64 and 386 selected native Builder slices PASS; native drag INCONCLUSIVE and rejected candidate reverted",
+    "Seven native imported response/view combinations PASS on each architecture; active HTML requests zero",
+    "Exact source/binary/fixture/independent byte parser/cleanup reconciliation; all sixteen full cases remain PARTIAL"
   ],
   "environmentDependent": [
     "Actual physical keyboard/IME/OS-DPI and fluent-speaker checks",
@@ -164,5 +164,20 @@
     "Actual Windows disk exhaustion/power loss",
     "Independent full-parity review"
   ],
-  "criteriaAndConditionsUnchanged": true
+  "criteriaAndConditionsUnchanged": true,
+  "evidence": {
+    "builder": [
+      "builder-native-amd64.json",
+      "builder-native-386.json"
+    ],
+    "content": [
+      "content-native-amd64.json",
+      "content-native-386.json"
+    ],
+    "drag": "drag-comparison.json",
+    "cleanup": "final-cleanup.json",
+    "priorConditional": "../2026-11-15-windows-conditional/README.md",
+    "priorMemory": "../2026-12-19-memory-fetch/README.md",
+    "priorCapture": "../2026-12-18-http-capture-followup/README.md"
+  }
 }

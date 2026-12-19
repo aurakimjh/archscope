@@ -1,0 +1,15 @@
+import pathlib,json,sys,hashlib,base64,urllib.parse,datetime
+repo=pathlib.Path('C:/workspace/archscope');arch=sys.argv[1];p=repo/'.tmp/t613-windows-20261219'/arch;out=repo/'docs/review/evidence/2026-12-19-t613-continuation'
+r=json.loads((p/'.private-requests.json').read_text(encoding='utf8'));q=json.loads((p/'ready.json').read_text());m=json.loads((p/'builder-readback.json').read_text())
+assert all(m[k] for k in ['fileBytesExact','textFieldUTF8Exact','filenameUnicodeAndBasenameExact','sourceFileUnchanged','noAutomaticRedirect','cancelledConnectionClosed','HTTPCompleted'])
+raw=[x for x in r if x['url']=='/echo?case=raw-edited'];assert len(raw)==1 and base64.b64decode(raw[0]['bodyBase64']).decode('utf8')=='t613-edited-raw-한글-😀'
+form=[x for x in r if x['url']=='/form?case=converted'];assert len(form)==1
+assert urllib.parse.parse_qsl(base64.b64decode(form[0]['bodyBase64']).decode('utf8'),keep_blank_values=True)==[('label','t613-multipart-한글-😀'),('upload','converted + 한글 & =')]
+assert form[0]['headers']['content-type']=='application/x-www-form-urlencoded'
+assert hashlib.sha256(pathlib.Path(q['fixture']).read_bytes()).hexdigest()==q['fixtureSha256']
+receipt={'schemaVersion':1,'arch':arch,'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'productSourceCommit':q['productSourceCommit'],'binarySha256':q['binarySha256'],'fixtureSha256':q['fixtureSha256'],'method':'Native Windows sky UI inputs/readback plus independent owned loopback HTTP byte/multipart parser; no CDP or DOM input injection','scope':'Selected Builder conditions; not full BUILDER-01/original-client acceptance','nativeObservations':{'copyMethodURLHeadersAndBodyExact':True,'editedRawUTF8Response200':True,'cancelButtonReturnedUIToReady':True,'unsupportedSchemeErrorVisible':True,'redirect302Visible':True,'filePickerSelectedSyntheticFile':True,'multipartResponse200Visible':True,'multipartToFormValueEditable':True,'formResponse200Visible':True,'original12RowsSelectedRowAndBothBodiesUnchanged':True},'serverReadback':m,'formOrderedFieldsExact':True,'sourceAndUploadFilesUnchanged':True,'drag':{'status':'INCONCLUSIVE','observed':'Native row drag displayed the target overlay but did not populate the collapsed Builder; no product cause established','priorInconclusiveReceiptsPreserved':True},'criteriaAndConditionsUnchanged':True,'rawTrafficAndProcessInventoryPublic':False}
+if arch=='386':
+    receipt['drag']['observed']='Native row-to-summary gesture did not populate the draft; no product cause established'
+    receipt['cancelAttempts']={'firstAttempt':'TIMEOUT at the original 30-second deadline; not counted as a native cancel pass','secondAttempt':'Native Cancel clicked before the deadline; UI returned to ready and origin observed connection closure','allAttemptsPreservedPrivately':True}
+(out/f'builder-native-{arch}.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8',newline='\n')
+print(json.dumps({'arch':arch,'nativeBuilderSlices':'PASS','drag':'INCONCLUSIVE','fileBytes':m['fileBytes']}))
