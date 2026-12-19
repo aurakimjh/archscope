@@ -129,9 +129,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     const attempt = ++openAttempt.current;
     dispatch({ type: "analyzeStart" });
     try {
-      // Own the entire reply: metadata and auxiliary tables can also retain
-      // strings backed by the browser transport response.
-      const opened = structuredClone(await CaptureService.OpenCaptureFile(path));
+      const opened = await CaptureService.OpenCaptureFile(path);
       if (attempt !== openAttempt.current) return;
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       setFile(null);
@@ -197,7 +195,7 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     dispatch({ type: "analyzeStart" });
     setResultEntryId(null);
     try {
-      const opened = structuredClone(await CaptureService.OpenCaptureFile(file.filePath));
+      const opened = await CaptureService.OpenCaptureFile(file.filePath);
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
       const entry = addWorkspaceResult({
@@ -424,16 +422,12 @@ function HttpCaptureWorkspace(): React.JSX.Element {
           <p>{t("httpDesktopHelpKeys")}</p><p>{t("httpDesktopHelpLimits")}</p>
         </div>
       </SlideOverPanel>
-      {/* Opening an offline file clears result while running. Do not mount an
-          idle live analyzer that would be destroyed as soon as the file loads. */}
       <LiveHttpCapturePanel
         toolbarSlot={fileTools}
         onStarted={onLiveStarted}
         onFinalized={onLiveFinalized}
-        showAnalyzer={!result && !running}
+        showAnalyzer={!result}
       />
-
-      {running && <p role="status" className="px-2 py-4 text-sm text-muted-foreground">{t("analyzing")}</p>}
 
       {result && (
         <HttpAnalyzerView
