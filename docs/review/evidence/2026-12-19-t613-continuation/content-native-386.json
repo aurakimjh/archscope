@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "arch": "386",
+  "observedAt": "2026-12-19T12:20:44.691166+00:00",
+  "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "binarySha256": "aa4378c1989a1b2200b1e2edf9c01a6e896cd3144623b9af6ed6ef6cb1af28a2",
+  "fixtureSha256": "3ec1f43b622849941b990d67509c818c5d703b13702a0eb262ab123a030d99cc",
+  "method": "Native Windows sky selection/tab/view inputs and accessibility/screenshot readback; owned loopback negative-request monitor; no CDP or DOM input injection",
+  "scope": "Seven synthetic imported response/view combinations; not full CONTENT-01 or original/reference acceptance",
+  "cases": [
+    {
+      "id": "inert-html",
+      "status": "PASS",
+      "observed": "Native about:srcdoc document displays the formatted marker and literal script/img/form markup; script/resource/form server requests remain zero"
+    },
+    {
+      "id": "valid-raster",
+      "status": "PASS",
+      "observed": "Native 64x32 pink PNG block and image accessibility role, with re-encoding/pixel notice"
+    },
+    {
+      "id": "invalid-raster",
+      "status": "PASS",
+      "observed": "Invalid PNG preview removed by import sanitation; no image role and body-unavailable status"
+    },
+    {
+      "id": "utf8-hex",
+      "status": "PASS",
+      "observed": "Native response Hex displays 00000000 ea b0 80 41 for the exact UTF-8 bytes of 가A, with reconstructed-text-offset notice"
+    },
+    {
+      "id": "valid-json",
+      "status": "PASS",
+      "observed": "Native JSON object tree contains marker t613-json, Korean note and a three-item array summary"
+    },
+    {
+      "id": "invalid-json",
+      "status": "PASS",
+      "observed": "Native JSON view explicitly reports that the retained body is not valid JSON"
+    },
+    {
+      "id": "limited-html",
+      "status": "PASS",
+      "observed": "Native HTML preview shows the partial-display notice and limited marker; original full source file remains unchanged"
+    }
+  ],
+  "HTMLScriptResourceFormRequests": 0,
+  "sourceFileUnchanged": true,
+  "originalViewerCapsAndSecurityPolicyUnchanged": true,
+  "rawProcessInventoryOrTrafficPublic": false
+}
