@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "arch": "amd64",
+  "observedAt": "2026-12-19T11:57:52.180530+00:00",
+  "productSourceCommit": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "binarySha256": "6b57411d530661a5ede82f0076fb24cbf79a3b0444fc38c9db8ac0db4755a3ec",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "method": "Native Windows sky UI inputs/readback plus independent owned loopback HTTP byte/multipart parser; no CDP or DOM input injection",
+  "scope": "Selected Builder conditions; not full BUILDER-01/original-client acceptance",
+  "nativeObservations": {
+    "copyMethodURLHeadersAndBodyExact": true,
+    "editedRawUTF8Response200": true,
+    "cancelButtonReturnedUIToReady": true,
+    "unsupportedSchemeErrorVisible": true,
+    "redirect302Visible": true,
+    "filePickerSelectedSyntheticFile": true,
+    "multipartResponse200Visible": true,
+    "multipartToFormValueEditable": true,
+    "formResponse200Visible": true,
+    "original12RowsSelectedRowAndBothBodiesUnchanged": true
+  },
+  "serverReadback": {
+    "arch": "amd64",
+    "multipartRequestReceivedOnce": true,
+    "textFieldUTF8Exact": true,
+    "fileFieldNameExact": true,
+    "filenameUnicodeAndBasenameExact": true,
+    "fileBytes": 65571,
+    "fileSha256": "b7bb2da51c231681e8fb0802656cfb78fd78b2f72f4815b2b1372723f25cebab",
+    "fileBytesExact": true,
+    "sourceFileUnchanged": true,
+    "HTTPCompleted": true,
+    "noAutomaticRedirect": true,
+    "cancelledConnectionClosed": true
+  },
+  "formOrderedFieldsExact": true,
+  "sourceAndUploadFilesUnchanged": true,
+  "drag": {
+    "status": "INCONCLUSIVE",
+    "observed": "Native row drag displayed the target overlay but did not populate the collapsed Builder; no product cause established",
+    "priorInconclusiveReceiptsPreserved": true
+  },
+  "criteriaAndConditionsUnchanged": true,
+  "rawTrafficAndProcessInventoryPublic": false
+}
