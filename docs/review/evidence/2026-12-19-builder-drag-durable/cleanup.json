@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T18:33:52.2547155Z",
+  "method": "Read-only exact recorded PID/creation-time checks and actual CA/trust/proxy paths",
+  "completedKnownOwnedIdentitiesChecked": 21,
+  "completedKnownOwnedIdentitiesRemaining": 0,
+  "previousVolatileManualCaseKnownIdentitiesAbsent": true,
+  "manualDurableWindowRetained": true,
+  "retainedCaseOwnedIdentities": 7,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "captureCAProxyOrSecurityChanged": false,
+  "rawProcessInventoryPublic": false
+}

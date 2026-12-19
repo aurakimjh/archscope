@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T18:35:49.956708+00:00",
+  "sourceRows": 12,
+  "profile": "manual",
+  "run": "run-01",
+  "diagnosticBinarySha256": "3c652252e815b8e2756bd285fac345105b54976c776f3b9769b64264e1eb12f1",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "observedCountersAtLastReadback": {
+    "ready": 1,
+    "draft": 1
+  },
+  "physicalDropVerdict": "PENDING",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "automatedCopySendOrDragInThisProfile": false,
+  "resumeAfterClose": "run-native.mjs manual run-02 resume; inspect the prior run before any other action",
+  "pushDeferredUntilFinalVerification": true,
+  "criteriaAndConditionsUnchanged": true
+}

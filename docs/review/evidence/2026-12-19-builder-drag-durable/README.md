@@ -35,3 +35,18 @@ do not rerun them into existing evidence paths. `run-native.mjs` reuses only a
 case-owned profile and keeps each run's controller/ownership record separate.
 Controller open is setup only. UI input/readback uses the Windows computer-use
 API. Tokens, raw process identities and private profiles are not published.
+
+
+[Validation](validation.json), [remaining inventory](remaining.json),
+[pending manual state](manual-pending.json), [cleanup](cleanup.json),
+[audit](verification.json) and [artifact hashes](artifact-sha256.json) bind this
+handoff. All21 recorded identities from the old ended case and two completed
+persistence runs are absent. One exact seven-process durable manual window is
+retained. Test CurrentUser Root CAs are zero; actual trust/proxy records are
+absent. No new product behavior fix or completed physical-drop PASS is claimed.
+
+The task commits remain local until the final physical verification is read;
+push is deferred to that final step. If the manual window has closed, run the
+same owned profile once with `run-native.mjs manual run-02 resume` and inspect
+the prior run. Do not treat the fresh run's default empty draft as the old
+result or overwrite the old history with a new control action first.

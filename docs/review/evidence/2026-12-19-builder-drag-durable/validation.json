@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "exitCode": 0,
+      "command": "npm run test:state",
+      "privateLogSha256": "ab5c92037db935c894bbce641106a9099cc717462dd829b62c9653b5eaf52ed9"
+    },
+    {
+      "exitCode": 0,
+      "command": "npm run build",
+      "privateLogSha256": "e863d7fa50f30b42f27dbaa680a2732e6a82aab42a876cbda0023532c1ab1b42"
+    },
+    {
+      "exitCode": 0,
+      "command": "node scripts/test-http-parity-report.mjs",
+      "privateLogSha256": "341fb67c6e9a7c24519725814990975f1b9ffd14e7baca3c00200f00ca81f81e"
+    }
+  ],
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "completed": true,
+  "productDiagnosticsRemoved": true,
+  "ordinaryFrontendBundleRestored": true,
+  "noNewProductDragFixClaimed": true,
+  "criteriaAndConditionsUnchanged": true
+}

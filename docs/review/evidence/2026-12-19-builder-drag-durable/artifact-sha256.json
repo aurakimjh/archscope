@@ -1,0 +1,19 @@
+{
+  "cleanup.json": "82e127b2bff3f1d47a3d10b8d05a28a5ffed32eaf57f175b1aa7f0012c3bb8c6",
+  "harness/audit.py": "e7a579b14c43d715b1aa5adddea1f6c95b15f7b9bf3b313b5eb8e830158f2598",
+  "harness/build.ps1": "9f8ca0e06dc0c546292621e59e395e5ec8282f58aa1ab0901c0004ce821e55af",
+  "harness/cleanup-check.ps1": "3e721db16944babb3bc40ce30aa7577de4ccd077afa37bcdda6aa322de003f11",
+  "harness/run-native.mjs": "320c13570fb96adf267401f34c2e02c5cb015d1cbbfea3da152d4410a39bca7c",
+  "harness/snapshot.ps1": "489f224078a51d14f35a0f4020d0bbace212831b4f59f8045f175cdea07b9943",
+  "harness/t613DurableTrace.ts": "78ec437dbaadfa03e4167701937dc4f62a3aba3cc8e5dbd61280ed2aa1e6c22b",
+  "harness/test-trace.mjs": "fcac51956c0035b98a257a113b7c56b824ebc8ea69a6912be7a1f32b40898c15",
+  "harness/validate.ps1": "ac0bb23170db70f2b5ae49451d0aa0e8e1d6e5e1122d5a5dc30a27c4c0335b80",
+  "manual-pending.json": "30098d06a50e74d26ef92a3ea485135df53a57cb62d3b9e09dae1dbf84444e1c",
+  "observer.patch": "d663675cabd6cde5771d2500d9dfabb26e6c00589c70b0ae7530bb050f3a7f89",
+  "persistence-verification.json": "3491113dd893968fe5e5de1df4b8892fa4473364f3016ddbb6e5b3bc97aac63a",
+  "previous-attempt.json": "f157ac2e56bc285b123277db4e310805c6747588d8fff12b5ba75889b41248e2",
+  "README.md": "592e9aa498f2c3d9385e847f53b38e65332447afdd84a4790e278731cca1ec81",
+  "remaining.json": "38fef0696dbdc33b33e86c2fd4d7832b4f737ce908805dc87c4fc6291c96e448",
+  "validation.json": "34a9e54ca0c610e1eab8d5274d5f3968cdecf98ef7814597b924eb6cf5f84079",
+  "verification.json": "7a405826a1d5fa36cab735f41ff1dffdb30fd5fb82868a99693e254c8dceba13"
+}

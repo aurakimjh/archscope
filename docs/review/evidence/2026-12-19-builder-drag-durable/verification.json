@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19T18:37:15.944929+00:00",
+  "baselineCommit": "f3648ed5ad0df3c656173b634ced97537cfa5439",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "productSourceUnchanged": true,
+  "diagnosticSourceAndBundleRestored": true,
+  "nativeExactPreviousRunPreservedAcrossCloseAndNewProcess": true,
+  "explicitCopyControlFullFixtureBodyMatches": true,
+  "source12RowsAndAll24BodiesUnchanged": true,
+  "priorEvidenceAndOriginalMemoryHarnessUnchanged": true,
+  "criteriaAndConditionsUnchanged": true,
+  "taskStatesUnchanged": true,
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "T613": "PENDING",
+  "physicalDrop": "PENDING",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "manualDurableWindowRetained": true,
+  "pushDeferredUntilFinalVerification": true,
+  "independentFullAcceptanceClaimed": false,
+  "localLinksChecked": 10
+}
