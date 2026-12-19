@@ -40,10 +40,6 @@ export type AnalysisWorkspaceSnapshot = {
 type AddWorkspaceResultInput = {
   // Opt-in only for the exact table fingerprint issued by OpenCaptureFile.
   httpTransactionRowsFingerprint?: string;
-  // OpenCaptureFile owns a fresh sanitized table. Its caller can surrender
-  // mutation rights so the current view and history share one frozen table.
-  // Other callers retain the defensive copy and their mutable source rows.
-  httpTransactionRowsOwnership?: "transfer";
   displaySummary?: Array<{ key: string; value: string }>;
   backendResultHandle?: string;
   backendLeaseID?: string;
@@ -119,7 +115,8 @@ function sharedHttpImportRows(input: AddWorkspaceResultInput): WorkspaceAnalysis
     if (Array.isArray(previous) && previous.length === rows.length) { canonical = previous; break; }
   }
   if (!canonical) {
-    canonical = input.httpTransactionRowsOwnership === "transfer" ? rows : structuredClone(rows);
+    // Never freeze the caller's current view. History owns an immutable copy.
+    canonical = structuredClone(rows);
     const pending: object[] = [canonical];
     const seen = new WeakSet<object>();
     while (pending.length) {

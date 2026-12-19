@@ -1,8 +1,8 @@
 # Imported HTTP row ownership — 2026-12-19
 
-Native revalidation is in progress. The first unique-amd64 case passes;
-body-rich requalification is pending. Historical body-rich failures and the
-rejected container-copy candidate remain.
+**Ownership-transfer candidate rejected: ordinary body-rich memory still FAILs.**
+The production page/workspace/test source is restored exactly to5c0659e2.
+Historical failures and the earlier rejected container-copy candidate remain.
 
 The current import path creates a mutable renderer transaction graph, then
 `structuredClone`s it for immutable workspace history. The view keeps the
@@ -42,9 +42,9 @@ discarded, no window extended and no threshold rounded or relaxed.
 | Case | Original-gate verdict | Tree slope MiB/cycle | Tree delta MiB |
 |---|---|---:|---:|
 | Unique amd64 | PASS | 1.317 | 34.355 |
-| Body-rich amd64 | PENDING | — | — |
-| Unique386 | PENDING | — | — |
-| Body-rich386 | PENDING | — | — |
+| Body-rich amd64 | FAIL | 4.594 | 11.582 |
+| Unique386 | NOT_RUN: candidate rejected | — | — |
+| Body-rich386 | NOT_RUN: candidate rejected | — | — |
 
 The first case completes36cycles/108distinct files in946.074seconds and
 independent readback reproduces every original resource gate, fixture digest,
@@ -57,3 +57,20 @@ checked value is not exposed by the text observation, so that value is not
 claimed. [Native observation](native-ui-observations.json) separates this scope.
 Exact root start/executable are rechecked before terminating only that owned
 app; its WebView children exit before the next workload. No test CA is present.
+
+The second case completes all36cycles/108opens in954.772seconds. Stable
+identities, unchanged files and functional checks pass, but the original tree
+slope remains above4MiB/cycle. Other original gates pass. Independent
+[readback](memory-readback-body-rich-amd64.json) reproduces the
+[failed receipt](memory-body-rich-amd64.json) without rounding or exclusions.
+Renderer-private slope is4.760MiB/cycle; app/browser/GPU/utility trends do not
+explain it. This is process attribution, not identification of a native
+allocator. Native Raw shows128/128rows and both final107-0body markers; the
+checked star and exact final note are confirmed after measurement. Owned
+root start/executable are checked again and the app is terminated with no CA.
+
+Eliminating the duplicate graph reduces isolated registration cost but does
+not qualify the native growth fix. The exact [candidate patch](rejected-ownership.patch)
+is evidence only. The remaining x86 runs are not performed for this rejected
+candidate. The original protocol and all eight measured failure points remain
+intact; a new cause-directed experiment must have separate receipts.

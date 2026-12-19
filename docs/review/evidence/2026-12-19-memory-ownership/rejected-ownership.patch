@@ -1,0 +1,99 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+index fcf7da24..9ac18f5b 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/pages/HttpCapturePage.tsx
+@@ -133,15 +133,16 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+       if (attempt !== openAttempt.current) return;
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+       setFile(null);
+-      dispatch({ type: "analyzeSuccess", result: next, source: path });
+-      if (opened.selectedId)
+-        dispatch({ type: "select", id: opened.selectedId });
+       const entry = addWorkspaceResult({
+         result: next,
+         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
++        httpTransactionRowsOwnership: "transfer",
+         title: `http_capture: ${path}`,
+         sourceLabel: path,
+       });
++      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: path });
++      if (opened.selectedId)
++        dispatch({ type: "select", id: opened.selectedId });
+       setResultEntryId(entry.id);
+     } catch (caught) {
+       if (attempt === openAttempt.current)
+@@ -197,13 +198,14 @@ function HttpCaptureWorkspace(): React.JSX.Element {
+     try {
+       const opened = await CaptureService.OpenCaptureFile(file.filePath);
+       const next = opened.result as unknown as HttpCaptureAnalysisResult;
+-      dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
+       const entry = addWorkspaceResult({
+         result: next,
+         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
++        httpTransactionRowsOwnership: "transfer",
+         title: `http_capture: ${file.originalName}`,
+         sourceLabel: file.originalName,
+       });
++      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: file.filePath });
+       setResultEntryId(entry.id);
+     } catch (caught) {
+       dispatch({
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
+index 53d173d5..d1d15489 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/analysisWorkspace.ts
+@@ -40,6 +40,10 @@ export type AnalysisWorkspaceSnapshot = {
+ type AddWorkspaceResultInput = {
+   // Opt-in only for the exact table fingerprint issued by OpenCaptureFile.
+   httpTransactionRowsFingerprint?: string;
++  // OpenCaptureFile owns a fresh sanitized table. Its caller can surrender
++  // mutation rights so the current view and history share one frozen table.
++  // Other callers retain the defensive copy and their mutable source rows.
++  httpTransactionRowsOwnership?: "transfer";
+   displaySummary?: Array<{ key: string; value: string }>;
+   backendResultHandle?: string;
+   backendLeaseID?: string;
+@@ -115,8 +119,7 @@ function sharedHttpImportRows(input: AddWorkspaceResultInput): WorkspaceAnalysis
+     if (Array.isArray(previous) && previous.length === rows.length) { canonical = previous; break; }
+   }
+   if (!canonical) {
+-    // Never freeze the caller's current view. History owns an immutable copy.
+-    canonical = structuredClone(rows);
++    canonical = input.httpTransactionRowsOwnership === "transfer" ? rows : structuredClone(rows);
+     const pending: object[] = [canonical];
+     const seen = new WeakSet<object>();
+     while (pending.length) {
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+index 5fdf5be1..2369b334 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/state/regression.test.ts
+@@ -1160,6 +1160,29 @@ const sharedUnsigned=addWorkspaceResult({result:unsignedInput});
+ assert(sharedUnsigned.result===unsignedInput&&sharedUnsigned.result.tables!.transactions!==sharedFirst.result.tables!.transactions,"unversioned legacy results retain independent storage");
+ clearWorkspaceResults();
+ 
++// A freshly imported table can explicitly surrender mutation rights instead
++// of cloning every body. History capacity, exact payload and provenance stay.
++const transferredEntries = Array.from({length:108}, (_, open) => {
++  const rows = [{id:`owned-${open}`,request:{bodyPreview:`request-${open}-`+"x".repeat(1024)},response:{bodyPreview:`response-${open}-`+"y".repeat(1024)},headers:[{name:"x-test",value:String(open)}]}];
++  const result = {type:"http_capture",source_files:[`owned-${open}.httpsession`],tables:{transactions:rows}};
++  const entry = addWorkspaceResult({result,httpTransactionRowsFingerprint:`v1:${open.toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
++  assert(entry.result.tables!.transactions===rows,"explicit ownership transfer must avoid a second row/body graph");
++  assert(Object.isFrozen(rows)&&Object.isFrozen(rows[0].request)&&Object.isFrozen(rows[0].headers[0]),"transferred rows and all nested containers must be immutable");
++  let rejected=false;try{rows[0].response.bodyPreview="mutation";}catch{rejected=true;}
++  assert(rejected&&rows[0].response.bodyPreview.startsWith(`response-${open}-`),"a view cannot mutate transferred historical bodies");
++  return entry;
++});
++assert(transferredEntries.filter(entry=>getWorkspaceEntry(entry.id)!==null).length===80,"ownership transfer must retain the same eighty-entry history");
++assert(transferredEntries.slice(0,28).every(entry=>getWorkspaceEntry(entry.id)===null),"ownership transfer must evict the same old entries");
++const repeatedOwned=addWorkspaceResult({result:{type:"http_capture",source_files:["repeated-owned.httpsession"],tables:{transactions:[{id:"owned-107",request:{bodyPreview:"request-107-"+"x".repeat(1024)},response:{bodyPreview:"response-107-"+"y".repeat(1024)},headers:[{name:"x-test",value:"107"}]}]}},httpTransactionRowsFingerprint:`v1:${(107).toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
++assert(repeatedOwned.result.tables!.transactions===transferredEntries[107].result.tables!.transactions&&repeatedOwned.source_files[0]==="repeated-owned.httpsession","transferred repeated imports must reuse certified rows while keeping their own source");
++clearWorkspaceResults();
++assert(transferredEntries.every(entry=>getWorkspaceEntry(entry.id)===null)&&getWorkspaceEntry(repeatedOwned.id)===null,"clear must release all transferred registry entries");
++const uncertifiedOwned={type:"http_capture",tables:{transactions:[{id:"unsigned"}]}};
++const uncertifiedEntry=addWorkspaceResult({result:uncertifiedOwned,httpTransactionRowsOwnership:"transfer"});
++assert(uncertifiedEntry.result===uncertifiedOwned&&!Object.isFrozen(uncertifiedOwned.tables.transactions),"ownership transfer alone must not bypass the certified-table gate");
++clearWorkspaceResults();
++
+ // ── T-581: live-capture renderer state and recovery contract ─────────
+ const liveSession = {
+   sessionId: "cap-t581",
