@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two-cycle instrumented allocation-size intervention; not ordinary acceptance or proof of retaining owner",
+  "nativeAcceptance": false,
+  "forcedGC": false,
+  "trim": false,
+  "sourceCommit": "cc820c80fd996146d6b71843b93a8c8de08d0507",
+  "buildCommit": "cc820c80fd996146d6b71843b93a8c8de08d0507",
+  "binarySha256": "5cfc6ec08d91c8b7c0880659d49e2a77b676cd8886514abec160ea6a0b5d4a91",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "protocol": {
+    "cycles": 2,
+    "warmupCycles": 0,
+    "measuredCycles": 2,
+    "opensPerCycle": 3,
+    "rowsPerFile": 128,
+    "workspaceCapacity": 80,
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 15
+  },
+  "completed": true,
+  "ownedAppStopped": true,
+  "sourceFilesUnchanged": true,
+  "nativeSampling": {
+    "scope": "Sampled native allocations since start in one owned renderer; not complete allocator coverage or acceptance",
+    "forcedGC": false,
+    "samplingIntervalBytes": 131072,
+    "suppressRandomness": false,
+    "availability": "SAMPLES_AVAILABLE",
+    "sampleCount": 50,
+    "moduleCount": 4,
+    "largestAllocationBytes": 735686,
+    "attributedSampleBytes": 12189696,
+    "samplesWithStack": 50,
+    "targetBufferCoverage": "UNKNOWN",
+    "symbolization": "Not established; raw stacks/modules remain private",
+    "ownedRendererStartVerifiedAfterProfile": true,
+    "privateProfileSha256": "d752d97a14fbb53eb4aa309d1403c409c802e8c1042acaa2a42fb6785a767a7a"
+  },
+  "sameRendererNativeSiteComparison": {
+    "normalizedModuleUUIDAndRelativeOffsetStacks": true,
+    "rawFramesPublic": false,
+    "baselineReplyBytes": 1471284,
+    "baselineSampleCount": 6,
+    "candidateSites": [
+      {
+        "fingerprint": "297696b145fbe6456d30adce6a6494b97ebde1d50b5c007443a20af8653e2b1d",
+        "sampleCount": 6,
+        "requestedBytes": [
+          735685,
+          735686
+        ],
+        "matchesBaselineLargeReplySite": false,
+        "maxCommonCallerSuffixFrames": 29,
+        "maxCommonFrames": 31
+      },
+      {
+        "fingerprint": "c610f8849230d29053ce5e94d7a9e2928b2b6364e435005dabb442e6e9d166b0",
+        "sampleCount": 2,
+        "requestedBytes": [
+          735686
+        ],
+        "matchesBaselineLargeReplySite": false,
+        "maxCommonCallerSuffixFrames": 18,
+        "maxCommonFrames": 20
+      }
+    ]
+  },
+  "allocator": {
+    "coverage": "COUNTERS_AVAILABLE",
+    "dataLossOccurred": false,
+    "samples": [
+      {
+        "label": "baseline",
+        "bufferAllocatedObjectBytes": 18059584,
+        "bufferCommittedBytes": 18214912
+      },
+      {
+        "label": "cycle-2",
+        "bufferAllocatedObjectBytes": 26482864,
+        "bufferCommittedBytes": 29548544
+      }
+    ]
+  },
+  "privateFullResultSha256": "d978d2baabee899688aa19a90747afbd419f7fa94e438c58e6afbe01c5372473",
+  "launchIdentityTypoAttempt": {
+    "completed": false,
+    "cycles": 0,
+    "ownedAppStopped": true,
+    "reason": "Short build commit argument did not equal embedded full commit; corrected before workload in a fresh directory; no ordinary verdict."
+  }
+}

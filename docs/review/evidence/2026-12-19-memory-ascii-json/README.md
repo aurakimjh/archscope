@@ -29,3 +29,39 @@ Ordinary production amd64 body-rich qualification must run all 36 cycles,
 108 distinct imports, 28 warmup/8 measured cycles, 80 history entries,
 3 seconds/open and 15 seconds/cycle with the original budgets. Proceed to
 the guarded 386 case only after amd64 passes; otherwise revert the candidate.
+
+## Representation intervention
+
+Source `cc820c80` adds a Windows-only middleware on `/wails/runtime` JSON
+replies. It preserves the complete JSON syntax and values, including number
+lexemes and existing escapes, and uses Unicode escapes only when an ASCII
+reply is smaller than a 16-bit representation. ASCII/Latin-1-only replies,
+Unicode-heavy replies without a size benefit, invalid UTF-8, encoded bodies,
+non-JSON replies and other paths retain their original bytes. It does not
+change a file, body, row or history limit. Windows Wails already buffers these
+responses; the middleware decides once after all writes, without claiming
+streaming/flush support. Other platforms use the original handler.
+
+Five new regressions pass on amd64 and the project's pinned guarded 386
+runner: complete ~900 KiB body/unknown metadata/numeric-text preservation,
+every split boundary through Unicode/emoji, non-target/error/invalid-byte
+handling, write failures and the Unicode-heavy/Latin-1 fallback. The amd64
+application suite, frontend state regressions and production frontend build
+also pass. An unguarded 386 test launch reproduces the already documented
+upstream POINT callback panic before tests; the guarded run passes. No SDK
+module cache or production dependency version is changed.
+
+The [separate native diagnostic](ascii-native-summary.json) completes six
+opens with the original fixture and 3/15-second settling. The previous
+1,471,284-byte allocation is replaced by six sampled 735,685–735,686-byte
+allocations whose normalized stacks share 31 of 32 frames and a 29-frame
+caller suffix with the prior large-allocation site. Two additional samples
+of that size have a different stack; they are recorded separately. This is
+an allocation-size intervention, not a symbolic retaining-owner diagnosis,
+complete sampling coverage or an ordinary acceptance PASS. The same owned
+renderer is reverified and the diagnostic app is stopped.
+
+The [predeclared ordinary protocol](memory-protocol.json) binds both binaries,
+the exact source and unchanged harness SHA. Four cases run sequentially:
+body-rich amd64, body-rich guarded 386, unique amd64 and unique guarded 386.
+Qualification stops at the first original-gate failure, preserving its data.
