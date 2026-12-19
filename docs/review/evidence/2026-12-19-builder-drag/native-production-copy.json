@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "method": "Native Windows sky clicks/set_value and settled accessibility readback on immutable production binaries without diagnostic code",
+  "scope": "Control for existing load/copy path; not a drag/drop acceptance result",
+  "cases": [
+    {
+      "arch": "amd64",
+      "binarySha256": "f509017f8461f168c68a1c95cccf86421d99576633042e183fa39994c5a364a0",
+      "buildCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+      "nativeObservations": {
+        "copiedPOSTURLAndHeaders": true,
+        "copiedFullUnicodeRequestBody": true,
+        "editedDraftToIndependentMarker": true,
+        "selectedSecondOriginalAndCopiedToReplaceDraft": true,
+        "replacementURLAndUnicodeBodyMatchSecondRow": true,
+        "original12RowsAndBothSecondRowBodiesUnchanged": true
+      },
+      "explicitSendPerformed": false,
+      "sourceFileUnchanged": true,
+      "status": "PASS for copy/draft replacement control only"
+    },
+    {
+      "arch": "386",
+      "binarySha256": "a3e2b7704ca4a80d31a1ab462791987e750f7e98d25995ab2a4fe51635e21805",
+      "buildCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+      "nativeObservations": {
+        "copiedPOSTURLAndHeaders": true,
+        "copiedFullUnicodeRequestBody": true,
+        "editedDraftToIndependentMarker": true,
+        "selectedSecondOriginalAndCopiedToReplaceDraft": true,
+        "replacementURLAndUnicodeBodyMatchSecondRow": true,
+        "original12RowsAndBothSecondRowBodiesUnchanged": true
+      },
+      "explicitSendPerformed": false,
+      "sourceFileUnchanged": true,
+      "status": "PASS for copy/draft replacement control only"
+    }
+  ],
+  "criteriaAndConditionsUnchanged": true
+}

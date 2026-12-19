@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "method": "Native trusted row drag starts React rendering; a read-only useLayoutEffect probe records actual WebView2 target ancestry and centre hit testing; no DOM events synthesized",
+  "arch": "amd64",
+  "sourceRows": 12,
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "outerFileToolsClosedInBothCases": true,
+  "baseline": {
+    "binarySha256": "2a3227a5c53db3dbce433dc37a92abc5e56da5e65895b96edd4f91c1f2d5d725",
+    "source": "62590441 plus read-only layout probe and distinct title",
+    "targetInBody": false,
+    "hiddenDetailsAncestor": true,
+    "rect": [
+      0.046875,
+      230,
+      84.859375,
+      137
+    ],
+    "computedVisibility": "visible",
+    "centreHitIsTarget": false
+  },
+  "portal": {
+    "binarySha256": "a19ec6aa0e6ffa1e267f3fde3f9e5de836dc2af17682ef6ab278e0422c6d8f59",
+    "source": "2fbe8eee plus the identical read-only layout probe and distinct title",
+    "targetInBody": true,
+    "hiddenDetailsAncestor": false,
+    "rect": [
+      999.015625,
+      56,
+      250.984375,
+      53
+    ],
+    "computedVisibility": "visible",
+    "centreHitIsTarget": true
+  },
+  "verdict": "PASS for the closed-ancestor placement/hit-test correction only",
+  "doesNotEstablishCompletedDropOrDraft": true,
+  "probeNotRetainedInProduct": true,
+  "criteriaAndConditionsUnchanged": true
+}

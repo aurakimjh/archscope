@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "initialBaselineUserReport": "Direct dragging did not open a draft",
+  "subsequentObservedState": {
+    "originalSourceClosed": true,
+    "rows": 0,
+    "eventTraceUnchangedFromAutomatedAttempt": true,
+    "newDragoverOrDropObserved": false
+  },
+  "interpretation": "Preserve the reported failure, but the available trace cannot bind it to a request-row drag or identify a product drop-handler failure",
+  "correctedCandidateSetup": {
+    "windowTitle": "ArchScope T613 drag verify",
+    "binarySha256": "824432fc7a1c2e8ddf7a74c1a179094cd188303f9689fe08e92e72713318c152",
+    "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+    "diagnostics": "Same read-only event trace plus distinct title; no event synthesis",
+    "sourceRows": 12,
+    "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+    "fileToolsInitiallyClosed": true
+  },
+  "candidatePhysicalComparison": "PENDING",
+  "fullDragAcceptance": "INCONCLUSIVE",
+  "criteriaAndConditionsUnchanged": true
+}
