@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-19T04:06:43.220701+00:00",
+  "memoryResolved": false,
+  "ordinaryBodyRichBudgetUnchanged": true,
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "restoredProductSourceCommit": "5c0659e2893a6ebecd039e4101f635876bfb0a83",
+  "trackedProductDiffAgainstRestoredCommitEmpty": true,
+  "checks": {
+    "restoredFrontendStateRegressions": "PASS",
+    "restoredFrontendProductionBuild": "PASS",
+    "numericAllocatorNativeProbeTests": {
+      "result": "PASS",
+      "tests": 20
+    },
+    "diagnosticDriverSyntax": "PASS",
+    "sixOriginalFailedReportHashesAndSourceBindings": "PASS",
+    "allDecember19EvidenceJSONParses": "PASS",
+    "taskStatesUnchanged": true
+  },
+  "T613": "PENDING",
+  "symbolization": "BLOCKED_MATCHING_EDGE_PDB_UNAVAILABLE_AT_CHECKED_LOCATIONS",
+  "privateNativeFramesAddressOnly": true,
+  "scope": "Validation of source restoration, tooling and evidence; no new ordinary memory PASS"
+}

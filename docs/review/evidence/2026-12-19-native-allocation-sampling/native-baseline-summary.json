@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owned two-cycle native allocation sampling request; not complete allocator coverage or acceptance",
+  "instrumented": true,
+  "nativeAcceptance": false,
+  "forcedGC": false,
+  "trim": false,
+  "sourceCommit": "d2ac15b87b20e4186ed6d012eb5c721ca08e06ef",
+  "sourceSha256": {
+    "scripts/diagnose-windows-import-memory.mjs": "4a3336d90893427850e8a13db167a5fed1ccebb0ddb63de2761b4e9124fa001c",
+    "scripts/lib/renderer-memory-probe.mjs": "3ab99da3c6da57b2d481e201164cdedfdc0fe8d2b18c4719d8603731e173a3ca",
+    "scripts/lib/renderer-allocator-probe.mjs": "03b2d2ad7ff3937d12442ff37e7464d0e6f910668f5f7a35c23a71da3dcd9d48",
+    "scripts/lib/import-memory-fixtures.mjs": "bc37cb75621d2134cf2a85b94cc55c375ac4f3f0914c80b548b53f2f0852820c",
+    "scripts/lib/renderer-native-memory-probe.mjs": "b8fb0173b38482117635cf3c2d3d6b8790b7550eb8f8934bd8c45908c3a69569",
+    "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "4c61b3c169f3004bb2089c58ca8b1bc0a67088e6bed5fcb061c005d8932a9e89",
+    "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4"
+  },
+  "binarySha256": "304ca8bfbe54105f38661769038e7649cf9f872a6983392dd949ad5bceed1fdc",
+  "buildCommit": "dbc70a3a3f00ac3729b27aeee250ab8a7b524d24",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "protocol": {
+    "cycles": 2,
+    "warmupCycles": 0,
+    "measuredCycles": 2,
+    "opensPerCycle": 3,
+    "rowsPerFile": 128,
+    "workspaceCapacity": 80,
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 1
+  },
+  "completed": true,
+  "sourceFilesUnchanged": true,
+  "ownedAppStopped": true,
+  "nativeSampling": {
+    "scope": "Sampled native allocations since start in one owned renderer; not complete allocator coverage or acceptance",
+    "forcedGC": false,
+    "samplingIntervalBytes": 131072,
+    "suppressRandomness": false,
+    "availability": "SAMPLES_AVAILABLE",
+    "sampleCount": 37,
+    "moduleCount": 4,
+    "largestAllocationBytes": 1471284,
+    "attributedSampleBytes": 14155776,
+    "samplesWithStack": 37,
+    "targetBufferCoverage": "UNKNOWN",
+    "symbolization": "Not established; raw stacks/modules remain private",
+    "ownedRendererStartVerifiedAfterProfile": true,
+    "privateProfileSha256": "4e6201e0284f5a7abbdcc00df48f9ae955cdcb87070cd3e9b2e365e9b454f9fe"
+  },
+  "privateReportSha256": "2c1f649ad44e6e9cc6698d4d44b6335663b3dee36278339f036effd8755d9f14",
+  "sampledLargeAllocations": [
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1441792,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    },
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1572864,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    },
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1703936,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    },
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1441792,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    },
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1572864,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    },
+    {
+      "requestedBytes": 1471284,
+      "attributedSampleBytes": 1703936,
+      "systemPageRoundedBytes": 1474560,
+      "frames": 32,
+      "unmappedFrames": 0,
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6"
+    }
+  ],
+  "allocatorCorrelation": {
+    "systemPageBytes": 4096,
+    "allocatorMapBytes": 1474560,
+    "mapCount": 6,
+    "matchingSampleCount": 6,
+    "sameInputOpenCount": 6,
+    "scope": "Size/count/site correlation, not complete native allocator coverage or owning-reference proof"
+  },
+  "siteGroups": [
+    {
+      "normalizedSiteSha256": "e45cc31fd3e9c87fa3782de7d5576ff0b14f9dfaf8802b81bb7ea4d66cfdb3a6",
+      "sampleCount": 6
+    }
+  ],
+  "symbolization": {
+    "resolved": false,
+    "reason": "Matching Edge PDB unavailable at checked Microsoft public symbol URLs; raw addresses remain private"
+  }
+}

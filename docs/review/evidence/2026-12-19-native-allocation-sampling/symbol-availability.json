@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T04:01:12.320258+00:00",
+  "webview2Version": "159.0.4402.55",
+  "modulePdb": "msedge.dll.pdb",
+  "canonicalPdbId": "202D5FDBA0F28F854C4C44205044422E1",
+  "profileModuleIdentityMatchesObservedPE": true,
+  "server": "https://msdl.microsoft.com/download/symbols",
+  "lookups": {
+    "pdbHEAD": 404,
+    "pdbGETWithRangeAndSymbolClientUserAgent": 404,
+    "compressedPdbHEAD": 404,
+    "pointerFileHEAD": 404
+  },
+  "control": {
+    "module": "ntdll.pdb",
+    "rangeGETStatus": 206,
+    "requestedBytes": 64,
+    "validMSFHeader": true
+  },
+  "checkedLocalCacheMatchingCandidates": 0,
+  "checkedWorkspaceMatchingCandidates": 0,
+  "interpretation": "This exact Edge symbol was unavailable at the checked public locations at observation time. No claim about private symbol servers or future publication."
+}
