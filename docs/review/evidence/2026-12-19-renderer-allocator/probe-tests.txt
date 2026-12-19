@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: allocator summaries match exact renderer and GUID; scalar bytes are hex and hierarchy names lose addresses
+ok 1 - allocator summaries match exact renderer and GUID; scalar bytes are hex and hierarchy names lose addresses
+  ---
+  duration_ms: 2.0234
+  type: 'test'
+  ...
+# Subtest: missing, invalid and refused memory dumps remain unknown instead of zero-allocation evidence
+ok 2 - missing, invalid and refused memory dumps remain unknown instead of zero-allocation evidence
+  ---
+  duration_ms: 0.3272
+  type: 'test'
+  ...
+# Subtest: transport exposes only numeric reads and fixed bounded allocator tracing, never GC/evaluation/heap snapshots
+ok 3 - transport exposes only numeric reads and fixed bounded allocator tracing, never GC/evaluation/heap snapshots
+  ---
+  duration_ms: 2.8237
+  type: 'test'
+  ...
+# Subtest: only three numeric CDP aggregate methods; no GC/snapshot/evaluation
+ok 4 - only three numeric CDP aggregate methods; no GC/snapshot/evaluation
+  ---
+  duration_ms: 2.6621
+  type: 'test'
+  ...
+# Subtest: older optional heap domains remain unknown rather than zero
+ok 5 - older optional heap domains remain unknown rather than zero
+  ---
+  duration_ms: 0.1945
+  type: 'test'
+  ...
+# Subtest: unsupported method is explicit and does not fabricate counters
+ok 6 - unsupported method is explicit and does not fabricate counters
+  ---
+  duration_ms: 0.2643
+  type: 'test'
+  ...
+# Subtest: transport/measurement failures are not an unavailable zero
+ok 7 - transport/measurement failures are not an unavailable zero
+  ---
+  duration_ms: 0.4881
+  type: 'test'
+  ...
+# Subtest: invalid numeric values are unavailable
+ok 8 - invalid numeric values are unavailable
+  ---
+  duration_ms: 0.286
+  type: 'test'
+  ...
+# Subtest: reject listener outside exact owned start identity
+ok 9 - reject listener outside exact owned start identity
+  ---
+  duration_ms: 0.6276
+  type: 'test'
+  ...
+# Subtest: multiple renderers cannot be silently correlated to one page
+ok 10 - multiple renderers cannot be silently correlated to one page
+  ---
+  duration_ms: 0.5613
+  type: 'test'
+  ...
+# Subtest: non-loopback or credential-bearing CDP URL is refused before connection
+ok 11 - non-loopback or credential-bearing CDP URL is refused before connection
+  ---
+  duration_ms: 26.2715
+  type: 'test'
+  ...
+# Subtest: aggregate client correlates replies and refuses arbitrary protocol commands
+ok 12 - aggregate client correlates replies and refuses arbitrary protocol commands
+  ---
+  duration_ms: 1.9372
+  type: 'test'
+  ...
+# Subtest: socket closure rejects pending measurement
+ok 13 - socket closure rejects pending measurement
+  ---
+  duration_ms: 0.6916
+  type: 'test'
+  ...
+# Subtest: measurement timeout is bounded and cleaned up
+ok 14 - measurement timeout is bounded and cleaned up
+  ---
+  duration_ms: 25.1485
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 239.2951

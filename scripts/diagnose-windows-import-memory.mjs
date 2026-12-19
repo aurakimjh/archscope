@@ -10,15 +10,20 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { importMemoryDocuments } from './lib/import-memory-fixtures.mjs';
 import { connectMemoryProbe, readRendererMemory, verifyOwnedDebugSample } from './lib/renderer-memory-probe.mjs';
+import { connectAllocatorMemoryProbe } from './lib/renderer-allocator-probe.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({ options: {
   exe: { type: 'string' }, out: { type: 'string' }, commit: { type: 'string' },
+  'allocator-dumps': { type: 'boolean', default: false },
+  'post-cycle-idle-ms': { type: 'string', default: '15000' },
 }, strict: true });
 assert.equal(process.platform, 'win32');
 assert(values.exe && values.out && /^[a-f0-9]{7,40}(?:[-+][\w.-]+)?$/.test(values.commit ?? ''),
   'Required: --exe PRODUCTION_T581E2E_EXE --commit EXACT_BUILD_COMMIT --out NEW_DIRECTORY');
 const exe = path.resolve(values.exe), out = path.resolve(values.out);
+const postCycleIdleMs=Number(values['post-cycle-idle-ms']);
+assert(Number.isInteger(postCycleIdleMs)&&postCycleIdleMs>=1000&&postCycleIdleMs<=15000);
 await mkdir(out, { recursive: false });
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 const seedFile = path.join(root, 'docs/review/evidence/2026-11-16-windows-additional/memory-seed.httpsession');
@@ -35,23 +40,24 @@ const port = portProbe.address().port;
 await new Promise(resolve => portProbe.close(resolve));
 const descriptorPath = path.join(out, '.private-controller.json');
 const report = {
-  schemaVersion: 1, scope: 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
+  schemaVersion: 1, scope: values['allocator-dumps'] ? 'Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance' : 'Owned instrumented Windows body-rich import; aggregate counters only; not allocator attribution',
   instrumented: true, nativeAcceptance: false, forcedGC: false, trim: false,
   nodeVersion: process.version,
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   sourceSha256: Object.fromEntries(await Promise.all([
-    'scripts/diagnose-windows-import-memory.mjs', 'scripts/lib/renderer-memory-probe.mjs',
+    'scripts/diagnose-windows-import-memory.mjs', 'scripts/lib/renderer-memory-probe.mjs', 'scripts/lib/renderer-allocator-probe.mjs',
     'scripts/lib/import-memory-fixtures.mjs', 'scripts/acceptance/layout/sample-owned-debug-tree.ps1',
     'scripts/acceptance/layout/sample-owned-process-tree.ps1',
   ].map(async file => [file, hash(await readFile(path.join(root, file)))]))),
   binarySha256: hash(await readFile(exe)), buildCommit: values.commit,
   sourceFixtureSha256: hash(source), protocol: { cycles: 36, warmupCycles: 28, measuredCycles: 8,
-    opensPerCycle: 3, rowsPerFile: 128, workspaceCapacity: 80, settleAfterOpenSeconds: 3, postCycleIdleSeconds: 15 },
+    opensPerCycle: 3, rowsPerFile: 128, workspaceCapacity: 80, settleAfterOpenSeconds: 3, postCycleIdleSeconds: postCycleIdleMs/1000 },
+  allocatorDumps: values['allocator-dumps'],
   files: files.map(({ file: _private, ...publicFields }) => publicFields), cycles: [], completed: false,
 };
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const identities = new Map();
-let app, descriptor, call, rootStart = '', sequence = 0, launchError;
+let app, descriptor, call, rootStart = '', rendererIdentity = '', sequence = 0, launchError;
 async function control(command, params = {}) {
   const id = `diagnostic-${++sequence}`;
   const response = await fetch(descriptor.url, { method: 'POST', redirect: 'error',
@@ -70,6 +76,7 @@ async function sample() {
   const startedEpochMs = Date.now();
   const owned = verifyOwnedDebugSample(JSON.parse(execFileSync('powershell.exe', args,
     { encoding: 'utf8', timeout: 20000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })));
+  if(values['allocator-dumps']&&rendererIdentity)assert.equal(owned.members.find(member=>member.role==='renderer').identity,rendererIdentity,'Owned renderer start identity changed during allocator diagnosis');
   rootStart = owned.rootStartTime;
   const processCapturedEpochMs = Date.now();
   const members = owned.members.map(({ identity, ...metrics }) => {
@@ -122,7 +129,9 @@ try {
   const owner = verifyOwnedDebugSample(JSON.parse(execFileSync('powershell.exe', ownerArgs,
     { encoding: 'utf8', timeout: 20000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })));
   rootStart = owner.rootStartTime;
-  call = await connectMemoryProbe(ws.href);
+  rendererIdentity=owner.members.find(member=>member.role==='renderer').identity;
+  const rendererPID=Number(rendererIdentity.split('/')[0]);
+  call = values['allocator-dumps'] ? await connectAllocatorMemoryProbe(ws.href,rendererPID) : await connectMemoryProbe(ws.href);
   report.baseline = await sample();
   for (let cycle = 1; cycle <= 36; cycle++) {
     const opens = [];
@@ -131,8 +140,10 @@ try {
       assert.equal(opened.transactions, file.rows); assert.equal(opened.selectedId, file.selectedId);
       opens.push({ rows: file.rows, selectedIdMatches: true }); await delay(3000);
     }
-    await delay(15000);
+    await delay(postCycleIdleMs);
     const settled = await sample();
+    if(values['allocator-dumps']&&cycle===28){await call.startTrace();await call.requestDump('cycle-28');}
+    if(values['allocator-dumps']&&cycle===36){await call.requestDump('cycle-36');report.allocator=await call.stopTrace();}
     report.cycles.push({ cycle, warmup: cycle <= 28, opens, settled });
     await writeFile(path.join(out, 'progress.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ cycle, instrumented: true, heapUsed: settled.heap?.used ?? null,
@@ -144,7 +155,8 @@ try {
   report.failure = 'Owned numeric diagnosis did not complete; private details retained locally';
   await writeFile(path.join(out, '.private-failure.txt'), String(error.stack ?? error)); process.exitCode = 1;
 } finally {
-  call?.close();
+  try { await call?.close(); }
+  catch { report.traceCleanupError='Allocator trace completion failed; owned app is still stopped below'; process.exitCode=1; }
   if (app?.pid && app.exitCode === null && app.signalCode === null) {
     const exited = new Promise(resolve => app.once('exit', resolve)); app.kill();
     await Promise.race([exited, delay(5000)]);
