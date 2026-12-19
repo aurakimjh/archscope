@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "37672fe4a0aed57d5b809e166f7ff65410d60579",
+  "order": [
+    "body-rich-amd64",
+    "body-rich-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Two original ordinary production body-rich screens: byte-buffer JSON consumption plus complete reply ownership; original page loading and workspace semantics",
+  "binaries": {
+    "amd64": "97d94800da438b6e2d52ae4c7e40b63520bdd241b1aa577e0214d9e8c7e43bc8",
+    "386": "732c05b63425907ff6f1f59566366e24d602192cbaaeaec07b519ae8d501260c"
+  },
+  "declaredAt": "2026-12-19T02:56:50.887071+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745"
+}
