@@ -103,5 +103,13 @@
       ]
     }
   ],
-  "interpretation": "Buffer direct maps with identical 1474560-byte allocated object size increase from 84 to 108 alongside completed file opens. This locates retained native memory, but does not prove an owning call stack or JSON/string mechanism. Instrumented 1-second idle is not ordinary 15-second acceptance."
+  "interpretation": "Buffer direct maps with identical 1474560-byte allocated object size increase from 84 to 108 alongside completed file opens. This locates retained native memory, but does not prove an owning call stack or JSON/string mechanism. Instrumented 1-second idle is not ordinary 15-second acceptance.",
+  "sourceByteReproduction": {
+    "scripts/diagnose-windows-import-memory.mjs": "LF; committed bytes match recorded SHA256",
+    "scripts/lib/renderer-memory-probe.mjs": "CRLF Windows checkout; committed LF content reproduces recorded SHA256 after LF-to-CRLF conversion only",
+    "scripts/lib/renderer-allocator-probe.mjs": "LF; committed bytes match recorded SHA256",
+    "scripts/lib/import-memory-fixtures.mjs": "LF; committed bytes match recorded SHA256",
+    "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "CRLF Windows checkout; committed LF content reproduces recorded SHA256 after LF-to-CRLF conversion only",
+    "scripts/acceptance/layout/sample-owned-process-tree.ps1": "LF; committed bytes match recorded SHA256"
+  }
 }
