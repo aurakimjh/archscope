@@ -47,3 +47,7 @@ renderer snapshots, no conflicting scalars and no trace loss, then stops the
 owned app. This only qualifies availability/correlation of counters. It has
 no saturated-history or ordinary acceptance claim. Allocation address-space
 reservation, committed bytes and effective sizes remain different metrics.
+
+## Saturated baseline with corrected correlation
+
+[saturated-baseline-summary.json](saturated-baseline-summary.json) records the complete 36-cycle diagnostic with 80 retained cards and exact renderer clock brackets. The byte counter for allocated buffer objects rises from 136.098 to 170.043 MiB. The 1,474,560-byte direct maps number 84 after 84 opens and 108 after 108 opens. JS/DOM counters do not explain that native increase. No allocation stack was collected: response string retention remains a hypothesis. This run uses one-second cycle idle, memory-infra instrumentation and a debug-enabled binary; it is not an ordinary memory verdict. No forced collection or trimming was requested.

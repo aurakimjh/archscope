@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owned instrumented Windows import with allocator counters; not allocation stacks or native acceptance",
+  "instrumented": true,
+  "nativeAcceptance": false,
+  "forcedGC": false,
+  "trim": false,
+  "sourceCommit": "197bc2cdebec5f35e4c783bb3324348c16e63359",
+  "sourceSha256": {
+    "scripts/diagnose-windows-import-memory.mjs": "ccaba646703dbd0ed99d18da2e1bdf391c63ef7f9b0d60511eee84b49798f01d",
+    "scripts/lib/renderer-memory-probe.mjs": "3ab99da3c6da57b2d481e201164cdedfdc0fe8d2b18c4719d8603731e173a3ca",
+    "scripts/lib/renderer-allocator-probe.mjs": "03b2d2ad7ff3937d12442ff37e7464d0e6f910668f5f7a35c23a71da3dcd9d48",
+    "scripts/lib/import-memory-fixtures.mjs": "bc37cb75621d2134cf2a85b94cc55c375ac4f3f0914c80b548b53f2f0852820c",
+    "scripts/acceptance/layout/sample-owned-debug-tree.ps1": "4c61b3c169f3004bb2089c58ca8b1bc0a67088e6bed5fcb061c005d8932a9e89",
+    "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4"
+  },
+  "binarySha256": "304ca8bfbe54105f38661769038e7649cf9f872a6983392dd949ad5bceed1fdc",
+  "buildCommit": "dbc70a3a3f00ac3729b27aeee250ab8a7b524d24",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "protocol": {
+    "cycles": 36,
+    "warmupCycles": 28,
+    "measuredCycles": 8,
+    "opensPerCycle": 3,
+    "rowsPerFile": 128,
+    "workspaceCapacity": 80,
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 1
+  },
+  "completed": true,
+  "sourceFilesUnchanged": true,
+  "ownedAppStopped": true,
+  "privateReportSha256": "4ee95ee508a8341fd8a41c82a3e182360bfda6ef7b115dfac26b076bc9e0a2c1",
+  "allocator": {
+    "scope": "Owned renderer allocator counters; overlapping hierarchy nodes are not additive; not allocation stacks or acceptance",
+    "forcedGC": false,
+    "systemTracing": false,
+    "traceBufferKiB": 16384,
+    "dataLossOccurred": false,
+    "coverage": "COUNTERS_AVAILABLE"
+  },
+  "samples": [
+    {
+      "label": "cycle-28",
+      "requestSucceeded": true,
+      "correlation": "clock-bracket",
+      "bracketValid": true,
+      "bracketDurationUs": 101891,
+      "dumpGroups": 1,
+      "dumpGroupIdentified": true,
+      "matchingRendererEvents": 2,
+      "allocatorNodes": 7533,
+      "duplicateScalars": 0,
+      "conflictingScalars": 0,
+      "selectedByteCounters": {
+        "partition_alloc/partitions/buffer/allocated_objects_size": 142709248,
+        "partition_alloc/partitions/buffer/virtual_committed_size": 147152896,
+        "blink_gc/size": 43646976,
+        "malloc/size": 51889056,
+        "v8/size": 77141580,
+        "web_cache/size": 13237483
+      },
+      "bufferDirectMapAllocatedObjectSizeHistogram": [
+        {
+          "bytes": 1474560,
+          "count": 84
+        },
+        {
+          "bytes": 13889536,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "label": "cycle-36",
+      "requestSucceeded": true,
+      "correlation": "clock-bracket",
+      "bracketValid": true,
+      "bracketDurationUs": 99970,
+      "dumpGroups": 1,
+      "dumpGroupIdentified": true,
+      "matchingRendererEvents": 2,
+      "allocatorNodes": 7623,
+      "duplicateScalars": 0,
+      "conflictingScalars": 0,
+      "selectedByteCounters": {
+        "partition_alloc/partitions/buffer/allocated_objects_size": 178302560,
+        "partition_alloc/partitions/buffer/virtual_committed_size": 182935552,
+        "blink_gc/size": 46923776,
+        "malloc/size": 53680288,
+        "v8/size": 77706764,
+        "web_cache/size": 13237483
+      },
+      "bufferDirectMapAllocatedObjectSizeHistogram": [
+        {
+          "bytes": 1474560,
+          "count": 108
+        },
+        {
+          "bytes": 13889536,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "interpretation": "Buffer direct maps with identical 1474560-byte allocated object size increase from 84 to 108 alongside completed file opens. This locates retained native memory, but does not prove an owning call stack or JSON/string mechanism. Instrumented 1-second idle is not ordinary 15-second acceptance."
+}
