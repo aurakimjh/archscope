@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two-cycle bounded read-only prefix diagnosis; not ordinary acceptance or proof of retaining owner",
+  "nativeAcceptance": false,
+  "instrumented": true,
+  "forcedGC": false,
+  "trim": false,
+  "buildCommit": "dbc70a3a3f00ac3729b27aeee250ab8a7b524d24",
+  "binarySha256": "304ca8bfbe54105f38661769038e7649cf9f872a6983392dd949ad5bceed1fdc",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "protocol": {
+    "cycles": 2,
+    "warmupCycles": 0,
+    "measuredCycles": 2,
+    "opensPerCycle": 3,
+    "rowsPerFile": 128,
+    "workspaceCapacity": 80,
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 15
+  },
+  "completed": true,
+  "ownedAppStopped": true,
+  "sourceFilesUnchanged": true,
+  "sameRendererStartCheckedBeforeAndAfterPrefixRead": true,
+  "regionBytes": 1474560,
+  "matchingReadablePrivateRegions": 6,
+  "readPrefixBytesPerRegion": 1024,
+  "totalPrefixBytesRead": 6144,
+  "utf16JSONResultPrefixMatches": 6,
+  "distinctExpectedSyntheticFileNonces": 6,
+  "observedHeaderWords": [
+    [
+      1,
+      735593,
+      0
+    ],
+    [
+      1,
+      735594,
+      0
+    ],
+    [
+      1,
+      735594,
+      0
+    ],
+    [
+      1,
+      735594,
+      0
+    ],
+    [
+      1,
+      735594,
+      0
+    ],
+    [
+      1,
+      735594,
+      0
+    ]
+  ],
+  "rawPrefixesPublic": false,
+  "rawPrefixSha256": "28cc6df00b8e4cc3df2bfc8ff5660e31c95ce26ad25e19123bcf3ab458d338a0",
+  "allocatorReportSha256": "e9f42090e94c3ec0996c063b715ec32642cf97d64a9989881e74c495c58bfced",
+  "privateReadHelperSha256": "c0a856ce402a59d74af827f61600a6f131434dc0c93aac9aa13c5ef6aa1e9b09",
+  "observation": "Each matching region begins with three 32-bit words followed at byte 12 by the full-response JSON UTF-16 prefix and its own synthetic file nonce. Only prefixes were read; whole buffers were not dumped. Layout is consistent with Blink StringImpl, not symbol-proven."
+}
