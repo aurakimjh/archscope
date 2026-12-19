@@ -1,0 +1,11 @@
+# Accounted byte-buffer JSON consumption — 2026-12-19
+
+Native qualification pending. Original criteria and historical failures remain unchanged.
+
+Saturated allocator diagnosis locates one 1,474,560-byte native buffer per completed import, including beyond the 80-card history. Whole reply cloning fails the original screen, so it and the idle-loading UI candidate are removed. The page/workspace/backend return to5c0659e2.
+
+This production build integration changes only successful JSON response consumption in pinned Wails3.1.0: read the complete ArrayBuffer, decode with standard UTF-8 TextDecoder, then JSON.parse. Error handling, transport, cancellation, bindings, complete body values, unknown metadata, selection/annotations and history are unchanged. No truncation, normalization, forced GC or trim is added. The dependency file is never edited. Its exact SHA256 and unique replacement site are checked; a missing or changed patch fails the build. Dev-server transport is unchanged.
+
+Chromium's [FetchDataLoader](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/fetch/fetch_data_loader.cc) uses a native StringBuilder for text/JSON; the ArrayBuffer loader clears its intermediate SharedBuffer on completion. This is upstream source context rather than a version-matched ownership stack. The ordinary memory screen and separate numeric allocator diagnosis must test the hypothesis.
+
+Four focused regressions compare complete900KiB bodies, Unicode/emoji/NUL, BOM, negative zero, opaque metadata, one-byte stream chunks splitting UTF-8 sequences, malformed UTF-8 replacement, JSON/stream errors and already-consumed bodies against Response.json. Transform scope/hash/missing-bundle guards pass. Existing state regressions and production build pass. The fixed protocol declares sequential amd64 then386 with the original36/28/8cycle,80history,128rows,3s/open,15s/cycle,4MiB/cycle slope and all original gates.
