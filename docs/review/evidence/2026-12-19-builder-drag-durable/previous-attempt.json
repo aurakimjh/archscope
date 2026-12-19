@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "userReport": "First POST row was held for one second over the floating drop target and released",
+  "previousDiagnosticBinarySha256": "824432fc7a1c2e8ddf7a74c1a179094cd188303f9689fe08e92e72713318c152",
+  "inspection": {
+    "targetWindowAbsent": true,
+    "previousFixtureRunnerExited": true,
+    "runnerExitCode": 0,
+    "priorObserverStoredTraceOnlyInDOMMemory": true,
+    "persistedDropOrDraftRecordAvailable": false
+  },
+  "verdict": "INCONCLUSIVE: the reported action is preserved, but the completed drop and draft state cannot be recovered from this ended run",
+  "repairedDiagnosticGap": "Durable, bounded observer history in the owned isolated WebView profile; native Close/reopen preservation verified separately",
+  "noProductDragFailureOrSuccessInferred": true,
+  "criteriaAndConditionsUnchanged": true
+}

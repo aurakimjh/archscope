@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T18:30:12.025636+00:00",
+  "baselineCommit": "f3648ed5ad0df3c656173b634ced97537cfa5439",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "diagnosticBuildID": "f3648ed5-durable",
+  "diagnosticBinarySha256": "3c652252e815b8e2756bd285fac345105b54976c776f3b9769b64264e1eb12f1",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "method": "Native sky drag/copy/accessibility readback, native window Close, new app/process with the same isolated profile, and accessibility readback of saved observer records",
+  "nativeAutomatedDragCounts": {
+    "capture:dragstart": 1,
+    "bubble:dragstart": 1,
+    "capture:dragenter": 1,
+    "bubble:dragenter": 1,
+    "capture:dragend": 1,
+    "bubble:dragend": 1
+  },
+  "controlExplicitCopy": {
+    "loadStarted": 1,
+    "loadCompleted": 1,
+    "draft": {
+      "kind": "draft",
+      "method": "POST",
+      "urlMatchesFixture": true,
+      "fixtureIndex": 0,
+      "bodyCodeUnits": 26,
+      "bodyUTF8Bytes": 30,
+      "bodyMatchesFixture": true,
+      "headersMatchFixture": true,
+      "mode": "raw",
+      "partCount": 0,
+      "at": 1797704654502
+    }
+  },
+  "priorRecordPreservedExactlyAfterNativeCloseAndFreshProcess": true,
+  "newRunAddedWithoutReplacingPriorRun": true,
+  "newRootCreationIdentityVerified": true,
+  "sourceFileUnchanged": true,
+  "beforeSnapshotSha256": "35ec6b6e61fd4d2eb37470279ad0f5e6f2a4cbd4c534bad26a912e181f3ce28d",
+  "afterSnapshotSha256": "2a8baa4eab5122e56baafe17b926cbc3d2661f48461eedd6c66b3eaeff56e032",
+  "unitChecks": {
+    "command": "node --experimental-strip-types test-trace.mjs",
+    "exitCode": 0,
+    "scope": "Restart preservation, dragover counters without losing critical records, bounded run/record history and malformed stored JSON",
+    "helperSha256": "78ec437dbaadfa03e4167701937dc4f62a3aba3cc8e5dbd61280ed2aa1e6c22b",
+    "testSha256": "fcac51956c0035b98a257a113b7c56b824ebc8ea69a6912be7a1f32b40898c15"
+  },
+  "scope": "PASS for diagnostic persistence and the explicit-copy control; not a physical drop/draft acceptance result",
+  "criteriaAndConditionsUnchanged": true,
+  "diagnosticObserverNotRetainedInProduct": true,
+  "rawUserTrafficOrProcessInventoryPublic": false
+}

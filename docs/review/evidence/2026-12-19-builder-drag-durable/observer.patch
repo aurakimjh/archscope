@@ -1,0 +1,73 @@
+diff --git a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+index f9c055dc..ab1df1fa 100644
+--- a/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
++++ b/apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx
+@@ -2,6 +2,7 @@ import { inspectForm } from "@/state/httpPayload";
+ import { Dialogs } from "@/bridge/dialogs";
+ import { useEffect, useRef, useState } from "react";
+ import { createPortal } from "react-dom";
++import { installT613Trace, traceT613, traceT613Draft } from "@/state/t613DurableTrace";
+ import { useI18n } from "@/i18n/I18nProvider";
+ import { HttpAnalyzerView } from "./HttpAnalyzerView";
+ import { emptyFilter } from "@/state/httpCapture";
+@@ -46,7 +47,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+   const active = useRef("");
+   const copyAttempt = useRef(0);
+   const load = async (value: BuilderCopy) => {
+-    if (active.current) return;
++    traceT613("load-start", {rowId:value?.row?.id,hasSessionId:!!value?.sessionId});
++    if (active.current) {traceT613("load-skipped-active");return;}
+     const attempt = ++copyAttempt.current;
+     // Copy may originate in the inspector while the outer file tools are closed.
+     onReveal?.();
+@@ -84,7 +86,9 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+       }
+       setResponse(null);
+       setHint(t("httpBuilderCopyHint"));
++      traceT613("load-done",{rowId:row.id});
+     } catch (caught) {
++      traceT613("load-error",{message:String(caught)});
+       if (attempt === copyAttempt.current) setError(String(caught));
+     } finally {
+       if (attempt === copyAttempt.current) setCopying(false);
+@@ -92,6 +96,11 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+   };
+   const loadRef = useRef(load);
+   loadRef.current = load;
++  useEffect(() => {
++    if (!import.meta.env.VITE_T613_DRAG_TRACE) return;
++    return installT613Trace();
++  }, []);
++  useEffect(() => {if(import.meta.env.VITE_T613_DRAG_TRACE)traceT613Draft(method,url,headers,body,mode,parts.length);},[method,url,headers,body,mode,parts.length]);
+   useEffect(() => {
+     const listener = (event: Event) =>
+       void loadRef.current((event as CustomEvent<BuilderCopy>).detail);
+@@ -120,6 +129,7 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+   }, []);
+   const drop = (event: React.DragEvent) => {
+     const data = event.dataTransfer.getData(HTTP_BUILDER_DRAG);
++    traceT613("drop-handler",{payloadCodeUnits:data.length,payloadUTF8Bytes:new TextEncoder().encode(data).length});
+     if (!data) return;
+     event.preventDefault();
+     event.stopPropagation();
+@@ -128,6 +138,7 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
+       void load(JSON.parse(data) as BuilderCopy);
+       panel.current?.scrollIntoView({ block: "start" });
+     } catch (caught) {
++      traceT613("drop-parse-error",{message:String(caught)});
+       setError(String(caught));
+     }
+   };
+diff --git a/apps/engine-native/cmd/archscope-app/main.go b/apps/engine-native/cmd/archscope-app/main.go
+index 55377cb0..e47a6b7b 100644
+--- a/apps/engine-native/cmd/archscope-app/main.go
++++ b/apps/engine-native/cmd/archscope-app/main.go
+@@ -136,7 +136,7 @@ func main() {
+ 	app.Menu.Set(menu)
+ 	windowOptions := application.WebviewWindowOptions{
+ 		Windows:        application.WindowsWindow{Menu: menu},
+-		Title:          "ArchScope",
++		Title:          "ArchScope T613 durable drag",
+ 		Width:          1280,
+ 		Height:         800,
+ 		EnableFileDrop: runtime.GOOS == "darwin",
