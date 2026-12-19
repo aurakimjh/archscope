@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T03:04:12.8610128Z",
+  "ownedRootExecutableAndStartVerified": true,
+  "webview2Version": "159.0.4402.55",
+  "remoteDebugArgumentsPresent": false,
+  "forcedGCArgumentsPresent": false,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true
+}

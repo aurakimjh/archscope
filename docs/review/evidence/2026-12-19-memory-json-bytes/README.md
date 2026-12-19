@@ -13,3 +13,5 @@ Four focused regressions compare complete900KiB bodies, Unicode/emoji/NUL, BOM, 
 ## Diagnostic scope and ordinary status
 
 The [byte-only two-cycle diagnostic](byte-only-smoke-summary.json) completes six opens and stops the owned app with available, clock-correlated counters and no trace loss. Six1,474,560-byte native maps remain. The [combined reply-copy diagnostic](combined-smoke-summary.json) also completes/stops; seven same-size maps remain. Every open still fits history, so these short runs neither qualify nor refute saturated collection. The byte-only ordinary amd64/386 cases are NOT_RUN; a separate combined protocol will test the unchanged saturated gate. An initial diagnostic launch with an incorrectly supplied build identifier stops before any open; its private failed receipt is preserved and has no memory verdict.
+
+The [combined original screen](../2026-12-19-memory-owned-json/README.md) subsequently FAILs at4.704MiB/cycle; runtime integration and graph-copy changes are removed. The short trials remain diagnostic only.
