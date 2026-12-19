@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T11:42:11.939414+00:00",
+  "baselineCommit": "7867187fd2590386b755ce3ff8a397095631b1b0",
+  "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+  "contractCasesUnchanged": 16,
+  "T613": "PENDING",
+  "caseClosureNotInferredFromScopedReceipts": true,
+  "cases": [
+    {
+      "id": "CONTROL-01",
+      "task": "T-611",
+      "evidence": "automation",
+      "description": "Visible-app control start/pause/resume/stop and event reads",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Authenticated controller and native start/pause/resume/stop slices recorded",
+      "remaining": "Complete supported command/error/cancellation and original-product behavior comparisons"
+    },
+    {
+      "id": "PROCESS-01",
+      "task": "T-601",
+      "evidence": "automation",
+      "description": "Selected PID plus start-time attribution through explicit proxy",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Owned x86/x64 PID/start attribution, multi-selection and actual Chrome routing recorded",
+      "remaining": "Service/other-session/proxy-ignoring reach and full original-client comparison"
+    },
+    {
+      "id": "EXCHANGE-01",
+      "task": "T-602",
+      "evidence": "automation",
+      "description": "103/302/final exchange preservation",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "103/302/final synthetic exchanges and transfer/trailer regressions recorded",
+      "remaining": "Complete supported combinations with original-tool native display/export comparisons"
+    },
+    {
+      "id": "BODY-01",
+      "task": "T-606",
+      "evidence": "automation",
+      "description": "Retained request/response markers and duplicate cookie attributes",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Approved actual Chrome HTTPS/gzip and scoped native upload/download/chunk/SSE receipts recorded",
+      "remaining": "Full original request/response/cookie/format/limit matrix; amd64 live-body SEC-10 conditions must still be met"
+    },
+    {
+      "id": "SESSION-01",
+      "task": "T-607",
+      "evidence": "automation",
+      "description": "Native save/reload preserves IDs and selection",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Saved IDs/selection/annotations, fresh-cache readback and recovery slices recorded",
+      "remaining": "Filtered/partial/error-file combinations and original-tool comparison"
+    },
+    {
+      "id": "WINDOW-01",
+      "task": "T-594",
+      "evidence": "native_observation",
+      "description": "Capture controls, process grid and selected detail in one native window",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Native controls/grid/detail geometry and multiple viewports recorded",
+      "remaining": "All sufficient-data/locale/OS-DPI/condition combinations with original reference"
+    },
+    {
+      "id": "GRID-01",
+      "task": "T-604",
+      "evidence": "native_observation",
+      "description": "Columns, grouping, full-store search and keyboard operations",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Columns/groups/full-store search and selected keyboard slices recorded",
+      "remaining": "Native drag resize and full keyboard/filter/process/column/value/reference combinations"
+    },
+    {
+      "id": "TIMING-01",
+      "task": "T-605",
+      "evidence": "native_observation",
+      "description": "Summary filters and process-relative waterfall",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Process-relative offset correction and timing model fixtures recorded",
+      "remaining": "Native summary filters, selected waterfall values and delayed/error/reference cases"
+    },
+    {
+      "id": "CONTENT-01",
+      "task": "T-606",
+      "evidence": "native_observation",
+      "description": "Headers/cookies/streams and inert text/HTML/raster viewers",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Raw/headers/transfer/imported body slices recorded",
+      "remaining": "Native inert HTML/raster/text/error/unsupported/limit combinations and original comparison"
+    },
+    {
+      "id": "NOTES-01",
+      "task": "T-609",
+      "evidence": "native_observation",
+      "description": "Star/comment identity through sort/save/reload",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Stars/Korean notes through sort/save/open, UTF-8 limits and locked retry recorded",
+      "remaining": "Actual IME composition plus full failure/concurrency/import-repair/reference combinations"
+    },
+    {
+      "id": "BUILDER-01",
+      "task": "T-610",
+      "evidence": "native_observation",
+      "description": "Copy/drag/edit/explicit send without changing original",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Copy/edit/explicit local send with unchanged original recorded; previous drags inconclusive",
+      "remaining": "Native drag/draft replacement, cancel/error, raw/form/multipart/file/redirect combinations"
+    },
+    {
+      "id": "LEGACY-VIEW-01",
+      "task": "T-612",
+      "evidence": "native_observation",
+      "description": "AMF/ViewState trees, text, error/limit/unsupported states",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Inert manual AMF/ViewState tree/text/invalid/unsupported/limited slices recorded",
+      "remaining": "Retained/imported-body and full reference/format/redaction matrix; no crypto verification claim"
+    },
+    {
+      "id": "COVERAGE-01",
+      "task": "T-601",
+      "evidence": "native_observation",
+      "description": "x86/x64/service/proxy-ignoring application reach",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Explicit Windows proxy reach on both architectures recorded",
+      "remaining": "Implemented transparent/service/proxy-ignoring backend and isolated driver/reach verification"
+    },
+    {
+      "id": "HALOG-01",
+      "task": "T-608",
+      "evidence": "reference_interop",
+      "description": "Genuine .halog read/write validated against reference tool",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Genuine 675-entry codec roundtrip plus installed V7.6.4 public fixture/seven derived cases recorded",
+      "remaining": "All legacy fields/changed-writer outputs against original product; existing genuine-fixture evidence remains valid"
+    },
+    {
+      "id": "COM-01",
+      "task": "T-611",
+      "evidence": "reference_interop",
+      "description": "Legacy Windows COM/client command compatibility",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Native late-bound/RPC/events and scoped reference COM recorded",
+      "remaining": "Actual vendor early-bound foreign-process/session-cookie semantics and clean-user collision-free registration"
+    },
+    {
+      "id": "LONG-01",
+      "task": "T-613",
+      "evidence": "native_observation",
+      "description": "Long capture, page reentry, restart and recovery",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Prior fixed two-hour capture/reentry/recovery and current four original import-memory screens recorded",
+      "remaining": "Longer load/idle/input/resource-pressure/handle conditions; actual disk/power/service fault and independent full acceptance"
+    }
+  ],
+  "currentBatch": [
+    "BUILDER-01 native drag/cancel/error/file-transfer combinations",
+    "CONTENT-01 locally feasible native inert-viewer observations",
+    "Precise source/binary/fixture/readback/cleanup and remaining inventory"
+  ],
+  "environmentDependent": [
+    "Actual physical keyboard/IME/OS-DPI and fluent-speaker checks",
+    "Service/transparent driver reach in an isolated supported host",
+    "Official signer/installer upgrade and clean-user COM registration",
+    "Actual Windows disk exhaustion/power loss",
+    "Independent full-parity review"
+  ],
+  "criteriaAndConditionsUnchanged": true
+}
