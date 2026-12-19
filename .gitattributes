@@ -180,3 +180,6 @@ docs/review/evidence/2026-11-16-windows-validation/*.txt -text whitespace=-blank
 
 docs/review/evidence/2026-11-16-windows-additional/** -text whitespace=cr-at-eol
 docs/review/evidence/2026-11-16-windows-additional/*.txt -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Keep the byte-hashed December memory receipts stable on Windows checkouts.
+docs/review/evidence/2026-12-19-*/*.json text eol=lf
