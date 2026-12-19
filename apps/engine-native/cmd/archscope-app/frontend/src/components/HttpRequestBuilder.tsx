@@ -1,6 +1,7 @@
 import { inspectForm } from "@/state/httpPayload";
 import { Dialogs } from "@/bridge/dialogs";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/I18nProvider";
 import { HttpAnalyzerView } from "./HttpAnalyzerView";
 import { emptyFilter } from "@/state/httpCapture";
@@ -178,7 +179,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
     );
   return (
     <>
-      {dragActive && (
+      {/* A fixed element inside closed file tools is still hidden by <details>. */}
+      {dragActive && createPortal(
         <div
           className="fixed right-4 top-16 z-50 rounded border-2 border-primary bg-card p-4 shadow-lg"
           onDragOver={(event) => event.preventDefault()}
@@ -187,7 +189,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
           aria-label={t("httpBuilderDrop")}
         >
           {t("httpBuilderDrop")}
-        </div>
+        </div>,
+        document.body,
       )}
       <details
         ref={panel}
