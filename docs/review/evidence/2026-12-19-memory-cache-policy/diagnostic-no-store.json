@@ -1,0 +1,2482 @@
+{
+  "schemaVersion": 1,
+  "nativeAcceptance": false,
+  "diagnostic": true,
+  "scenario": "body-rich",
+  "scope": "DIAGNOSTIC short idle and unsaturated history; not original acceptance",
+  "binarySha256": "f880eac240c68ad5fbf2e23ce5968620752c28560aa711566dd98d3f7ccfab8f",
+  "sourceFixtureSha256": "5adb3f87ada2644caadd1c23b5b753376e1c31575088888eeec29a9ddd28bcc9",
+  "passed": false,
+  "protocol": {
+    "cycles": 14,
+    "warmupCycles": 6,
+    "workspaceCapacity": 80,
+    "openSizes": [
+      128,
+      128,
+      128
+    ],
+    "settleAfterOpenSeconds": 3,
+    "postCycleIdleSeconds": 1
+  },
+  "screeningPolicy": {
+    "measuredCycles": 8,
+    "window": 3,
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "files": [
+    {
+      "fileName": "synthetic-body-rich-000.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-0-0",
+      "sha256": "f961fef7e0c33a9b4864136816b268b86d208322fe85425c7bb2608a5a619130"
+    },
+    {
+      "fileName": "synthetic-body-rich-001.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-1-0",
+      "sha256": "d9eb06bfed653be920b44133f7a74241c163ba9fc408f149b1605ad00c6d6be1"
+    },
+    {
+      "fileName": "synthetic-body-rich-002.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-2-0",
+      "sha256": "97bac93a7c97a3e92870c6d9d9fdf1b2963f9380f689d823432ae566229d305b"
+    },
+    {
+      "fileName": "synthetic-body-rich-003.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-3-0",
+      "sha256": "d1e2c38d4f4bba70ca13b686a39bd53a7715a1922823643abb57e0ce430f98f9"
+    },
+    {
+      "fileName": "synthetic-body-rich-004.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-4-0",
+      "sha256": "5c2d22ceaa607ba35785207b526bf5bb62c4405929da3e36e069cd091ab8c493"
+    },
+    {
+      "fileName": "synthetic-body-rich-005.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-5-0",
+      "sha256": "3c892226991d16bdb96b217197425acfb4ee3ec48deedb7cf9453443b57f5fbd"
+    },
+    {
+      "fileName": "synthetic-body-rich-006.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-6-0",
+      "sha256": "eaa45158ef1722564bd74544a755720c87dda7611f675cf0c033fe442035aac7"
+    },
+    {
+      "fileName": "synthetic-body-rich-007.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-7-0",
+      "sha256": "0fd29e5d80cd13d3ae5e27b5740c2cde63da9edec5d9df6c43f65db42e5618a9"
+    },
+    {
+      "fileName": "synthetic-body-rich-008.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-8-0",
+      "sha256": "cf8d99235ab2421d88d349ab511c24620618a2f2f75d05c175944f13e7c47aee"
+    },
+    {
+      "fileName": "synthetic-body-rich-009.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-9-0",
+      "sha256": "cb07c753db54519e355e8c26160251a8b618aca27d4a015ba5387d466a193ee4"
+    },
+    {
+      "fileName": "synthetic-body-rich-010.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-10-0",
+      "sha256": "a0e74ca0af71de14aef3508fdc928b0346a170f2871215e30a9e140e2fd66baf"
+    },
+    {
+      "fileName": "synthetic-body-rich-011.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-11-0",
+      "sha256": "8e82660075166cda05bf60cf70bbeac2e441ab64ad3430d70d9a1dfdfe723916"
+    },
+    {
+      "fileName": "synthetic-body-rich-012.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-12-0",
+      "sha256": "d0d99ded2d8c78bce7a965c11e8fc353d2d657e70359016e79731a412d8d5543"
+    },
+    {
+      "fileName": "synthetic-body-rich-013.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-13-0",
+      "sha256": "3bf2121d7579b5d1ba75125775703f86189436803cfd6d446d462ae16c874153"
+    },
+    {
+      "fileName": "synthetic-body-rich-014.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-14-0",
+      "sha256": "a4e6d2a158d184b8e8e171623179553812ee2185ebab2a6e53c4f4210f938739"
+    },
+    {
+      "fileName": "synthetic-body-rich-015.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-15-0",
+      "sha256": "43b5651f32e916c7eb67ba0736d8ac76b9f3492a2750745d281d98a337cd7f27"
+    },
+    {
+      "fileName": "synthetic-body-rich-016.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-16-0",
+      "sha256": "f20b3c35b69b85cd4d2e0b35de41783821aaaa4d79a9883f7a5c3da1f448240b"
+    },
+    {
+      "fileName": "synthetic-body-rich-017.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-17-0",
+      "sha256": "32805a47e3b0d69c538cc1bc1d863d15d4b0af2c30bb8833116ba12a859ccfe0"
+    },
+    {
+      "fileName": "synthetic-body-rich-018.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-18-0",
+      "sha256": "a593b61470d02250815b832b9dd7859034ac6f01496e3597e3ee31a5259a1630"
+    },
+    {
+      "fileName": "synthetic-body-rich-019.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-19-0",
+      "sha256": "b4b6ee5af2c6023900f95bb66e88dacdc3ed2373e7628b3d1b8ffc1e690c6e42"
+    },
+    {
+      "fileName": "synthetic-body-rich-020.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-20-0",
+      "sha256": "e552341dc9a1d156bff800203a867ea9ce36135d39fcd8cb984c82e3e34ae40a"
+    },
+    {
+      "fileName": "synthetic-body-rich-021.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-21-0",
+      "sha256": "f5a107df6f0c00c138b8d700956f786606175be83ce3ca07acd8d29916735037"
+    },
+    {
+      "fileName": "synthetic-body-rich-022.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-22-0",
+      "sha256": "f1e84c7a3164c71d9665774eb3c37ba67396616e24d0c4cc555f1507e039e570"
+    },
+    {
+      "fileName": "synthetic-body-rich-023.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-23-0",
+      "sha256": "22f71cc998356e623da3391b61fe5a64c61601783ebad6987807b608db35b246"
+    },
+    {
+      "fileName": "synthetic-body-rich-024.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-24-0",
+      "sha256": "8a785261204ce2d867bec075ec7908ec5695b3f6c439ba6d557c6ddf51bf4eb4"
+    },
+    {
+      "fileName": "synthetic-body-rich-025.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-25-0",
+      "sha256": "a950bc046258046fd801e28e1dc50bb256d626f81daf27368dc4ebaaea267185"
+    },
+    {
+      "fileName": "synthetic-body-rich-026.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-26-0",
+      "sha256": "6f76563453c40ca56e3a9b462dc5068ee849285f0e31831cbf48589450b3602c"
+    },
+    {
+      "fileName": "synthetic-body-rich-027.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-27-0",
+      "sha256": "2847d8a348fe5b6bfcb9c0e03907641a0dfc54ed75ee4f91711d9c3f37816519"
+    },
+    {
+      "fileName": "synthetic-body-rich-028.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-28-0",
+      "sha256": "1583a1eaa546e1e71df7ba378ea79b398b9feefff9e1cf6d987bd7ab828c7312"
+    },
+    {
+      "fileName": "synthetic-body-rich-029.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-29-0",
+      "sha256": "2102b5104e41235163b938f3039039afa09105dc3a51127bba39b2b9c39d6b3d"
+    },
+    {
+      "fileName": "synthetic-body-rich-030.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-30-0",
+      "sha256": "945b1818c6e07fce9105b2716ccc7db152cb2d04bbf4d840961ff127283f4900"
+    },
+    {
+      "fileName": "synthetic-body-rich-031.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-31-0",
+      "sha256": "419bbced902c3f6ed57cacd69078cb69f0ecc622c55d276fdefc0fddaeca7616"
+    },
+    {
+      "fileName": "synthetic-body-rich-032.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-32-0",
+      "sha256": "e760b830985b9851278e8824af4ec6fc034ba95068a7bb574fc11569245ba87f"
+    },
+    {
+      "fileName": "synthetic-body-rich-033.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-33-0",
+      "sha256": "679d18be164301a98ae7650ebd98bd103731932e340bf7d23cf23df9331dda0a"
+    },
+    {
+      "fileName": "synthetic-body-rich-034.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-34-0",
+      "sha256": "44ef8fa66fd1d55fdc2a8298d44f9aceb7f28ee235484e666c2ba858d358a0fe"
+    },
+    {
+      "fileName": "synthetic-body-rich-035.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-35-0",
+      "sha256": "c07c3b72d154d687724c90bddc8be8dd98d1ef230e122dca666b765c2a292e78"
+    },
+    {
+      "fileName": "synthetic-body-rich-036.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-36-0",
+      "sha256": "f47f96eb50146b81232741d72611729bd429a25621debb866e0e78f2568203c0"
+    },
+    {
+      "fileName": "synthetic-body-rich-037.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-37-0",
+      "sha256": "1f77e288cfb38ea0cada3fb82dc6688433628d997a37974d26b2715ae7262abe"
+    },
+    {
+      "fileName": "synthetic-body-rich-038.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-38-0",
+      "sha256": "4699c67e0c92f5f5e548672bac54fec2cb33beac04e1d7e57a3f659bc26c944d"
+    },
+    {
+      "fileName": "synthetic-body-rich-039.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-39-0",
+      "sha256": "d54415590c1c6b79ba353cbe7e38c93795749d7e956996e1575b6ee915b1c84a"
+    },
+    {
+      "fileName": "synthetic-body-rich-040.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-40-0",
+      "sha256": "1b2edfd045ccaee111ec8e4f508ee1e23dfbc44c00b7c049246563f5c20e4c18"
+    },
+    {
+      "fileName": "synthetic-body-rich-041.httpsession",
+      "rows": 128,
+      "selectedId": "import-memory-body-rich-41-0",
+      "sha256": "15344f1315a4f45927cf2c8b6ac13490878152d6ed7234d717f83456749c16d6"
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-1-post-cycle-idle",
+        "elapsedSeconds": 22.6839753,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 75964416,
+            "workingSetBytes": 74256384,
+            "handles": 557,
+            "threads": 34
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 49348608,
+            "workingSetBytes": 139657216,
+            "handles": 1232,
+            "threads": 52
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4182016,
+            "workingSetBytes": 17850368,
+            "handles": 193,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123039744,
+            "workingSetBytes": 94679040,
+            "handles": 767,
+            "threads": 68
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14389248,
+            "workingSetBytes": 50970624,
+            "handles": 393,
+            "threads": 27
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9379840,
+            "workingSetBytes": 30191616,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 158347264,
+            "workingSetBytes": 211357696,
+            "handles": 432,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 434651136,
+        "rootPrivateBytes": 75964416,
+        "rootHandles": 557,
+        "rootThreads": 34
+      }
+    },
+    {
+      "cycle": 2,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-2-post-cycle-idle",
+        "elapsedSeconds": 34.8794594,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 75804672,
+            "workingSetBytes": 74166272,
+            "handles": 587,
+            "threads": 36
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48033792,
+            "workingSetBytes": 140439552,
+            "handles": 1265,
+            "threads": 54
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4968448,
+            "workingSetBytes": 26353664,
+            "handles": 246,
+            "threads": 14
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 122769408,
+            "workingSetBytes": 94638080,
+            "handles": 766,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14295040,
+            "workingSetBytes": 50860032,
+            "handles": 393,
+            "threads": 27
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9379840,
+            "workingSetBytes": 30191616,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 182382592,
+            "workingSetBytes": 234733568,
+            "handles": 432,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 457633792,
+        "rootPrivateBytes": 75804672,
+        "rootHandles": 587,
+        "rootThreads": 36
+      }
+    },
+    {
+      "cycle": 3,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-3-post-cycle-idle",
+        "elapsedSeconds": 47.0073078,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77393920,
+            "workingSetBytes": 75685888,
+            "handles": 597,
+            "threads": 36
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48136192,
+            "workingSetBytes": 140533760,
+            "handles": 1266,
+            "threads": 54
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4968448,
+            "workingSetBytes": 26353664,
+            "handles": 246,
+            "threads": 14
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123412480,
+            "workingSetBytes": 95150080,
+            "handles": 766,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14295040,
+            "workingSetBytes": 50892800,
+            "handles": 393,
+            "threads": 27
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9379840,
+            "workingSetBytes": 30191616,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 194809856,
+            "workingSetBytes": 248672256,
+            "handles": 432,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 472395776,
+        "rootPrivateBytes": 77393920,
+        "rootHandles": 597,
+        "rootThreads": 36
+      }
+    },
+    {
+      "cycle": 4,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-4-post-cycle-idle",
+        "elapsedSeconds": 59.225130400000005,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77426688,
+            "workingSetBytes": 75583488,
+            "handles": 600,
+            "threads": 36
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48009216,
+            "workingSetBytes": 140398592,
+            "handles": 1266,
+            "threads": 54
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4968448,
+            "workingSetBytes": 26353664,
+            "handles": 246,
+            "threads": 14
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 124116992,
+            "workingSetBytes": 95825920,
+            "handles": 766,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14295040,
+            "workingSetBytes": 50896896,
+            "handles": 393,
+            "threads": 27
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9379840,
+            "workingSetBytes": 30191616,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 196317184,
+            "workingSetBytes": 249446400,
+            "handles": 432,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 474513408,
+        "rootPrivateBytes": 77426688,
+        "rootHandles": 600,
+        "rootThreads": 36
+      }
+    },
+    {
+      "cycle": 5,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-5-post-cycle-idle",
+        "elapsedSeconds": 71.4447871,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 76779520,
+            "workingSetBytes": 75091968,
+            "handles": 601,
+            "threads": 32
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 45965312,
+            "workingSetBytes": 144207872,
+            "handles": 1270,
+            "threads": 54
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20918272,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123408384,
+            "workingSetBytes": 95805440,
+            "handles": 765,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 13717504,
+            "workingSetBytes": 50741248,
+            "handles": 395,
+            "threads": 25
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 201437184,
+            "workingSetBytes": 256630784,
+            "handles": 438,
+            "threads": 37
+          }
+        ],
+        "treePrivateBytes": 475336704,
+        "rootPrivateBytes": 76779520,
+        "rootHandles": 601,
+        "rootThreads": 32
+      }
+    },
+    {
+      "cycle": 6,
+      "warmup": true,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-6-post-cycle-idle",
+        "elapsedSeconds": 83.6320508,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77885440,
+            "workingSetBytes": 76189696,
+            "handles": 603,
+            "threads": 32
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48226304,
+            "workingSetBytes": 146251776,
+            "handles": 1270,
+            "threads": 54
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20918272,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123805696,
+            "workingSetBytes": 96202752,
+            "handles": 765,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 13721600,
+            "workingSetBytes": 50745344,
+            "handles": 395,
+            "threads": 25
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 207130624,
+            "workingSetBytes": 262209536,
+            "handles": 438,
+            "threads": 37
+          }
+        ],
+        "treePrivateBytes": 484798464,
+        "rootPrivateBytes": 77885440,
+        "rootHandles": 603,
+        "rootThreads": 32
+      }
+    },
+    {
+      "cycle": 7,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-7-post-cycle-idle",
+        "elapsedSeconds": 95.83324060000001,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77836288,
+            "workingSetBytes": 76197888,
+            "handles": 604,
+            "threads": 32
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 46088192,
+            "workingSetBytes": 144420864,
+            "handles": 1267,
+            "threads": 52
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20918272,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123899904,
+            "workingSetBytes": 96370688,
+            "handles": 765,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 13778944,
+            "workingSetBytes": 50847744,
+            "handles": 393,
+            "threads": 25
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 192630784,
+            "workingSetBytes": 247840768,
+            "handles": 438,
+            "threads": 37
+          }
+        ],
+        "treePrivateBytes": 468262912,
+        "rootPrivateBytes": 77836288,
+        "rootHandles": 604,
+        "rootThreads": 32
+      }
+    },
+    {
+      "cycle": 8,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-8-post-cycle-idle",
+        "elapsedSeconds": 107.97971340000001,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 76656640,
+            "workingSetBytes": 74706944,
+            "handles": 604,
+            "threads": 32
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 45686784,
+            "workingSetBytes": 144089088,
+            "handles": 1262,
+            "threads": 51
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20922368,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 124006400,
+            "workingSetBytes": 96452608,
+            "handles": 765,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 13905920,
+            "workingSetBytes": 50892800,
+            "handles": 389,
+            "threads": 25
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 223371264,
+            "workingSetBytes": 279076864,
+            "handles": 438,
+            "threads": 37
+          }
+        ],
+        "treePrivateBytes": 497655808,
+        "rootPrivateBytes": 76656640,
+        "rootHandles": 604,
+        "rootThreads": 32
+      }
+    },
+    {
+      "cycle": 9,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-9-post-cycle-idle",
+        "elapsedSeconds": 120.1224598,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77537280,
+            "workingSetBytes": 75673600,
+            "handles": 606,
+            "threads": 32
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 45404160,
+            "workingSetBytes": 143876096,
+            "handles": 1262,
+            "threads": 51
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20922368,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123932672,
+            "workingSetBytes": 96481280,
+            "handles": 765,
+            "threads": 67
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 13815808,
+            "workingSetBytes": 50884608,
+            "handles": 389,
+            "threads": 25
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 243703808,
+            "workingSetBytes": 299659264,
+            "handles": 438,
+            "threads": 37
+          }
+        ],
+        "treePrivateBytes": 518422528,
+        "rootPrivateBytes": 77537280,
+        "rootHandles": 606,
+        "rootThreads": 32
+      }
+    },
+    {
+      "cycle": 10,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-10-post-cycle-idle",
+        "elapsedSeconds": 132.38879500000002,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 76554240,
+            "workingSetBytes": 74715136,
+            "handles": 604,
+            "threads": 31
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 46522368,
+            "workingSetBytes": 146444288,
+            "handles": 1263,
+            "threads": 51
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4710400,
+            "workingSetBytes": 20922368,
+            "handles": 223,
+            "threads": 11
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123928576,
+            "workingSetBytes": 96636928,
+            "handles": 761,
+            "threads": 66
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14577664,
+            "workingSetBytes": 51703808,
+            "handles": 391,
+            "threads": 24
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 245407744,
+            "workingSetBytes": 301551616,
+            "handles": 438,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 521019392,
+        "rootPrivateBytes": 76554240,
+        "rootHandles": 604,
+        "rootThreads": 31
+      }
+    },
+    {
+      "cycle": 11,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-11-post-cycle-idle",
+        "elapsedSeconds": 144.6264089,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 76455936,
+            "workingSetBytes": 74706944,
+            "handles": 600,
+            "threads": 29
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48123904,
+            "workingSetBytes": 147775488,
+            "handles": 1257,
+            "threads": 49
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4669440,
+            "workingSetBytes": 20901888,
+            "handles": 221,
+            "threads": 10
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123768832,
+            "workingSetBytes": 96608256,
+            "handles": 753,
+            "threads": 64
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14544896,
+            "workingSetBytes": 51687424,
+            "handles": 389,
+            "threads": 23
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 216932352,
+            "workingSetBytes": 272789504,
+            "handles": 438,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 493813760,
+        "rootPrivateBytes": 76455936,
+        "rootHandles": 600,
+        "rootThreads": 29
+      }
+    },
+    {
+      "cycle": 12,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-12-post-cycle-idle",
+        "elapsedSeconds": 156.9021046,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 78295040,
+            "workingSetBytes": 76488704,
+            "handles": 600,
+            "threads": 29
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 46292992,
+            "workingSetBytes": 146313216,
+            "handles": 1257,
+            "threads": 49
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4620288,
+            "workingSetBytes": 20873216,
+            "handles": 217,
+            "threads": 9
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 124440576,
+            "workingSetBytes": 97017856,
+            "handles": 753,
+            "threads": 64
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14491648,
+            "workingSetBytes": 51634176,
+            "handles": 389,
+            "threads": 23
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 245862400,
+            "workingSetBytes": 301383680,
+            "handles": 438,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 523321344,
+        "rootPrivateBytes": 78295040,
+        "rootHandles": 600,
+        "rootThreads": 29
+      }
+    },
+    {
+      "cycle": 13,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-13-post-cycle-idle",
+        "elapsedSeconds": 169.1110956,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 78258176,
+            "workingSetBytes": 76468224,
+            "handles": 600,
+            "threads": 29
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48386048,
+            "workingSetBytes": 148156416,
+            "handles": 1257,
+            "threads": 49
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4620288,
+            "workingSetBytes": 20873216,
+            "handles": 217,
+            "threads": 9
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 124579840,
+            "workingSetBytes": 97161216,
+            "handles": 753,
+            "threads": 64
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14475264,
+            "workingSetBytes": 51617792,
+            "handles": 389,
+            "threads": 23
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 235405312,
+            "workingSetBytes": 290484224,
+            "handles": 438,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 515043328,
+        "rootPrivateBytes": 78258176,
+        "rootHandles": 600,
+        "rootThreads": 29
+      }
+    },
+    {
+      "cycle": 14,
+      "warmup": false,
+      "opens": [
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        },
+        {
+          "rows": 128,
+          "selectedIdMatches": true
+        }
+      ],
+      "settled": {
+        "label": "cycle-14-post-cycle-idle",
+        "elapsedSeconds": 181.343636,
+        "members": [
+          {
+            "ordinal": 1,
+            "role": "app",
+            "privateBytes": 77729792,
+            "workingSetBytes": 76034048,
+            "handles": 606,
+            "threads": 30
+          },
+          {
+            "ordinal": 2,
+            "role": "browser",
+            "privateBytes": 48254976,
+            "workingSetBytes": 148062208,
+            "handles": 1257,
+            "threads": 49
+          },
+          {
+            "ordinal": 3,
+            "role": "crashpad",
+            "privateBytes": 4620288,
+            "workingSetBytes": 20873216,
+            "handles": 217,
+            "threads": 9
+          },
+          {
+            "ordinal": 4,
+            "role": "gpu",
+            "privateBytes": 123842560,
+            "workingSetBytes": 96755712,
+            "handles": 753,
+            "threads": 64
+          },
+          {
+            "ordinal": 5,
+            "role": "utility",
+            "privateBytes": 14659584,
+            "workingSetBytes": 51720192,
+            "handles": 389,
+            "threads": 23
+          },
+          {
+            "ordinal": 6,
+            "role": "utility",
+            "privateBytes": 9318400,
+            "workingSetBytes": 30539776,
+            "handles": 249,
+            "threads": 12
+          },
+          {
+            "ordinal": 7,
+            "role": "renderer",
+            "privateBytes": 264540160,
+            "workingSetBytes": 318849024,
+            "handles": 438,
+            "threads": 36
+          }
+        ],
+        "treePrivateBytes": 542965760,
+        "rootPrivateBytes": 77729792,
+        "rootHandles": 606,
+        "rootThreads": 30
+      }
+    }
+  ],
+  "samples": [
+    {
+      "label": "cycle-1-post-cycle-idle",
+      "elapsedSeconds": 22.6839753,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 75964416,
+          "workingSetBytes": 74256384,
+          "handles": 557,
+          "threads": 34
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 49348608,
+          "workingSetBytes": 139657216,
+          "handles": 1232,
+          "threads": 52
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4182016,
+          "workingSetBytes": 17850368,
+          "handles": 193,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123039744,
+          "workingSetBytes": 94679040,
+          "handles": 767,
+          "threads": 68
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14389248,
+          "workingSetBytes": 50970624,
+          "handles": 393,
+          "threads": 27
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9379840,
+          "workingSetBytes": 30191616,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 158347264,
+          "workingSetBytes": 211357696,
+          "handles": 432,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 434651136,
+      "rootPrivateBytes": 75964416,
+      "rootHandles": 557,
+      "rootThreads": 34
+    },
+    {
+      "label": "cycle-2-post-cycle-idle",
+      "elapsedSeconds": 34.8794594,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 75804672,
+          "workingSetBytes": 74166272,
+          "handles": 587,
+          "threads": 36
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48033792,
+          "workingSetBytes": 140439552,
+          "handles": 1265,
+          "threads": 54
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4968448,
+          "workingSetBytes": 26353664,
+          "handles": 246,
+          "threads": 14
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 122769408,
+          "workingSetBytes": 94638080,
+          "handles": 766,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14295040,
+          "workingSetBytes": 50860032,
+          "handles": 393,
+          "threads": 27
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9379840,
+          "workingSetBytes": 30191616,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 182382592,
+          "workingSetBytes": 234733568,
+          "handles": 432,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 457633792,
+      "rootPrivateBytes": 75804672,
+      "rootHandles": 587,
+      "rootThreads": 36
+    },
+    {
+      "label": "cycle-3-post-cycle-idle",
+      "elapsedSeconds": 47.0073078,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77393920,
+          "workingSetBytes": 75685888,
+          "handles": 597,
+          "threads": 36
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48136192,
+          "workingSetBytes": 140533760,
+          "handles": 1266,
+          "threads": 54
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4968448,
+          "workingSetBytes": 26353664,
+          "handles": 246,
+          "threads": 14
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123412480,
+          "workingSetBytes": 95150080,
+          "handles": 766,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14295040,
+          "workingSetBytes": 50892800,
+          "handles": 393,
+          "threads": 27
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9379840,
+          "workingSetBytes": 30191616,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 194809856,
+          "workingSetBytes": 248672256,
+          "handles": 432,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 472395776,
+      "rootPrivateBytes": 77393920,
+      "rootHandles": 597,
+      "rootThreads": 36
+    },
+    {
+      "label": "cycle-4-post-cycle-idle",
+      "elapsedSeconds": 59.225130400000005,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77426688,
+          "workingSetBytes": 75583488,
+          "handles": 600,
+          "threads": 36
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48009216,
+          "workingSetBytes": 140398592,
+          "handles": 1266,
+          "threads": 54
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4968448,
+          "workingSetBytes": 26353664,
+          "handles": 246,
+          "threads": 14
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 124116992,
+          "workingSetBytes": 95825920,
+          "handles": 766,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14295040,
+          "workingSetBytes": 50896896,
+          "handles": 393,
+          "threads": 27
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9379840,
+          "workingSetBytes": 30191616,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 196317184,
+          "workingSetBytes": 249446400,
+          "handles": 432,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 474513408,
+      "rootPrivateBytes": 77426688,
+      "rootHandles": 600,
+      "rootThreads": 36
+    },
+    {
+      "label": "cycle-5-post-cycle-idle",
+      "elapsedSeconds": 71.4447871,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 76779520,
+          "workingSetBytes": 75091968,
+          "handles": 601,
+          "threads": 32
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 45965312,
+          "workingSetBytes": 144207872,
+          "handles": 1270,
+          "threads": 54
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20918272,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123408384,
+          "workingSetBytes": 95805440,
+          "handles": 765,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 13717504,
+          "workingSetBytes": 50741248,
+          "handles": 395,
+          "threads": 25
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 201437184,
+          "workingSetBytes": 256630784,
+          "handles": 438,
+          "threads": 37
+        }
+      ],
+      "treePrivateBytes": 475336704,
+      "rootPrivateBytes": 76779520,
+      "rootHandles": 601,
+      "rootThreads": 32
+    },
+    {
+      "label": "cycle-6-post-cycle-idle",
+      "elapsedSeconds": 83.6320508,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77885440,
+          "workingSetBytes": 76189696,
+          "handles": 603,
+          "threads": 32
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48226304,
+          "workingSetBytes": 146251776,
+          "handles": 1270,
+          "threads": 54
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20918272,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123805696,
+          "workingSetBytes": 96202752,
+          "handles": 765,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 13721600,
+          "workingSetBytes": 50745344,
+          "handles": 395,
+          "threads": 25
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 207130624,
+          "workingSetBytes": 262209536,
+          "handles": 438,
+          "threads": 37
+        }
+      ],
+      "treePrivateBytes": 484798464,
+      "rootPrivateBytes": 77885440,
+      "rootHandles": 603,
+      "rootThreads": 32
+    },
+    {
+      "label": "cycle-7-post-cycle-idle",
+      "elapsedSeconds": 95.83324060000001,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77836288,
+          "workingSetBytes": 76197888,
+          "handles": 604,
+          "threads": 32
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 46088192,
+          "workingSetBytes": 144420864,
+          "handles": 1267,
+          "threads": 52
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20918272,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123899904,
+          "workingSetBytes": 96370688,
+          "handles": 765,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 13778944,
+          "workingSetBytes": 50847744,
+          "handles": 393,
+          "threads": 25
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 192630784,
+          "workingSetBytes": 247840768,
+          "handles": 438,
+          "threads": 37
+        }
+      ],
+      "treePrivateBytes": 468262912,
+      "rootPrivateBytes": 77836288,
+      "rootHandles": 604,
+      "rootThreads": 32
+    },
+    {
+      "label": "cycle-8-post-cycle-idle",
+      "elapsedSeconds": 107.97971340000001,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 76656640,
+          "workingSetBytes": 74706944,
+          "handles": 604,
+          "threads": 32
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 45686784,
+          "workingSetBytes": 144089088,
+          "handles": 1262,
+          "threads": 51
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20922368,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 124006400,
+          "workingSetBytes": 96452608,
+          "handles": 765,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 13905920,
+          "workingSetBytes": 50892800,
+          "handles": 389,
+          "threads": 25
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 223371264,
+          "workingSetBytes": 279076864,
+          "handles": 438,
+          "threads": 37
+        }
+      ],
+      "treePrivateBytes": 497655808,
+      "rootPrivateBytes": 76656640,
+      "rootHandles": 604,
+      "rootThreads": 32
+    },
+    {
+      "label": "cycle-9-post-cycle-idle",
+      "elapsedSeconds": 120.1224598,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77537280,
+          "workingSetBytes": 75673600,
+          "handles": 606,
+          "threads": 32
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 45404160,
+          "workingSetBytes": 143876096,
+          "handles": 1262,
+          "threads": 51
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20922368,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123932672,
+          "workingSetBytes": 96481280,
+          "handles": 765,
+          "threads": 67
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 13815808,
+          "workingSetBytes": 50884608,
+          "handles": 389,
+          "threads": 25
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 243703808,
+          "workingSetBytes": 299659264,
+          "handles": 438,
+          "threads": 37
+        }
+      ],
+      "treePrivateBytes": 518422528,
+      "rootPrivateBytes": 77537280,
+      "rootHandles": 606,
+      "rootThreads": 32
+    },
+    {
+      "label": "cycle-10-post-cycle-idle",
+      "elapsedSeconds": 132.38879500000002,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 76554240,
+          "workingSetBytes": 74715136,
+          "handles": 604,
+          "threads": 31
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 46522368,
+          "workingSetBytes": 146444288,
+          "handles": 1263,
+          "threads": 51
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4710400,
+          "workingSetBytes": 20922368,
+          "handles": 223,
+          "threads": 11
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123928576,
+          "workingSetBytes": 96636928,
+          "handles": 761,
+          "threads": 66
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14577664,
+          "workingSetBytes": 51703808,
+          "handles": 391,
+          "threads": 24
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 245407744,
+          "workingSetBytes": 301551616,
+          "handles": 438,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 521019392,
+      "rootPrivateBytes": 76554240,
+      "rootHandles": 604,
+      "rootThreads": 31
+    },
+    {
+      "label": "cycle-11-post-cycle-idle",
+      "elapsedSeconds": 144.6264089,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 76455936,
+          "workingSetBytes": 74706944,
+          "handles": 600,
+          "threads": 29
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48123904,
+          "workingSetBytes": 147775488,
+          "handles": 1257,
+          "threads": 49
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4669440,
+          "workingSetBytes": 20901888,
+          "handles": 221,
+          "threads": 10
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123768832,
+          "workingSetBytes": 96608256,
+          "handles": 753,
+          "threads": 64
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14544896,
+          "workingSetBytes": 51687424,
+          "handles": 389,
+          "threads": 23
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 216932352,
+          "workingSetBytes": 272789504,
+          "handles": 438,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 493813760,
+      "rootPrivateBytes": 76455936,
+      "rootHandles": 600,
+      "rootThreads": 29
+    },
+    {
+      "label": "cycle-12-post-cycle-idle",
+      "elapsedSeconds": 156.9021046,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 78295040,
+          "workingSetBytes": 76488704,
+          "handles": 600,
+          "threads": 29
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 46292992,
+          "workingSetBytes": 146313216,
+          "handles": 1257,
+          "threads": 49
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4620288,
+          "workingSetBytes": 20873216,
+          "handles": 217,
+          "threads": 9
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 124440576,
+          "workingSetBytes": 97017856,
+          "handles": 753,
+          "threads": 64
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14491648,
+          "workingSetBytes": 51634176,
+          "handles": 389,
+          "threads": 23
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 245862400,
+          "workingSetBytes": 301383680,
+          "handles": 438,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 523321344,
+      "rootPrivateBytes": 78295040,
+      "rootHandles": 600,
+      "rootThreads": 29
+    },
+    {
+      "label": "cycle-13-post-cycle-idle",
+      "elapsedSeconds": 169.1110956,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 78258176,
+          "workingSetBytes": 76468224,
+          "handles": 600,
+          "threads": 29
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48386048,
+          "workingSetBytes": 148156416,
+          "handles": 1257,
+          "threads": 49
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4620288,
+          "workingSetBytes": 20873216,
+          "handles": 217,
+          "threads": 9
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 124579840,
+          "workingSetBytes": 97161216,
+          "handles": 753,
+          "threads": 64
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14475264,
+          "workingSetBytes": 51617792,
+          "handles": 389,
+          "threads": 23
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 235405312,
+          "workingSetBytes": 290484224,
+          "handles": 438,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 515043328,
+      "rootPrivateBytes": 78258176,
+      "rootHandles": 600,
+      "rootThreads": 29
+    },
+    {
+      "label": "cycle-14-post-cycle-idle",
+      "elapsedSeconds": 181.343636,
+      "members": [
+        {
+          "ordinal": 1,
+          "role": "app",
+          "privateBytes": 77729792,
+          "workingSetBytes": 76034048,
+          "handles": 606,
+          "threads": 30
+        },
+        {
+          "ordinal": 2,
+          "role": "browser",
+          "privateBytes": 48254976,
+          "workingSetBytes": 148062208,
+          "handles": 1257,
+          "threads": 49
+        },
+        {
+          "ordinal": 3,
+          "role": "crashpad",
+          "privateBytes": 4620288,
+          "workingSetBytes": 20873216,
+          "handles": 217,
+          "threads": 9
+        },
+        {
+          "ordinal": 4,
+          "role": "gpu",
+          "privateBytes": 123842560,
+          "workingSetBytes": 96755712,
+          "handles": 753,
+          "threads": 64
+        },
+        {
+          "ordinal": 5,
+          "role": "utility",
+          "privateBytes": 14659584,
+          "workingSetBytes": 51720192,
+          "handles": 389,
+          "threads": 23
+        },
+        {
+          "ordinal": 6,
+          "role": "utility",
+          "privateBytes": 9318400,
+          "workingSetBytes": 30539776,
+          "handles": 249,
+          "threads": 12
+        },
+        {
+          "ordinal": 7,
+          "role": "renderer",
+          "privateBytes": 264540160,
+          "workingSetBytes": 318849024,
+          "handles": 438,
+          "threads": 36
+        }
+      ],
+      "treePrivateBytes": 542965760,
+      "rootPrivateBytes": 77729792,
+      "rootHandles": 606,
+      "rootThreads": 30
+    }
+  ],
+  "preflight": {
+    "ready": true,
+    "reason": "ready"
+  },
+  "buildCommit": "16f95f07-cache-no-store-diagnostic",
+  "stableMeasuredProcessIdentities": true,
+  "sourceFilesUnchanged": true,
+  "functionalPassed": true,
+  "workloadStatus": "COMPLETED",
+  "diagnosticOnlyAssessment": {
+    "policy": {
+      "measuredCycles": 8,
+      "window": 3,
+      "treePrivateBytes": {
+        "delta": 67108864,
+        "perCycle": 4194304
+      },
+      "rootPrivateBytes": {
+        "delta": 16777216,
+        "perCycle": 1048576
+      },
+      "rootHandles": {
+        "delta": 24,
+        "perCycle": 2
+      },
+      "rootThreads": {
+        "delta": 4,
+        "perCycle": 0.5
+      }
+    },
+    "metrics": {
+      "treePrivateBytes": {
+        "firstMedian": 497655808,
+        "lastMedian": 523321344,
+        "delta": 25665536,
+        "slopePerCycle": 6984021.333333334,
+        "budget": {
+          "delta": 67108864,
+          "perCycle": 4194304
+        },
+        "withinBudget": false
+      },
+      "rootPrivateBytes": {
+        "firstMedian": 77537280,
+        "lastMedian": 78258176,
+        "delta": 720896,
+        "slopePerCycle": 54408.53333333334,
+        "budget": {
+          "delta": 16777216,
+          "perCycle": 1048576
+        },
+        "withinBudget": true
+      },
+      "rootHandles": {
+        "firstMedian": 604,
+        "lastMedian": 600,
+        "delta": -4,
+        "slopePerCycle": 0,
+        "budget": {
+          "delta": 24,
+          "perCycle": 2
+        },
+        "withinBudget": true
+      },
+      "rootThreads": {
+        "firstMedian": 32,
+        "lastMedian": 29,
+        "delta": -3,
+        "slopePerCycle": -0.45,
+        "budget": {
+          "delta": 4,
+          "perCycle": 0.5
+        },
+        "withinBudget": true
+      }
+    },
+    "withinBudget": false,
+    "classification": "GROWTH_REQUIRES_DIAGNOSIS"
+  },
+  "elapsedSeconds": 181.3796178,
+  "desktopAliveAtEnd": true,
+  "cleanupRequired": "Stop only the descriptor-owned app after native UI observation and executable/start ownership verification."
+}

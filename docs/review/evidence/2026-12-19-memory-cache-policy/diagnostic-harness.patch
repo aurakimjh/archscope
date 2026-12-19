@@ -1,0 +1,58 @@
+diff --git a/scripts/verify-windows-import-memory.mjs b/.tmp/windows-memory-ownership-20261218/diagnose-cache.mjs
+index a5aaa4f9..076153fe 100644
+--- a/scripts/verify-windows-import-memory.mjs
++++ b/.tmp/windows-memory-ownership-20261218/diagnose-cache.mjs
+@@ -5,9 +5,9 @@ import { createHash } from 'node:crypto';
+ import path from 'node:path';
+ import assert from 'node:assert/strict';
+ import { performance } from 'node:perf_hooks';
+-import { assessMemoryPlateau, memoryPlateauPolicy } from './lib/desktop-memory-checks.mjs';
+-import { importMemoryDocuments } from './lib/import-memory-fixtures.mjs';
+-import { probeWindowsMemorySampler } from './lib/windows-memory-preflight.mjs';
++import { assessMemoryPlateau, memoryPlateauPolicy } from '../../scripts/lib/desktop-memory-checks.mjs';
++import { importMemoryDocuments } from '../../scripts/lib/import-memory-fixtures.mjs';
++import { probeWindowsMemorySampler } from '../../scripts/lib/windows-memory-preflight.mjs';
+ 
+ const args = {};
+ for (let i=2;i<process.argv.length;i+=2) {
+@@ -19,7 +19,7 @@ const exe=path.resolve(args.exe), out=path.resolve(args.out), fixture=path.resol
+ assert(args['saturate-history']===undefined || args['saturate-history']==='true','saturate-history must be true');
+ // Three imports/cycle intentionally add three workspace results. The workspace
+ // retains80results.28warmup cycles cross that limit before eight measured cycles.
+-const warmupCycles=args['saturate-history']==='true'?28:2, cycles=warmupCycles+8;
++const warmupCycles=args['saturate-history']==='true'?6:2, cycles=warmupCycles+8;
+ const scenario=args.scenario ?? 'repeated';
+ assert(['repeated','unique','body-rich'].includes(scenario),'invalid scenario');
+ assert(scenario==='repeated' || args['saturate-history']==='true','distinct-file workloads require saturated history');
+@@ -28,9 +28,9 @@ const sha=raw=>createHash('sha256').update(raw).digest('hex');
+ const source=await readFile(fixture), seed=JSON.parse(source).transactions[0];
+ assert(seed && seed.request.bodyStorage==='omitted' && seed.response.bodyStorage==='omitted');
+ const files=[];
+-const report={schemaVersion:1,scenario,scope:`Windows production offline file-open/import; synthetic ${scenario} workload; no universal leak-free claim`,
++const report={schemaVersion:1,nativeAcceptance:false,diagnostic:true,scenario,scope:`DIAGNOSTIC short idle and unsaturated history; not original acceptance`,
+   binarySha256:sha(await readFile(exe)),sourceFixtureSha256:sha(source),passed:false,
+-  protocol:{cycles,warmupCycles,workspaceCapacity:80,openSizes:scenario==='repeated'?[4096,512,32]:Array(3).fill(scenario==='unique'?512:128),settleAfterOpenSeconds:3,...(scenario==='repeated'?{matchedSmallFileIdleSeconds:15}:{postCycleIdleSeconds:15})},
++  protocol:{cycles,warmupCycles,workspaceCapacity:80,openSizes:scenario==='repeated'?[4096,512,32]:Array(3).fill(scenario==='unique'?512:128),settleAfterOpenSeconds:3,...(scenario==='repeated'?{matchedSmallFileIdleSeconds:15}:{postCycleIdleSeconds:1})},
+   screeningPolicy:memoryPlateauPolicy,files:[],cycles:[],samples:[]};
+ report.preflight=probeWindowsMemorySampler();
+ if (!report.preflight.ready) {
+@@ -80,7 +80,7 @@ try {
+       const opened=await call('open',{path:file.path});assert.equal(opened.transactions,file.rows);assert.equal(opened.selectedId,file.selectedId);
+       opens.push({rows:file.rows,selectedIdMatches:true});await delay(3000);
+     }
+-    await delay(15000);const settled=await sample(`cycle-${cycle}-${scenario==='repeated'?'small-file':'post-cycle'}-idle`);
++    await delay(1000);const settled=await sample(`cycle-${cycle}-${scenario==='repeated'?'small-file':'post-cycle'}-idle`);
+     report.cycles.push({cycle,warmup:cycle<=warmupCycles,opens,settled});
+     await writeFile(path.join(out,'progress.json'),JSON.stringify(report,null,2));
+     console.log(JSON.stringify({cycle,treePrivateMiB:settled.treePrivateBytes/1048576,rootHandles:settled.rootHandles}));
+@@ -91,8 +91,8 @@ try {
+   for(const file of files)assert.equal(sha(await readFile(file.path)),file.sha256);
+   report.sourceFilesUnchanged=true;report.functionalPassed=true;
+   report.workloadStatus='COMPLETED';
+-  report.passed=report.memoryAssessment.withinBudget && report.stableMeasuredProcessIdentities;
+-  if(!report.passed)process.exitCode=1;
++  report.diagnosticOnlyAssessment=report.memoryAssessment;delete report.memoryAssessment;report.passed=false;
++  // Diagnostic: no native acceptance verdict.
+ } catch(error) {
+   report.workloadStatus='FAILED';
+   report.failure='Import memory harness failed; details remain private';await writeFile(path.join(out,'.private-failure.txt'),String(error));process.exitCode=1;
