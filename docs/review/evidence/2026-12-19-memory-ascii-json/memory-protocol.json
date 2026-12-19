@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "declaredBeforeRuns": true,
+  "sourceCommit": "cc820c80fd996146d6b71843b93a8c8de08d0507",
+  "order": [
+    "body-rich-amd64",
+    "body-rich-386",
+    "unique-amd64",
+    "unique-386"
+  ],
+  "cycles": 36,
+  "warmupCycles": 28,
+  "measuredCycles": 8,
+  "workspaceCapacity": 80,
+  "opensPerCycle": 3,
+  "distinctFilesPerRun": 108,
+  "rows": {
+    "unique": 512,
+    "body-rich": 128
+  },
+  "settleAfterOpenSeconds": 3,
+  "postCycleIdleSeconds": 15,
+  "forcedGC": false,
+  "trim": false,
+  "overlapOwnedNativeRuns": false,
+  "budgets": {
+    "treePrivateBytes": {
+      "delta": 67108864,
+      "perCycle": 4194304
+    },
+    "rootPrivateBytes": {
+      "delta": 16777216,
+      "perCycle": 1048576
+    },
+    "rootHandles": {
+      "delta": 24,
+      "perCycle": 2
+    },
+    "rootThreads": {
+      "delta": 4,
+      "perCycle": 0.5
+    }
+  },
+  "scope": "Original ordinary Windows body-rich and unique screens; economical ASCII JSON wire representation only; unchanged values, workload, timing, retention and budgets",
+  "binaries": {
+    "amd64": "2dddb697120e03a7cb5f233aa8bd43aae1dec1c5dd0cbdd4a5d84f2276a73cc8",
+    "386": "183b6dbcf70ac9f142001f8b8dad356099310616ee1e5e1b255e4f4361ccf03b"
+  },
+  "declaredAt": "2026-12-19T04:24:26.170970+00:00",
+  "ordinaryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "proceedRule": "Sequential; stop qualification on the first original-gate failure and retain failed data. Start no ordinary case until the prior diagnostic/native app is stopped."
+}
