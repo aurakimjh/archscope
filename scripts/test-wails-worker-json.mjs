@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {Worker as NodeWorker} from 'node:worker_threads';
-import {readWailsWorkerJSON as consume,jsonWorkerProtocol} from '../apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs';
+import {readWailsWorkerJSON as consume,parseWailsJSONBytesInWorker,inlineJSONBytes,jsonWorkerProtocol} from '../apps/engine-native/cmd/archscope-app/frontend/wails-worker-json.mjs';
 import {patchWailsJSONResponse,original,replacement,runtimeJSONImport,wailsJSONResponsePlugin} from '../apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs';
 
 const entry=new URL('../apps/engine-native/cmd/archscope-app/frontend/src/bridge/jsonResponse.worker.mjs',import.meta.url).href;
@@ -19,7 +19,7 @@ class BrowserWorkerAdapter {
   postMessage(data,transfers){this.input=data;this.worker.postMessage(data,transfers);assert.equal(data.byteLength,0,'complete input ownership must transfer');}
   terminate(){this.terminations++;void this.worker.terminate();}
 }
-async function parse(response){let worker;try{return await consume(response,()=>worker=new BrowserWorkerAdapter());}finally{if(worker){await worker.exited;assert.equal(worker.terminations,1);}assert.equal(active.size,0);}}
+async function parse(response,forceWorker=false){let worker;try{const factory=()=>worker=new BrowserWorkerAdapter();return forceWorker?await parseWailsJSONBytesInWorker(await response.arrayBuffer(),factory):await consume(response,factory);}finally{if(worker){await worker.exited;assert.equal(worker.terminations,1);}assert.equal(active.size,0);}}
 
 test('actual isolated worker preserves full large bodies, opaque fields, Unicode, numeric values and negative zero',async()=>{
   const raw='{"request":{"body":"'+ 'x'.repeat(900*1024)+'한글😀"},"response":{"body":"'+ 'y'.repeat(900*1024)+'"},"opaque":{"__proto__":{"kept":true},"n":-0,"wide":9007199254740993,"surrogate":"\\ud800","nul":"\\u0000"}}';
@@ -33,7 +33,7 @@ test('actual worker preserves standard BOM, replacement decoding and complete ch
   const malformed=new Uint8Array([239,187,191,...new TextEncoder().encode('{"bad":"'),255,...new TextEncoder().encode('"}')]);
   for(const raw of [normal,malformed])for(const width of [1,2,7]){
     const response=new Response(new ReadableStream({start(c){for(let i=0;i<raw.length;i+=width)c.enqueue(raw.subarray(i,i+width));c.close();}}));
-    assert.deepEqual(await parse(response),await new Response(raw).json());
+    assert.deepEqual(await parse(response,true),await new Response(raw).json());
   }
 });
 
@@ -41,7 +41,7 @@ test('parse errors and empty bodies terminate their actual worker and retain the
   for(const raw of ['',null,'{"broken":','not-json']){
     let expected;try{await new Response(raw).json();}catch(error){expected=error;}
     assert(expected instanceof SyntaxError);
-    await assert.rejects(parse(new Response(raw)),error=>error instanceof SyntaxError&&error.message===expected.message);
+    await assert.rejects(parse(new Response(raw),true),error=>error instanceof SyntaxError&&error.message===expected.message);
   }
 });
 
@@ -56,7 +56,7 @@ test('consumed, locked and failed streams do not construct a worker or hide inpu
 
 test('worker startup, transport, protocol and clone failures clean up exactly once',async()=>{
   const startup=Error('synthetic worker construction failure');
-  await assert.rejects(consume(new Response('{}'),()=>{throw startup;}),error=>error===startup);
+  await assert.rejects(parseWailsJSONBytesInWorker(new ArrayBuffer(0),()=>{throw startup;}),error=>error===startup);
   for(const mode of ['post','protocol','error','clone','parse']){
     let terminations=0;
     const worker={terminate(){terminations++;},postMessage(){if(mode==='post')throw Error('synthetic post failure');queueMicrotask(()=>{
@@ -65,9 +65,29 @@ test('worker startup, transport, protocol and clone failures clean up exactly on
       if(mode==='clone')this.onmessageerror({});
       if(mode==='parse')this.onmessage({data:{protocol:jsonWorkerProtocol,ok:false,name:'SyntaxError',message:'synthetic parse error'}});
     });}};
-    await assert.rejects(consume(new Response('{}'),()=>worker));assert.equal(terminations,1);
+    await assert.rejects(parseWailsJSONBytesInWorker(new ArrayBuffer(0),()=>worker));assert.equal(terminations,1);
     assert.equal(worker.onmessage,null);assert.equal(worker.onerror,null);assert.equal(worker.onmessageerror,null);
   }
+});
+
+test('small status replies use the same complete JSON semantics without creating a worker',async()=>{
+  let factories=0;const factory=()=>{factories++;throw Error('small reply must stay inline');};
+  for(const raw of ['null','true','-0','{"text":"한글😀","opaque":{"n":-0,"escape":"\\ud800"}}',JSON.stringify({body:'x'.repeat(inlineJSONBytes-100)})])
+    assert.deepEqual(await consume(new Response(raw),factory),await new Response(raw).json());
+  await assert.rejects(consume(new Response('invalid'),factory),SyntaxError);
+  assert.equal(factories,0);
+});
+
+test('the byte threshold changes parser ownership without limiting or changing the reply',async()=>{
+  const raw='"'+'x'.repeat(inlineJSONBytes-2)+'"';let factories=0;
+  assert.equal(await consume(new Response(raw),()=>{factories++;throw Error('exact-boundary reply stays inline');}),'x'.repeat(inlineJSONBytes-2));
+  assert.equal(factories,0);
+  for(const text of [raw+' ',JSON.stringify({body:'한'.repeat(22000)})]){
+    let worker;
+    try{const value=await consume(new Response(text),()=>{factories++;return worker=new BrowserWorkerAdapter();});assert.deepEqual(value,JSON.parse(text));}
+    finally{await worker?.exited;assert.equal(worker?.terminations,1);assert.equal(active.size,0);}
+  }
+  assert.equal(factories,2);
 });
 
 test('pinned integration changes only successful JSON reads and requires a bundled worker',async()=>{
