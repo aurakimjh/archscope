@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {patchWailsJSONResponse, replacement, runtimeJSONImport, wailsJSONResponsePlugin} from '../apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs';
+import {patchWailsJSONResponse, replacement, originalFetch, replacementFetch, runtimeJSONImport, wailsJSONResponsePlugin} from '../apps/engine-native/cmd/archscope-app/frontend/wails-json-response.mjs';
 const runtime = await readFile(new URL('../apps/engine-native/cmd/archscope-app/frontend/node_modules/@wailsio/runtime/dist/runtime.js', import.meta.url), 'utf8');
 import {readWailsJSONResponse as consume} from '../apps/engine-native/cmd/archscope-app/frontend/wails-response-json.mjs';
 
 test('pinned transform changes only successful JSON consumption; wrong dependency fails closed',()=>{
  const patched=patchWailsJSONResponse(runtime);
- assert.equal(patched.replace(runtimeJSONImport,'').replace(replacement,'return response.json();'),runtime);
+ assert.equal(patched.replace(runtimeJSONImport,'').replace(replacement,'return response.json();').replace(replacementFetch,originalFetch),runtime);
  assert(patched.includes('const json = await response.json();'));
  assert.throws(()=>patchWailsJSONResponse(runtime+'\n'),/source changed/);
  const plugin=wailsJSONResponsePlugin();
