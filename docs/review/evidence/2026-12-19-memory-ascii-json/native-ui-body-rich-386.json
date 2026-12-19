@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "case": "body-rich-386",
+  "observedAfterAll36MeasuredCycles": true,
+  "method": "Owned native accessibility and checked-star visual observation; no CDP",
+  "rows": 128,
+  "selectedRowZero": true,
+  "completeRequestBody1048BytesObserved": true,
+  "completeResponseBody1049BytesObserved": true,
+  "starCheckedVisually": true,
+  "exactSyntheticNoteObserved": true,
+  "workspaceCapacityUnchanged": 80,
+  "workspaceCapacityEvidence": "Unchanged frontend source and state regressions; no native history count claimed",
+  "caBadgeAbsentObserved": true,
+  "rawProcessInventoryPublic": false
+}
