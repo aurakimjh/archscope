@@ -1,7 +1,8 @@
 # Imported HTTP row ownership — 2026-12-19
 
-Native revalidation is in progress; no new memory PASS is asserted here.
-Historical body-rich failures and the rejected container-copy candidate remain.
+Native revalidation is in progress. The first unique-amd64 case passes;
+body-rich requalification is pending. Historical body-rich failures and the
+rejected container-copy candidate remain.
 
 The current import path creates a mutable renderer transaction graph, then
 `structuredClone`s it for immutable workspace history. The view keeps the
@@ -35,3 +36,24 @@ validation GUI, forced GC, trim, debugging or a dump/security-policy change.
 Independent readback recomputes all original gates and checks fixture digests,
 selected IDs and stable measured process identities. No failing sample is
 discarded, no window extended and no threshold rounded or relaxed.
+
+## Native results so far
+
+| Case | Original-gate verdict | Tree slope MiB/cycle | Tree delta MiB |
+|---|---|---:|---:|
+| Unique amd64 | PASS | 1.317 | 34.355 |
+| Body-rich amd64 | PENDING | — | — |
+| Unique386 | PENDING | — | — |
+| Body-rich386 | PENDING | — | — |
+
+The first case completes36cycles/108distinct files in946.074seconds and
+independent readback reproduces every original resource gate, fixture digest,
+selection check and stable measured process identity. Its exact full receipt
+is [preserved](memory-unique-amd64.json) alongside the
+[independent calculation](memory-readback-unique-amd64.json).
+After measurement, native accessibility shows512/512rows, the first request's
+Raw view and exact final synthetic note. The star control is present, but its
+checked value is not exposed by the text observation, so that value is not
+claimed. [Native observation](native-ui-observations.json) separates this scope.
+Exact root start/executable are rechecked before terminating only that owned
+app; its WebView children exit before the next workload. No test CA is present.

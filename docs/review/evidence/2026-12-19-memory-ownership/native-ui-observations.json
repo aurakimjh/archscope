@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-19T00:47:09.6149843+00:00",
+  "cases": [
+    {
+      "case": "unique-amd64",
+      "afterMemoryMeasurement": true,
+      "source": "Sky accessibility of descriptor-owned native production app",
+      "rows": 512,
+      "totalRows": 512,
+      "selectedRequestPath": "/import?size=512&row=0",
+      "rawReconstructionDisclosure": true,
+      "note": "메모리 재열기 synthetic note unique 107",
+      "starControlPresent": true,
+      "starCheckedState": "NOT_CONFIRMED by accessibility text",
+      "caLabel": "미설치",
+      "rootStartAndExecutableCheckedBeforeTermination": true,
+      "ownedAppExited": true,
+      "ownedWebViewChildrenRemaining": 0
+    }
+  ]
+}
