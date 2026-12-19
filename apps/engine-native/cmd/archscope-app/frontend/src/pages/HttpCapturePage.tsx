@@ -133,15 +133,16 @@ function HttpCaptureWorkspace(): React.JSX.Element {
       if (attempt !== openAttempt.current) return;
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
       setFile(null);
-      dispatch({ type: "analyzeSuccess", result: next, source: path });
-      if (opened.selectedId)
-        dispatch({ type: "select", id: opened.selectedId });
       const entry = addWorkspaceResult({
         result: next,
         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
+        httpTransactionRowsOwnership: "transfer",
         title: `http_capture: ${path}`,
         sourceLabel: path,
       });
+      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: path });
+      if (opened.selectedId)
+        dispatch({ type: "select", id: opened.selectedId });
       setResultEntryId(entry.id);
     } catch (caught) {
       if (attempt === openAttempt.current)
@@ -197,13 +198,14 @@ function HttpCaptureWorkspace(): React.JSX.Element {
     try {
       const opened = await CaptureService.OpenCaptureFile(file.filePath);
       const next = opened.result as unknown as HttpCaptureAnalysisResult;
-      dispatch({ type: "analyzeSuccess", result: next, source: file.filePath });
       const entry = addWorkspaceResult({
         result: next,
         httpTransactionRowsFingerprint: typeof next.metadata?.workspace_transaction_rows_fingerprint === "string" ? next.metadata.workspace_transaction_rows_fingerprint : undefined,
+        httpTransactionRowsOwnership: "transfer",
         title: `http_capture: ${file.originalName}`,
         sourceLabel: file.originalName,
       });
+      dispatch({ type: "analyzeSuccess", result: entry.result as unknown as HttpCaptureAnalysisResult, source: file.filePath });
       setResultEntryId(entry.id);
     } catch (caught) {
       dispatch({

@@ -1160,6 +1160,29 @@ const sharedUnsigned=addWorkspaceResult({result:unsignedInput});
 assert(sharedUnsigned.result===unsignedInput&&sharedUnsigned.result.tables!.transactions!==sharedFirst.result.tables!.transactions,"unversioned legacy results retain independent storage");
 clearWorkspaceResults();
 
+// A freshly imported table can explicitly surrender mutation rights instead
+// of cloning every body. History capacity, exact payload and provenance stay.
+const transferredEntries = Array.from({length:108}, (_, open) => {
+  const rows = [{id:`owned-${open}`,request:{bodyPreview:`request-${open}-`+"x".repeat(1024)},response:{bodyPreview:`response-${open}-`+"y".repeat(1024)},headers:[{name:"x-test",value:String(open)}]}];
+  const result = {type:"http_capture",source_files:[`owned-${open}.httpsession`],tables:{transactions:rows}};
+  const entry = addWorkspaceResult({result,httpTransactionRowsFingerprint:`v1:${open.toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
+  assert(entry.result.tables!.transactions===rows,"explicit ownership transfer must avoid a second row/body graph");
+  assert(Object.isFrozen(rows)&&Object.isFrozen(rows[0].request)&&Object.isFrozen(rows[0].headers[0]),"transferred rows and all nested containers must be immutable");
+  let rejected=false;try{rows[0].response.bodyPreview="mutation";}catch{rejected=true;}
+  assert(rejected&&rows[0].response.bodyPreview.startsWith(`response-${open}-`),"a view cannot mutate transferred historical bodies");
+  return entry;
+});
+assert(transferredEntries.filter(entry=>getWorkspaceEntry(entry.id)!==null).length===80,"ownership transfer must retain the same eighty-entry history");
+assert(transferredEntries.slice(0,28).every(entry=>getWorkspaceEntry(entry.id)===null),"ownership transfer must evict the same old entries");
+const repeatedOwned=addWorkspaceResult({result:{type:"http_capture",source_files:["repeated-owned.httpsession"],tables:{transactions:[{id:"owned-107",request:{bodyPreview:"request-107-"+"x".repeat(1024)},response:{bodyPreview:"response-107-"+"y".repeat(1024)},headers:[{name:"x-test",value:"107"}]}]}},httpTransactionRowsFingerprint:`v1:${(107).toString(16).padStart(64,"0")}`,httpTransactionRowsOwnership:"transfer"});
+assert(repeatedOwned.result.tables!.transactions===transferredEntries[107].result.tables!.transactions&&repeatedOwned.source_files[0]==="repeated-owned.httpsession","transferred repeated imports must reuse certified rows while keeping their own source");
+clearWorkspaceResults();
+assert(transferredEntries.every(entry=>getWorkspaceEntry(entry.id)===null)&&getWorkspaceEntry(repeatedOwned.id)===null,"clear must release all transferred registry entries");
+const uncertifiedOwned={type:"http_capture",tables:{transactions:[{id:"unsigned"}]}};
+const uncertifiedEntry=addWorkspaceResult({result:uncertifiedOwned,httpTransactionRowsOwnership:"transfer"});
+assert(uncertifiedEntry.result===uncertifiedOwned&&!Object.isFrozen(uncertifiedOwned.tables.transactions),"ownership transfer alone must not bypass the certified-table gate");
+clearWorkspaceResults();
+
 // ── T-581: live-capture renderer state and recovery contract ─────────
 const liveSession = {
   sessionId: "cap-t581",
