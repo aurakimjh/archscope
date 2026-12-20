@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "arch": "amd64",
+  "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+  "seconds": 2507.5197617000003,
+  "passed": true,
+  "functionalPassed": true,
+  "classification": "BOUNDED_IN_THIS_RUN",
+  "sameSevenProcessIdentitiesAtMatchedIdle": true,
+  "requests": 5120,
+  "cycles": 10,
+  "metrics": {
+    "treePrivateBytes": {
+      "firstMedian": 440070144,
+      "lastMedian": 453095424,
+      "delta": 13025280,
+      "slopePerCycle": 2191018.666666667,
+      "budget": {
+        "delta": 67108864,
+        "perCycle": 4194304
+      },
+      "withinBudget": true
+    },
+    "rootPrivateBytes": {
+      "firstMedian": 75116544,
+      "lastMedian": 76660736,
+      "delta": 1544192,
+      "slopePerCycle": 190610.2857142857,
+      "budget": {
+        "delta": 16777216,
+        "perCycle": 1048576
+      },
+      "withinBudget": true
+    },
+    "rootHandles": {
+      "firstMedian": 602,
+      "lastMedian": 602,
+      "delta": 0,
+      "slopePerCycle": 0.0,
+      "budget": {
+        "delta": 24,
+        "perCycle": 2
+      },
+      "withinBudget": true
+    },
+    "rootThreads": {
+      "firstMedian": 32,
+      "lastMedian": 31,
+      "delta": -1,
+      "slopePerCycle": 0.0,
+      "budget": {
+        "delta": 4,
+        "perCycle": 0.5
+      },
+      "withinBudget": true
+    }
+  },
+  "rolePrivateMedianDeltas": {
+    "app": 1544192,
+    "browser": 28672,
+    "crashpad": 0,
+    "gpu": 1126400,
+    "renderer": 11567104,
+    "utility": 81920
+  },
+  "finalizedIdleSecondsObserved": 300.1251814000002,
+  "finalIdleRootHandles": 596,
+  "finalIdleRootThreads": 31,
+  "selectedRequestIndex": 4992,
+  "savedSessionSha256": "6578b1e235d1324f76cba1f10e6ab07f1a2f1d5dddf52012c1f0d0c6e4abe6dc",
+  "comparisonPolicyVersion": "1.0.0",
+  "allTransactionFieldsMatchDeclaredPolicy": true,
+  "annotationsMatch": true,
+  "rows": 128,
+  "comparisonPolicy": {
+    "excludedFields": [],
+    "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+    "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+    "missingAnnotationDefaults": {
+      "starred": false,
+      "comment": ""
+    },
+    "annotationTypes": {
+      "starred": "boolean",
+      "comment": "string"
+    },
+    "requestAnnotationOverrides": "not supported by this verification scope"
+  }
+}

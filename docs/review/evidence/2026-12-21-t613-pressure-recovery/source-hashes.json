@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "productSourceCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+  "productionBinaries": {
+    "amd64": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+    "386": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578"
+  },
+  "unchangedInputs": {
+    "scripts/http-standalone-parity-contract.json": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+    "scripts/verify-windows-import-memory.mjs": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+    "scripts/verify-windows-desktop-memory.mjs": "0a068b3ae615e8cb59769604eb391e3b006ab72688881cf8efb2d787045daf22",
+    "scripts/lib/desktop-memory-checks.mjs": "f6d06aef60e34b29174b77c4f830c96718af57f54d596e0700b153f1d419a324",
+    "scripts/lib/desktop-soak-checks.mjs": "b0e65dae7357040027605dc505d08738efaddb307735924f9bcad0ea6257bbdc",
+    "scripts/acceptance/layout/sample-owned-process-tree.ps1": "ec5b8e791f1ed422d49d42b84e30c76193f0bf5eb16f6ef19fb4c0a16a807cb4",
+    "scripts/acceptance/layout/verify_p2_windows_readback.py": "825d37ff5356b4676259328ff54db14fdcd208a6ae7a1be00c6d39b6a9324a2a",
+    "scripts/acceptance/layout/soak-origin.py": "435ddcff66e17fad0a9da18c7e96ffbb8803f049cfedc1990518472301dafacd",
+    "scripts/verify-windows-desktop-recovery.mjs": "54336b2dc12e479b8b7720a578c0f4edde86841249730dcda4ae912bfcd44534"
+  },
+  "independentIdleVerifier": "18cbab0b38abf6cf6aaec2d95861d5fc4593b8764c2cbcd767f446d9b4f371b7",
+  "windowsManifestLockFixture": "0e26ba629243bda21ee7071984e6a7fc8094912e5435d6b19dba5a1a69b676e4"
+}

@@ -1,10 +1,24 @@
 # ArchScope Work Status
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
+
+## 2026-12-21 - Windows resource contention, recovery and idle screening
+
+The first simultaneous Windows engine lifecycle runs coincided with TCP port
+reuse failure. `2150f813` reuses plain HTTP upstream connections within each
+explicit proxy client connection and closes idle upstreams on client disconnect.
+Both fixed engine runs passed the unchanged concurrent 12,288-request workload.
+Sustained manifest contention preserved six committed rows and the next
+capture finalized four rows on amd64 and 386. Forced restart preserved 12 rows,
+removed 62 B of orphan files and reopened the selected request on each fixed
+build. Baseline and fixed Windows apps passed the existing 5,120-request
+matched-idle limits on both architectures with independent export readback.
+Actual isolated Windows volume exhaustion, power loss and service/driver faults
+remain open. T-613 stays PENDING. [Evidence and remaining cases](docs/review/evidence/2026-12-21-t613-pressure-recovery/README.md).
 
 ## 2026-12-20 - Windows live timing and two-hour soak
 

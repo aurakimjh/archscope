@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "arch": "386",
+  "buildCommit": "5b2d898d017fb8fd72e019789f4e522aa75e5229",
+  "seconds": 2534.4498406,
+  "passed": true,
+  "functionalPassed": true,
+  "classification": "BOUNDED_IN_THIS_RUN",
+  "sameSevenProcessIdentitiesAtMatchedIdle": true,
+  "requests": 5120,
+  "cycles": 10,
+  "metrics": {
+    "treePrivateBytes": {
+      "firstMedian": 426053632,
+      "lastMedian": 445263872,
+      "delta": 19210240,
+      "slopePerCycle": 2862226.2857142854,
+      "budget": {
+        "delta": 67108864,
+        "perCycle": 4194304
+      },
+      "withinBudget": true
+    },
+    "rootPrivateBytes": {
+      "firstMedian": 67821568,
+      "lastMedian": 66392064,
+      "delta": -1429504,
+      "slopePerCycle": -299963.73333333334,
+      "budget": {
+        "delta": 16777216,
+        "perCycle": 1048576
+      },
+      "withinBudget": true
+    },
+    "rootHandles": {
+      "firstMedian": 664,
+      "lastMedian": 672,
+      "delta": 8,
+      "slopePerCycle": 0.0,
+      "budget": {
+        "delta": 24,
+        "perCycle": 2
+      },
+      "withinBudget": true
+    },
+    "rootThreads": {
+      "firstMedian": 33,
+      "lastMedian": 33,
+      "delta": 0,
+      "slopePerCycle": 0.07142857142857142,
+      "budget": {
+        "delta": 4,
+        "perCycle": 0.5
+      },
+      "withinBudget": true
+    }
+  },
+  "rolePrivateMedianDeltas": {
+    "app": -1429504,
+    "browser": -278528,
+    "crashpad": -4096,
+    "gpu": -16384,
+    "renderer": 19484672,
+    "utility": -8192
+  },
+  "finalizedIdleSecondsObserved": 300.3791914000003,
+  "finalIdleRootHandles": 668,
+  "finalIdleRootThreads": 34,
+  "selectedRequestIndex": 4992,
+  "savedSessionSha256": "ff340b304d55620b522b205e2d00f4e3783a80ee7a1e5b2b98499da6f5b0227d",
+  "comparisonPolicyVersion": "1.0.0",
+  "allTransactionFieldsMatchDeclaredPolicy": true,
+  "annotationsMatch": true,
+  "rows": 128,
+  "comparisonPolicy": {
+    "excludedFields": [],
+    "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+    "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+    "missingAnnotationDefaults": {
+      "starred": false,
+      "comment": ""
+    },
+    "annotationTypes": {
+      "starred": "boolean",
+      "comment": "string"
+    },
+    "requestAnnotationOverrides": "not supported by this verification scope"
+  }
+}

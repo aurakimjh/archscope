@@ -1,0 +1,258 @@
+{
+  "baselineRunning": {
+    "386": {
+      "observedAt": "2026-12-20T15:54:10.291Z",
+      "state": "실행 중",
+      "captured": 512,
+      "persisted": 512,
+      "retained": 128,
+      "firstVisibleRequestIndex": 1520,
+      "footer": [
+        "149 status bar (상태)",
+        "150 text (텍스트) 실행 중",
+        "151 text (텍스트) 캡처",
+        "152 text (텍스트) :",
+        "153 text (텍스트) 512",
+        "154 text (텍스트) 저장",
+        "155 text (텍스트) :",
+        "156 text (텍스트) 512",
+        "6482 text (텍스트) 현재 보관",
+        "6483 text (텍스트) :",
+        "6484 text (텍스트) 128",
+        "6485 text (텍스트) ·",
+        "6486 text (텍스트) 순환 제외",
+        "6487 text (텍스트) :",
+        "6488 text (텍스트) 384",
+        "164 text (텍스트) 선택한 프로세스",
+        "165 text (텍스트) :",
+        "166 text (텍스트) 1"
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T15:54:08.425Z",
+      "state": "실행 중",
+      "captured": 512,
+      "persisted": 512,
+      "retained": 128,
+      "firstVisibleRequestIndex": 1520,
+      "footer": [
+        "336 status bar (상태)",
+        "337 text (텍스트) 실행 중",
+        "338 text (텍스트) 캡처",
+        "339 text (텍스트) :",
+        "340 text (텍스트) 512",
+        "341 text (텍스트) 저장",
+        "342 text (텍스트) :",
+        "343 text (텍스트) 512",
+        "344 text (텍스트) 현재 보관",
+        "345 text (텍스트) :",
+        "346 text (텍스트) 128",
+        "347 text (텍스트) ·",
+        "348 text (텍스트) 순환 제외",
+        "349 text (텍스트) :",
+        "350 text (텍스트) 384",
+        "351 text (텍스트) 선택한 프로세스",
+        "352 text (텍스트) :",
+        "353 text (텍스트) 1"
+      ]
+    }
+  },
+  "baselineReopened": {
+    "386": {
+      "observedAt": "2026-12-20T16:26:17.239Z",
+      "state": "종료됨",
+      "captured": 512,
+      "persisted": 512,
+      "rows": 128,
+      "selectedRequestIndex": 4992,
+      "footer": [
+        "149 status bar (상태)",
+        "150 text (텍스트) 종료됨",
+        "151 text (텍스트) 캡처",
+        "152 text (텍스트) :",
+        "153 text (텍스트) 512",
+        "154 text (텍스트) 저장",
+        "155 text (텍스트) :",
+        "156 text (텍스트) 512",
+        "34653 text (텍스트) 현재 보관",
+        "34654 text (텍스트) :",
+        "34655 text (텍스트) 128",
+        "34656 text (텍스트) ·",
+        "34657 text (텍스트) 순환 제외",
+        "34658 text (텍스트) :",
+        "34659 text (텍스트) 384",
+        "164 text (텍스트) 선택한 프로세스",
+        "165 text (텍스트) :",
+        "166 text (텍스트) 1"
+      ],
+      "raw": [
+        "34662 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 128 / 128",
+        "34925 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=4992",
+        "34944 text (텍스트) GET /soak?sequence=4992 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "34948 text (텍스트) HTTP/1.1 200 OK Content-Type: application/json Cache-Control: no-store Content-Length: 45 Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:17:39 GMT"
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T16:26:15.439Z",
+      "state": "종료됨",
+      "captured": 512,
+      "persisted": 512,
+      "rows": 128,
+      "selectedRequestIndex": 4992,
+      "footer": [
+        "336 status bar (상태)",
+        "337 text (텍스트) 종료됨",
+        "338 text (텍스트) 캡처",
+        "339 text (텍스트) :",
+        "340 text (텍스트) 512",
+        "341 text (텍스트) 저장",
+        "342 text (텍스트) :",
+        "343 text (텍스트) 512",
+        "372 text (텍스트) 현재 보관",
+        "373 text (텍스트) :",
+        "374 text (텍스트) 128",
+        "375 text (텍스트) ·",
+        "376 text (텍스트) 순환 제외",
+        "377 text (텍스트) :",
+        "378 text (텍스트) 384",
+        "351 text (텍스트) 선택한 프로세스",
+        "352 text (텍스트) :",
+        "353 text (텍스트) 1"
+      ],
+      "raw": [
+        "381 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 128 / 128",
+        "644 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=4992",
+        "663 text (텍스트) GET /soak?sequence=4992 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "667 text (텍스트) HTTP/1.1 200 OK Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:17:31 GMT Content-Type: application/json Cache-Control: no-store Content-Length: 45"
+      ]
+    }
+  },
+  "fixedRunning": {
+    "386": {
+      "observedAt": "2026-12-20T16:15:52.327Z",
+      "state": "실행 중",
+      "captured": 512,
+      "persisted": 512,
+      "retained": 128,
+      "firstVisibleRequestIndex": 2032,
+      "footer": [
+        "339 status bar (상태)",
+        "340 text (텍스트) 실행 중",
+        "341 text (텍스트) 캡처",
+        "342 text (텍스트) :",
+        "343 text (텍스트) 512",
+        "344 text (텍스트) 저장",
+        "345 text (텍스트) :",
+        "346 text (텍스트) 512",
+        "347 text (텍스트) 현재 보관",
+        "348 text (텍스트) :",
+        "349 text (텍스트) 128",
+        "350 text (텍스트) ·",
+        "351 text (텍스트) 순환 제외",
+        "352 text (텍스트) :",
+        "353 text (텍스트) 384",
+        "354 text (텍스트) 선택한 프로세스",
+        "355 text (텍스트) :",
+        "356 text (텍스트) 1"
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T16:15:50.185Z",
+      "state": "실행 중",
+      "captured": 512,
+      "persisted": 512,
+      "retained": 128,
+      "firstVisibleRequestIndex": 2032,
+      "footer": [
+        "339 status bar (상태)",
+        "340 text (텍스트) 실행 중",
+        "341 text (텍스트) 캡처",
+        "342 text (텍스트) :",
+        "343 text (텍스트) 512",
+        "344 text (텍스트) 저장",
+        "345 text (텍스트) :",
+        "346 text (텍스트) 512",
+        "347 text (텍스트) 현재 보관",
+        "348 text (텍스트) :",
+        "349 text (텍스트) 128",
+        "350 text (텍스트) ·",
+        "351 text (텍스트) 순환 제외",
+        "352 text (텍스트) :",
+        "353 text (텍스트) 384",
+        "354 text (텍스트) 선택한 프로세스",
+        "355 text (텍스트) :",
+        "356 text (텍스트) 1"
+      ]
+    }
+  },
+  "fixedReopened": {
+    "386": {
+      "observedAt": "2026-12-20T16:44:23.537Z",
+      "state": "종료됨",
+      "captured": 512,
+      "persisted": 512,
+      "rows": 128,
+      "selectedRequestIndex": 4992,
+      "footer": [
+        "72 status bar (상태)",
+        "73 text (텍스트) 종료됨",
+        "74 text (텍스트) 캡처",
+        "75 text (텍스트) :",
+        "76 text (텍스트) 512",
+        "77 text (텍스트) 저장",
+        "78 text (텍스트) :",
+        "79 text (텍스트) 512",
+        "80 text (텍스트) 현재 보관",
+        "81 text (텍스트) :",
+        "82 text (텍스트) 128",
+        "83 text (텍스트) ·",
+        "84 text (텍스트) 순환 제외",
+        "85 text (텍스트) :",
+        "86 text (텍스트) 384",
+        "87 text (텍스트) 선택한 프로세스",
+        "88 text (텍스트) :",
+        "89 text (텍스트) 1"
+      ],
+      "raw": [
+        "95 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 128 / 128",
+        "358 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=4992",
+        "377 text (텍스트) GET /soak?sequence=4992 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "381 text (텍스트) HTTP/1.1 200 OK Content-Type: application/json Cache-Control: no-store Content-Length: 45 Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:35:38 GMT"
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T16:44:21.790Z",
+      "state": "종료됨",
+      "captured": 512,
+      "persisted": 512,
+      "rows": 128,
+      "selectedRequestIndex": 4992,
+      "footer": [
+        "72 status bar (상태)",
+        "73 text (텍스트) 종료됨",
+        "74 text (텍스트) 캡처",
+        "75 text (텍스트) :",
+        "76 text (텍스트) 512",
+        "77 text (텍스트) 저장",
+        "78 text (텍스트) :",
+        "79 text (텍스트) 512",
+        "80 text (텍스트) 현재 보관",
+        "81 text (텍스트) :",
+        "82 text (텍스트) 128",
+        "83 text (텍스트) ·",
+        "84 text (텍스트) 순환 제외",
+        "85 text (텍스트) :",
+        "86 text (텍스트) 384",
+        "87 text (텍스트) 선택한 프로세스",
+        "88 text (텍스트) :",
+        "89 text (텍스트) 1"
+      ],
+      "raw": [
+        "95 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 128 / 128",
+        "358 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=4992",
+        "377 text (텍스트) GET /soak?sequence=4992 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "381 text (텍스트) HTTP/1.1 200 OK Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:35:47 GMT Content-Type: application/json Cache-Control: no-store Content-Length: 45"
+      ]
+    }
+  }
+}

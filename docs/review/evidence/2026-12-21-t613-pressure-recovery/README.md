@@ -92,3 +92,42 @@ contention and the next capture finalized four rows. Each forced restart
 preserved 12 rows, removed the 62 B of owned orphan files, and reopened the
 selected GET. The independent store checks matched the respective exports.
 [Fixed native and independent results](fixed-native-fault-rechecks.json).
+
+## Fixed repeated load and matched idle
+
+Baseline production source `5b2d898d` and fixed source `2150f813` each ran
+the existing workload on both Windows architectures. Each run used 120 seconds
+of initial idle, ten rounds of Clear and 512 requests plus 180 seconds of
+running idle per round, then 300 seconds of idle after saving and reopening.
+The first two rounds were warmup. Each run captured and persisted 5,120
+requests with zero drops and verified 128 retained rows. Bodies were disabled.
+The native windows displayed the reopened selection, a Raw GET and HTTP 200.
+The independent verifier checked every cycle, the retained rows and selection,
+and the screening arithmetic over the same seven process identities per run.
+
+| Build and architecture | Elapsed seconds | Tree private delta (MiB) | Tree slope (MiB/cycle) | Root handles delta |
+|---|---:|---:|---:|---:|
+| Baseline amd64 | 2,528.607 | +24.453 | 3.788 | 0 |
+| Baseline 386 | 2,534.450 | +18.320 | 2.730 | +8 |
+| Fixed amd64 | 2,507.520 | +12.422 | 2.090 | 0 |
+| Fixed 386 | 2,498.856 | −2.164 | 0.916 | 0 |
+
+All four runs passed the unchanged `BOUNDED_IN_THIS_RUN` criteria. The original
+comparison uses the first and last three measured idle medians plus the
+Theil–Sen slope. The limits remain 64 MiB and 4 MiB per cycle for tree private
+bytes, 16 MiB and 1 MiB per cycle for root private bytes, 24 and 2 per cycle for
+root handles, and 4 and 0.5 per cycle for root threads. The four isolated
+profiles overlapped on one host. The comparison describes these finite runs
+and does not isolate the effect of the transport change on WebView memory.
+[Baseline amd64](baseline-memory-readback-amd64.json),
+[baseline 386](baseline-memory-readback-386.json),
+[fixed amd64](fixed-memory-readback-amd64.json),
+[fixed 386](fixed-memory-readback-386.json), [native observations](memory-native.json).
+
+[Fixed amd64 samples](memory-amd64.json), [fixed 386 samples](memory-386.json),
+[independent verifier](verify-memory.py), [source hashes](source-hashes.json).
+The owned apps and Docker fixtures exited. Hyper-V access was denied to the
+current Windows account, and the Docker environment runs Linux. Actual Windows
+volume exhaustion, power loss and service/driver interruption still require
+an isolated Windows host or guest. T-613 remains PENDING under the original
+contract. [Remaining cases](remaining.json).
