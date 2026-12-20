@@ -1,0 +1,20 @@
+{
+  "observationLocalTime": "2026-12-21T00:55:15+09:00",
+  "windowsEvent": {
+    "provider": "Tcpip",
+    "log": "System",
+    "id": 4227,
+    "meaning": "An outbound connection could not use the chosen local endpoint because it was recently used for the same remote endpoint"
+  },
+  "engineReportLastWriteLocalTimes": {
+    "amd64": "2026-12-21T00:55:15+09:00",
+    "386": "2026-12-21T00:55:15+09:00"
+  },
+  "loopbackTimeWaitObservedAfterFailure": 12784,
+  "windowsDynamicRange": {
+    "firstPort": 1024,
+    "portCount": 13977
+  },
+  "engineTestError": "synthetic response <nil>",
+  "interpretation": "Concurrent attempts coincided with a Windows TCP port reuse failure. The first harness diagnostic did not record the precise HTTP status or the peer for the OS event."
+}

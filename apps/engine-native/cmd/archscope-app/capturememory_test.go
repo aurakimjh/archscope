@@ -119,8 +119,20 @@ func runMemoryLifecycle(t *testing.T, service *CaptureService, root, origin stri
 			}
 			_, e = io.Copy(io.Discard, response.Body)
 			response.Body.Close()
-			if e != nil || response.StatusCode != 200 {
-				t.Fatal("synthetic response", e)
+			if e != nil {
+				t.Fatalf("read synthetic response at batch %d request %d (HTTP %d): %v", batch+1, n, response.StatusCode, e)
+			}
+			if response.StatusCode != http.StatusOK {
+				// Drain the source before reading the last failure. The proxy can
+				// send its HTTP error before the exchange reaches the live window.
+				_, stopErr := service.StopCapture(string(session.ID))
+				window, windowErr := service.GetCaptureLiveWindow(string(session.ID))
+				for i := len(window) - 1; i >= 0; i-- {
+					if failure := window[i].Error; failure != "" {
+						t.Fatalf("synthetic response at batch %d request %d: HTTP %d, captured error: %s", batch+1, n, response.StatusCode, failure)
+					}
+				}
+				t.Fatalf("synthetic response at batch %d request %d: HTTP %d, no captured error (stop: %v, readback: %v)", batch+1, n, response.StatusCode, stopErr, windowErr)
 			}
 		}
 		if batch == 0 {

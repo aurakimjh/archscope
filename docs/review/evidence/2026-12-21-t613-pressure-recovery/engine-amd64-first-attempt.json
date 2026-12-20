@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "scope": "Common engine real loopback proxy; post-GC retained heap and goroutines; no WebView/driver/body-tier claim",
+  "os": "windows",
+  "arch": "amd64",
+  "passed": false,
+  "requests": 6656,
+  "warmupCycles": 8,
+  "samples": [
+    {
+      "cycle": 1,
+      "heapBytes": 5034496,
+      "heapObjects": 19274,
+      "goroutines": 3
+    },
+    {
+      "cycle": 2,
+      "heapBytes": 5604448,
+      "heapObjects": 19480,
+      "goroutines": 3
+    },
+    {
+      "cycle": 3,
+      "heapBytes": 6187136,
+      "heapObjects": 19870,
+      "goroutines": 3
+    },
+    {
+      "cycle": 4,
+      "heapBytes": 6741888,
+      "heapObjects": 20129,
+      "goroutines": 3
+    },
+    {
+      "cycle": 5,
+      "heapBytes": 5878304,
+      "heapObjects": 19917,
+      "goroutines": 3
+    },
+    {
+      "cycle": 6,
+      "heapBytes": 6412432,
+      "heapObjects": 20120,
+      "goroutines": 3
+    },
+    {
+      "cycle": 7,
+      "heapBytes": 6954528,
+      "heapObjects": 20303,
+      "goroutines": 3
+    },
+    {
+      "cycle": 8,
+      "heapBytes": 6336768,
+      "heapObjects": 20101,
+      "goroutines": 3
+    },
+    {
+      "cycle": 9,
+      "heapBytes": 6866912,
+      "heapObjects": 20251,
+      "goroutines": 3
+    },
+    {
+      "cycle": 10,
+      "heapBytes": 6160688,
+      "heapObjects": 20085,
+      "goroutines": 3
+    },
+    {
+      "cycle": 11,
+      "heapBytes": 6709072,
+      "heapObjects": 20343,
+      "goroutines": 3
+    },
+    {
+      "cycle": 12,
+      "heapBytes": 6036896,
+      "heapObjects": 20157,
+      "goroutines": 3
+    },
+    {
+      "cycle": 13,
+      "heapBytes": 6561400,
+      "heapObjects": 20265,
+      "goroutines": 3
+    }
+  ],
+  "heapMedianDelta": 0,
+  "objectMedianDelta": 0,
+  "goroutineMedianDelta": 0,
+  "elapsedSeconds": 89.8942795
+}
