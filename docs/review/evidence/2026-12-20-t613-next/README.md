@@ -18,3 +18,15 @@ The first run compared explicit `false` with a missing optional `starred`
 field. The final comparator uses the schema defaults only for absent `starred`,
 `comment`, and `error`. Nondefault values and the bodies still compare exactly.
 [Executed harness](session-matrix.mjs).
+
+The Windows amd64 recovery run used the maintained 12-request procedure with
+body capture disabled and a Docker fixture bound to Windows loopback. After
+forced termination, the restarted app removed 62 bytes from two uncommitted
+artifacts and preserved the IDs and bytes of all 12 committed transactions.
+The recovered session saved and reopened. The expanded session summary showed
+one recovered session, 12 records and 62 B discarded, and the reopened grid
+showed 12 of 12 rows. [Controller receipt](recovery-amd64.json),
+[native readback](recovery-ui.json), [fixture origin](loopback-origin.mjs).
+
+This run covered forced process exit and synthetic orphan cleanup. The existing
+duration, pressure, disk exhaustion, and power-loss gates retain their scope.

@@ -1,0 +1,24 @@
+{
+  "recoveryBanner": [
+    "156 status bar (상태)",
+    "157 text (텍스트) 복구된 세션",
+    "158 text (텍스트) :",
+    "159 text (텍스트) 1",
+    "160 text (텍스트) ·",
+    "161 text (텍스트)",
+    "162 text (텍스트) 12",
+    "163 text (텍스트)",
+    "164 text (텍스트) 레코드",
+    "165 text (텍스트) ·",
+    "166 text (텍스트)",
+    "167 text (텍스트) 62 B",
+    "168 text (텍스트)",
+    "169 text (텍스트) 폐기된 데이터"
+  ],
+  "recoveredGrid": [
+    "172 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 12 / 12",
+    "222 data item (항목) /soak?sequence=0 Description: /soak?sequence=0",
+    "365 text (텍스트) http://127.0.0.1:12123/soak?sequence=0",
+    "384 text (텍스트) GET /soak?sequence=0 HTTP/1.1 Host: 127.0.0.1:12123 Connection: close"
+  ]
+}
