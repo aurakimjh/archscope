@@ -6,7 +6,14 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
-## 2026-12-20 - Reported Builder run recovered; input-route clarification pending
+## 2026-12-20 - Reported Builder run recovered; physical mouse retest pending
+
+Follow-up: the user confirmed the reported gesture was in the actual Windows
+application with a physical mouse. Input-route clarification is resolved. The
+retained application-root/native-file profile has no newly recorded row input,
+drag/drop or draft load; one matching held gesture in that profile is pending.
+Source review found no confirmed new cancellation/handler cause; product source
+and criteria are unchanged. See local-mouse-followup.json in the linked evidence.
 
 The durable manual run is recovered by matching its saved run ID, not by using
 the fresh reopened draft. It equals the prepared record: ready/default empty

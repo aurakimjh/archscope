@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T02:49:52.825018+00:00",
+  "baselineCommit": "09dd7d070bf1e54c3ea8362eff3756725bfa49de",
+  "userConfirmedInput": {
+    "surface": "actual Windows ArchScope application",
+    "device": "physical mouse",
+    "source": "user message in this turn",
+    "appliesTo": "reported earlier durable-window gesture; not a new final-manual gesture"
+  },
+  "currentWindow": {
+    "title": "ArchScope T613 native input route",
+    "profile": "final-manual",
+    "run": "run-01",
+    "nativeFileEntries": 16,
+    "contiguousSequences": true,
+    "nativeFileSha256": "5ba22df6e5c43109f28b5a63ec81725a2de016361fa3c0f146eae1a95ac29ff9",
+    "counts": {
+      "ready": 1,
+      "window:blur": 4,
+      "window:focus": 4,
+      "builder-mounted": 1,
+      "draft": 1,
+      "capture:pointerdown": 1,
+      "capture:mousedown": 1,
+      "capture:pointerup": 1,
+      "pointer-summary": 1,
+      "capture:mouseup": 1
+    },
+    "lastRecordedDraft": {
+      "kind": "draft",
+      "method": "GET",
+      "urlMatchesFixture": false,
+      "fixtureIndex": -1,
+      "bodyCodeUnits": 0,
+      "bodyUTF8Bytes": 0,
+      "bodyMatchesFixture": false,
+      "headersMatchFixture": false,
+      "mode": "raw",
+      "partCount": 0,
+      "at": 1797732004498
+    },
+    "UIReadback": "row-input 0, drag 0, drop 0; synced file 16/16 at the observed UI state",
+    "automatedSourceInputThisTurn": false
+  },
+  "sourceReview": {
+    "filesSha256": {
+      "apps/engine-native/cmd/archscope-app/frontend/src/components/HttpRequestBuilder.tsx": "d3f95c1a67ee36ab1d36aa64cfac860862908c5ad9e50946ccd05f183acbc267",
+      "apps/engine-native/cmd/archscope-app/frontend/src/components/HttpAnalyzerView.tsx": "e8d222622e9f3583c05258feab93d09051c2d97accdcecc8503af7ce8dee3cb9",
+      "apps/engine-native/cmd/archscope-app/frontend/src/components/DropZone.tsx": "9688aa8e8aac29b6c767c8a1b2501518826ae8df7d008d64ab4851e6f0b912bd",
+      "apps/engine-native/cmd/archscope-app/frontend/src/hooks/useSortableTables.ts": "7d46b9cc0d49a6cc49ad4068ac3ccd9aecedb19fae3cb59a2d6616526c8a42e8",
+      "apps/engine-native/cmd/archscope-app/main.go": "e4e51c8b169a7f2156023e2e7da12333557ca9ba9d74bab6cc94a2a5e8a33c2b"
+    },
+    "findings": [
+      "Source row is draggable and sets the custom Builder MIME in its dragstart handler.",
+      "Builder installs dragstart, dragend and drop listeners and portals its floating target to document.body.",
+      "Window-level file DropZone handlers ignore events without Files type.",
+      "Sortable-table hook registers click/keydown on headers and does not cancel source-row pointerdown/dragstart.",
+      "Installed native Windows host leaves WebView2 internal HTML drag-and-drop enabled; EnableFileDrop controls the file path, not a proven cause here."
+    ],
+    "interpretation": "No new product cause confirmed by source review. The previous Builder-scoped event absence cannot disprove the reported real mouse gesture."
+  },
+  "nextGate": "Await one physical gesture in the currently observed application-root/native-file profile, preserving the same first POST row and one-second hover/drop condition. Read native file before altering or reopening it.",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "productBehaviorChanged": false,
+  "criteriaAndConditionsUnchanged": true,
+  "T613": "PENDING",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "pushDeferredUntilFinalVerification": true
+}

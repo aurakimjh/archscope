@@ -15,6 +15,14 @@ Input surface/device clarification is required before requesting another held
 drag: actual Windows app, remote desktop/screen sharing, or the image in chat.
 No answer is assumed. No speculative product behavior fix is retained.
 
+Follow-up: the user has now confirmed the earlier gesture was performed in the
+actual Windows application with a physical mouse. That clarification is resolved.
+[Local mouse follow-up](local-mouse-followup.json) records the current native-file
+readback and source review. A new held gesture in the application-root observed
+profile was requested; no new row input or completed drop has yet been recorded.
+The prior absence of Builder-scoped records does not contradict the user's report.
+No product fix or physical-drop PASS is inferred from the clarification alone.
+
 
 ## Pointer and native-file controls
 
