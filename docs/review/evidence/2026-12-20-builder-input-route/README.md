@@ -57,18 +57,23 @@ compiler target. No new product drag bug or behavior fix is inferred.
 
 ## Current handoff
 
-The only retained case is **ArchScope T613 native input route**, profile
-`final-manual`, with the immutable12row source and zero source-row/drag/drop/load
-events at preparation. Its setup button input is separately identifiable.
-The header displays live row-input/drag/drop counters and acknowledged file
-writes. [Pending input route](input-route-pending.json) records the unanswered
-surface/device clarification. Read its `.private-native-trace.jsonl` directly
-before any new control; it survives app exit and needs no browser reopen.
+The window was absent at readback after the reported held drag. The saved run
+ended with a window blur and its last draft was the initial empty GET. The
+reason the window exited is unknown. The same diagnostic executable and profile
+were reopened and populated with the same 12 rows. A separate automated gesture
+reached the floating target with the Builder MIME and ended 7 ms later without
+a dragover, drop, or draft load. The physical retest begins by checking that a
+click on the first POST increments the row-input counter in the current window.
+[Held drag and restart readback](held-drop-readback.json).
 
-[Cleanup](cleanup.json) confirms49 exact recorded completed identities absent,
-one seven-process input-route case retained, zero test Root CAs and absent real
-trust/proxy recovery records. No capture, CA/proxy/security change, external
-upload or origin server was used. [Scope](scope.json) and [audit](verification.json)
+The header of **ArchScope T613 native input route** displays live row-input,
+drag, drop, and file-write counts. The profile's `.private-native-trace.jsonl`
+preserves distinct run IDs and resets the sequence counter for each run.
+[Original preparation](input-route-pending.json).
+
+[Cleanup at initial preparation](cleanup.json) confirmed 49 recorded completed
+identities absent, one seven-process case retained, zero test Root CAs and absent
+trust/proxy recovery records. [Scope](scope.json) and [audit](verification.json)
 preserve all251 task states, sixteen full-case boundaries, prior evidence and
 original memory harness/budgets. Full native drag remains INCONCLUSIVE and T-613
 PENDING. Commits remain local until final verification, then the authorized push.

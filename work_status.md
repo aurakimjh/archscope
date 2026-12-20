@@ -8,6 +8,13 @@ The previous long-form history was archived to
 
 ## 2026-12-20 - Reported Builder run recovered; physical mouse retest pending
 
+The next reported held drag left no row input, drop, or draft load in the saved
+run. Its window was absent at readback. After reopening the same diagnostic
+executable and 12-row fixture, a separate automated drag reached the floating
+drop target with the Builder MIME and ended 7 ms after entry. A physical click
+counter check in the current window precedes the next held drag. See
+`held-drop-readback.json` in the linked evidence.
+
 Follow-up: the user confirmed the reported gesture was in the actual Windows
 application with a physical mouse. Input-route clarification is resolved. The
 retained application-root/native-file profile has no newly recorded row input,

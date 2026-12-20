@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T06:36:54.525817+00:00",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "previousRun": {
+    "reportedGesture": "Physical left mouse drag to the top-right target with a one-second hold",
+    "savedRecords": 17,
+    "counts": {
+      "ready": 1,
+      "window:blur": 5,
+      "window:focus": 4,
+      "builder-mounted": 1,
+      "draft": 1,
+      "capture:pointerdown": 1,
+      "capture:mousedown": 1,
+      "capture:pointerup": 1,
+      "pointer-summary": 1,
+      "capture:mouseup": 1
+    },
+    "lastDraft": {
+      "kind": "draft",
+      "method": "GET",
+      "urlMatchesFixture": false,
+      "fixtureIndex": -1,
+      "bodyCodeUnits": 0,
+      "bodyUTF8Bytes": 0,
+      "bodyMatchesFixture": false,
+      "headersMatchFixture": false,
+      "mode": "raw",
+      "partCount": 0,
+      "at": 1797732004498
+    },
+    "windowPresentAtInitialReadback": false,
+    "runnerExitReceiptPresent": false,
+    "finding": "The file has a final window blur and no recorded source row input or drop. Exit reason and product cause are undetermined."
+  },
+  "reopenedRun": {
+    "sourceLoadedAgain": true,
+    "fixtureRows": 12,
+    "selectedID": "t613-native-0",
+    "controlInput": "Native automation drag from first POST row to upper-right floating target",
+    "controlCounters": {
+      "ready": 1,
+      "window:blur": 1,
+      "window:focus": 1,
+      "builder-mounted": 1,
+      "draft": 1,
+      "capture:pointerdown": 2,
+      "capture:mousedown": 2,
+      "capture:pointerup": 1,
+      "pointer-summary": 2,
+      "capture:mouseup": 1,
+      "source-pointerdown": 1,
+      "capture:dragstart": 1,
+      "bubble:dragstart": 1,
+      "capture:pointercancel": 1,
+      "capture:dragenter": 1,
+      "bubble:dragenter": 1,
+      "capture:dragend": 1,
+      "bubble:dragend": 1
+    },
+    "targetKind": "floating",
+    "targetLocalXY": [
+      1124,
+      83
+    ],
+    "dataTransferTypes": [
+      "application/x-archscope-http-request"
+    ],
+    "millisecondsFromTargetEntryToDragEnd": 7,
+    "eventsAfterAutomatedControl": {},
+    "nextCheck": "Confirm that a physical click increments the row-input counter before the held drag."
+  },
+  "nativeTraceSha256": "e27e1739f8ca20e51d5007b3b607f83e7a306db55870b4cecfa9b071b175bbe9",
+  "criteriaAndConditionsUnchanged": true,
+  "fullNativeDrag": "INCONCLUSIVE",
+  "T613": "PENDING"
+}
