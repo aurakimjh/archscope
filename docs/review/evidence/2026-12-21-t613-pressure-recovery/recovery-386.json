@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "platform": "windows",
+  "scope": "production Wails desktop/controller, synthetic Docker-loopback HTTP, bodies disabled",
+  "scenario": "forced owned-process termination, orphan rolling staging/blob cleanup, exact committed-row preservation",
+  "binarySha256": "b8263cd4584156c7773572e5f646f0a002b20a95e46c22eabf862ee867e7ec60",
+  "passed": true,
+  "requests": 12,
+  "pauses": 0,
+  "clears": 0,
+  "checkpoints": [
+    {
+      "elapsedSeconds": 1.5,
+      "requests": 12,
+      "retainedRows": 12,
+      "stats": {
+        "retentionRows": 128,
+        "retained": 12,
+        "generation": 0,
+        "state": "running",
+        "observed": 12,
+        "captured": 12,
+        "persisted": 12,
+        "bodyOmitted": 0,
+        "eventSkipped": 0,
+        "kernelDropped": 0,
+        "parseFailed": 0,
+        "unsupported": 0,
+        "passthrough": 0,
+        "unattributed": 0,
+        "dropped": 0,
+        "backpressured": false,
+        "snapshotVersion": 12,
+        "sequence": 12,
+        "storeBytes": 22389
+      },
+      "hasMainWindow": true,
+      "WorkingSet64": 88457216,
+      "PrivateMemorySize64": 90841088,
+      "HandleCount": 519,
+      "Responding": true
+    }
+  ],
+  "nativeUIObservations": "record separately; controller/liveness is not a renderer correctness claim",
+  "buildCommit": "5b2d898d017fb8fd72e019789f4e522aa75e5229",
+  "elapsedSeconds": 1.5,
+  "injectedOrphanBytes": 62,
+  "injectedOrphanArtifacts": [
+    {
+      "kind": "uncommitted rolling staging",
+      "bytes": 27,
+      "sha256": "44ad80a424af23b49ba16ae92e209fc4214b487d62b57858014b17f43acbd0c0"
+    },
+    {
+      "kind": "unreferenced synthetic blob",
+      "bytes": 35,
+      "sha256": "79207aa566be6923ac1b87b0840d34473ebc2ccec90d6f29b554acdddf843539"
+    }
+  ],
+  "nativeRecoveryRequired": true,
+  "committedRecordBytesUnchanged": true,
+  "recoveredIDsEqual": true,
+  "injectedOrphansRemoved": true,
+  "committedRecordHashSetSha256": "c5a46db1f8ab16e82fb660d383cf81ada33d37b92b80634ed1b26893a81089ff",
+  "recoveredRows": 12,
+  "savedSessionSha256": "185b35cd77a6a1905c3dceec93f6584aa532e58a78ebb0ed87281d411b147589"
+}

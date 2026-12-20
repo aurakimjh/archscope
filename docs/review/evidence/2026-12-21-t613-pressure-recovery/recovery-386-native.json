@@ -1,0 +1,36 @@
+{
+  "banner": {
+    "observedAt": "2026-12-20T15:46:49.593Z",
+    "arch": "386",
+    "recoveredSessions": 1,
+    "recoveredRows": 12,
+    "discardedBytes": 62,
+    "recoveryBanner": [
+      "177 status bar (상태)",
+      "178 text (텍스트) 복구된 세션",
+      "179 text (텍스트) :",
+      "180 text (텍스트) 1",
+      "181 text (텍스트) ·",
+      "182 text (텍스트)",
+      "183 text (텍스트) 12",
+      "184 text (텍스트)",
+      "185 text (텍스트) 레코드",
+      "186 text (텍스트) ·",
+      "187 text (텍스트)",
+      "188 text (텍스트) 62 B",
+      "189 text (텍스트)",
+      "190 text (텍스트) 폐기된 데이터"
+    ]
+  },
+  "reopened": {
+    "observedAt": "2026-12-20T15:47:15.418Z",
+    "displayedRows": 12,
+    "selectedRequestIndex": 0,
+    "details": [
+      "193 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 12 / 12",
+      "408 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=0",
+      "427 text (텍스트) GET /soak?sequence=0 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+      "431 text (텍스트) HTTP/1.1 200 OK Date: Sun, 20 Dec 2026 15:44:21 GMT Content-Type: application/json Cache-Control: no-store Content-Length: 45 Server: BaseHTTP/0.6 Python/3.12.16"
+    ]
+  }
+}
