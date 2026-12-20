@@ -1,7 +1,19 @@
 # Builder input-route follow-up — 2026-12-20
 
-Baseline `e948fd86`; product remains `2fbe8eee`. Existing criteria and historical
-evidence are unchanged. Full native drag and T-613 remain unclosed.
+The Windows baseline delivered the custom request type to the portal but ended
+the automated drag before a `dragover` or `drop`. In `40399035`, dragging an HTTP
+row is handled inside the app. A primary pointer movement reveals the guide and
+release on the guide or Builder loads the existing draft. An ordinary click or
+release outside the target leaves the Builder closed. The draft loader still
+requires an explicit Send action.
+
+The Windows amd64 app opened a draft from the first POST using native automated
+input. Method, URL, headers and full UTF-8 body matched. Both ordinary Windows
+builds completed. The one-second physical drag remains pending in a fresh copy
+of the fixed app. [Pointer drag verification](pointer-drag-verification.json).
+
+The records below describe the earlier `2fbe8eee` product and its diagnostic
+builds. The criteria and T-613 status are preserved.
 
 The [reported manual run was recovered](recovered-manual.json) by matching its
 saved run ID after reopening the same owned profile. It exactly matches the

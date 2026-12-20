@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "40399035212de80b11795d046f59a37b6db7b8bb",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "baseline": {
+    "userReportedRowCounter": 2,
+    "observedRowCounter": 1,
+    "acknowledgedWrites": 22,
+    "traceSha256": "8284b7173daad25942ea592b39adfc155ceea66bf2a1e046d01fea1faa96cb73",
+    "dropEvents": 0,
+    "draftLoads": 0,
+    "interpretation": "The local readback and the reported counter differ. The saved file does not locate the failure of the earlier physical drag."
+  },
+  "firstCandidate": {
+    "traceSha256": "1e4d474a92c438e66a10eb88ea97051cc9330b2329192c48dfcbc55186bc0afa",
+    "startRecorded": true,
+    "rootPointerReleaseRecorded": true,
+    "gestureMoveAndReleaseHandlersReached": false,
+    "correction": "Use a non-capturing window blur listener so a focused control losing focus does not cancel a gesture starting on a grid row."
+  },
+  "windowsAmd64NativeAutomation": {
+    "binarySha256": "0bcfaf5e052feb08ab0236845c070055138d0a0a3fe9a9417f59ff3dec862d04",
+    "fixtureRows": 12,
+    "gesture": "Drag first POST to the upper-right drop guide with file tools initially closed",
+    "method": "POST",
+    "urlMatchesFirstPost": true,
+    "headersMatch": true,
+    "fullBodyMatches": true,
+    "fullBodyUTF8Bytes": 30,
+    "sourceResponseBodyStillVisible": true,
+    "sourceFileSha256After": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+    "plainClickLeavesBuilderClosed": true,
+    "releaseOutsideGuideLeavesBuilderClosed": true,
+    "sendInvoked": false,
+    "verdict": "PASS"
+  },
+  "ordinaryProductionBuild": {
+    "amd64Sha256": "68e4c030d6fdd31bc50143d6de253f02dbd45196dd4cca76213e396be530272b",
+    "386Sha256": "81286925eb65fc26ff29abc23bfd709a12b689bf77eabfb9ab67b984b52e6500"
+  },
+  "oneSecondPhysicalDrag": "PENDING",
+  "existingContractAndMemoryHarnessChanged": false,
+  "T613": "PENDING"
+}

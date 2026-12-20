@@ -8,6 +8,13 @@ The previous long-form history was archived to
 
 ## 2026-12-20 - Reported Builder run recovered; physical mouse retest pending
 
+`40399035` handles Builder row drags with in-app pointer movement and drop-target
+hit testing. Native automated input on Windows amd64 opened the first POST draft
+with its URL, headers and full UTF-8 body. Plain click and release outside the
+guide left the Builder closed. Production amd64 and 386 builds passed. The
+one-second physical test remains pending in the fixed app. See
+`pointer-drag-verification.json` in the linked evidence.
+
 The next reported held drag left no row input, drop, or draft load in the saved
 run. Its window was absent at readback. After reopening the same diagnostic
 executable and 12-row fixture, a separate automated drag reached the floating
