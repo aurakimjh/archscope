@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "e948fd86112fd3153f6e3a190bd92f1437850f80",
+  "sourceRunRecoveredByMatchingSavedRunID": true,
+  "priorRunEqualsPreparedSnapshotExactly": true,
+  "recordedCounters": {
+    "ready": 1,
+    "draft": 1
+  },
+  "lastRecordedDraft": {
+    "kind": "draft",
+    "method": "GET",
+    "urlMatchesFixture": false,
+    "fixtureIndex": -1,
+    "bodyCodeUnits": 0,
+    "bodyUTF8Bytes": 0,
+    "bodyMatchesFixture": false,
+    "headersMatchFixture": false,
+    "mode": "raw",
+    "partCount": 0,
+    "at": 1797704799300
+  },
+  "lifecycle": {
+    "code": 0,
+    "signal": null,
+    "observedAt": "2026-12-20T01:26:56.494Z",
+    "stopRequested": false,
+    "runnerStoppedApp": false
+  },
+  "sourceSnapshotSha256": "a30b592b0cd50489784258e141a1c6c581d6715714bb8b8d6e335718b4161aaa",
+  "recoveredSnapshotSha256": "c43e11f58781fb1ea50aebade3bfaf447696db2bd3af37b0b36d3535847aef8c",
+  "interpretation": "No dragstart/dragover/drop/load call is recorded and the last retained draft is the initial empty GET. This does not identify a product drop-handler failure. The old observer was scoped to Builder and had no pointer or mount/unmount observations, so absence is not proof that Windows input never occurred.",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "criteriaAndConditionsUnchanged": true
+}

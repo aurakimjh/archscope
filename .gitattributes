@@ -202,3 +202,6 @@ docs/review/evidence/2026-12-19-builder-drag/trace-portal-only.patch whitespace=
 # Durable observer archive retains exact source/diff-context bytes.
 docs/review/evidence/2026-12-19-builder-drag-durable/** text eol=lf
 docs/review/evidence/2026-12-19-builder-drag-durable/observer.patch whitespace=-blank-at-eol,-space-before-tab
+# Input-route observer archives keep source and unified-diff context bytes.
+docs/review/evidence/2026-12-20-builder-input-route/** text eol=lf
+docs/review/evidence/2026-12-20-builder-input-route/*.patch whitespace=-blank-at-eol,-space-before-tab
