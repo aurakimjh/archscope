@@ -8,7 +8,7 @@ import type { HttpCaptureFinding } from "@/bridge/types";
 import { HttpStyledText, HttpHex, HttpPreview, HttpStreamView } from "./HttpContentView";
 import { HttpSessionSummary } from "./HttpSessionSummary";
 import { processStartTimes } from "@/state/httpSummary";
-import { copyToHttpBuilder, HTTP_BUILDER_DRAG } from "@/state/httpRequestBuilder";
+import { copyToHttpBuilder, HTTP_BUILDER_DRAG_START, type BuilderDragStart } from "@/state/httpRequestBuilder";
 import { HttpSessionFiles, type HttpFileSource } from "./HttpSessionFiles";
 import { HTTP_COLUMNS, restoreHttpColumns, httpColumnValue, httpColumnMatches, type HttpColumn } from "@/state/httpColumns";
 import { HttpParameterTable, HttpJsonTree } from "./HttpPayloadView";
@@ -823,8 +823,18 @@ function GridRow({
 }):React.JSX.Element {
  const kind=resourceKindOf(tx);
  const placement=placeOnSession(tx,span);
- return <tr style={{height:ROW_HEIGHT}} aria-selected={selected} tabIndex={-1} draggable onDragStart={event=>event.dataTransfer.setData(HTTP_BUILDER_DRAG,JSON.stringify({row:tx,sessionId:builderSessionId}))}
-   className={`cursor-pointer border-b border-border/40 ${selected?"bg-primary/15":rowTint(tx)+" hover:bg-accent"}`}
+ return <tr style={{height:ROW_HEIGHT}} aria-selected={selected} tabIndex={-1}
+   onPointerDown={(event) => {
+     if (!event.isPrimary || event.button !== 0 || event.pointerType === "touch") return;
+     window.dispatchEvent(new CustomEvent<BuilderDragStart>(HTTP_BUILDER_DRAG_START, {
+       detail: {
+         pointer: event.nativeEvent,
+         source: event.currentTarget,
+         value: { row: tx, sessionId: builderSessionId },
+       },
+     }));
+   }}
+   className={`cursor-pointer select-none border-b border-border/40 ${selected?"bg-primary/15":rowTint(tx)+" hover:bg-accent"}`}
    onClick={()=>onSelect(tx.id)}
    onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onSelect(tx.id);}}}>
    {columns.map(column => {

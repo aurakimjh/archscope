@@ -1,7 +1,7 @@
 import { inspectForm } from "@/state/httpPayload";
 import { Dialogs } from "@/bridge/dialogs";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "@/i18n/I18nProvider";
 import { HttpAnalyzerView } from "./HttpAnalyzerView";
 import { emptyFilter } from "@/state/httpCapture";
@@ -12,10 +12,11 @@ import {
 import type { HttpCaptureTransactionRow } from "@/bridge/types";
 import {
   HTTP_BUILDER_COPY,
-  HTTP_BUILDER_DRAG,
+  HTTP_BUILDER_DRAG_START,
   builderHeaders,
   parseBuilderHeaders,
   type BuilderCopy,
+  type BuilderDragStart,
 } from "@/state/httpRequestBuilder";
 import * as CaptureService from "../../bindings/github.com/aurakimjh/archscope/apps/engine-native/cmd/archscope-app/captureservice";
 type Part = {
@@ -28,6 +29,7 @@ type Part = {
 export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): React.JSX.Element {
   const { t } = useI18n();
   const panel = useRef<HTMLDetailsElement>(null);
+  const dropGuide = useRef<HTMLDivElement>(null);
   const [method, setMethod] = useState("GET");
   const [url, setURL] = useState("");
   const [headers, setHeaders] = useState("");
@@ -104,33 +106,62 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
     };
   }, []);
   useEffect(() => {
-    const start = (event: DragEvent) => {
-      if (event.dataTransfer?.types.includes(HTTP_BUILDER_DRAG))
-        setDragActive(true);
+    let cancelGesture: (() => void) | undefined;
+    const start = (event: Event) => {
+      cancelGesture?.();
+      const { pointer, source, value } = (event as CustomEvent<BuilderDragStart>).detail;
+      const { pointerId, clientX, clientY } = pointer;
+      const listeners = new AbortController();
+      const options = { capture: true, signal: listeners.signal };
+      let dragging = false;
+      const finish = () => {
+        listeners.abort();
+        cancelGesture = undefined;
+        if (dragging) setDragActive(false);
+      };
+      cancelGesture = finish;
+
+      window.addEventListener("pointermove", (move) => {
+        if (move.pointerId !== pointerId) return;
+        if (!(move.buttons & 1) || !source.isConnected) {
+          finish();
+          return;
+        }
+        if (dragging || Math.hypot(move.clientX - clientX, move.clientY - clientY) < 6) return;
+        dragging = true;
+        // Make the portal available for hit testing even when release follows this move immediately.
+        flushSync(() => setDragActive(true));
+      }, options);
+      window.addEventListener("pointerup", (up) => {
+        if (up.pointerId !== pointerId) return;
+        const hit = dragging && up.button === 0 && source.isConnected
+          ? document.elementFromPoint(up.clientX, up.clientY)
+          : null;
+        const overBuilder = hit && (dropGuide.current?.contains(hit) || panel.current?.contains(hit));
+        finish();
+        if (!overBuilder) return;
+        void loadRef.current(value);
+        panel.current?.scrollIntoView({ block: "start" });
+      }, options);
+      window.addEventListener("pointercancel", (cancel) => {
+        if (cancel.pointerId === pointerId) finish();
+      }, options);
+      window.addEventListener("pointerout", (out) => {
+        if (out.pointerId === pointerId && out.relatedTarget === null) finish();
+      }, options);
+      window.addEventListener("keydown", (key) => {
+        if (key.key === "Escape") finish();
+      }, options);
+      // Focus can move from another control to the row on pointerdown.
+      // Cancel only when the window itself loses focus.
+      window.addEventListener("blur", finish, { signal: listeners.signal });
     };
-    const end = () => setDragActive(false);
-    window.addEventListener("dragstart", start);
-    window.addEventListener("dragend", end);
-    window.addEventListener("drop", end);
+    window.addEventListener(HTTP_BUILDER_DRAG_START, start);
     return () => {
-      window.removeEventListener("dragstart", start);
-      window.removeEventListener("dragend", end);
-      window.removeEventListener("drop", end);
+      window.removeEventListener(HTTP_BUILDER_DRAG_START, start);
+      cancelGesture?.();
     };
   }, []);
-  const drop = (event: React.DragEvent) => {
-    const data = event.dataTransfer.getData(HTTP_BUILDER_DRAG);
-    if (!data) return;
-    event.preventDefault();
-    event.stopPropagation();
-    setDragActive(false);
-    try {
-      void load(JSON.parse(data) as BuilderCopy);
-      panel.current?.scrollIntoView({ block: "start" });
-    } catch (caught) {
-      setError(String(caught));
-    }
-  };
   const send = async () => {
     if (active.current || copying) return;
     setError("");
@@ -182,9 +213,8 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
       {/* A fixed element inside closed file tools is still hidden by <details>. */}
       {dragActive && createPortal(
         <div
+          ref={dropGuide}
           className="fixed right-4 top-16 z-50 rounded border-2 border-primary bg-card p-4 shadow-lg"
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={drop}
           role="region"
           aria-label={t("httpBuilderDrop")}
         >
@@ -195,11 +225,6 @@ export function HttpRequestBuilder({ onReveal }: { onReveal?: () => void }): Rea
       <details
         ref={panel}
         className="rounded border bg-card p-2"
-        onDragOver={(event) => {
-          if (event.dataTransfer.types.includes(HTTP_BUILDER_DRAG))
-            event.preventDefault();
-        }}
-        onDrop={drop}
       >
         <summary className="cursor-pointer text-sm font-semibold">
           {t("httpBuilderTitle")}

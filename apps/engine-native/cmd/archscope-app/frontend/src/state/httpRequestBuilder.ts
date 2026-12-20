@@ -1,9 +1,14 @@
 import type { HttpCaptureTransactionRow } from "@/bridge/types";
 export const HTTP_BUILDER_COPY = "archscope:http-builder-copy";
-export const HTTP_BUILDER_DRAG = "application/x-archscope-http-request";
+export const HTTP_BUILDER_DRAG_START = "archscope:http-builder-drag-start";
 export type BuilderCopy = {
   row: HttpCaptureTransactionRow;
   sessionId?: string;
+};
+export type BuilderDragStart = {
+  pointer: PointerEvent;
+  source: HTMLElement;
+  value: BuilderCopy;
 };
 export function copyToHttpBuilder(value: BuilderCopy): void {
   window.dispatchEvent(new CustomEvent(HTTP_BUILDER_COPY, { detail: value }));
