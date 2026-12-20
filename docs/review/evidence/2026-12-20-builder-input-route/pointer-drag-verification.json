@@ -38,7 +38,28 @@
     "amd64Sha256": "68e4c030d6fdd31bc50143d6de253f02dbd45196dd4cca76213e396be530272b",
     "386Sha256": "81286925eb65fc26ff29abc23bfd709a12b689bf77eabfb9ab67b984b52e6500"
   },
-  "oneSecondPhysicalDrag": "PENDING",
+  "oneSecondPhysicalDrag": {
+    "result": "PASS_REPORTED_BY_OPERATOR",
+    "action": "Operator reported holding the first POST over the upper-right Request Builder guide for one second before release.",
+    "observedByOperator": "Request Builder opened a POST draft.",
+    "preRepeatReadback": "The live Builder showed default GET with empty URL, headers and body when expanded for inspection.",
+    "directReadbackOfOperatorDraft": "UNAVAILABLE"
+  },
   "existingContractAndMemoryHarnessChanged": false,
-  "T613": "PENDING"
+  "T613": "PENDING",
+  "finalDraftReadback": {
+    "result": "PASS",
+    "method": "Separate native automated drag in the same fixed app window and fixture after the operator report.",
+    "verifiedAt": "2026-12-20T07:08:52.070407+00:00",
+    "methodMatches": true,
+    "urlMatches": true,
+    "headersMatchExcludingManagedHeaders": true,
+    "bodyMatches": true,
+    "bodyUTF8Bytes": 30,
+    "sourceFixtureRows": 12,
+    "sourceFixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+    "sourceResponseStillVisible": true,
+    "sendInvoked": false,
+    "readbackSha256": "19186a2206ab87b7b780ab227d67c563b5e0b0cec1882e6e697824d9b164ce6f"
+  }
 }

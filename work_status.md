@@ -6,14 +6,17 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
-## 2026-12-20 - Reported Builder run recovered; physical mouse retest pending
+## 2026-12-20 - Windows Builder drag fix verified
 
 `40399035` handles Builder row drags with in-app pointer movement and drop-target
 hit testing. Native automated input on Windows amd64 opened the first POST draft
 with its URL, headers and full UTF-8 body. Plain click and release outside the
 guide left the Builder closed. Production amd64 and 386 builds passed. The
-one-second physical test remains pending in the fixed app. See
-`pointer-drag-verification.json` in the linked evidence.
+operator reported that the one-second physical drag opened the POST draft. The
+later readback initially showed an empty GET. A separate native drag in the same
+fixed app confirmed the first POST method, URL, editable headers and full UTF-8
+body. See `pointer-drag-verification.json` in the linked evidence. T-613 remains
+PENDING for the broader Windows acceptance criteria.
 
 The next reported held drag left no row input, drop, or draft load in the saved
 run. Its window was absent at readback. After reopening the same diagnostic

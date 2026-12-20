@@ -7,10 +7,12 @@ release on the guide or Builder loads the existing draft. An ordinary click or
 release outside the target leaves the Builder closed. The draft loader still
 requires an explicit Send action.
 
-The Windows amd64 app opened a draft from the first POST using native automated
-input. Method, URL, headers and full UTF-8 body matched. Both ordinary Windows
-builds completed. The one-second physical drag remains pending in a fresh copy
-of the fixed app. [Pointer drag verification](pointer-drag-verification.json).
+The operator reported that holding the first POST over the guide for one second
+and releasing opened a POST draft. Opening the Builder for inspection later
+showed the default empty GET. In a separate native automated drag in the same
+fixed Windows amd64 window, the method, URL, editable headers and full UTF-8 body
+matched the original. The Builder manages Content-Length separately. Both
+ordinary Windows builds completed. [Pointer drag verification](pointer-drag-verification.json).
 
 The records below describe the earlier `2fbe8eee` product and its diagnostic
 builds. The criteria and T-613 status are preserved.
@@ -67,7 +69,7 @@ the final diagnostic runtime build response. Initial diagnostic TS2550 is
 preserved in the control receipt; indexed lookup corrected it with the original
 compiler target. No new product drag bug or behavior fix is inferred.
 
-## Current handoff
+## Earlier diagnostic handoff
 
 The window was absent at readback after the reported held drag. The saved run
 ended with a window blur and its last draft was the initial empty GET. The
@@ -87,8 +89,8 @@ preserves distinct run IDs and resets the sequence counter for each run.
 identities absent, one seven-process case retained, zero test Root CAs and absent
 trust/proxy recovery records. [Scope](scope.json) and [audit](verification.json)
 preserve all251 task states, sixteen full-case boundaries, prior evidence and
-original memory harness/budgets. Full native drag remains INCONCLUSIVE and T-613
-PENDING. Commits remain local until final verification, then the authorized push.
+original memory harness/budgets. The earlier diagnostic verdict was INCONCLUSIVE.
+T-613 remains PENDING for the broader Windows acceptance criteria.
 
 [Artifact hashes](artifact-sha256.json) bind the archive. Helpers are audit copies,
 not a portable unattended suite. Private profiles, tokens, binaries, native log
