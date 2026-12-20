@@ -1,0 +1,118 @@
+{
+  "duringFault": {
+    "386": {
+      "observedAt": "2026-12-20T15:51:43.455Z",
+      "captured": 7,
+      "persisted": 6,
+      "retained": 6,
+      "state": "복구 가능",
+      "native": [
+        "238 status bar (상태)",
+        "239 text (텍스트) 복구 가능",
+        "240 text (텍스트) 캡처",
+        "241 text (텍스트) :",
+        "242 text (텍스트) 7",
+        "243 text (텍스트) 저장",
+        "244 text (텍스트) :",
+        "245 text (텍스트) 6",
+        "246 text (텍스트) 현재 보관",
+        "247 text (텍스트) :",
+        "248 text (텍스트) 6",
+        "249 text (텍스트) ·",
+        "250 text (텍스트) 순환 제외",
+        "251 text (텍스트) :",
+        "252 text (텍스트) 0",
+        "253 text (텍스트) 선택한 프로세스",
+        "254 text (텍스트) :",
+        "255 text (텍스트) 1",
+        "257 text (텍스트) [owned manifest write]: Access is denied.",
+        "[owned manifest write]: Access is denied."
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T15:51:42.588Z",
+      "captured": 7,
+      "persisted": 6,
+      "retained": 6,
+      "state": "복구 가능",
+      "native": [
+        "238 status bar (상태)",
+        "239 text (텍스트) 복구 가능",
+        "240 text (텍스트) 캡처",
+        "241 text (텍스트) :",
+        "242 text (텍스트) 7",
+        "243 text (텍스트) 저장",
+        "244 text (텍스트) :",
+        "245 text (텍스트) 6",
+        "246 text (텍스트) 현재 보관",
+        "247 text (텍스트) :",
+        "248 text (텍스트) 6",
+        "249 text (텍스트) ·",
+        "250 text (텍스트) 순환 제외",
+        "251 text (텍스트) :",
+        "252 text (텍스트) 0",
+        "253 text (텍스트) 선택한 프로세스",
+        "254 text (텍스트) :",
+        "255 text (텍스트) 1",
+        "257 text (텍스트) [owned manifest write]: Access is denied.",
+        "[owned manifest write]: Access is denied."
+      ]
+    }
+  },
+  "afterRetry": {
+    "386": {
+      "observedAt": "2026-12-20T15:52:16.343Z",
+      "captured": 4,
+      "persisted": 4,
+      "retained": 4,
+      "state": "종료됨",
+      "native": [
+        "238 status bar (상태)",
+        "239 text (텍스트) 종료됨",
+        "240 text (텍스트) 캡처",
+        "241 text (텍스트) :",
+        "242 text (텍스트) 4",
+        "243 text (텍스트) 저장",
+        "244 text (텍스트) :",
+        "245 text (텍스트) 4",
+        "273 text (텍스트) 현재 보관",
+        "274 text (텍스트) :",
+        "275 text (텍스트) 4",
+        "276 text (텍스트) ·",
+        "277 text (텍스트) 순환 제외",
+        "278 text (텍스트) :",
+        "279 text (텍스트) 0",
+        "253 text (텍스트) 선택한 프로세스",
+        "254 text (텍스트) :",
+        "255 text (텍스트) 1"
+      ]
+    },
+    "amd64": {
+      "observedAt": "2026-12-20T15:52:15.834Z",
+      "captured": 4,
+      "persisted": 4,
+      "retained": 4,
+      "state": "종료됨",
+      "native": [
+        "238 status bar (상태)",
+        "239 text (텍스트) 종료됨",
+        "240 text (텍스트) 캡처",
+        "241 text (텍스트) :",
+        "242 text (텍스트) 4",
+        "243 text (텍스트) 저장",
+        "244 text (텍스트) :",
+        "245 text (텍스트) 4",
+        "273 text (텍스트) 현재 보관",
+        "274 text (텍스트) :",
+        "275 text (텍스트) 4",
+        "276 text (텍스트) ·",
+        "277 text (텍스트) 순환 제외",
+        "278 text (텍스트) :",
+        "279 text (텍스트) 0",
+        "253 text (텍스트) 선택한 프로세스",
+        "254 text (텍스트) :",
+        "255 text (텍스트) 1"
+      ]
+    }
+  }
+}
