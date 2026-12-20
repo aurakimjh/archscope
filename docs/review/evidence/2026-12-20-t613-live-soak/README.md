@@ -18,3 +18,17 @@ response with 453.3 ms of measured upstream wait.
 
 [Live harness](live-timing.mjs), [origin](timing-origin.mjs),
 [cases and producers](timing-cases.mjs).
+
+Both architectures use the maintained 7,200-second Windows soak with the
+repository Docker origin, bodies disabled, 128 retained rows, 30-second
+checkpoints, minute pause/resume and ten-minute Clear. The first amd64 run
+failed during request 108 with `ECONNRESET`. A direct origin request still
+succeeded and the controller diagnostic calls failed. The failure does not
+locate the cause. The amd64 retry uses a fresh profile and the same conditions.
+[First amd64 attempt](soak-amd64-first-attempt.json).
+
+The [independent verifier](verify-long.py) keeps the original WR-02 acceptance
+assertions. It takes the build, binary, origin and paths as arguments so the
+current run can use a separate loopback port. A control against the archived
+7201-second Windows run passed. The current verdict requires the new result
+files, native final readback, and store-to-export comparison for both runs.
