@@ -1,0 +1,34 @@
+{
+  "beforeFix": 100,
+  "amd64": {
+    "keyboard": [
+      160,
+      184,
+      208,
+      184
+    ],
+    "drag": {
+      "before": 184,
+      "after": 244,
+      "deltaScreenPixels": 60
+    }
+  },
+  "x86": {
+    "keyboard": [
+      160,
+      184,
+      208,
+      184
+    ]
+  },
+  "sourceCommit": "5b836c1d0cbe5f07a8ec7cae2a18f1686d64cfc0",
+  "observedValuesUnit": "CSS px",
+  "candidateBinarySha256": {
+    "amd64": "d1f2c9c8327793566356a063824de52d365e647241e05002a249b8868c44a1b1",
+    "386": "043a864543f32921dab49e2e0353693e33f9abe621d9c09301719f66dc351278"
+  },
+  "ordinaryBuildSha256": {
+    "amd64": "c51b344758096a248df477de6619d3e9a7e764838902950edf33369a18efca5c",
+    "386": "ec3ca1275dfc818d53d1458a5fff1368ff3cfd46ad71dcf9f18c18bb6956a898"
+  }
+}

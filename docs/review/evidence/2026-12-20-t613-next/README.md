@@ -30,3 +30,17 @@ showed 12 of 12 rows. [Controller receipt](recovery-amd64.json),
 
 This run covered forced process exit and synthetic orphan cleanup. The existing
 duration, pressure, disk exhaustion, and power-loss gates retain their scope.
+
+Windows accessibility originally reported `100` for the detail splitter
+because the control omitted its range. `5b836c1d` reports the minimum and current
+layout limit from the same calculation that bounds resizing. Native keyboard
+readback observed `160 → 184 → 208 → 184` on both architectures, including
+Home reset. An amd64 mouse drag raised the height from 184 to 244 px.
+[Splitter results and build digests](grid-verification.json).
+
+The [remaining inventory](remaining.json) updates SESSION-01, GRID-01,
+BUILDER-01, and LONG-01 within their original case definitions. The broader
+T-613 verification still includes reference and vendor interoperability, driver
+and service reach, actual OS DPI and IME, installer/signing, longer load and
+pressure runs, isolated fault conditions, and independent review.
+[Final audit](verification.json) and [artifact hashes](artifact-sha256.json).

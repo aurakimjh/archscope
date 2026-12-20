@@ -1,0 +1,24 @@
+{
+  "productSourceCommit": "5b836c1d0cbe5f07a8ec7cae2a18f1686d64cfc0",
+  "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+  "memoryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "priorEvidenceUnchanged": true,
+  "checks": [
+    "Frontend state tests",
+    "HTTP parity report tests",
+    "Desktop soak predicate tests",
+    "Windows readback comparator tests",
+    "Go sessionfile and session tests",
+    "Native CaptureFile tests",
+    "Ordinary production amd64 and 386 builds"
+  ],
+  "ownedWindowsAndFixtureStopped": true,
+  "rootArchScopeCAs": 0,
+  "trustAndProxyRecoveryJournalsAbsent": true
+}
