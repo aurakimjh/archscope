@@ -70,12 +70,20 @@ reopened the selected request, and independently matched all 14 retained rows to
 the portable session. This case checks failure of a Windows service acting as the
 HTTP origin. [Service receipts](service-interruption.json).
 
-## Driver preparation
+## WinDivert reach and firewall diagnosis
 
 The VM restarted with one disconnected virtual NIC so the service can be
 tested offline and the driver can then use the host-only adapter without a
 second reboot. The host-only HTTP peer passed its host-side health check. The
 Windows build wrapper ran the capture session, store, session file, and
 transparent adapter packages on amd64 and 386, including verification of the
-pinned WinDivert 2.2.2-A files. T-613 remains `PENDING` under the original
-contract. [Remaining cases](remaining.json).
+pinned WinDivert 2.2.2-A files. The guest reached the host-only HTTP peer with
+no IPv4 or IPv6 default route. The amd64 production app started the transparent
+backend, then the first new direct request timed out. A repeat with packet
+metadata tracing matched all three reflected SYN attempts on the same TCP
+tuple to incoming Windows Filtering Platform blocks from `TCP Query User`.
+WinDivert accepted the reinjections and the relay did not accept the TCP
+connection. [Diagnostic receipt](windivert-diagnostics.json).
+[Microsoft WFP filter-origin documentation](https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/filter-origin-documentation).
+
+T-613 remains `PENDING` under the original contract. [Remaining cases](remaining.json).

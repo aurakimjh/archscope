@@ -19,7 +19,9 @@ Both Windows builds passed Service Control Manager stop and restart of the
 upstream HTTP fixture. The client saw HTTP 502 during the outage and HTTP 200
 after restart in the same session. Each kept all 12 committed baseline rows
 byte for byte and reopened the selected request in a matching 14-row export.
-Driver interruption remains open.
+The initial WinDivert capture timed out. A diagnostic repeat matched three
+reflected SYNs to guest firewall blocks before the capture relay accepted the
+connection. Driver interruption remains open.
 [Guest, volume, and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
 
 ## 2026-12-21 - Isolated Windows fault environment preflight

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "guest": "Windows 11 Enterprise LTSC 2024 Evaluation 26100.1742 on VirtualBox",
+  "originalAmd64Production": {
+    "source": "2150f813e17f8abb360f19953e908349294fbd46",
+    "sha256": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+    "peerHttpBeforeTransparentStart": 200,
+    "firstDirectRequest": "timed out after transparent capture started"
+  },
+  "repeatWithTraceOverlay": {
+    "packetMetadataOnly": true,
+    "reflectedSynAttempts": 3,
+    "winDivertSendSucceeded": true,
+    "matchingInboundWfpDrops": 3,
+    "filterOrigin": "TCP Query User",
+    "wfpAction": "FWP_ACTION_BLOCK",
+    "relayAcceptedConnection": false
+  }
+}

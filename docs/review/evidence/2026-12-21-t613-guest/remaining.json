@@ -167,6 +167,7 @@
     "guest": "provision.json",
     "powerLoss": "power-loss.json",
     "diskExhaustion": "disk-exhaustion.json",
-    "serviceInterruption": "service-interruption.json"
+    "serviceInterruption": "service-interruption.json",
+    "windivertDiagnostics": "windivert-diagnostics.json"
   }
 }
