@@ -55,20 +55,27 @@ value. The test guard was corrected to accept that geometry while retaining
 the exact attached VDI size and the separate Windows volume checks. Product
 code and the reserve were unchanged. [Native exhaustion and comparisons](disk-exhaustion.json).
 
-## Outstanding fault cases
+## Windows service interruption
 
 The Windows System log recorded event 1074 from `wlms.exe` with a license
-expiry message. The guest was powered off at the next check and had no running
-elevated fixture or registered test service. Ordinary Guest Additions commands
-use a filtered token. The guest desktop shortcut **Start T-613 recovery checks**
-reopens the Windows PowerShell consent prompt on demand. Both service runs
-are queued for the elevated worker.
+expiry message during preparation. After the next boot, Windows PowerShell
+consent started the elevated test worker. Secure Boot and TPM 2.0 remained enabled.
+
+Both application builds captured through the explicit proxy while the guest NIC
+was disconnected. The Windows Service Control Manager stopped the dedicated
+loopback HTTP fixture. The client received HTTP 502 and ArchScope saved a failed
+exchange with no upstream status. Restarting the service returned HTTP 200 in the
+same capture session. Both architectures kept all 12 baseline rows byte for byte,
+reopened the selected request, and independently matched all 14 retained rows to
+the portable session. This case checks failure of a Windows service acting as the
+HTTP origin. [Service receipts](service-interruption.json).
+
+## Driver preparation
 
 The VM restarted with one disconnected virtual NIC so the service can be
 tested offline and the driver can then use the host-only adapter without a
 second reboot. The host-only HTTP peer passed its host-side health check. The
 Windows build wrapper ran the capture session, store, session file, and
 transparent adapter packages on amd64 and 386, including verification of the
-pinned WinDivert 2.2.2-A files. Actual Windows service and driver interruption
-remain `NOT_RUN` pending consent in the guest. T-613 remains `PENDING` under
-the original contract. [Remaining cases](remaining.json).
+pinned WinDivert 2.2.2-A files. T-613 remains `PENDING` under the original
+contract. [Remaining cases](remaining.json).

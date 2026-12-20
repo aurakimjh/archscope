@@ -15,10 +15,11 @@ disk reopened 12 and 13 rows respectively, with matching fields and selection.
 The separate NTFS volume reached zero available bytes and returned `ENOSPC` on
 both builds. The existing reserve stopped capture with all 12 committed rows
 preserved, and both retries finalized four new rows after the filler was removed.
-Windows logged a license-expiry shutdown and the next boot had no elevated
-fixture. Both service runs are queued. The guest desktop launcher reopens the
-consent prompt, and the disconnected NIC allows a later switch to host-only
-networking. Service and driver interruption remain pending guest consent.
+Both Windows builds passed Service Control Manager stop and restart of the
+upstream HTTP fixture. The client saw HTTP 502 during the outage and HTTP 200
+after restart in the same session. Each kept all 12 committed baseline rows
+byte for byte and reopened the selected request in a matching 14-row export.
+Driver interruption remains open.
 [Guest, volume, and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
 
 ## 2026-12-21 - Isolated Windows fault environment preflight
