@@ -19,3 +19,19 @@ disk for the exhaustion case. The build `2150f813` Windows amd64 and 386
 production executables match the prior published hashes. Testing the 386
 build on this x64 guest exercises the native Windows compatibility layer.
 The guest remains in offline evaluation mode. [Provisioning receipt](provision.json).
+
+## Abrupt guest power loss
+
+The hypervisor cut power to the running Windows guest separately with each
+production binary. The body-disabled explicit proxy used the isolated HTTP
+fixture. The operator-side cut was armed only after 12 fixture rows had committed
+and while the capture was still running. Each reboot used the same persistent
+virtual boot disk. Windows recorded events 41 and 6008 after both boots.
+
+All 12 baseline IDs and their committed bytes survived on each architecture.
+The amd64 capture reopened 12 rows. The 386 capture reopened 13, including one
+more request committed after arming. Every reopened row matched its rolling
+record and the original selection survived. The amd64 restart required
+re-registering the fixture's scheduled task before launching the recovery app.
+The test establishes recovery from abrupt virtual power loss with this guest
+storage configuration. [Power-off, boot, and independent readback receipts](power-loss.json).

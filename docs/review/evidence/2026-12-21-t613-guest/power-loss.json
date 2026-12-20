@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "case": "abrupt virtual power loss on a persistent Windows guest disk",
+  "cases": {
+    "amd64": {
+      "hypervisor": {
+        "Architecture": "amd64",
+        "At": "2026-12-21T03:29:46.2998615+09:00",
+        "ArmedBaselineRows": 12,
+        "AbruptGuestPowerOff": true
+      },
+      "guest": {
+        "mode": "power-reopen",
+        "arch": "amd64",
+        "passed": true,
+        "executableSha256": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "recovery": {
+          "committedBaselineRowsUnchanged": 12,
+          "recoveredRows": 12,
+          "newWindowsBoot": true,
+          "unexpectedShutdownEventIds": [
+            41,
+            6008
+          ],
+          "exportSha256": "93445008b0992b3666fc3d010717c3fca97c3234aeb3ca078b92adf215433c1c"
+        }
+      },
+      "independentStoreComparison": {
+        "case": "power",
+        "arch": "amd64",
+        "source": "2150f813e17f8abb360f19953e908349294fbd46",
+        "portableSha256": "93445008b0992b3666fc3d010717c3fca97c3234aeb3ca078b92adf215433c1c",
+        "comparisonPolicyVersion": "1.0.0",
+        "allTransactionFieldsMatchDeclaredPolicy": true,
+        "annotationsMatch": true,
+        "rows": 12,
+        "comparisonPolicy": {
+          "excludedFields": [],
+          "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+          "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+          "missingAnnotationDefaults": {
+            "starred": false,
+            "comment": ""
+          },
+          "annotationTypes": {
+            "starred": "boolean",
+            "comment": "string"
+          },
+          "requestAnnotationOverrides": "not supported by this verification scope"
+        }
+      }
+    },
+    "386": {
+      "hypervisor": {
+        "Architecture": "386",
+        "At": "2026-12-21T03:33:14.7348407+09:00",
+        "ArmedBaselineRows": 12,
+        "AbruptGuestPowerOff": true
+      },
+      "guest": {
+        "mode": "power-reopen",
+        "arch": "386",
+        "passed": true,
+        "executableSha256": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "recovery": {
+          "committedBaselineRowsUnchanged": 12,
+          "recoveredRows": 13,
+          "newWindowsBoot": true,
+          "unexpectedShutdownEventIds": [
+            41,
+            6008
+          ],
+          "exportSha256": "2c227162144b557d2cd58ed89285585f4e587db682f13ab5f1494db39fd6352a"
+        }
+      },
+      "independentStoreComparison": {
+        "case": "power",
+        "arch": "386",
+        "source": "2150f813e17f8abb360f19953e908349294fbd46",
+        "portableSha256": "2c227162144b557d2cd58ed89285585f4e587db682f13ab5f1494db39fd6352a",
+        "comparisonPolicyVersion": "1.0.0",
+        "allTransactionFieldsMatchDeclaredPolicy": true,
+        "annotationsMatch": true,
+        "rows": 13,
+        "comparisonPolicy": {
+          "excludedFields": [],
+          "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+          "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+          "missingAnnotationDefaults": {
+            "starred": false,
+            "comment": ""
+          },
+          "annotationTypes": {
+            "starred": "boolean",
+            "comment": "string"
+          },
+          "requestAnnotationOverrides": "not supported by this verification scope"
+        }
+      }
+    }
+  }
+}
