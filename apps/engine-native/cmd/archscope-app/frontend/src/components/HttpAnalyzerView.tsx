@@ -10,7 +10,10 @@ import { HttpSessionSummary } from "./HttpSessionSummary";
 import { processStartTimes } from "@/state/httpSummary";
 import { copyToHttpBuilder, HTTP_BUILDER_DRAG_START, type BuilderDragStart } from "@/state/httpRequestBuilder";
 import { HttpSessionFiles, type HttpFileSource } from "./HttpSessionFiles";
-import { HTTP_COLUMNS, restoreHttpColumns, httpColumnValue, httpColumnMatches, type HttpColumn } from "@/state/httpColumns";
+import {
+  HTTP_COLUMNS, MIN_HTTP_COLUMN_WIDTH, MAX_HTTP_COLUMN_WIDTH, clampHttpColumnWidth,
+  restoreHttpColumns, httpColumnValue, httpColumnMatches, type HttpColumn,
+} from "@/state/httpColumns";
 import { HttpParameterTable, HttpJsonTree } from "./HttpPayloadView";
 import { httpParameters, requestQuery, inspectForm, inspectJson } from "@/state/httpPayload";
 // ─────────────────────────────────────────────────────────────────────
@@ -31,7 +34,7 @@ import { httpParameters, requestQuery, inspectForm, inspectJson } from "@/state/
 // semantic 등급이며 원본 바이트/필드 순서를 보존하지 않는다. 본문이 없을
 // 때는 "없었다"와 "기록하지 않았다"를 서로 다른 문장으로 구분한다.
 // ─────────────────────────────────────────────────────────────────────
-import { Check, Copy, Maximize2, Minimize2 } from "lucide-react";
+import { Check, Copy, GripVertical, Maximize2, Minimize2 } from "lucide-react";
 import {
   useId,
   useCallback,
@@ -612,7 +615,14 @@ function TransactionGrid({
     try { return restoreHttpColumns(JSON.parse(localStorage.getItem("archscope.http.columns") ?? "null")); }
     catch { return restoreHttpColumns(null); }
   });
-  const visibleColumns=columns.filter(column => column.visible);
+  const header = useRef<HTMLTableSectionElement>(null);
+  const gesture = useRef<{
+    key: string; kind: "move" | "resize"; pointerId: number; x: number; width: number;
+  } | null>(null);
+  const [preview, setPreview] = useState<{ key: string; width: number } | null>(null);
+  const [dropTarget, setDropTarget] = useState<string>();
+  const visibleColumns = columns.filter(column => column.visible).map(column =>
+    preview?.key === column.key ? { ...column, width: preview.width } : column);
   const updateColumns=(next: HttpColumn[]) => {
     const normalized=restoreHttpColumns(next);
     setColumns(normalized);
@@ -633,6 +643,48 @@ function TransactionGrid({
     const other=Math.max(0,Math.min(next.length-1,index+delta));
     [next[index],next[other]]=[next[other],next[index]];
     updateColumns(next);
+  };
+  const resizeColumn = (key: string, width: number) => {
+    updateColumns(columns.map(column => column.key === key ? { ...column, width } : column));
+  };
+  const startHeaderGesture = (event: React.PointerEvent<HTMLElement>, column: HttpColumn, kind: "move" | "resize") => {
+    if (!event.isPrimary || event.button !== 0 || gesture.current) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    gesture.current = { key: column.key, kind, pointerId: event.pointerId, x: event.clientX, width: column.width };
+  };
+  const clearHeaderGesture = () => {
+    gesture.current = null;
+    setPreview(null);
+    setDropTarget(undefined);
+  };
+  const headerAt = (event: React.PointerEvent) => {
+    const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLTableCellElement>("th[data-http-column]");
+    return cell && header.current?.contains(cell) ? cell.dataset.httpColumn : undefined;
+  };
+  const moveHeaderGesture = (event: React.PointerEvent) => {
+    const current = gesture.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    const delta = event.clientX - current.x;
+    if (current.kind === "resize") {
+      setPreview({ key: current.key, width: clampHttpColumnWidth(current.width + delta) });
+    } else {
+      setDropTarget(Math.abs(delta) >= 6 ? headerAt(event) : undefined);
+    }
+  };
+  const finishHeaderGesture = (event: React.PointerEvent) => {
+    const current = gesture.current;
+    if (!current || current.pointerId !== event.pointerId) return;
+    clearHeaderGesture();
+    const delta = event.clientX - current.x;
+    if (current.kind === "resize") {
+      if (delta) resizeColumn(current.key, current.width + delta);
+    } else if (Math.abs(delta) >= 6) {
+      const target = headerAt(event);
+      if (target && target !== current.key) dropColumn(current.key, target);
+    }
+  };
+  const cancelHeaderGesture = (event: React.PointerEvent) => {
+    if (gesture.current?.pointerId === event.pointerId) clearHeaderGesture();
   };
   const starts=useMemo(() => processStartTimes(rows),[rows]);
   const entries = useMemo(() => httpGroupedEntries(rows, collapsed,groupBy), [rows, collapsed,groupBy]);
@@ -723,8 +775,8 @@ function TransactionGrid({
               onDragOver={(event)=>event.preventDefault()}
               onDrop={(event)=>{event.preventDefault();dropColumn(event.dataTransfer.getData("application/x-http-column"),column.key);}}>
               <label className="w-40"><input type="checkbox" checked={column.visible} onChange={(event) => updateColumns(columns.map(item => item.key===column.key ? {...item,visible:event.target.checked}:item))} /> {column.labelKey?t(column.labelKey):column.label}</label>
-              <input aria-label={`${column.labelKey?t(column.labelKey):column.label} ${t("httpGridWidth")}`} type="number" min={48} max={800} value={column.width}
-                className="w-20 rounded border px-1" onChange={(event) => updateColumns(columns.map(item => item.key===column.key?{...item,width:Number(event.target.value)}:item))} />
+              <input aria-label={`${column.labelKey?t(column.labelKey):column.label} ${t("httpGridWidth")}`} type="number" min={MIN_HTTP_COLUMN_WIDTH} max={MAX_HTTP_COLUMN_WIDTH} value={column.width}
+                className="w-20 rounded border px-1" onChange={(event) => resizeColumn(column.key, Number(event.target.value))} />
               <button type="button" aria-label={`${column.key} ↑`} onClick={() => moveColumn(column.key,-1)}>↑</button>
               <button type="button" aria-label={`${column.key} ↓`} onClick={() => moveColumn(column.key,1)}>↓</button>
             </div>)}
@@ -741,41 +793,75 @@ function TransactionGrid({
         role="group"
         aria-label={t("httpAnalyzerTitle")}
       >
-        <table className="w-full table-fixed border-collapse text-left text-[11px]" style={{minWidth:visibleColumns.reduce((sum,column)=>sum+column.width,0)}}>
+        <table data-sortable="false" className="w-full table-fixed border-collapse text-left text-[11px]" style={{minWidth:visibleColumns.reduce((sum,column)=>sum+column.width,0)}}>
           <caption className="sr-only">{t("httpAnalyzerGridCaption")}</caption>
           <colgroup>
             {visibleColumns.map((column) => (
               <col key={column.key} style={{ width: column.width }} />
             ))}
           </colgroup>
-          <thead className="sticky top-0 z-10 bg-card">
+          <thead ref={header} className="sticky top-0 z-10 bg-card"
+            onPointerMove={moveHeaderGesture} onPointerUp={finishHeaderGesture}
+            onPointerCancel={cancelHeaderGesture} onLostPointerCapture={cancelHeaderGesture}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && gesture.current) clearHeaderGesture();
+            }}>
             <tr className="border-b border-border text-muted-foreground">
-              {visibleColumns.map((column) => {
+              {visibleColumns.map((column, index) => {
                 const sortable=column.key!=="timeline" && column.key!=="offset";
                 const active = sortable && sort.column === column.key;
+                const label = column.labelKey ? t(column.labelKey) : column.label;
+                const moveLabel = `${t("httpGridMoveColumn")}: ${label}`;
+                const resizeLabel = `${t("httpGridResizeColumn")}: ${label}`;
                 return (
                   <th
                     key={column.key}
                     scope="col"
+                    data-http-column={column.key}
                     aria-sort={
                       active ? (sort.direction === "asc" ? "ascending" : "descending") : undefined
                     }
-                    className={`px-2 py-1 font-medium ${["sequence","status","size","duration"].includes(column.key) ? "text-right" : ""}`}
+                    className={`relative px-1 py-1 pr-3 font-medium ${dropTarget === column.key ? "bg-primary/15" : ""}`}
                   >
-                    {sortable ? (
-                      <button
-                        type="button"
-                        onClick={() => onSort(column.key as SortColumn)}
-                        className="inline-flex items-center gap-0.5 hover:text-foreground"
-                      >
-                        {column.labelKey ? t(column.labelKey) : column.label}
-                        {active && (
-                          <span aria-hidden="true">{sort.direction === "asc" ? "▲" : "▼"}</span>
-                        )}
+                    <div className="flex min-w-0 items-center gap-0.5">
+                      <button type="button" className="shrink-0 cursor-grab touch-none select-none text-muted-foreground hover:text-foreground active:cursor-grabbing"
+                        aria-label={moveLabel} title={moveLabel}
+                        onPointerDown={(event) => startHeaderGesture(event, column, "move")}
+                        onKeyDown={(event) => {
+                          const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+                          if (!delta) return;
+                          event.preventDefault();
+                          const target = visibleColumns[index + delta];
+                          if (target) dropColumn(column.key, target.key);
+                        }}>
+                        <GripVertical aria-hidden="true" className="size-3" />
                       </button>
-                    ) : (
-                      (column.labelKey ? t(column.labelKey) : column.label)
-                    )}
+                      {sortable ? (
+                        <button
+                          type="button"
+                          onClick={() => onSort(column.key as SortColumn)}
+                          className="inline-flex min-w-0 items-center gap-0.5 hover:text-foreground"
+                        >
+                          <span className="truncate">{label}</span>
+                          {active && (
+                            <span aria-hidden="true">{sort.direction === "asc" ? "▲" : "▼"}</span>
+                          )}
+                        </button>
+                      ) : (
+                        <span className="truncate">{label}</span>
+                      )}
+                    </div>
+                    <div role="separator" aria-orientation="vertical" tabIndex={0}
+                      aria-label={resizeLabel} title={resizeLabel}
+                      aria-valuemin={MIN_HTTP_COLUMN_WIDTH} aria-valuemax={MAX_HTTP_COLUMN_WIDTH} aria-valuenow={column.width}
+                      className="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none select-none border-r border-border hover:border-primary focus-visible:outline-primary"
+                      onPointerDown={(event) => startHeaderGesture(event, column, "resize")}
+                      onKeyDown={(event) => {
+                        const delta = event.key === "ArrowLeft" ? -8 : event.key === "ArrowRight" ? 8 : 0;
+                        if (!delta) return;
+                        event.preventDefault();
+                        resizeColumn(column.key, column.width + delta);
+                      }} />
                   </th>
                 );
               })}

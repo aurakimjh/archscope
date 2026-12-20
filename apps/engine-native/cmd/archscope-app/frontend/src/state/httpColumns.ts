@@ -5,6 +5,13 @@ import type { MessageKey } from "../i18n/messages";
 import type { HttpCaptureTransactionRow } from "../bridge/types";
 
 export type HttpColumn = { key: string; labelKey?: MessageKey; label?: string; width: number; visible: boolean };
+export const MIN_HTTP_COLUMN_WIDTH = 48;
+export const MAX_HTTP_COLUMN_WIDTH = 800;
+
+export function clampHttpColumnWidth(width: number): number {
+  return Math.max(MIN_HTTP_COLUMN_WIDTH, Math.min(MAX_HTTP_COLUMN_WIDTH, width));
+}
+
 export const HTTP_COLUMNS: HttpColumn[] = [
   {key:"sequence",labelKey:"httpAnalyzerColSeq",width:56,visible:true},
   {key:"started",labelKey:"httpAnalyzerColStarted",width:112,visible:true},
@@ -39,7 +46,7 @@ export function restoreHttpColumns(raw: unknown): HttpColumn[] {
     if (!item || typeof item.key !== "string") continue;
     const base = byKey.get(item.key);
     if (!base) continue;
-    const width = Number.isFinite(item.width) ? Math.max(48,Math.min(800,item.width)) : base.width;
+    const width = Number.isFinite(item.width) ? clampHttpColumnWidth(item.width) : base.width;
     result.push({...base,width,visible:typeof item.visible==="boolean"?item.visible:base.visible});
     byKey.delete(item.key);
   }
