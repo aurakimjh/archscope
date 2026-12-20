@@ -108,6 +108,91 @@ func TestNewAcceptsBodyCaptureOnVerifiedPreflight(t *testing.T) {
 	}
 }
 
+func TestPlainHTTPReusesUpstreamOnlyWithinClientConnection(t *testing.T) {
+	var opened, closed atomic.Int32
+	origin := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, "ok")
+	}))
+	origin.Config.ConnState = func(_ net.Conn, state http.ConnState) {
+		if state == http.StateNew {
+			opened.Add(1)
+		}
+		if state == http.StateClosed {
+			closed.Add(1)
+		}
+	}
+	origin.Start()
+	defer origin.Close()
+	authority, err := NewAuthority(time.Now().UTC())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer authority.Close()
+	server, err := New(Config{Authority: authority})
+	if err != nil {
+		t.Fatal(err)
+	}
+	captured := make(chan models.CaptureTransaction, 4)
+	address, err := server.Start(context.Background(), capture.Config{}, func(tx models.CaptureTransaction) error {
+		captured <- tx
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stopServer(t, server)
+	first := &http.Transport{Proxy: http.ProxyURL(proxyURL(address))}
+	second := &http.Transport{Proxy: http.ProxyURL(proxyURL(address))}
+	defer first.CloseIdleConnections()
+	defer second.CloseIdleConnections()
+	send := func(transport *http.Transport) models.CaptureTransaction {
+		t.Helper()
+		client := &http.Client{Transport: transport, Timeout: 3 * time.Second}
+		response, err := client.Get(origin.URL)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := io.ReadAll(response.Body)
+		response.Body.Close()
+		if err != nil || response.StatusCode != http.StatusOK || string(body) != "ok" {
+			t.Fatalf("response status=%d body=%q err=%v", response.StatusCode, body, err)
+		}
+		select {
+		case tx := <-captured:
+			return tx
+		case <-time.After(3 * time.Second):
+			t.Fatal("missing captured response")
+			return models.CaptureTransaction{}
+		}
+	}
+	initial := send(first)
+	reused := send(first)
+	separate := send(second)
+	if initial.UsedExistingConnection || !reused.UsedExistingConnection || separate.UsedExistingConnection || opened.Load() != 2 {
+		t.Fatalf("upstream reuse first=%t second=%t other client=%t opened=%d", initial.UsedExistingConnection, reused.UsedExistingConnection, separate.UsedExistingConnection, opened.Load())
+	}
+	if initial.ConnectionID == "" || initial.ConnectionID != reused.ConnectionID || initial.ConnectionID == separate.ConnectionID {
+		t.Fatal("capture lost downstream connection attribution")
+	}
+	waitClosed := func(expected int32) {
+		t.Helper()
+		deadline := time.Now().Add(3 * time.Second)
+		for closed.Load() < expected && time.Now().Before(deadline) {
+			time.Sleep(10 * time.Millisecond)
+		}
+		if closed.Load() != expected {
+			t.Fatalf("upstream sockets closed=%d, want %d", closed.Load(), expected)
+		}
+	}
+	first.CloseIdleConnections()
+	waitClosed(1)
+	if tx := send(second); !tx.UsedExistingConnection || tx.ConnectionID != separate.ConnectionID {
+		t.Fatal("closing the first client interrupted the second client's upstream")
+	}
+	stopServer(t, server)
+	waitClosed(2)
+}
+
 func TestMITMForwardsH1WithVerifiedUpstream(t *testing.T) {
 	origin := httptest.NewTLSServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		writer.Header().Set("X-Origin", "verified")

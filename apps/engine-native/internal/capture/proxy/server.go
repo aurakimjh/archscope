@@ -104,8 +104,9 @@ type Server struct {
 }
 
 type resolvedProcess struct {
-	connectionID string
-	process      *models.ProcessInstance
+	connectionID   string
+	process        *models.ProcessInstance
+	plainTransport *http.Transport
 }
 
 type resolvedProcessContextKey struct{}
@@ -178,12 +179,27 @@ func (s *Server) Start(ctx context.Context, _ capture.Config, onTx func(models.C
 	s.listener = listener
 	s.addr = listener.Addr().String()
 	s.onTx = onTx
+	var plainTransports sync.Map // net.Conn -> *http.Transport
 	s.server = &http.Server{
 		Handler: s, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 30 * time.Second,
 		ConnContext: func(ctx context.Context, connection net.Conn) context.Context {
+			// Keep upstream sockets scoped to the downstream client. A global
+			// pool could reuse a connection across different process identities.
+			transport := s.transport()
+			transport.MaxIdleConns = 8
+			transport.IdleConnTimeout = 30 * time.Second
+			plainTransports.Store(connection, transport)
 			return context.WithValue(ctx, resolvedProcessContextKey{}, resolvedProcess{
 				process: s.resolveAddr(connection.RemoteAddr()), connectionID: newTransactionID(s.cfg.Now()),
+				plainTransport: transport,
 			})
+		},
+		ConnState: func(connection net.Conn, state http.ConnState) {
+			if state == http.StateClosed || state == http.StateHijacked {
+				if transport, ok := plainTransports.LoadAndDelete(connection); ok {
+					transport.(*http.Transport).CloseIdleConnections()
+				}
+			}
 		},
 	}
 	s.wg.Add(1)
@@ -267,9 +283,15 @@ func (s *Server) transport() *http.Transport {
 }
 
 func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) {
-	if s.cfg.RecordProcess != nil && !s.cfg.RecordProcess(s.processForRequest(request)) {
-		transport := s.transport()
+	resolved, _ := request.Context().Value(resolvedProcessContextKey{}).(resolvedProcess)
+	transport := resolved.plainTransport
+	if transport == nil {
+		// Transparent ingress has its own original-destination routing and
+		// does not pass through the explicit listener's connection lifecycle.
+		transport = s.transport()
 		defer transport.CloseIdleConnections()
+	}
+	if s.cfg.RecordProcess != nil && !s.cfg.RecordProcess(s.processForRequest(request)) {
 		forwarder := httputil.ReverseProxy{
 			Transport: transport,
 			Rewrite: func(_ *httputil.ProxyRequest) {
@@ -306,8 +328,6 @@ func (s *Server) handlePlain(writer http.ResponseWriter, request *http.Request) 
 	out.Trailer = request.Trailer
 	requestBody := s.newBodyRecorder(request.Body)
 	out.Body = requestBody
-	transport := s.transport()
-	defer transport.CloseIdleConnections()
 	response, err := transport.RoundTrip(out)
 	if err != nil {
 		http.Error(writer, "verified upstream TLS/HTTP failure", http.StatusBadGateway)
