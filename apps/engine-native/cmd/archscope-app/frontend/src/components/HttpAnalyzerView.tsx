@@ -95,6 +95,13 @@ const MIN_DETAIL_HEIGHT = 160;
 const MIN_GRID_HEIGHT = 26 * 11 + 40;
 const DEFAULT_DETAIL_HEIGHT = 184;
 
+function detailHeightLimit(container: HTMLElement | null): number {
+  const toolbarHeight = container ? Array.from(container.children)
+    .filter(child => !child.hasAttribute("data-http-grid") && !child.hasAttribute("data-http-detail") && child.getAttribute("role") !== "separator")
+    .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0) : 100;
+  return Math.max(MIN_DETAIL_HEIGHT, (container?.clientHeight ?? window.innerHeight) - toolbarHeight - MIN_GRID_HEIGHT - 48);
+}
+
 type Translate = (key: MessageKey) => string;
 
 function statusColor(status: number): string {
@@ -209,11 +216,11 @@ export function HttpAnalyzerView({
       return Number.isFinite(stored) && stored >= MIN_DETAIL_HEIGHT ? stored : DEFAULT_DETAIL_HEIGHT;
     } catch { return DEFAULT_DETAIL_HEIGHT; }
   });
+  const [maxDetailHeight, setMaxDetailHeight] = useState(DEFAULT_DETAIL_HEIGHT);
   const resizeDetail = useCallback((height: number) => {
-    const container = containerRef.current;
-    const toolbar = container ? Array.from(container.children).filter(child=>!child.hasAttribute("data-http-grid")&&!child.hasAttribute("data-http-detail")&&child.getAttribute("role")!=="separator").reduce((sum,child)=>sum+child.getBoundingClientRect().height,0):100;
-    const maximum = Math.max(MIN_DETAIL_HEIGHT, (container?.clientHeight ?? window.innerHeight) - toolbar - MIN_GRID_HEIGHT - 48);
+    const maximum = detailHeightLimit(containerRef.current);
     const boundedHeight = Math.max(MIN_DETAIL_HEIGHT, Math.min(height, maximum));
+    setMaxDetailHeight(maximum);
     setDetailHeight(boundedHeight);
     try { localStorage.setItem("archscope.http.detailHeight", String(boundedHeight)); } catch { /* Storage can be unavailable. */ }
   }, []);
@@ -221,8 +228,8 @@ export function HttpAnalyzerView({
     const container = containerRef.current;
     if (!container) return;
     const measure = () => {
-      const toolbar = Array.from(container.children).filter(child=>!child.hasAttribute("data-http-grid")&&!child.hasAttribute("data-http-detail")&&child.getAttribute("role")!=="separator").reduce((sum,child)=>sum+child.getBoundingClientRect().height,0);
-      const maximum = Math.max(MIN_DETAIL_HEIGHT, container.clientHeight - toolbar - MIN_GRID_HEIGHT - 48);
+      const maximum = detailHeightLimit(container);
+      setMaxDetailHeight(maximum);
       setDetailHeight((current) => Math.min(current, maximum));
     };
     const observer = new ResizeObserver(measure);
@@ -332,6 +339,7 @@ export function HttpAnalyzerView({
 
       <SplitHandle
         height={detailHeight}
+        maxHeight={maxDetailHeight}
         onResize={resizeDetail}
         t={t}
       />
@@ -882,19 +890,16 @@ function clockOf(value: string | undefined): string {
 
 function SplitHandle({
   height,
+  maxHeight,
   onResize,
   t,
 }: {
   height: number;
+  maxHeight: number;
   onResize: (next: number) => void;
   t: Translate;
 }): React.JSX.Element {
   const dragging = useRef<{ startY: number; startHeight: number } | null>(null);
-
-  const clamp = useCallback((next: number) => {
-    const maximum = Math.max(MIN_DETAIL_HEIGHT, window.innerHeight - MIN_GRID_HEIGHT);
-    return Math.max(MIN_DETAIL_HEIGHT, Math.min(maximum, next));
-  }, []);
 
   const onPointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
@@ -909,9 +914,9 @@ function SplitHandle({
       const state = dragging.current;
       if (!state) return;
       // Dragging up grows the detail pane, which is what the handle sits on.
-      onResize(clamp(state.startHeight + (state.startY - event.clientY)));
+      onResize(state.startHeight + (state.startY - event.clientY));
     },
-    [clamp, onResize],
+    [onResize],
   );
 
   const onPointerUp = useCallback(() => {
@@ -923,6 +928,8 @@ function SplitHandle({
       role="separator"
       aria-orientation="horizontal"
       aria-label={t("httpAnalyzerSplitHandle")}
+      aria-valuemin={MIN_DETAIL_HEIGHT}
+      aria-valuemax={maxHeight}
       aria-valuenow={height}
       tabIndex={0}
       className="group flex h-2 shrink-0 cursor-row-resize items-center justify-center border-t border-border bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -935,7 +942,7 @@ function SplitHandle({
         const delta = event.key === "ArrowUp" ? 24 : event.key === "ArrowDown" ? -24 : 0;
         if (delta === 0) return;
         event.preventDefault();
-        onResize(clamp(height + delta));
+        onResize(height + delta);
       }}
       title={t("httpAnalyzerSplitHandleHint")}
     >
