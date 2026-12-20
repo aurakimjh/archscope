@@ -1,0 +1,416 @@
+{
+  "buildCommit": "5b2d898d017fb8fd72e019789f4e522aa75e5229",
+  "binarySha256": "881cedeae5b77bea197f4be852fc618533b11d1ba6e88142ee2907552566a79e",
+  "captureBodies": false,
+  "selectedProducerIdentities": 2,
+  "nativeUIState": "running",
+  "clientStatuses": [
+    200,
+    503,
+    503,
+    404,
+    200,
+    502
+  ],
+  "counters": {
+    "retentionRows": 128,
+    "retained": 6,
+    "generation": 0,
+    "state": "running",
+    "observed": 6,
+    "captured": 6,
+    "persisted": 6,
+    "bodyOmitted": 0,
+    "eventSkipped": 0,
+    "kernelDropped": 0,
+    "parseFailed": 0,
+    "unsupported": 0,
+    "passthrough": 0,
+    "unattributed": 0,
+    "dropped": 0,
+    "backpressured": false,
+    "snapshotVersion": 6,
+    "sequence": 6,
+    "storeBytes": 10291
+  },
+  "rows": [
+    {
+      "name": "fast",
+      "producer": "A",
+      "method": "GET",
+      "status": 200,
+      "state": "complete",
+      "durationMs": 26.56,
+      "mime": "text/plain",
+      "timings": {
+        "proxyInternal": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "connect": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "send": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "wait": {
+            "ms": 26.04,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0.519,
+            "state": "known"
+          }
+        },
+        "proxyUpstream": {
+          "blocked": {
+            "ms": 0.52,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "connect": {
+            "ms": 0.532,
+            "state": "known"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "send": {
+            "ms": 0,
+            "state": "known"
+          },
+          "wait": {
+            "ms": 24.987,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0.519,
+            "state": "known"
+          }
+        }
+      },
+      "startOffsetMs": 0,
+      "endOffsetMs": 27
+    },
+    {
+      "name": "slow-503",
+      "producer": "A",
+      "method": "POST",
+      "status": 503,
+      "state": "complete",
+      "durationMs": 355.009,
+      "mime": "application/json",
+      "timings": {
+        "proxyInternal": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "connect": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "send": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "wait": {
+            "ms": 354.502,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0.506,
+            "state": "known"
+          }
+        },
+        "proxyUpstream": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "connect": {
+            "ms": 1.114,
+            "state": "known"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "send": {
+            "ms": 0.544,
+            "state": "known"
+          },
+          "wait": {
+            "ms": 352.843,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0.506,
+            "state": "known"
+          }
+        }
+      },
+      "startOffsetMs": 48,
+      "endOffsetMs": 403
+    },
+    {
+      "name": "wait-503",
+      "producer": "A",
+      "method": "POST",
+      "status": 503,
+      "state": "complete",
+      "durationMs": 174.84,
+      "mime": "application/json",
+      "timings": {
+        "proxyInternal": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "connect": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "send": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "wait": {
+            "ms": 174.84,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        },
+        "proxyUpstream": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "connect": {
+            "ms": 0.516,
+            "state": "known"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "send": {
+            "ms": 0.519,
+            "state": "known"
+          },
+          "wait": {
+            "ms": 173.805,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        }
+      },
+      "startOffsetMs": 421,
+      "endOffsetMs": 596
+    },
+    {
+      "name": "miss-404",
+      "producer": "B",
+      "method": "GET",
+      "status": 404,
+      "state": "complete",
+      "durationMs": 62.78,
+      "mime": "text/plain",
+      "timings": {
+        "proxyInternal": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "connect": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "send": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "wait": {
+            "ms": 62.78,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        },
+        "proxyUpstream": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "connect": {
+            "ms": 1.048,
+            "state": "known"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "send": {
+            "ms": 0,
+            "state": "known"
+          },
+          "wait": {
+            "ms": 61.732,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        }
+      },
+      "startOffsetMs": 623,
+      "endOffsetMs": 686
+    },
+    {
+      "name": "slow-ok",
+      "producer": "B",
+      "method": "POST",
+      "status": 200,
+      "state": "complete",
+      "durationMs": 454.486,
+      "mime": "application/json",
+      "timings": {
+        "proxyInternal": {
+          "blocked": {
+            "ms": 0.511,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "connect": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "not_applicable"
+          },
+          "send": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "wait": {
+            "ms": 453.975,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        },
+        "proxyUpstream": {
+          "blocked": {
+            "ms": 0,
+            "state": "known"
+          },
+          "dns": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "connect": {
+            "ms": 0.52,
+            "state": "known"
+          },
+          "tls": {
+            "ms": 0,
+            "state": "unknown"
+          },
+          "send": {
+            "ms": 0,
+            "state": "known"
+          },
+          "wait": {
+            "ms": 453.455,
+            "state": "known"
+          },
+          "receive": {
+            "ms": 0,
+            "state": "known"
+          }
+        }
+      },
+      "startOffsetMs": 711,
+      "endOffsetMs": 1165
+    },
+    {
+      "name": "disconnect",
+      "producer": "B",
+      "method": "GET",
+      "status": 0,
+      "state": "failed",
+      "durationMs": 44.553,
+      "mime": "",
+      "timings": {},
+      "startOffsetMs": 1183,
+      "endOffsetMs": 1228
+    }
+  ],
+  "finalized": true
+}

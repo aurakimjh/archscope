@@ -1,0 +1,102 @@
+{
+  "amd64": {
+    "liveFull": [
+      "266 text (텍스트) 요청 (종료 / 진행 중)",
+      "274 text (텍스트) 관측 시간 범위",
+      "300 button (단추) 2xx: 2",
+      "301 button (단추) 5xx: 2",
+      "302 button (단추) 4xx: 1",
+      "303 button (단추) other: 1",
+      "348 button (단추) node.exe · /timing/fast +0.0 ms",
+      "354 button (단추) node.exe · /timing/slow-503 +48.0 ms",
+      "360 button (단추) node.exe · /timing/wait-503 +421.0 ms",
+      "366 button (단추) node.exe · /timing/miss-404 +0.0 ms",
+      "372 button (단추) node.exe · /timing/slow-ok +88.0 ms",
+      "378 button (단추) node.exe · /timing/disconnect +560.0 ms",
+      "요청 (종료 / 진행 중): 6 (6 / 0)",
+      "관측 시간 범위: 1228.0 ms",
+      "2xx: 2",
+      "5xx: 2",
+      "4xx: 1",
+      "other: 1"
+    ],
+    "live5xx": [
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 2 / 6 ●",
+      "274 text (텍스트) 관측 시간 범위",
+      "301 button (단추) 5xx: 2",
+      "354 button (단추) node.exe · /timing/slow-503 +0.0 ms",
+      "360 button (단추) node.exe · /timing/wait-503 +373.0 ms",
+      "2 / 6",
+      "메서드, URL, 호스트, 상태로 필터 · 2 / 6 ●",
+      "관측 시간 범위: 548.0 ms",
+      "5xx: 2"
+    ],
+    "liveUp": [
+      "412 button (전환 버튼) 프록시 내부",
+      "415 text (텍스트) 355.0",
+      "419 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "426 list item (목록 항목) 대기 (TTFB)352.8 ms",
+      "프록시 내부",
+      "확인된 합계: 355.0 ms",
+      "알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "352.8 ms"
+    ],
+    "liveInternal": [
+      "415 text (텍스트) 355.0",
+      "419 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "426 list item (목록 항목) 대기 (TTFB)354.5 ms",
+      "확인된 합계: 355.0 ms",
+      "알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "354.5 ms"
+    ],
+    "liveMin": [
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "448 spinner (스핀 단추) (settable, float) 최소 ms Description: 최소 ms Value: 350",
+      "450 spinner (스핀 단추) (settable, float) 최대 ms Description: 최대 ms Value: 0",
+      "162 data item (항목) /timing/slow-503 Description: /timing/slow-503",
+      "426 list item (목록 항목) 대기 (TTFB)354.5 ms"
+    ],
+    "liveZero": [
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 0 / 6 ●",
+      "450 spinner (스핀 단추) (settable, float) 최대 ms Description: 최대 ms Value: 350",
+      "452 button (단추) 필터 초기화"
+    ],
+    "liveErrors": [
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 4 / 6 ●",
+      "498 data item (항목) /timing/slow-503 Description: /timing/slow-503",
+      "510 data item (항목) /timing/wait-503 Description: /timing/wait-503",
+      "525 data item (항목) /timing/miss-404 Description: /timing/miss-404",
+      "549 data item (항목) /timing/disconnect Description: /timing/disconnect"
+    ],
+    "liveDisconnect": [
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "549 data item (항목) /timing/disconnect Description: /timing/disconnect"
+    ],
+    "liveNoTiming": [
+      "384 text (텍스트) http://127.0.0.1:[fixture]/timing/disconnect",
+      "558 text (텍스트) 이 트랜잭션에는 기록된 타이밍 구간이 없습니다."
+    ],
+    "matchingProducer": [
+      "70 combo box (콤보 상자) (settable, string) 프로세스 Value: node.exe [owned producer]",
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "549 data item (항목) /timing/disconnect Description: /timing/disconnect"
+    ],
+    "otherProducer": [
+      "70 combo box (콤보 상자) (settable, string) 프로세스 Value: node.exe [owned producer]",
+      "76 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 0 / 6 ●",
+      "566 text (텍스트) 위에서 요청을 선택하면 상세가 표시됩니다."
+    ]
+  },
+  "386": {
+    "live86range": [
+      "192 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "356 spinner (스핀 단추) (settable, float) 최소 ms Description: 최소 ms Value: 420",
+      "324 data item (항목) /timing/slow-ok Description: /timing/slow-ok"
+    ],
+    "live86Timing": [
+      "414 text (텍스트) 확인된 합계",
+      "420 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "427 list item (목록 항목) 대기 (TTFB)453.3 ms"
+    ]
+  }
+}
