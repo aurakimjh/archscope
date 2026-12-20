@@ -1,0 +1,36 @@
+{
+  "386": [
+    "157 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 3 / 3",
+    "207 data item (항목) /echo?case=1 Description: /echo?case=1",
+    "219 data item (항목) /echo?case=2 Description: /echo?case=2",
+    "231 data item (항목) /echo?case=8 Description: /echo?case=8",
+    "242 text (텍스트) http://127.0.0.1:1597/echo?case=2",
+    "261 text (텍스트) POST /echo?case=2 HTTP/1.1 Host: 127.0.0.1:1597 Content-Type: text/plain; charset=utf-8 Content-Length: 30 t613-original-request-2-한글",
+    "264 text (텍스트) HTTP/1.1 200 OK Content-Type: text/plain; charset=utf-8 Content-Length: 31 t613-original-response-2-한글",
+    "메서드, URL, 호스트, 상태로 필터 · 3 / 3",
+    "/echo?case=1",
+    "/echo?case=2",
+    "/echo?case=8",
+    "http://127.0.0.1:1597/echo?case=2",
+    "POST /echo?case=2 HTTP/1.1",
+    "t613-original-request-2-한글",
+    "t613-original-response-2-한글"
+  ],
+  "amd64": [
+    "87 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 3 / 3",
+    "137 data item (항목) /echo?case=1 Description: /echo?case=1",
+    "149 data item (항목) /echo?case=2 Description: /echo?case=2",
+    "161 data item (항목) /echo?case=8 Description: /echo?case=8",
+    "172 text (텍스트) http://127.0.0.1:1597/echo?case=2",
+    "191 text (텍스트) POST /echo?case=2 HTTP/1.1 Host: 127.0.0.1:1597 Content-Type: text/plain; charset=utf-8 Content-Length: 30 t613-original-request-2-한글",
+    "194 text (텍스트) HTTP/1.1 200 OK Content-Type: text/plain; charset=utf-8 Content-Length: 31 t613-original-response-2-한글",
+    "메서드, URL, 호스트, 상태로 필터 · 3 / 3",
+    "/echo?case=1",
+    "/echo?case=2",
+    "/echo?case=8",
+    "http://127.0.0.1:1597/echo?case=2",
+    "POST /echo?case=2 HTTP/1.1",
+    "t613-original-request-2-한글",
+    "t613-original-response-2-한글"
+  ]
+}

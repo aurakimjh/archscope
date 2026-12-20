@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "arch": "386",
+  "buildCommit": "40399035212de80b11795d046f59a37b6db7b8bb",
+  "executableSha256": "81286925eb65fc26ff29abc23bfd709a12b689bf77eabfb9ab67b984b52e6500",
+  "originalFixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "mixedFixtureSha256": "87e185e9204c2299903716c66d9d40eb07232fa5dfefb4dd3cc019d60460528a",
+  "cases": [
+    {
+      "name": "filtered-session",
+      "count": 3,
+      "orderedDeduplicatedIDs": true,
+      "selectedIDRetained": true,
+      "mixedStates": [
+        "complete",
+        "failed",
+        "receiving"
+      ],
+      "allBodiesAndAnnotationsMatch": true,
+      "sha256": "42e4374182c089f81f86fae87931a7afe5f578a7181b3d72499e0ee1b9c8461d"
+    },
+    {
+      "name": "filtered-har",
+      "count": 3,
+      "orderedDeduplicatedIDs": true,
+      "selectedIDRetained": true,
+      "mixedStates": [
+        "complete",
+        "failed",
+        "receiving"
+      ],
+      "allBodiesAndAnnotationsMatch": true,
+      "sha256": "2e4fe43a0cc1f114c66209c2208374b250405f4c74d2678984ddddabeee827c3"
+    },
+    {
+      "name": "empty-filter",
+      "reopensWithNoSelection": true
+    },
+    {
+      "name": "stale-id",
+      "rejectedWithoutCreatingTarget": true
+    },
+    {
+      "name": "truncated-json",
+      "rejectedByOpen": true
+    }
+  ],
+  "passed": true,
+  "sourceFilesUnchanged": true
+}
