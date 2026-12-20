@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hypervisor": "Oracle VirtualBox 7.2.6 r172322",
+  "guestName": "ArchScope-T613-Windows",
+  "edition": "Windows 11 Enterprise LTSC 2024 Evaluation x64",
+  "guestRelease": "10.0.26100.1742",
+  "isoBytes": 5112850432,
+  "isoSha256": "67cec5865eaa037a72ddc633a717a10a2bed50778862267223ddb9c60ef5da68",
+  "cpus": 4,
+  "memoryMiB": 8192,
+  "bootDiskMiB": 81920,
+  "separateFaultDiskMiB": 1024,
+  "tpmVersionConfigured": "2.0",
+  "uefiSecureBootEnabledInWindows": true,
+  "hardwareRequirementOverridesUsed": false,
+  "guestAdditionsVersion": "7.2.6",
+  "guestControlAuthenticated": true,
+  "networkingDuringInstallation": "disabled",
+  "clipboardAndDragAndDrop": "disabled",
+  "productSourceCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+  "productionBinarySha256": {
+    "amd64": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+    "386": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578"
+  }
+}
