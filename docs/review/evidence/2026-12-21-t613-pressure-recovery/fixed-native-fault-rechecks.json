@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "amd64": {
+      "recovery": {
+        "schema": 1,
+        "platform": "windows",
+        "scope": "production Wails desktop/controller, synthetic Docker-loopback HTTP, bodies disabled",
+        "scenario": "forced owned-process termination, orphan rolling staging/blob cleanup, exact committed-row preservation",
+        "binarySha256": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+        "passed": true,
+        "requests": 12,
+        "pauses": 0,
+        "clears": 0,
+        "checkpoints": [
+          {
+            "elapsedSeconds": 1.5,
+            "requests": 12,
+            "retainedRows": 12,
+            "stats": {
+              "retentionRows": 128,
+              "retained": 12,
+              "generation": 0,
+              "state": "running",
+              "observed": 12,
+              "captured": 12,
+              "persisted": 12,
+              "bodyOmitted": 0,
+              "eventSkipped": 0,
+              "kernelDropped": 0,
+              "parseFailed": 0,
+              "unsupported": 0,
+              "passthrough": 0,
+              "unattributed": 0,
+              "dropped": 0,
+              "backpressured": false,
+              "snapshotVersion": 12,
+              "sequence": 12,
+              "storeBytes": 22488
+            },
+            "hasMainWindow": true,
+            "WorkingSet64": 106180608,
+            "PrivateMemorySize64": 109670400,
+            "HandleCount": 513,
+            "Responding": true
+          }
+        ],
+        "nativeUIObservations": "record separately; controller/liveness is not a renderer correctness claim",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "elapsedSeconds": 1.5,
+        "injectedOrphanBytes": 62,
+        "injectedOrphanArtifacts": [
+          {
+            "kind": "uncommitted rolling staging",
+            "bytes": 27,
+            "sha256": "44ad80a424af23b49ba16ae92e209fc4214b487d62b57858014b17f43acbd0c0"
+          },
+          {
+            "kind": "unreferenced synthetic blob",
+            "bytes": 35,
+            "sha256": "79207aa566be6923ac1b87b0840d34473ebc2ccec90d6f29b554acdddf843539"
+          }
+        ],
+        "nativeRecoveryRequired": true,
+        "committedRecordBytesUnchanged": true,
+        "recoveredIDsEqual": true,
+        "injectedOrphansRemoved": true,
+        "committedRecordHashSetSha256": "d8affd29cab67bedcad1efeeb17c49563c5037a70472bf0a3a177c093f7c55d0",
+        "recoveredRows": 12,
+        "savedSessionSha256": "8f003ecf54eaf60beebee0bf4cbd83af4c88b1f15458baebeef8b09279d5ee2a",
+        "independentExportVerification": {
+          "comparisonPolicyVersion": "1.0.0",
+          "allTransactionFieldsMatchDeclaredPolicy": true,
+          "annotationsMatch": true,
+          "rows": 12,
+          "comparisonPolicy": {
+            "excludedFields": [],
+            "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+            "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+            "missingAnnotationDefaults": {
+              "starred": false,
+              "comment": ""
+            },
+            "annotationTypes": {
+              "starred": "boolean",
+              "comment": "string"
+            },
+            "requestAnnotationOverrides": "not supported by this verification scope"
+          }
+        }
+      },
+      "lock": {
+        "scope": "Native Windows production, isolated explicit proxy, bodies disabled, sustained manifest reader denies delete sharing",
+        "binarySha256": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+        "passed": true,
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "fault": {
+          "state": "recoverable",
+          "captured": 7,
+          "persisted": 6,
+          "dropped": 0,
+          "errorEvent": true,
+          "committedManifestAndRowsUnchanged": true,
+          "stagingFilesRemoved": true
+        },
+        "preFaultExportSha256": "9a30fac3f765ed531f8f9dc3dc488a6cb6d31119614326586f435998a136f212",
+        "retry": {
+          "finalized": true,
+          "rows": 4,
+          "oldRowsStillReadable": 6,
+          "oldSelectionReopened": true
+        },
+        "independentExportVerification": {
+          "comparisonPolicyVersion": "1.0.0",
+          "allTransactionFieldsMatchDeclaredPolicy": true,
+          "annotationsMatch": true,
+          "rows": 6,
+          "comparisonPolicy": {
+            "excludedFields": [],
+            "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+            "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+            "missingAnnotationDefaults": {
+              "starred": false,
+              "comment": ""
+            },
+            "annotationTypes": {
+              "starred": "boolean",
+              "comment": "string"
+            },
+            "requestAnnotationOverrides": "not supported by this verification scope"
+          }
+        }
+      },
+      "native": {
+        "writeFault": {
+          "observedAt": "2026-12-20T16:03:26.365Z",
+          "captured": 7,
+          "persisted": 6,
+          "retained": 6,
+          "state": "복구 가능",
+          "native": [
+            "238 status bar (상태)",
+            "239 text (텍스트) 복구 가능",
+            "240 text (텍스트) 캡처",
+            "241 text (텍스트) :",
+            "242 text (텍스트) 7",
+            "243 text (텍스트) 저장",
+            "244 text (텍스트) :",
+            "245 text (텍스트) 6",
+            "246 text (텍스트) 현재 보관",
+            "247 text (텍스트) :",
+            "248 text (텍스트) 6",
+            "249 text (텍스트) ·",
+            "250 text (텍스트) 순환 제외",
+            "251 text (텍스트) :",
+            "252 text (텍스트) 0",
+            "253 text (텍스트) 선택한 프로세스",
+            "254 text (텍스트) :",
+            "255 text (텍스트) 1",
+            "257 text (텍스트) [owned manifest write]: Access is denied.",
+            "[owned manifest write]: Access is denied."
+          ]
+        },
+        "writeRetry": {
+          "observedAt": "2026-12-20T16:04:44.346Z",
+          "captured": 4,
+          "persisted": 4,
+          "retained": 4,
+          "state": "종료됨",
+          "native": [
+            "238 status bar (상태)",
+            "239 text (텍스트) 종료됨",
+            "240 text (텍스트) 캡처",
+            "241 text (텍스트) :",
+            "242 text (텍스트) 4",
+            "243 text (텍스트) 저장",
+            "244 text (텍스트) :",
+            "245 text (텍스트) 4",
+            "273 text (텍스트) 현재 보관",
+            "274 text (텍스트) :",
+            "275 text (텍스트) 4",
+            "276 text (텍스트) ·",
+            "277 text (텍스트) 순환 제외",
+            "278 text (텍스트) :",
+            "279 text (텍스트) 0",
+            "253 text (텍스트) 선택한 프로세스",
+            "254 text (텍스트) :",
+            "255 text (텍스트) 1"
+          ]
+        },
+        "restart": {
+          "observedAt": "2026-12-20T16:05:29.644Z",
+          "recoveredSessions": 1,
+          "recoveredRows": 12,
+          "discardedBytes": 62,
+          "banner": [
+            "177 status bar (상태)",
+            "178 text (텍스트) 복구된 세션",
+            "179 text (텍스트) :",
+            "180 text (텍스트) 1",
+            "181 text (텍스트) ·",
+            "182 text (텍스트)",
+            "183 text (텍스트) 12",
+            "184 text (텍스트)",
+            "185 text (텍스트) 레코드",
+            "186 text (텍스트) ·",
+            "187 text (텍스트)",
+            "188 text (텍스트) 62 B",
+            "189 text (텍스트)",
+            "190 text (텍스트) 폐기된 데이터"
+          ]
+        },
+        "reopened": {
+          "observedAt": "2026-12-20T16:05:43.457Z",
+          "displayedRows": 12,
+          "selectedRequestIndex": 0,
+          "details": [
+            "193 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 12 / 12",
+            "408 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=0",
+            "427 text (텍스트) GET /soak?sequence=0 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+            "431 text (텍스트) HTTP/1.1 200 OK Cache-Control: no-store Content-Length: 45 Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:03:56 GMT Content-Type: application/json"
+          ]
+        }
+      }
+    },
+    "386": {
+      "recovery": {
+        "schema": 1,
+        "platform": "windows",
+        "scope": "production Wails desktop/controller, synthetic Docker-loopback HTTP, bodies disabled",
+        "scenario": "forced owned-process termination, orphan rolling staging/blob cleanup, exact committed-row preservation",
+        "binarySha256": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578",
+        "passed": true,
+        "requests": 12,
+        "pauses": 0,
+        "clears": 0,
+        "checkpoints": [
+          {
+            "elapsedSeconds": 1.5,
+            "requests": 12,
+            "retainedRows": 12,
+            "stats": {
+              "retentionRows": 128,
+              "retained": 12,
+              "generation": 0,
+              "state": "running",
+              "observed": 12,
+              "captured": 12,
+              "persisted": 12,
+              "bodyOmitted": 0,
+              "eventSkipped": 0,
+              "kernelDropped": 0,
+              "parseFailed": 0,
+              "unsupported": 0,
+              "passthrough": 0,
+              "unattributed": 0,
+              "dropped": 0,
+              "backpressured": false,
+              "snapshotVersion": 12,
+              "sequence": 12,
+              "storeBytes": 22486
+            },
+            "hasMainWindow": true,
+            "WorkingSet64": 94007296,
+            "PrivateMemorySize64": 93093888,
+            "HandleCount": 542,
+            "Responding": true
+          }
+        ],
+        "nativeUIObservations": "record separately; controller/liveness is not a renderer correctness claim",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "elapsedSeconds": 1.5,
+        "injectedOrphanBytes": 62,
+        "injectedOrphanArtifacts": [
+          {
+            "kind": "uncommitted rolling staging",
+            "bytes": 27,
+            "sha256": "44ad80a424af23b49ba16ae92e209fc4214b487d62b57858014b17f43acbd0c0"
+          },
+          {
+            "kind": "unreferenced synthetic blob",
+            "bytes": 35,
+            "sha256": "79207aa566be6923ac1b87b0840d34473ebc2ccec90d6f29b554acdddf843539"
+          }
+        ],
+        "nativeRecoveryRequired": true,
+        "committedRecordBytesUnchanged": true,
+        "recoveredIDsEqual": true,
+        "injectedOrphansRemoved": true,
+        "committedRecordHashSetSha256": "70fd52f35c17bbec06e4c73133e82d27850feb0924e1fa2202c5136d028112f8",
+        "recoveredRows": 12,
+        "savedSessionSha256": "0c2ad5edac57d7a0cb211b37f2cfcf80bba5cbfb29e19358c39b4d56f657db73",
+        "independentExportVerification": {
+          "comparisonPolicyVersion": "1.0.0",
+          "allTransactionFieldsMatchDeclaredPolicy": true,
+          "annotationsMatch": true,
+          "rows": 12,
+          "comparisonPolicy": {
+            "excludedFields": [],
+            "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+            "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+            "missingAnnotationDefaults": {
+              "starred": false,
+              "comment": ""
+            },
+            "annotationTypes": {
+              "starred": "boolean",
+              "comment": "string"
+            },
+            "requestAnnotationOverrides": "not supported by this verification scope"
+          }
+        }
+      },
+      "lock": {
+        "scope": "Native Windows production, isolated explicit proxy, bodies disabled, sustained manifest reader denies delete sharing",
+        "binarySha256": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578",
+        "passed": true,
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "fault": {
+          "state": "recoverable",
+          "captured": 7,
+          "persisted": 6,
+          "dropped": 0,
+          "errorEvent": true,
+          "committedManifestAndRowsUnchanged": true,
+          "stagingFilesRemoved": true
+        },
+        "preFaultExportSha256": "cfc7ee886b219311ec7a673a3b3cff26436592b8aeec5722f427d2ec51b82627",
+        "retry": {
+          "finalized": true,
+          "rows": 4,
+          "oldRowsStillReadable": 6,
+          "oldSelectionReopened": true
+        },
+        "independentExportVerification": {
+          "comparisonPolicyVersion": "1.0.0",
+          "allTransactionFieldsMatchDeclaredPolicy": true,
+          "annotationsMatch": true,
+          "rows": 6,
+          "comparisonPolicy": {
+            "excludedFields": [],
+            "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+            "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+            "missingAnnotationDefaults": {
+              "starred": false,
+              "comment": ""
+            },
+            "annotationTypes": {
+              "starred": "boolean",
+              "comment": "string"
+            },
+            "requestAnnotationOverrides": "not supported by this verification scope"
+          }
+        }
+      },
+      "native": {
+        "writeFault": {
+          "observedAt": "2026-12-20T16:03:27.557Z",
+          "captured": 7,
+          "persisted": 6,
+          "retained": 6,
+          "state": "복구 가능",
+          "native": [
+            "238 status bar (상태)",
+            "239 text (텍스트) 복구 가능",
+            "240 text (텍스트) 캡처",
+            "241 text (텍스트) :",
+            "242 text (텍스트) 7",
+            "243 text (텍스트) 저장",
+            "244 text (텍스트) :",
+            "245 text (텍스트) 6",
+            "246 text (텍스트) 현재 보관",
+            "247 text (텍스트) :",
+            "248 text (텍스트) 6",
+            "249 text (텍스트) ·",
+            "250 text (텍스트) 순환 제외",
+            "251 text (텍스트) :",
+            "252 text (텍스트) 0",
+            "253 text (텍스트) 선택한 프로세스",
+            "254 text (텍스트) :",
+            "255 text (텍스트) 1",
+            "257 text (텍스트) [owned manifest write]: Access is denied.",
+            "[owned manifest write]: Access is denied."
+          ]
+        },
+        "writeRetry": {
+          "observedAt": "2026-12-20T16:04:46.717Z",
+          "captured": 4,
+          "persisted": 4,
+          "retained": 4,
+          "state": "종료됨",
+          "native": [
+            "238 status bar (상태)",
+            "239 text (텍스트) 종료됨",
+            "240 text (텍스트) 캡처",
+            "241 text (텍스트) :",
+            "242 text (텍스트) 4",
+            "243 text (텍스트) 저장",
+            "244 text (텍스트) :",
+            "245 text (텍스트) 4",
+            "444 text (텍스트) 현재 보관",
+            "445 text (텍스트) :",
+            "446 text (텍스트) 4",
+            "447 text (텍스트) ·",
+            "448 text (텍스트) 순환 제외",
+            "449 text (텍스트) :",
+            "450 text (텍스트) 0",
+            "253 text (텍스트) 선택한 프로세스",
+            "254 text (텍스트) :",
+            "255 text (텍스트) 1"
+          ]
+        },
+        "restart": {
+          "observedAt": "2026-12-20T16:05:19.635Z",
+          "recoveredSessions": 1,
+          "recoveredRows": 12,
+          "discardedBytes": 62,
+          "banner": [
+            "177 status bar (상태)",
+            "178 text (텍스트) 복구된 세션",
+            "179 text (텍스트) :",
+            "180 text (텍스트) 1",
+            "181 text (텍스트) ·",
+            "182 text (텍스트)",
+            "183 text (텍스트) 12",
+            "184 text (텍스트)",
+            "185 text (텍스트) 레코드",
+            "186 text (텍스트) ·",
+            "187 text (텍스트)",
+            "188 text (텍스트) 62 B",
+            "189 text (텍스트)",
+            "190 text (텍스트) 폐기된 데이터"
+          ]
+        },
+        "reopened": {
+          "observedAt": "2026-12-20T16:05:45.617Z",
+          "displayedRows": 12,
+          "selectedRequestIndex": 0,
+          "details": [
+            "193 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 12 / 12",
+            "408 text (텍스트) http://127.0.0.1:<loopback-port>/soak?sequence=0",
+            "427 text (텍스트) GET /soak?sequence=0 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+            "431 text (텍스트) HTTP/1.1 200 OK Server: BaseHTTP/0.6 Python/3.12.16 Date: Sun, 20 Dec 2026 16:03:56 GMT Content-Type: application/json Cache-Control: no-store Content-Length: 45"
+          ]
+        }
+      }
+    }
+  }
+}

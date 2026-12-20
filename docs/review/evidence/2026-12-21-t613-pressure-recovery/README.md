@@ -56,3 +56,39 @@ The existing Linux Docker race test used the same bounded 600 MiB tmpfs and
 the default 512 MiB reserve. It rejected the append at 535,822,336 free bytes
 with zero rows published. Reclaiming the temporary filler restored space and
 the append saved one row. [Regression and reserve results](pressure-regressions.json).
+
+## TCP port contention during the Windows engine lifecycle test
+
+The first concurrent post-GC runs stopped after 13 full cycles on amd64 and 11
+on 386. The error text did not include the HTTP status. Both incomplete
+reports were written at the same second as Windows `Tcpip` event 4227, which
+reported an outbound connection failure because the local endpoint had
+recently been used for the same remote endpoint. A following snapshot counted
+12,784 loopback `TIME_WAIT` sockets. A separate pre-fix amd64 run completed all
+24 cycles. [First amd64 attempt](engine-amd64-first-attempt.json),
+[first 386 attempt](engine-386-first-attempt.json),
+[OS observation](first-engine-attempt-pressure.json),
+[sequential control](engine-amd64-sequential-control.json).
+
+`2150f813` scopes the plain HTTP upstream pool to the explicit proxy's client
+connection. Idle connections close when that client disconnects or switches
+to CONNECT. The regression previously observed three upstream connections
+across three GETs. It now verifies reuse for the same client, separate upstream
+connections for different clients, and cleanup on disconnect and proxy stop.
+The Windows capture package suites passed on both architectures, as did the
+proxy race suite in Linux Docker.
+
+The fixed concurrent pair both completed the unchanged 24-cycle workload of
+12,288 requests per architecture. Heap growth after test-process GC was
+430,200 B on amd64 and 237,708 B on 386. Object deltas were 54 and 359 and
+goroutine deltas were zero. The existing heap, object and goroutine budgets
+passed, and the Windows log had no new 4227/4231 events in the paired interval.
+[amd64](engine-amd64-pair.json), [386](engine-386-pair.json),
+[paired interval](fixed-engine-retest.json).
+
+The fixed Windows production builds also repeated both native fault scenarios
+on each architecture. The six previously committed rows survived write
+contention and the next capture finalized four rows. Each forced restart
+preserved 12 rows, removed the 62 B of owned orphan files, and reopened the
+selected GET. The independent store checks matched the respective exports.
+[Fixed native and independent results](fixed-native-fault-rechecks.json).
