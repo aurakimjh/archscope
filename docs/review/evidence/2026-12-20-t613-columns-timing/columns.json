@@ -1,0 +1,81 @@
+{
+  "sourceCommit": "5b2d898d017fb8fd72e019789f4e522aa75e5229",
+  "baselineBuild": {
+    "buildCommit": "5b836c1d0cbe5f07a8ec7cae2a18f1686d64cfc0",
+    "binarySha256": "c51b344758096a248df477de6619d3e9a7e764838902950edf33369a18efca5c",
+    "fixtureSha256": "a585336028320720cf3686c355b38b8368e98222979cb54c640d4dae5b7c0af5",
+    "opened": {
+      "selectedId": "timing-slow-503",
+      "transactions": 6
+    }
+  },
+  "baselineHeaderMoveAndResizeObserved": false,
+  "amd64": {
+    "candidateBuild": {
+      "buildCommit": "e948fd86-headers",
+      "binarySha256": "53174eff677b3b929731a2b3891fd9510366be480767aa8b25ca4b6c834503d9",
+      "fixtureSha256": "a585336028320720cf3686c355b38b8368e98222979cb54c640d4dae5b7c0af5",
+      "opened": {
+        "selectedId": "timing-slow-503",
+        "transactions": 6
+      }
+    },
+    "productionBinarySha256": "881cedeae5b77bea197f4be852fc618533b11d1ba6e88142ee2907552566a79e",
+    "nativeCloseAndReopen": true,
+    "restoredWidthPx": 112,
+    "restoredColumnOrder": [
+      "#",
+      "시작",
+      "결과",
+      "호스트",
+      "메서드",
+      "경로",
+      "종류",
+      "크기",
+      "시간",
+      "타임라인",
+      "프로세스"
+    ],
+    "widthAfterDragPx": 112,
+    "widthBeforeDragPx": 72,
+    "durationSortInProcessGroups": [
+      "/timing/fast",
+      "/timing/wait-503",
+      "/timing/slow-503",
+      "/timing/failed",
+      "/timing/miss-404",
+      "/timing/slow-ok"
+    ]
+  },
+  "386": {
+    "candidateBuild": {
+      "buildCommit": "e948fd86-headers",
+      "binarySha256": "7b40a7d091d25ca0d0512cf7dc58fb5ac34de3a2fd53989293e86f247b4647a9",
+      "fixtureSha256": "a585336028320720cf3686c355b38b8368e98222979cb54c640d4dae5b7c0af5",
+      "opened": {
+        "selectedId": "timing-slow-503",
+        "transactions": 6
+      }
+    },
+    "productionBinarySha256": "b8263cd4584156c7773572e5f646f0a002b20a95e46c22eabf862ee867e7ec60",
+    "nativeCloseAndReopen": true,
+    "restoredWidthPx": 800,
+    "restoredColumnOrder": [
+      "#",
+      "시작",
+      "결과",
+      "메서드",
+      "호스트",
+      "경로",
+      "종류",
+      "크기",
+      "시간"
+    ],
+    "nativeDragWidthsPx": [
+      72,
+      48,
+      800
+    ],
+    "keyboardLeftWidthPx": 792
+  }
+}

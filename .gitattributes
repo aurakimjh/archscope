@@ -206,3 +206,4 @@ docs/review/evidence/2026-12-19-builder-drag-durable/observer.patch whitespace=-
 docs/review/evidence/2026-12-20-builder-input-route/** text eol=lf
 docs/review/evidence/2026-12-20-builder-input-route/*.patch whitespace=-blank-at-eol,-space-before-tab
 docs/review/evidence/2026-12-20-t613-next/** text eol=lf
+docs/review/evidence/2026-12-20-t613-columns-timing/** text eol=lf
