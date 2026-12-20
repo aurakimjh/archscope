@@ -6,6 +6,16 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-21 - Isolated Windows fault environment preflight
+
+An offline VirtualBox VM without a disk started, powered off and unregistered.
+No Windows guest or installation media was available in the checked inventory.
+Hyper-V management was denied and Windows Sandbox was disabled. The existing
+Windows store/session regressions and offline official driver fingerprints
+passed on amd64 and 386. Actual volume exhaustion, persistent Windows guest
+power loss, and service or driver interruption remain `NOT_RUN` under the
+existing T-613 criteria. [Environment receipt](docs/review/evidence/2026-12-21-t613-isolation/README.md).
+
 ## 2026-12-21 - Windows resource contention, recovery and idle screening
 
 The first simultaneous Windows engine lifecycle runs coincided with TCP port
