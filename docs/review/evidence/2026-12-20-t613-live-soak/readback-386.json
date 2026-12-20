@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "scope": "long-soak",
+  "arch": "386",
+  "passed": true,
+  "seconds": 7200.6353736,
+  "requests": 25032,
+  "pauses": 119,
+  "clears": 11,
+  "checkpoints": 241,
+  "allClearBoundariesAndGenerationsVerified": true,
+  "allCheckpointCountersAndPaginationVerified": true,
+  "finalState": "finalized",
+  "finalGenerationCaptured": 2088,
+  "finalGenerationPersisted": 2088,
+  "lastClearThroughRequests": 22944,
+  "retainedRows": 128,
+  "selectedSequence": 24905,
+  "selectedURL": "http://127.0.0.1:<loopback-port>/soak?sequence=24904",
+  "comparisonPolicyVersion": "1.0.0",
+  "allTransactionFieldsMatchDeclaredPolicy": true,
+  "annotationsMatch": true,
+  "rows": 128,
+  "comparisonPolicy": {
+    "excludedFields": [],
+    "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+    "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+    "missingAnnotationDefaults": {
+      "starred": false,
+      "comment": ""
+    },
+    "annotationTypes": {
+      "starred": "boolean",
+      "comment": "string"
+    },
+    "requestAnnotationOverrides": "not supported by this verification scope"
+  },
+  "noPreClearURLsInFinalExport": true,
+  "savedSessionSha256": "57cb88ab30a72d250e77aa8beb4ce41b9bebafc2a2cbe3d3a0227e7522787ea3",
+  "savedSessionBytes": 442800,
+  "idSetSha256": "96228b853a21aba795e992cd1d2fcff85f38cd38e43b316beb8b126db1e12ffc",
+  "memoryObservations": {
+    "PrivateMemorySize64": {
+      "first": 91172864,
+      "last": 68825088,
+      "min": 63012864,
+      "max": 91172864
+    },
+    "WorkingSet64": {
+      "first": 89518080,
+      "last": 69218304,
+      "min": 61562880,
+      "max": 89518080
+    },
+    "TreePrivateMemorySize64": {
+      "first": 391491584,
+      "last": 535519232,
+      "min": 386875392,
+      "max": 535519232
+    },
+    "TreeWorkingSet64": {
+      "first": 555819008,
+      "last": 748765184,
+      "min": 555819008,
+      "max": 748765184
+    },
+    "HandleCount": {
+      "first": 509,
+      "last": 671,
+      "min": 509,
+      "max": 679
+    },
+    "TreeProcessCount": {
+      "first": 7,
+      "last": 7,
+      "min": 7,
+      "max": 7
+    }
+  },
+  "memoryScope": "root process plus currently alive descendants from one Windows process snapshot; not a leak proof",
+  "limitations": "Root 1GiB guard and observed samples passed; no leak-free or universal memory acceptance claim. Concurrent isolated x64/x86 instances share the host and Docker origin."
+}

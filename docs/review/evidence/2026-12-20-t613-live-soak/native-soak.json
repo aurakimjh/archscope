@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "evidenceSource": "Native Windows accessibility readback; measurement and export checks are independent",
+  "cases": {
+    "amd64": {
+      "initial": {
+        "observedAt": "2026-12-20T11:45:17.696Z",
+        "pauseControlVisible": true,
+        "visibleRequestIndexes": [
+          1419,
+          1420,
+          1421,
+          1422,
+          1423,
+          1424,
+          1425,
+          1426,
+          1427,
+          1428,
+          1429,
+          1430,
+          1431,
+          1432,
+          1433,
+          1434
+        ]
+      },
+      "postClear": {
+        "observedAt": "2026-12-20T12:15:39.223Z",
+        "status": "실행 중",
+        "captured": 1512,
+        "persisted": 1512,
+        "retained": 128,
+        "evicted": 1384,
+        "generation": 3,
+        "visibleRequestIndexes": [
+          7736,
+          7737,
+          7738,
+          7739,
+          7740,
+          7741,
+          7742,
+          7743
+        ],
+        "displayedProxyMatchedOwnedSession": true
+      },
+      "oneHour": {
+        "observedAt": "2026-12-20T12:39:39.163Z",
+        "status": "실행 중",
+        "captured": 264,
+        "persisted": 264,
+        "retained": 128,
+        "evicted": 136,
+        "generation": 6,
+        "visibleRequestIndexes": [
+          12748,
+          12749,
+          12750,
+          12751,
+          12752,
+          12753,
+          12754,
+          12755
+        ],
+        "displayedProxyMatchedOwnedSession": true
+      },
+      "reopened": {
+        "observedAt": "2026-12-20T13:38:41.611Z",
+        "status": "종료됨",
+        "rows": 128,
+        "displayedCount": "128 / 128",
+        "selectedRequestIndex": 24932,
+        "selectedURL": "http://127.0.0.1:<loopback-port>/soak?sequence=24932",
+        "rawRequest": "473 text (텍스트) GET /soak?sequence=24932 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "rawResponseStatus": "HTTP/1.1 200 OK",
+        "displayedProxyMatchedOwnedSession": true
+      }
+    },
+    "386": {
+      "initial": {
+        "observedAt": "2026-12-20T11:45:17.696Z",
+        "pauseControlVisible": true,
+        "visibleRequestIndexes": [
+          788,
+          789,
+          790,
+          791,
+          792,
+          793,
+          794,
+          795,
+          796,
+          797,
+          798,
+          799,
+          800,
+          801,
+          802,
+          803
+        ]
+      },
+      "postClear": {
+        "observedAt": "2026-12-20T12:15:41.588Z",
+        "status": "실행 중",
+        "captured": 4,
+        "persisted": 4,
+        "retained": 4,
+        "evicted": 0,
+        "generation": 4,
+        "visibleRequestIndexes": [
+          8332,
+          8333,
+          8334,
+          8335
+        ],
+        "displayedProxyMatchedOwnedSession": true
+      },
+      "oneHour": {
+        "observedAt": "2026-12-20T12:39:42.538Z",
+        "status": "실행 중",
+        "captured": 836,
+        "persisted": 836,
+        "retained": 128,
+        "evicted": 708,
+        "generation": 6,
+        "visibleRequestIndexes": [
+          13320,
+          13321,
+          13322,
+          13323,
+          13324,
+          13325,
+          13326,
+          13327
+        ],
+        "displayedProxyMatchedOwnedSession": true
+      },
+      "reopened": {
+        "observedAt": "2026-12-20T13:36:07.369Z",
+        "status": "종료됨",
+        "rows": 128,
+        "displayedCount": "128 / 128",
+        "selectedRequestIndex": 24904,
+        "selectedURL": "http://127.0.0.1:<loopback-port>/soak?sequence=24904",
+        "rawRequest": "377 text (텍스트) GET /soak?sequence=24904 HTTP/1.1 Host: 127.0.0.1:<loopback-port> Connection: close",
+        "rawResponseStatus": "HTTP/1.1 200 OK",
+        "displayedProxyMatchedOwnedSession": true
+      }
+    }
+  }
+}

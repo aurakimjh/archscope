@@ -6,6 +6,18 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-20 - Windows live timing and two-hour soak
+
+Current production amd64 and 386 passed the six-request live timing fixture,
+including delayed responses, an upstream disconnect, and combined filters. The
+existing 7,200-second body-disabled Windows workload passed on both architectures.
+The amd64 retry processed 25,060 requests and 386 processed 25,032. Each run
+completed 119 pause/resume cycles and 11 Clear operations with zero drops. Both
+reopened 128 retained rows with the selected GET and passed the independent
+store-to-export comparison. The first amd64 attempt's `ECONNRESET` remains
+recorded and its cause is unresolved. T-613 remains PENDING under the existing
+acceptance contract. [Receipts and remaining cases](docs/review/evidence/2026-12-20-t613-live-soak/README.md).
+
 ## 2026-12-20 - Windows column headers and timing filters
 
 `5b2d898d` adds direct column movement and resizing in the header. Windows amd64

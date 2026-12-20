@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent read of the first amd64 attempt rolling store after the runner failed",
+  "completedPersistedRows": 108,
+  "firstRequestIndex": 0,
+  "lastRequestIndex": 107,
+  "firstFailedIndex": 108,
+  "allPriorRequestsPersistedContiguously": true,
+  "allPersistedRowsCompleteWithStatus200": true,
+  "failedRequestInRollingStore": false,
+  "originResponsiveAfterFailure": true,
+  "failureLocation": "Unresolved; absent persisted row does not establish where the TCP connection was reset."
+}
