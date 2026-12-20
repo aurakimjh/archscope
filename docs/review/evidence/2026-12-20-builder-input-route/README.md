@@ -14,3 +14,57 @@ not observed: the old observer had no pointer or Builder-lifetime records.
 Input surface/device clarification is required before requesting another held
 drag: actual Windows app, remote desktop/screen sharing, or the image in chat.
 No answer is assumed. No speculative product behavior fix is retained.
+
+
+## Pointer and native-file controls
+
+[Native pointer control](pointer-control.json) confirms a real coordinate click
+and the automatic gesture reach fixture row0: trusted mouse, left button and
+draggable=true. Source inputs2, dragstart/enter/end1 each, over/drop0. After
+native Close/reopen, the entire prior record prefix and pinned values remain.
+The new root observer additionally records one expected Close blur; the initial
+whole-counter-equality assumption is explicitly rejected, not relabeled as a
+product failure or drag pass.
+
+[Native file controls](native-file-control.json) verify serial, contiguous
+records after `File.Sync` acknowledgements and owned app stop:32 entries in the
+drag control and16 in the final click control. This removes the need to reopen
+browser storage just to read a closed run. The actual receiver rejects missing/
+foreign descriptors, invalid/oversized envelopes and exhausted limits; standalone
+tests confirm exact Unicode append and unchanged bytes after refusals. It is
+test-only behind `t613_trace`, writes only inside the owned task profile, and
+accepts no caller-supplied filename. Final UI acknowledgements count successful
+writes and retain error visibility after a later success.
+
+The observer is now installed at the application root, with passive pointer
+capture and Builder mount/unmount markers. It does not cancel events, capture
+pointers, synthesize input or introduce mouseup-copy/drop fallbacks. Critical
+drop/draft summaries also survive focus-record overflow. There is no raw body
+or request payload in these logs. All observer code/attributes/title and the
+native receiver were removed from product source; ordinary frontend artifacts,
+state/build/parity-contract checks pass. [Validation](validation.json) also binds
+the final diagnostic runtime build response. Initial diagnostic TS2550 is
+preserved in the control receipt; indexed lookup corrected it with the original
+compiler target. No new product drag bug or behavior fix is inferred.
+
+## Current handoff
+
+The only retained case is **ArchScope T613 native input route**, profile
+`final-manual`, with the immutable12row source and zero source-row/drag/drop/load
+events at preparation. Its setup button input is separately identifiable.
+The header displays live row-input/drag/drop counters and acknowledged file
+writes. [Pending input route](input-route-pending.json) records the unanswered
+surface/device clarification. Read its `.private-native-trace.jsonl` directly
+before any new control; it survives app exit and needs no browser reopen.
+
+[Cleanup](cleanup.json) confirms49 exact recorded completed identities absent,
+one seven-process input-route case retained, zero test Root CAs and absent real
+trust/proxy recovery records. No capture, CA/proxy/security change, external
+upload or origin server was used. [Scope](scope.json) and [audit](verification.json)
+preserve all251 task states, sixteen full-case boundaries, prior evidence and
+original memory harness/budgets. Full native drag remains INCONCLUSIVE and T-613
+PENDING. Commits remain local until final verification, then the authorized push.
+
+[Artifact hashes](artifact-sha256.json) bind the archive. Helpers are audit copies,
+not a portable unattended suite. Private profiles, tokens, binaries, native log
+files and raw process inventory remain local.

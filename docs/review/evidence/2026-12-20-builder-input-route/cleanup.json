@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T02:08:32.1461827Z",
+  "method": "Read-only exact recorded PID/creation identities and actual Root/trust/proxy recovery paths",
+  "completedKnownIdentitiesChecked": 49,
+  "completedKnownIdentitiesRemaining": 0,
+  "inputRouteWindowRetained": true,
+  "retainedKnownIdentities": 7,
+  "allArchScopeCurrentUserRootCount": 0,
+  "userTrustRecordAbsent": true,
+  "recoveryJournalAbsent": true,
+  "captureCAProxyOrSecurityChanged": false,
+  "rawProcessInventoryPublic": false
+}

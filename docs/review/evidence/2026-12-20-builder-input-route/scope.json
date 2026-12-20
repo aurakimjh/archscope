@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "e948fd86112fd3153f6e3a190bd92f1437850f80",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "productUnchanged": true,
+  "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+  "originalMemoryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "contractCaseIDs": [
+    "CONTROL-01",
+    "PROCESS-01",
+    "EXCHANGE-01",
+    "BODY-01",
+    "SESSION-01",
+    "WINDOW-01",
+    "GRID-01",
+    "TIMING-01",
+    "CONTENT-01",
+    "NOTES-01",
+    "BUILDER-01",
+    "LEGACY-VIEW-01",
+    "COVERAGE-01",
+    "HALOG-01",
+    "COM-01",
+    "LONG-01"
+  ],
+  "allFullContractCasesRemainPartial": true,
+  "originalCriteriaWorkloadsAndBudgetsUnchanged": true,
+  "previousMemoryQualificationSource": "55b607a8d71f1433ee91382d66e13891b9683f80",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "requiredNextInformation": "Actual Windows window, remote session, or chat image input surface/device",
+  "T613": "PENDING",
+  "pushDeferredUntilFinalVerification": true
+}

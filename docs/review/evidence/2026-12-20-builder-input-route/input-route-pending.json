@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T02:07:10.603470+00:00",
+  "windowTitle": "ArchScope T613 native input route",
+  "profile": "final-manual",
+  "run": "run-01",
+  "binarySha256": "359e6dd1e8655804deb86a354fe0f10e226928c8dad720b5f1385588f7fa1d2b",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "rows": 12,
+  "nativeEntriesAtPreparation": 10,
+  "sourcePointerdown": 0,
+  "dragstart": 0,
+  "drop": 0,
+  "loadStarted": 0,
+  "sourceRowCopySendOrDragByAutomation": false,
+  "requiredClarification": "Was the reported gesture in the actual Windows app, remote desktop/screen sharing, or the image shown in chat? Do not infer an answer from elapsed time.",
+  "nextRead": "Read final-manual/.private-native-trace.jsonl directly, including after app exit. No browser-profile restart is needed.",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "pushDeferredUntilFinalVerification": true
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "binarySha256": "85e4e854daa8e647a689281f7653882550aec71d03ec8f8b55efa47d9fe4f6be",
+  "fixtureSha256": "913cf42b7c72862a43ad12c2914936576a20f6194bbf1ca223220cbe684960bf",
+  "method": "Native coordinate click of first request row, native sky.drag to visible Builder summary, native Close/reopen, and accessibility observer readback",
+  "sourceRowInputs": 2,
+  "observedSourcePointer": {
+    "kind": "source-pointerdown",
+    "trusted": true,
+    "target": "TD",
+    "rowId": "t613-native-0",
+    "rowDraggable": true,
+    "targetKind": "other",
+    "x": 551,
+    "y": 519,
+    "button": 0,
+    "buttons": 1,
+    "ctrl": false,
+    "shift": false,
+    "alt": false,
+    "focused": true,
+    "visibility": "visible",
+    "wailsDrag": "",
+    "pointerType": "mouse",
+    "pointerId": 1,
+    "at": 1797730770944
+  },
+  "observedPointerSummary": {
+    "kind": "pointer-summary",
+    "id": 1,
+    "rowId": "t613-native-0",
+    "type": "mouse",
+    "x": 551,
+    "y": 519,
+    "at": 1797730770954,
+    "moves": 1,
+    "distance": 441.27089185669155,
+    "endedBy": "pointercancel",
+    "elapsedMs": 10
+  },
+  "dragstart": 1,
+  "dragenter": 1,
+  "dragend": 1,
+  "dragover": 0,
+  "drop": 0,
+  "originalEventRecordPrefixAndAllPinnedValuesPreserved": true,
+  "nativeCloseLifecycleCounterDelta": {
+    "window:blur": 1
+  },
+  "initialWholeCounterEqualityAssumptionRejected": "The richer root observer correctly adds one blur event at native Close; pointer/drag counters and all pre-close records/pins are unchanged. This is not a native drop PASS.",
+  "beforeSha256": "ea3991790cf54d1c551d2a70cbaa0e230915a31fbc015f4fb88170f6aee7571d",
+  "afterSha256": "a84a82d55d348efa82a2bc1cd5407f4ec4e08ce0398d3d1dd63f6d181ec9e208"
+}

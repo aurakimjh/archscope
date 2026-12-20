@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-20T02:15:40.187437+00:00",
+  "baselineCommit": "e948fd86112fd3153f6e3a190bd92f1437850f80",
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "productSourceUnchanged": true,
+  "diagnosticSourceAndBundleRestored": true,
+  "recoveredRunEqualsPreparedExactly": true,
+  "pointerPrefixAndPinsPreservedWithOneCloseBlur": true,
+  "nativeSyncedFilesContiguousAndPreserved": [
+    32,
+    16
+  ],
+  "source12RowsAnd24BodiesUnchanged": true,
+  "priorEvidenceAndOriginalMemoryHarnessUnchanged": true,
+  "criteriaAndConditionsUnchanged": true,
+  "taskStatesUnchanged": true,
+  "taskCounts": {
+    "DONE": 243,
+    "TODO": 2,
+    "REVIEW": 5,
+    "PENDING": 1
+  },
+  "T613": "PENDING",
+  "fullNativeDrag": "INCONCLUSIVE",
+  "inputSurfaceClarificationRequired": true,
+  "pushDeferredUntilFinalVerification": true,
+  "independentFullAcceptanceClaimed": false
+}

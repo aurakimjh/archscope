@@ -1,0 +1,31 @@
+{
+  "productSourceCommit": "2fbe8eeeab9292c24bc54a7a94b4a5da955114c1",
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "command": "npm run test:state",
+      "exitCode": 0,
+      "privateLogSha256": "ab5c92037db935c894bbce641106a9099cc717462dd829b62c9653b5eaf52ed9"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "privateLogSha256": "fc68ec109bc3ca1e82ec3628eff4ce30af367cbca2be3cb4ae678020105eb93f"
+    },
+    {
+      "command": "node scripts/test-http-parity-report.mjs",
+      "exitCode": 0,
+      "privateLogSha256": "341fb67c6e9a7c24519725814990975f1b9ffd14e7baca3c00200f00ca81f81e"
+    }
+  ],
+  "completed": true,
+  "productDiagnosticsRemoved": true,
+  "productSourceUnchanged": true,
+  "noNewProductBugFixClaimed": true,
+  "physicalInputRouteClarificationRequired": true,
+  "pushDeferredUntilFinalVerification": true,
+  "runtimeBuild": {
+    "buildCommit": "e948fd86-native-pointer-final",
+    "method": "Authenticated loopback capabilities read; no UI or capture commands"
+  }
+}
