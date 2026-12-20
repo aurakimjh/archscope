@@ -1,0 +1,108 @@
+{
+  "fixtureSha256": "a585336028320720cf3686c355b38b8368e98222979cb54c640d4dae5b7c0af5",
+  "sourceCommit": "5b2d898d017fb8fd72e019789f4e522aa75e5229",
+  "amd64": {
+    "initialTiming": [
+      "257 text (텍스트) 관점",
+      "259 button (전환 버튼) 프록시 내부",
+      "260 text (텍스트) 확인된 합계",
+      "264 text (텍스트) 구간(phase)은 같은 관점 안에서만 비교할 수 있으며, 서로 다른 관점의 값을 합산해서는 안 됩니다.",
+      "266 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "271 list item (목록 항목) TLS해당 없음",
+      "273 list item (목록 항목) 대기 (TTFB)205.0 ms",
+      "관점",
+      "프록시 내부",
+      "확인된 합계: 250.0 ms",
+      "구간(phase)은 같은 관점 안에서만 비교할 수 있으며, 서로 다른 관점의 값을 합산해서는 안 됩니다.",
+      "알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "해당 없음",
+      "205.0 ms"
+    ],
+    "internalTiming": [
+      "260 text (텍스트) 확인된 합계",
+      "262 text (텍스트) 250.0",
+      "266 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "269 list item (목록 항목) DNS알 수 없음",
+      "273 list item (목록 항목) 대기 (TTFB)240.0 ms",
+      "확인된 합계: 250.0 ms",
+      "알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "DNS",
+      "240.0 ms"
+    ],
+    "fullSummary": [
+      "300 text (텍스트) 요청 (종료 / 진행 중)",
+      "310 text (텍스트) 1690.0 ms",
+      "333 button (단추) 2xx: 2",
+      "334 button (단추) 5xx: 2",
+      "335 button (단추) 4xx: 1",
+      "387 button (단추) fixture-A · /timing/slow-503 +100.0 ms",
+      "393 button (단추) fixture-A · /timing/wait-503 +500.0 ms"
+    ],
+    "after5xx": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 2 / 6 ●",
+      "86 button (펼치기/접기 삼각형) 세션 도구",
+      "310 text (텍스트) 580.0 ms",
+      "334 button (단추) 5xx: 2",
+      "387 button (단추) fixture-A · /timing/slow-503 +0.0 ms",
+      "393 button (단추) fixture-A · /timing/wait-503 +400.0 ms",
+      "메서드, URL, 호스트, 상태로 필터 · 2 / 6 ●",
+      "관측 시간 범위: 580.0 ms",
+      "5xx: 2",
+      "+0.0 ms",
+      "+400.0 ms"
+    ],
+    "duration250": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "420 spinner (스핀 단추) (settable, float) 최소 ms Description: 최소 ms Value: 250",
+      "422 spinner (스핀 단추) (settable, float) 최대 ms Description: 최대 ms Value: 0",
+      "163 data item (항목) /timing/slow-503 Description: /timing/slow-503",
+      "273 list item (목록 항목) 대기 (TTFB)240.0 ms"
+    ],
+    "both250": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "422 spinner (스핀 단추) (settable, float) 최대 ms Description: 최대 ms Value: 250",
+      "163 data item (항목) /timing/slow-503 Description: /timing/slow-503"
+    ],
+    "emptyRange": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 0 / 6 ●",
+      "422 spinner (스핀 단추) (settable, float) 최대 ms Description: 최대 ms Value: 249",
+      "424 button (단추) 필터 초기화",
+      "439 text (텍스트) 위에서 요청을 선택하면 상세가 표시됩니다."
+    ],
+    "errors": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 4 / 6 ●",
+      "413 text field (편집) (settable, string) 메서드, URL, 호스트, 상태로 필터 Description: 메서드, URL, 호스트, 상태로 필터",
+      "469 data item (항목) /timing/slow-503 Description: /timing/slow-503",
+      "481 data item (항목) /timing/wait-503 Description: /timing/wait-503",
+      "496 data item (항목) /timing/miss-404 Description: /timing/miss-404",
+      "520 data item (항목) /timing/failed Description: /timing/failed"
+    ],
+    "aFailed": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "520 data item (항목) /timing/failed Description: /timing/failed"
+    ],
+    "noTiming": [
+      "413 text field (편집) (settable, string) 메서드, URL, 호스트, 상태로 필터 Description: 메서드, URL, 호스트, 상태로 필터 Value: /timing/failed",
+      "520 data item (항목) /timing/failed Description: /timing/failed",
+      "559 text (텍스트) http://127.0.0.1:1597/timing/failed",
+      "571 tab item (탭 항목) (selectable) 타이밍",
+      "574 pane (탭 패널) 타이밍",
+      "583 text (텍스트) 이 트랜잭션에는 기록된 타이밍 구간이 없습니다.",
+      "/timing/failed"
+    ]
+  },
+  "386": {
+    "xFiltered": [
+      "79 button (펼치기/접기 삼각형) 메서드, URL, 호스트, 상태로 필터 · 1 / 6 ●",
+      "299 spinner (스핀 단추) (settable, float) 최소 ms Description: 최소 ms Value: 251",
+      "202 data item (항목) /timing/slow-ok Description: /timing/slow-ok"
+    ],
+    "xTiming": [
+      "324 text (텍스트) http://127.0.0.1:1597/timing/slow-ok",
+      "352 text (텍스트) 300.0",
+      "356 text (텍스트) 알 수 없는 구간이 있어 이 값은 하한입니다.",
+      "363 list item (목록 항목) 대기 (TTFB)255.0 ms"
+    ]
+  },
+  "clockScope": "displayed rows per process"
+}

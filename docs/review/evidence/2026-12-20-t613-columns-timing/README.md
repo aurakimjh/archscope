@@ -15,3 +15,19 @@ rows within each process group. [Column receipts](columns.json).
 The [six-request fixture](timing.httpsession) is synthetic. The [launcher](launch.mjs)
 opens it through an isolated controller profile. The UI actions use Windows
 pointer or keyboard input and accessibility readback.
+
+Windows amd64 preserved the 250 ms known total across the two perspectives
+while changing the measured wait from 205 to 240 ms. Unknown phases remained
+distinct from not-applicable phases. The summary's 5xx filter narrowed six rows
+to two, with a 580 ms range and offsets of 0 and 400 ms within the filtered
+process. Combining the status filter with inclusive bounds of 250–250 ms
+retained one row. Moving the upper bound to 249 ms produced an empty grid. The
+error filter included the HTTP errors and the failed request without an HTTP
+status. Adding its URL narrowed to one row and its timing tab showed that no
+phases were recorded. On 386 the URL and a 251 ms minimum kept only the 300 ms
+request, whose upstream wait was 255 ms. [Timing readbacks](timing.json).
+
+The timing cases use saved fixture data. Live/reference combinations, remaining
+optional-column combinations, OS DPI, and broader T-613 gates remain in the
+[acceptance inventory](remaining.json). [Validation](verification.json),
+[artifact hashes](artifact-sha256.json).

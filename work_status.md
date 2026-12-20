@@ -6,6 +6,15 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-20 - Windows column headers and timing filters
+
+`5b2d898d` adds direct column movement and resizing in the header. Windows amd64
+and 386 restored changed order and width after restarting, and the 386 run
+exercised both existing 48–800 px bounds and keyboard sizing. The timing fixture
+passed perspective, filtered summary, inclusive duration range, errors-only and
+URL intersections, and missing-timing checks. T-613 remains PENDING under the
+same acceptance contract. [Receipts and remaining cases](docs/review/evidence/2026-12-20-t613-columns-timing/README.md).
+
 ## 2026-12-20 - Windows session, splitter and restart follow-up
 
 Filtered session and HAR save/reopen passed on Windows amd64 and 386 with three
