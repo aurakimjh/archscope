@@ -15,7 +15,10 @@ disk reopened 12 and 13 rows respectively, with matching fields and selection.
 The separate NTFS volume reached zero available bytes and returned `ENOSPC` on
 both builds. The existing reserve stopped capture with all 12 committed rows
 preserved, and both retries finalized four new rows after the filler was removed.
-Service and driver interruption remain pending guest administrator consent.
+Windows logged a license-expiry shutdown and the next boot had no elevated
+fixture. Both service runs are queued. The guest desktop launcher reopens the
+consent prompt, and the disconnected NIC allows a later switch to host-only
+networking. Service and driver interruption remain pending guest consent.
 [Guest, volume, and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
 
 ## 2026-12-21 - Isolated Windows fault environment preflight

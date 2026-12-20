@@ -57,8 +57,18 @@ code and the reserve were unchanged. [Native exhaustion and comparisons](disk-ex
 
 ## Outstanding fault cases
 
-The guest's administrator account runs ordinary Guest Additions commands with
-a filtered token. The Windows consent dialog for guest-only administrative
-fixture setup needs operator approval. Actual Windows service and driver
-interruption remain `NOT_RUN`. T-613 remains `PENDING` under the original
-contract. [Remaining cases](remaining.json).
+The Windows System log recorded event 1074 from `wlms.exe` with a license
+expiry message. The guest was powered off at the next check and had no running
+elevated fixture or registered test service. Ordinary Guest Additions commands
+use a filtered token. The guest desktop shortcut **Start T-613 recovery checks**
+reopens the Windows PowerShell consent prompt on demand. Both service runs
+are queued for the elevated worker.
+
+The VM restarted with one disconnected virtual NIC so the service can be
+tested offline and the driver can then use the host-only adapter without a
+second reboot. The host-only HTTP peer passed its host-side health check. The
+Windows build wrapper ran the capture session, store, session file, and
+transparent adapter packages on amd64 and 386, including verification of the
+pinned WinDivert 2.2.2-A files. Actual Windows service and driver interruption
+remain `NOT_RUN` pending consent in the guest. T-613 remains `PENDING` under
+the original contract. [Remaining cases](remaining.json).
