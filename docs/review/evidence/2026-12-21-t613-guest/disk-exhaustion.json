@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "windowsMountedVolume": {
+    "filesystem": "NTFS",
+    "virtualDiskBytes": 1073741824,
+    "filesystemCapacityBytes": 1071640576,
+    "bootVolume": false,
+    "preparedUsing": "mkntfs on a bounded image before attaching to the isolated Windows guest"
+  },
+  "cases": {
+    "amd64": {
+      "guest": {
+        "mode": "disk",
+        "arch": "amd64",
+        "passed": true,
+        "executableSha256": "473c8b6cb72a4b04ae3f4fb0d4fd1e0c11f8e46a704118e160e12f162313bc4d",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "exhaustion": {
+          "initialAvailableBytes": 1051631616,
+          "fullAvailableBytes": 0,
+          "fillerBytes": 1051570176,
+          "nativeAllocationError": "ENOSPC",
+          "originalReserveBytes": 536870912,
+          "reserveErrorVisibleInJournal": true,
+          "captured": 13,
+          "persisted": 12,
+          "state": "recoverable"
+        },
+        "restoredAvailableBytes": 1051570176,
+        "exportSha256": "95a78a7afdbec300164e43ad68573478cd22181a381fbad9113b56133e1b80f2",
+        "retry": {
+          "finalized": true,
+          "rows": 4,
+          "preservedRows": 12
+        }
+      },
+      "independentStoreComparison": {
+        "case": "disk",
+        "arch": "amd64",
+        "source": "2150f813e17f8abb360f19953e908349294fbd46",
+        "portableSha256": "95a78a7afdbec300164e43ad68573478cd22181a381fbad9113b56133e1b80f2",
+        "comparisonPolicyVersion": "1.0.0",
+        "allTransactionFieldsMatchDeclaredPolicy": true,
+        "annotationsMatch": true,
+        "rows": 12,
+        "comparisonPolicy": {
+          "excludedFields": [],
+          "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+          "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+          "missingAnnotationDefaults": {
+            "starred": false,
+            "comment": ""
+          },
+          "annotationTypes": {
+            "starred": "boolean",
+            "comment": "string"
+          },
+          "requestAnnotationOverrides": "not supported by this verification scope"
+        }
+      }
+    },
+    "386": {
+      "guest": {
+        "mode": "disk",
+        "arch": "386",
+        "passed": true,
+        "executableSha256": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578",
+        "buildCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+        "exhaustion": {
+          "initialAvailableBytes": 1051537408,
+          "fullAvailableBytes": 0,
+          "fillerBytes": 1051475968,
+          "nativeAllocationError": "ENOSPC",
+          "originalReserveBytes": 536870912,
+          "reserveErrorVisibleInJournal": true,
+          "captured": 13,
+          "persisted": 12,
+          "state": "recoverable"
+        },
+        "restoredAvailableBytes": 1051475968,
+        "exportSha256": "9170e33c6882d6790ac1e42269571ae83e864e3ffcd0945d95644eb189c8e89a",
+        "retry": {
+          "finalized": true,
+          "rows": 4,
+          "preservedRows": 12
+        }
+      },
+      "independentStoreComparison": {
+        "case": "disk",
+        "arch": "386",
+        "source": "2150f813e17f8abb360f19953e908349294fbd46",
+        "portableSha256": "9170e33c6882d6790ac1e42269571ae83e864e3ffcd0945d95644eb189c8e89a",
+        "comparisonPolicyVersion": "1.0.0",
+        "allTransactionFieldsMatchDeclaredPolicy": true,
+        "annotationsMatch": true,
+        "rows": 12,
+        "comparisonPolicy": {
+          "excludedFields": [],
+          "expectedURLFields": "host/query derived from source retained URL; exported fields are checked",
+          "annotationSource": "store annotations.json replaces inline live-row starred/comment by transaction ID",
+          "missingAnnotationDefaults": {
+            "starred": false,
+            "comment": ""
+          },
+          "annotationTypes": {
+            "starred": "boolean",
+            "comment": "string"
+          },
+          "requestAnnotationOverrides": "not supported by this verification scope"
+        }
+      }
+    }
+  }
+}

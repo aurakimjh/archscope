@@ -35,3 +35,30 @@ record and the original selection survived. The amd64 restart required
 re-registering the fixture's scheduled task before launching the recovery app.
 The test establishes recovery from abrupt virtual power loss with this guest
 storage configuration. [Power-off, boot, and independent readback receipts](power-loss.json).
+
+## Windows NTFS volume exhaustion
+
+The separate 1 GiB data disk was initialized as NTFS in an isolated image build
+and attached to the Windows guest. Windows mounted the 1,071,640,576-byte volume
+as a secondary data volume. The capture store was on that volume and the
+desktop profile remained on the guest boot volume. Both production binaries
+committed 12 baseline requests. A bounded fixture file consumed the remaining
+space until Windows reported zero available bytes and refused further writes
+with `ENOSPC`.
+
+The next captured request hit the original 512 MiB reserve check. Both captures
+stopped in the recoverable state with 13 captured and 12 persisted. Removing the
+owned filler restored space. All 12 earlier rows kept their bytes and IDs and
+reopened with their selected request. Each subsequent capture finalized four
+new rows. The first readiness probe exposed a rounded Windows disk geometry
+value. The test guard was corrected to accept that geometry while retaining
+the exact attached VDI size and the separate Windows volume checks. Product
+code and the reserve were unchanged. [Native exhaustion and comparisons](disk-exhaustion.json).
+
+## Outstanding fault cases
+
+The guest's administrator account runs ordinary Guest Additions commands with
+a filtered token. The Windows consent dialog for guest-only administrative
+fixture setup needs operator approval. Actual Windows service and driver
+interruption remain `NOT_RUN`. T-613 remains `PENDING` under the original
+contract. [Remaining cases](remaining.json).

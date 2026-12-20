@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "59fb1299e9047837714015574562d1d529a460d2",
+  "productSourceCommit": "2150f813e17f8abb360f19953e908349294fbd46",
+  "contractSha256": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+  "originalMemoryHarnessSha256": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745",
+  "T613": "PENDING",
+  "cases": [
+    {
+      "id": "CONTROL-01",
+      "task": "T-611",
+      "evidence": "automation",
+      "description": "Visible-app control start/pause/resume/stop and event reads",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Authenticated controller and native start/pause/resume/stop slices recorded",
+      "remaining": "Complete supported command/error/cancellation and original-product behavior comparisons"
+    },
+    {
+      "id": "PROCESS-01",
+      "task": "T-601",
+      "evidence": "automation",
+      "description": "Selected PID plus start-time attribution through explicit proxy",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Owned x86/x64 PID/start attribution, multi-selection and actual Chrome routing recorded",
+      "remaining": "Service/other-session/proxy-ignoring reach and full original-client comparison"
+    },
+    {
+      "id": "EXCHANGE-01",
+      "task": "T-602",
+      "evidence": "automation",
+      "description": "103/302/final exchange preservation",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "103/302/final synthetic exchanges and transfer/trailer regressions recorded",
+      "remaining": "Complete supported combinations with original-tool native display/export comparisons"
+    },
+    {
+      "id": "BODY-01",
+      "task": "T-606",
+      "evidence": "automation",
+      "description": "Retained request/response markers and duplicate cookie attributes",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Approved actual Chrome HTTPS/gzip and scoped native upload/download/chunk/SSE receipts; current source55 native Builder preserves complete raw Unicode and a 65571-byte multipart upload on amd64/386",
+      "remaining": "Full original request/response/cookie/format/limit matrix; any new live-body run still requires its real SEC-10 preflight"
+    },
+    {
+      "id": "SESSION-01",
+      "task": "T-607",
+      "evidence": "automation",
+      "description": "Native save/reload preserves IDs and selection",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Saved IDs/selection/annotations, fresh-cache readback and recovery slices recorded Filtered session/HAR on amd64 and 386 preserves ordered unique IDs, selected failed row, partial/complete/failed status, Unicode notes and both bodies. Zero rows reopens, stale ID and truncated input are refused.",
+      "remaining": "Remaining format and fault combinations, native file picker/export workflow combinations, and reference comparison."
+    },
+    {
+      "id": "WINDOW-01",
+      "task": "T-594",
+      "evidence": "native_observation",
+      "description": "Capture controls, process grid and selected detail in one native window",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Native controls/grid/detail geometry and multiple viewports recorded",
+      "remaining": "All sufficient-data/locale/OS-DPI/condition combinations with original reference"
+    },
+    {
+      "id": "GRID-01",
+      "task": "T-604",
+      "evidence": "native_observation",
+      "description": "Columns, grouping, full-store search and keyboard operations",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Columns/groups/full-store search and selected keyboard slices recorded Windows amd64 and 386 report real detail splitter height after a shared range fix. Native keyboard steps and Home pass on both; a 60px mouse drag changes 184px to 244px on amd64. Both architectures move and resize through header grips and restore order/width after restart; the existing width bounds and sorting pass.",
+      "remaining": "Full optional-column, filter/group/value and physical input combinations, actual OS DPI and reference comparison."
+    },
+    {
+      "id": "TIMING-01",
+      "task": "T-605",
+      "evidence": "native_observation",
+      "description": "Summary filters and process-relative waterfall",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Process-relative offset correction, timing model fixtures and Nov15 native compression summary/5xx-filter observation recorded; native status/time-boundary/error/URL intersections, summary and selected waterfall are covered on the six-request fixture. Current production amd64 and 386 also pass the six-request live window for delays, disconnect and attributed producers. Live native filters intersect status, duration, URL and process scope with matching summary and upstream/internal waits.",
+      "remaining": "Other live timing, clock and fault combinations and original-reference comparison."
+    },
+    {
+      "id": "CONTENT-01",
+      "task": "T-606",
+      "evidence": "native_observation",
+      "description": "Headers/cookies/streams and inert text/HTML/raster viewers",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Prior Raw/headers/transfer/compression/unsupported-encoding slices plus current source55 native seven-case HTML/PNG/invalid-PNG/UTF8-Hex/JSON/invalid-JSON/limited-HTML observations on amd64 and 386",
+      "remaining": "Other format/encoding/header/cookie/stream/error/limit combinations and complete original-reference comparison"
+    },
+    {
+      "id": "NOTES-01",
+      "task": "T-609",
+      "evidence": "native_observation",
+      "description": "Star/comment identity through sort/save/reload",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Stars/Korean notes through sort/save/open, UTF-8 limits and locked retry recorded",
+      "remaining": "Actual IME composition plus full failure/concurrency/import-repair/reference combinations"
+    },
+    {
+      "id": "BUILDER-01",
+      "task": "T-610",
+      "evidence": "native_observation",
+      "description": "Copy/drag/edit/explicit send without changing original",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Nov15 native386 ordered form/multipart/attachment-picker/mode-transition evidence retained; current source55 amd64/386 copy/edit/raw-send/cancel/invalid-URL/302/65571-byte multipart/form-transition slices pass with original unchanged; source2fbe8eee moves the floating drop target outside collapsed file tools, verified by native before/after ancestry/centre hit test, plus native production copy/draft replacement controls on amd64/386; durable observer restart preservation is now natively verified as diagnostic infrastructure The operator confirmed a one-second physical drop opened the POST draft. Separate Windows amd64 native readback confirmed the same method, URL, editable headers and full body from the fixed build.",
+      "remaining": "Full original/reference and remaining request/mode combinations. The accepted Request Builder drop is complete."
+    },
+    {
+      "id": "LEGACY-VIEW-01",
+      "task": "T-612",
+      "evidence": "native_observation",
+      "description": "AMF/ViewState trees, text, error/limit/unsupported states",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Inert manual AMF/ViewState tree/text/invalid/unsupported/limited slices recorded",
+      "remaining": "Retained/imported-body and full reference/format/redaction matrix; no crypto verification claim"
+    },
+    {
+      "id": "COVERAGE-01",
+      "task": "T-601",
+      "evidence": "native_observation",
+      "description": "x86/x64/service/proxy-ignoring application reach",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Explicit Windows proxy reach on both architectures recorded",
+      "remaining": "Implemented transparent/service/proxy-ignoring backend and isolated driver/reach verification"
+    },
+    {
+      "id": "HALOG-01",
+      "task": "T-608",
+      "evidence": "reference_interop",
+      "description": "Genuine .halog read/write validated against reference tool",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Genuine 675-entry codec roundtrip plus installed V7.6.4 public fixture/seven derived cases recorded",
+      "remaining": "All legacy fields/changed-writer outputs against original product; existing genuine-fixture evidence remains valid"
+    },
+    {
+      "id": "COM-01",
+      "task": "T-611",
+      "evidence": "reference_interop",
+      "description": "Legacy Windows COM/client command compatibility",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Native late-bound/RPC/events and scoped reference COM recorded",
+      "remaining": "Actual vendor early-bound foreign-process/session-cookie semantics and clean-user collision-free registration"
+    },
+    {
+      "id": "LONG-01",
+      "task": "T-613",
+      "evidence": "native_observation",
+      "description": "Long capture, page reentry, restart and recovery",
+      "overallStatus": "PARTIAL",
+      "verifiedSlice": "Prior fixed two-hour capture/reentry/recovery and current four original import-memory screens recorded Current Windows amd64 forced-exit recovery retained all 12 IDs and exact bytes, removed both synthetic orphan artifacts, and saved/reopened 12 rows. The native summary reported one recovery and 62 B discarded. Both current production Windows architectures completed the 7200-second explicit-proxy workload with bodies disabled, 128 retained rows, recurring Clear and pause/resume, native reentry and matching store/export. The first amd64 ECONNRESET is preserved; the same-conditions retry passed. Production amd64 and 386 on source2150f813 passed the unchanged 10-cycle fixed-load and matched-idle screening, including memory, handles, threads and independent export/native readback. Sustained Windows manifest sharing contention and forced restart on both retain committed rows and permit explicit retry or normal reopen. The scoped HTTP upstream fix addressed the first paired engine TCP pressure failure and the unchanged paired engine workload passed. The Windows reserve injection and bounded Linux tmpfs checks keep their original scope. The same production build on a dedicated Windows 11 LTSC VirtualBox guest passed actual NTFS volume exhaustion and abrupt virtual power loss on both application architectures, retaining all 12 committed baseline rows and selection.",
+      "remaining": "Actual isolated Windows service and driver interruption, additional input/load/pressure and handle ownership conditions, physical-device power-loss variants, and independent full acceptance."
+    }
+  ],
+  "nextLocalSlices": [
+    "Other live timing, optional-column and input combinations",
+    "Other resource-pressure and handle ownership evidence with the existing thresholds"
+  ],
+  "environmentDependent": [
+    "Actual physical keyboard/IME/OS-DPI and fluent-speaker checks",
+    "Service/transparent driver reach in an isolated supported host",
+    "Official signer/installer upgrade and clean-user COM registration",
+    "Guest administrator approval for actual Windows service and driver interruption and isolated physical-device power-loss variants",
+    "Independent full-parity review"
+  ],
+  "evidence": {
+    "priorInventory": "../2026-12-21-t613-pressure-recovery/remaining.json",
+    "guest": "provision.json",
+    "powerLoss": "power-loss.json",
+    "diskExhaustion": "disk-exhaustion.json"
+  }
+}

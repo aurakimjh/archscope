@@ -6,14 +6,17 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
-## 2026-12-21 - Isolated Windows guest and virtual power loss
+## 2026-12-21 - Isolated Windows volume exhaustion and virtual power loss
 
 The dedicated Windows 11 Enterprise LTSC evaluation guest booted in VirtualBox
 with Secure Boot enabled. Abrupt guest power-off during production capture
 preserved all 12 committed baseline rows on amd64 and 386. The same Windows
 disk reopened 12 and 13 rows respectively, with matching fields and selection.
-The Windows volume exhaustion and service/driver fault checks require guest
-administrator consent. [Guest and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
+The separate NTFS volume reached zero available bytes and returned `ENOSPC` on
+both builds. The existing reserve stopped capture with all 12 committed rows
+preserved, and both retries finalized four new rows after the filler was removed.
+Service and driver interruption remain pending guest administrator consent.
+[Guest, volume, and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
 
 ## 2026-12-21 - Isolated Windows fault environment preflight
 
