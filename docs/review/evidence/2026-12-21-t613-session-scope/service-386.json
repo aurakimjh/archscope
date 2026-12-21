@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "phase": "service",
+  "arch": "386",
+  "source": "76b33a6a25d6566458ee29ddf668d69ac03e2181",
+  "executableSha256": "edb4c3cb89798ed08f9ae69529e581732f63836df27ced1e09577f72f9bfa2f9",
+  "captureBodies": false,
+  "passed": true,
+  "scopes": [
+    {
+      "scope": "all_sessions",
+      "attempted": 4,
+      "directHttp200": 4,
+      "captured": 4,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "service",
+        "current"
+      ],
+      "bypassedRoles": [],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "69c820f6af427f369aa5fb673a3c874bb9f80f526e3b4b563b77d59772ee611c"
+    },
+    {
+      "scope": "current_session",
+      "attempted": 4,
+      "directHttp200": 4,
+      "captured": 2,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "current"
+      ],
+      "bypassedRoles": [
+        "service"
+      ],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "3ff64d043c78806c5546f751fa711beb7ec81024d8ff6f42d158c20b79623968"
+    },
+    {
+      "scope": "selected",
+      "selectedRole": "service",
+      "attempted": 4,
+      "directHttp200": 4,
+      "captured": 2,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "service"
+      ],
+      "bypassedRoles": [
+        "current"
+      ],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "6d7410b7e74dec0c9511a39c3f46e964d078a30023bdd5cb9c543702f2c0133b"
+    }
+  ],
+  "windowsSessions": {
+    "service": 0,
+    "current": 1
+  },
+  "serviceScmPidAndLocalServiceMatch": true,
+  "staleServiceStartRejected": true,
+  "remainingScopedRules": 0,
+  "independentHostPeerHTTP200": 14
+}

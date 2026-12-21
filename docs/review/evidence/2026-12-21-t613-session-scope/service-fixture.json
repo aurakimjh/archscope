@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "guestBuild": "26100",
+  "clientSha256": "720fe80d9c788d4c283015ace876e4799dad846a111b956e4cc60d38afccc793",
+  "attemptedArchitectures": [
+    "amd64",
+    "386"
+  ],
+  "priorHarnessAttempt": {
+    "architecture": "amd64",
+    "allSessionsCaptured": 4,
+    "serviceWindowsExitCode": 1066,
+    "serviceSpecificExitCode": 1,
+    "lastClientCommandPending": true,
+    "nextScopeNotEvaluated": true,
+    "temporaryAppRulesRemaining": 0
+  },
+  "retestScenario": "Unique request filenames and persistent per-client receipts, bounded fixtures, redirected native diagnostics and SHA-256-pinned desktop builds",
+  "criteriaSha256": {
+    "http-standalone-parity-contract.json": "036e9103d1e0ec2cece5ebbcdbf6f0206e639b6658f4bf8cced4d694b4dc9980",
+    "verify-windows-desktop-recovery.mjs": "54336b2dc12e479b8b7720a578c0f4edde86841249730dcda4ae912bfcd44534",
+    "verify-windows-import-memory.mjs": "adec3f320357dcbee5d6ef15faa9e2073588756f56aadf63f7b1a014f67f8745"
+  }
+}
