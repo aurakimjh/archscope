@@ -18,6 +18,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -114,10 +115,13 @@ func (a *adapter) Start(ctx context.Context, config capture.Config, onTx func(mo
 	if runtime.GOARCH == "386" {
 		args = append(args, 0)
 	}
-	handle, _, callErr := syscall.SyscallN(a.driver.open, args...)
+	handle, openErr := openWinDivert(ctx, func() (uintptr, syscall.Errno) {
+		handle, _, err := syscall.SyscallN(a.driver.open, args...)
+		return handle, err
+	})
 	runtime.KeepAlive(bytes)
-	if handle == ^uintptr(0) || handle == 0 {
-		return "", fmt.Errorf("open WinDivert (administrator rights and compatible driver required): %w", callErr)
+	if openErr != nil {
+		return "", fmt.Errorf("open WinDivert (administrator rights and compatible driver required): %w", openErr)
 	}
 	a.driver.handle = handle
 	a.workers.Add(2)
@@ -125,6 +129,34 @@ func (a *adapter) Start(ctx context.Context, config capture.Config, onTx func(mo
 	go a.accept(ctx)
 	return address, nil
 }
+
+func openWinDivert(ctx context.Context, open func() (uintptr, syscall.Errno)) (uintptr, error) {
+	deadline := time.Now().Add(time.Second)
+	delay := 10 * time.Millisecond
+	for {
+		if err := ctx.Err(); err != nil {
+			return 0, err
+		}
+		handle, err := open()
+		if handle != ^uintptr(0) && handle != 0 {
+			return handle, nil
+		}
+		remaining := time.Until(deadline)
+		// Windows can still be releasing the previous driver's WFP objects after a stop.
+		if err != syscall.Errno(windows.FWP_E_ALREADY_EXISTS) || remaining <= 0 {
+			return 0, err
+		}
+		timer := time.NewTimer(min(delay, remaining))
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return 0, ctx.Err()
+		case <-timer.C:
+		}
+		delay = min(delay*2, 100*time.Millisecond)
+	}
+}
+
 func (a *adapter) SetSelectedProcesses(keys []models.ProcessKey) {
 	if a.mapper != nil {
 		a.mapper.selectedProcesses(keys)
