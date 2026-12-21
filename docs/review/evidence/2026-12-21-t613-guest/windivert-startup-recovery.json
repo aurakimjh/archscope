@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "original386RestartFailure": {
+    "source": "2150f813e17f8abb360f19953e908349294fbd46",
+    "executableSha256": "14a940812aa0cdd58c1023de62bf4fde056865bcb1dabdd76ff035cbc0b79578",
+    "windowsMessage": "An object with that GUID or LUID already exists.",
+    "errorCodeFromWindowsDocumentation": "FWP_E_ALREADY_EXISTS (0x80320009)"
+  },
+  "fixedSource": "4a87ce83a62feb467571482fbf96834c4d2853dd",
+  "startupAndReceiveOnly": true,
+  "cases": {
+    "amd64": {
+      "mode": "driver",
+      "arch": "amd64",
+      "passed": true,
+      "executableSha256": "183bf9ce6febb0225cfd353f562814ce46fa0459f33fc960f0b30811447c584a",
+      "buildCommit": "4a87ce83a62feb467571482fbf96834c4d2853dd",
+      "startupOnly": true,
+      "activeDriverStop": {
+        "commandExitCode": 0,
+        "driverStateAfterCommand": "Stop Pending",
+        "captureStateBeforeClose": "running"
+      },
+      "disabledDriverRefusedAtStart": true,
+      "driverStartFailure": "controller start refused: \"open WinDivert (administrator rights and compatible driver required): The service cannot be started, either because it is disabled or because it has no enabled devices associated with it.\"",
+      "driverStartedAfterRestore": true,
+      "nativeReceiveShutdown": {
+        "testBinarySha256": "02ba57db8c47a540d16f16930d6571c140acd073ad689d6a9e65ec745eb81167",
+        "receiveErrorPropagated": true,
+        "restarted": true
+      }
+    },
+    "386": {
+      "mode": "driver",
+      "arch": "386",
+      "passed": true,
+      "executableSha256": "0b2131ca3219075911f9bad189e56c8924179453fe6036d37da0ee6f50f86a4c",
+      "buildCommit": "4a87ce83a62feb467571482fbf96834c4d2853dd",
+      "startupOnly": true,
+      "activeDriverStop": {
+        "commandExitCode": 0,
+        "driverStateAfterCommand": "Stop Pending",
+        "captureStateBeforeClose": "running"
+      },
+      "disabledDriverRefusedAtStart": true,
+      "driverStartFailure": "controller start refused: \"open WinDivert (administrator rights and compatible driver required): The service cannot be started, either because it is disabled or because it has no enabled devices associated with it.\"",
+      "driverStartedAfterRestore": true,
+      "nativeReceiveShutdown": {
+        "testBinarySha256": "e57042a9e574256fec47d5b5bed59d178cfa0e66dc80610573bb5687b5f7403a",
+        "receiveErrorPropagated": true,
+        "restarted": true
+      }
+    }
+  }
+}

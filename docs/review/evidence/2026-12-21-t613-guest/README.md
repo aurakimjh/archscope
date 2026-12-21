@@ -86,4 +86,22 @@ WinDivert accepted the reinjections and the relay did not accept the TCP
 connection. [Diagnostic receipt](windivert-diagnostics.json).
 [Microsoft WFP filter-origin documentation](https://learn.microsoft.com/windows/security/operating-system-security/network-security/windows-firewall/filter-origin-documentation).
 
+## WinDivert startup and receive recovery
+
+The original 386 production build intermittently failed to reopen the driver
+immediately after restoring its start mode. Windows returned the duplicate WFP
+object error. `4a87ce83` adds a bounded, cancellable retry for
+`FWP_E_ALREADY_EXISTS`. The disabled-driver error still returns immediately.
+Both fixed production builds refused capture while the driver was disabled and
+started after restoring its demand-start setting. The guest reported
+`STOP_PENDING` while the app still held its WinDivert handle.
+
+An opt-in native driver test shut down the adapter's own receive handle using
+the WinDivert API. The adapter propagated `ERROR_NO_DATA`, released the handle,
+and then started and stopped a fresh adapter on both architectures. The
+driver lifecycle tests used the original guest firewall policy.
+[Driver startup and receive receipts](windivert-startup-recovery.json).
+[Microsoft WFP error codes](https://learn.microsoft.com/windows/win32/fwp/wfp-error-codes) and
+[WinDivert receive shutdown](https://reqrypt.org/windivert-doc.html#divert_shutdown).
+
 T-613 remains `PENDING` under the original contract. [Remaining cases](remaining.json).
