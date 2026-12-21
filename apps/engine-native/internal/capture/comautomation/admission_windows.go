@@ -93,7 +93,7 @@ func (s *Server) serveAdmission() {
 			}
 			req.controller.mu.Lock()
 			entry := entryObject(req.tx).(Typed)
-			entry.Object.(Properties)["IsFiltered"] = !req.controller.filter.matches(req.tx)
+			entry.Object.(Properties)["IsFiltered"] = req.controller.filter.matches(req.tx)
 			req.controller.mu.Unlock()
 			for _, key := range keys {
 				if req.ctx.Err() != nil {

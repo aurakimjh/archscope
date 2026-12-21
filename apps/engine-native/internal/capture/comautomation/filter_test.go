@@ -70,6 +70,26 @@ func TestFilterMatchesActualValueAndRejectsUnknownData(t *testing.T) {
 		}
 	}
 }
+
+func TestLegacySizePresetUsesNativeReceivedBytes(t *testing.T) {
+	threshold := int64(300)
+	filter := &logFilter{active: true, rules: []filterRule{{column: 5, operator: 4, number: &threshold}}}
+	row := models.CaptureTransaction{
+		CaptureMode: "halog_import",
+		Response:    models.HTTPMessage{BodySize: 196, TransferSize: 300},
+	}
+	if filter.matches(row) {
+		t.Fatal("the greater-than predicate matched the exact native threshold")
+	}
+	row.Response.TransferSize++
+	if !filter.matches(row) {
+		t.Fatal("the legacy predicate ignored native received bytes")
+	}
+	row.CaptureMode = "explicit_proxy"
+	if filter.matches(row) {
+		t.Fatal("the proxy's body-only size predicate changed")
+	}
+}
 func TestControllerFilterAndLatestRowLimitApplyToLogAndSave(t *testing.T) {
 	rows := []models.CaptureTransaction{{ID: "one", Method: "POST"}, {ID: "two", Method: "GET"}, {ID: "three", Method: "POST"}}
 	var saved struct {
@@ -110,13 +130,17 @@ func TestControllerFilterAndLatestRowLimitApplyToLogAndSave(t *testing.T) {
 		t.Fatal(n)
 	}
 	v, _ = log.Invoke(ctx, "Item", []any{0}, false)
+	if filtered, _ := v.(Object).Invoke(ctx, "IsFiltered", nil, false); filtered != false {
+		t.Fatal(filtered)
+	}
+	v, _ = log.Invoke(ctx, "FilteredItem", []any{0}, false)
 	if filtered, _ := v.(Object).Invoke(ctx, "IsFiltered", nil, false); filtered != true {
 		t.Fatal(filtered)
 	}
 	if _, e = c.Invoke(ctx, "SaveLog", []any{"test.xml"}, false); e != nil {
 		t.Fatal(e)
 	}
-	if saved.Scope != "filtered" || len(saved.IDs) != 2 || saved.IDs[0] != "two" || saved.IDs[1] != "three" {
+	if saved.Scope != "filtered" || len(saved.IDs) != 1 || saved.IDs[0] != "three" {
 		t.Fatal(saved)
 	}
 	if _, e = c.Invoke(ctx, "MaxLogSize", []any{0}, true); e != nil {
@@ -134,6 +158,10 @@ func TestControllerFilterAndLatestRowLimitApplyToLogAndSave(t *testing.T) {
 	}
 	if v, _ = c.Invoke(ctx, "IsFiltered", nil, false); v != false {
 		t.Fatal(v)
+	}
+	v, _ = log.Invoke(ctx, "Item", []any{0}, false)
+	if filtered, _ := v.(Object).Invoke(ctx, "IsFiltered", nil, false); filtered != true {
+		t.Fatal("unfiltered row should belong to the visible log", filtered)
 	}
 }
 

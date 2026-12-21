@@ -248,6 +248,11 @@ func (f *logFilter) matches(tx models.CaptureTransaction) bool {
 	if f.root != nil {
 		return f.root.evaluate(tx) == matchTrue
 	}
+	size := tx.Response.BodySize
+	if tx.CaptureMode == "halog_import" {
+		// V7's Size column uses Socket_RecvSize, including response headers.
+		size = tx.Response.TransferSize
+	}
 	for _, r := range f.rules {
 		value := ""
 		switch r.column {
@@ -256,7 +261,7 @@ func (f *logFilter) matches(tx models.CaptureTransaction) bool {
 		case 4:
 			value = strconv.Itoa(tx.StatusCode)
 		case 5:
-			value = strconv.FormatInt(tx.Response.BodySize, 10)
+			value = strconv.FormatInt(size, 10)
 		case 6:
 			value = strings.SplitN(tx.Response.ContentType, ";", 2)[0]
 		}
@@ -264,11 +269,11 @@ func (f *logFilter) matches(tx models.CaptureTransaction) bool {
 		if r.number != nil {
 			switch r.operator {
 			case 0:
-				match = tx.Response.BodySize == *r.number
+				match = size == *r.number
 			case 1:
-				match = tx.Response.BodySize != *r.number
+				match = size != *r.number
 			case 4:
-				match = tx.Response.BodySize > *r.number
+				match = size > *r.number
 			}
 		} else {
 			switch r.operator {

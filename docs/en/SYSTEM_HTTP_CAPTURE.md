@@ -1623,8 +1623,11 @@ status, response size and content type, exact/not-equal/greater-than/LIKE/not-LI
 comparisons. Sixteen of seventeen official presets parse; the cache-origin
 preset is refused because the common capture contract does not retain that
 origin flag. Unknown columns, operators, nesting, value types and trailing data
-fail explicitly. FilteredCount/FilteredItem and entry IsFiltered expose the view
-without deleting original capture evidence.
+fail explicitly. FilteredCount/FilteredItem and an entry's IsFiltered flag
+report membership in the visible log, including every entry with no active
+filter. SaveLog exports the active view and preserves the source log. On imported
+HALOG, the Size preset uses the stored received byte count including headers.
+For live explicit-proxy data, the existing body-size measurement applies.
 
 MaxLogSize is a latest-row count (reference bundled manual), default zero. The
 automation snapshot and SaveLog use that retained view; increasing the limit

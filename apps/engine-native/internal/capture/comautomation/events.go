@@ -60,7 +60,7 @@ func (c *Controller) pollEvents(ctx context.Context, cursor *eventCursor, prime 
 			continue
 		}
 		entry := entryObject(row).(Typed)
-		entry.Object.(Properties)["IsFiltered"] = !c.filter.matches(row)
+		entry.Object.(Properties)["IsFiltered"] = c.filter.matches(row)
 		key := fmt.Sprintf("%s:%d:%s", c.sessionID, row.Generation, row.ID)
 		priorAdmission := c.preNotified[key]
 

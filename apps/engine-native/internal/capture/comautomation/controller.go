@@ -431,7 +431,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 				matches := c.filter.matches(row)
 				items[i] = entryObject(row)
 				entry := items[i].(Typed)
-				entry.Object.(Properties)["IsFiltered"] = !matches
+				entry.Object.(Properties)["IsFiltered"] = matches
 				if matches {
 					filtered = append(filtered, items[i])
 				}
@@ -501,7 +501,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 		ids := []string{}
 		if c.loadedCleared {
 			scope = "filtered"
-		} else if c.maxLogSize > 0 || len(c.omittedIDs) > 0 {
+		} else if c.maxLogSize > 0 || len(c.omittedIDs) > 0 || (c.filter != nil && c.filter.active) {
 			// Read the current bounded automation view, not a previous snapshot.
 			var rows []models.CaptureTransaction
 			if err = c.call(ctx, "legacy-log", map[string]any{"path": c.loaded, "sessionId": source["sessionId"]}, &rows); err != nil {
@@ -509,7 +509,9 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 			}
 			rows = c.retainRows(rows)
 			for _, row := range rows {
-				ids = append(ids, row.ID)
+				if c.filter.matches(row) {
+					ids = append(ids, row.ID)
+				}
 			}
 			scope = "filtered"
 		}
