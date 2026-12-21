@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "arch": "amd64",
+  "source": "76b33a6a25d6566458ee29ddf668d69ac03e2181",
+  "executableSha256": "4dafc1bdd1c4dd4f7324fa8532007727c4aa8374b7794ec7a5f4925e1400f6d5",
+  "passed": true,
+  "captureBodies": false,
+  "captured": 2,
+  "persisted": 2,
+  "dropped": 0,
+  "orderedStatuses": [
+    302,
+    200
+  ],
+  "redirectInterim": [
+    102,
+    103
+  ],
+  "finalInterimForwarded": 18,
+  "finalInterimRetained": 16,
+  "interimCapReported": true,
+  "exactSelectedProcess": true,
+  "uploadChunksAndTrailerPreserved": true,
+  "responseStreamedBeforeOriginCompleted": true,
+  "downloadChunksAndTrailerPreserved": true,
+  "savedAndReopenedWithSelection": true,
+  "exportSha256": "04dbc2845cfc178f6f1e09a2f87ac2ff60c3540a1dd954545cae07e05b0d97bf"
+}
