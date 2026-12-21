@@ -50,6 +50,25 @@ func metadataPreflight(root registry.Key, executable string) error {
 	}
 	return nil
 }
+
+func machineMetadataPreflight(view uint32) error {
+	root, err := registry.OpenKey(registry.LOCAL_MACHINE, `Software\Classes`, registry.READ|view)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	for _, path := range metadataRoots() {
+		key, err := registry.OpenKey(root, path, registry.READ)
+		if err == nil {
+			key.Close()
+			return fmt.Errorf("preserving machine COM registration %s", path)
+		}
+		if !errors.Is(err, windows.ERROR_FILE_NOT_FOUND) {
+			return err
+		}
+	}
+	return nil
+}
 func metadataValues(executable, win32, win64 string) []registryValue {
 	values := []registryValue{}
 	for _, path := range metadataRoots() {
@@ -183,23 +202,9 @@ func registerWithMetadata(executable string, remove bool) error {
 			return e
 		}
 		if !remove {
-			machine, e := registry.OpenKey(registry.LOCAL_MACHINE, `Software\Classes`, registry.READ|view)
-			if e != nil {
+			if e = machineMetadataPreflight(view); e != nil {
 				return e
 			}
-			for _, p := range metadataRoots() {
-				k, e := registry.OpenKey(machine, p, registry.READ)
-				if e == nil {
-					k.Close()
-					machine.Close()
-					return fmt.Errorf("preserving machine COM registration %s", p)
-				}
-				if !errors.Is(e, windows.ERROR_FILE_NOT_FOUND) {
-					machine.Close()
-					return e
-				}
-			}
-			machine.Close()
 		}
 	}
 	if len(roots) == 0 {

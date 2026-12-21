@@ -5,6 +5,7 @@ package comautomation
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -83,6 +84,13 @@ func TestNativeOutOfProcessDispatchAndTypeInfo(t *testing.T) {
 		t.Fatalf("COM test metadata mutex wait: result=%d error=%v", acquired, err)
 	}
 	defer windows.ReleaseMutex(mutex)
+	// HKCR merges machine and user views. Even an initially empty HKCU view
+	// can shadow a vendor IID registered in HKLM.
+	for _, view := range []uint32{registry.WOW64_64KEY, registry.WOW64_32KEY} {
+		if e := machineMetadataPreflight(view); e != nil && !errors.Is(e, windows.ERROR_INVALID_PARAMETER) {
+			t.Skip(e)
+		}
+	}
 	if e := windows.CoInitializeEx(0, windows.COINIT_APARTMENTTHREADED); e != nil {
 		t.Fatal(e)
 	}

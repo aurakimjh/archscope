@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "referenceVersion": "7.6.4.508",
+  "before": {
+    "bitness": 64,
+    "standaloneInterfaceTypeLib": "{02AAEB6C-A963-4D5D-9CFA-A2DBB6E5E233}",
+    "standaloneInterfaceVersion": "1.0",
+    "originalRegisteredLoad": "0x00000000",
+    "originalBaseRegisteredLoad": "0x00000000",
+    "archScopeRegisteredLoad": "0x8002801D",
+    "originalDirectRead": "0x00000000"
+  },
+  "repair": {
+    "registryView": "HKCU Registry64",
+    "executableWasMissing": true,
+    "interfaceCount": 29,
+    "typeLibraryCount": 0,
+    "removedWithBackup": true
+  },
+  "after": {
+    "bitness": 64,
+    "standaloneInterfaceTypeLib": "{BBA2B4A5-9CF6-482B-9598-F470F7C2FF78}",
+    "standaloneInterfaceVersion": "7.0",
+    "originalRegisteredLoad": "0x00000000",
+    "originalBaseRegisteredLoad": "0x00000000",
+    "archScopeRegisteredLoad": "0x8002801D",
+    "originalDirectRead": "0x00000000"
+  },
+  "referenceX64Before": "0x8002801D",
+  "referenceX64After": "PASS",
+  "matchingX86AndX64Rows": 16,
+  "hostProductRegistrationWrites": 0,
+  "cleanGuestNativeRemoting": {
+    "amd64": "PASS",
+    "386": "PASS"
+  }
+}
