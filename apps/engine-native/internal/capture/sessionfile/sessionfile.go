@@ -77,12 +77,12 @@ func Sanitize(doc *Document) (redact.Summary, error) {
 			tx.Scheme = u.Scheme
 		}
 		tx.Error, _ = p.RedactBody("text/plain", tx.Error)
-		if len(tx.Comment) > 4096 {
-			return p.Summary(), fmt.Errorf("comment exceeds 4096 bytes")
+		if len(tx.Comment) > models.MaxCaptureCommentBytes {
+			return p.Summary(), fmt.Errorf("comment exceeds %d bytes", models.MaxCaptureCommentBytes)
 		}
 		tx.Comment, _ = p.RedactBody("text/plain", tx.Comment)
-		if len(tx.Comment) > 4096 {
-			return p.Summary(), fmt.Errorf("redacted comment exceeds 4096 bytes")
+		if len(tx.Comment) > models.MaxCaptureCommentBytes {
+			return p.Summary(), fmt.Errorf("redacted comment exceeds %d bytes", models.MaxCaptureCommentBytes)
 		}
 		tx.Process = p.RedactProcess(tx.Process)
 		for j := range tx.Informational {

@@ -46,12 +46,12 @@ func parseNative(payload []byte, path string, opts Options, info inputInfo) (Par
 		x.Comment, _ = policy.RedactBody("text/plain", x.Comment)
 		x.Error, _ = policy.RedactBody("text/plain", x.Error)
 		x.Process = policy.RedactProcess(x.Process)
-		if len(x.Comment) > 4096 {
-			x.Comment = x.Comment[:4096]
+		if len(x.Comment) > models.MaxCaptureCommentBytes {
+			x.Comment = x.Comment[:models.MaxCaptureCommentBytes]
 			for !utf8.ValidString(x.Comment) {
 				x.Comment = x.Comment[:len(x.Comment)-1]
 			}
-			d.AddWarning(i+1, "HALOG_COMMENT_TRUNCATED", "Legacy comment exceeds 4096 bytes", "", false)
+			d.AddWarning(i+1, "HALOG_COMMENT_TRUNCATED", fmt.Sprintf("Legacy comment exceeds %d bytes", models.MaxCaptureCommentBytes), "", false)
 		}
 		for _, m := range []*models.HTTPMessage{&x.Request, &x.Response} {
 			if m.BodySize > int64(opts.MaxBodyBytes) || m.BodyDecoded > int64(opts.MaxBodyBytes) {

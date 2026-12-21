@@ -4,6 +4,9 @@ package models
 // independent from the AnalysisResult envelope version.
 const CaptureSchemaVersion = 1
 
+// MaxCaptureCommentBytes bounds a capture annotation in UTF-8.
+const MaxCaptureCommentBytes = 4096
+
 type TimingState string
 
 const (

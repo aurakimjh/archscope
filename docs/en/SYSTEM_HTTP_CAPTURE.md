@@ -1595,7 +1595,9 @@ Desktop open/analyze/export, `http-capture analyze --format auto|halog`,
 `/f NATIVE` use the codec. Product imports and exports apply existing redaction.
 Exports reconstruct HTTP/1.x framing and retain text previews. Binary/non-retained
 data, interim responses, cache paths, original handles and verified OS identity
-are not represented; comments/provenance disclose that semantic export contract.
+are not represented. Export adds a semantic disclosure to the comment once
+when the complete disclosure fits within the existing 4,096-byte UTF-8 limit.
+Import reports the semantic provenance independently of the comment.
 Pending responses retain their available status/body without becoming complete.
 Full session/HAR files preserve richer canonical metadata.
 

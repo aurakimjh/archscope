@@ -171,6 +171,43 @@ func TestCanonicalNativeRoundTripAndRefusals(t *testing.T) {
 	}
 }
 
+func TestNativeCommentLimitAndRepeatedExport(t *testing.T) {
+	const baseDisclosure = "\nArchScope semantic export; reconstructed streams, unverified OS attribution."
+	const disclosure = baseDisclosure + " Non-retained/binary data omitted. Interim responses omitted."
+	for _, tc := range []struct {
+		name, comment, suffix string
+	}{
+		{"fits exactly", strings.Repeat("a", models.MaxCaptureCommentBytes-len(disclosure)), disclosure},
+		{"one byte over with minimal disclosure", strings.Repeat("b", models.MaxCaptureCommentBytes-len(baseDisclosure)+1), ""},
+		{"UTF-8 limit", strings.Repeat("가", 1365) + "a", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			rows := []models.CaptureTransaction{{
+				Method: "GET", URL: "http://example.test/", HTTPVersion: "HTTP/1.1",
+				StatusCode: 200, State: models.TxComplete, Comment: tc.comment,
+				Informational: []models.InformationalResponse{{Status: 103}},
+			}}
+			for generation := 1; generation <= 2; generation++ {
+				b, err := EncodeTransactionsCodePage(rows, 65001)
+				if err != nil {
+					t.Fatal(err)
+				}
+				f, err := Decode(b)
+				if err != nil {
+					t.Fatal(err)
+				}
+				rows, err = f.Transactions()
+				if err != nil {
+					t.Fatal(err)
+				}
+				if len(rows) != 1 || rows[0].Comment != tc.comment+tc.suffix {
+					t.Fatalf("generation %d changed the comment or export disclosure", generation)
+				}
+			}
+		})
+	}
+}
+
 func TestChunkLengths(t *testing.T) {
 	for _, n := range []int{0, 1, 239, 240, 255, 256, 395, 495, 496, 2799, 2800, 65535, 65536, 100000} {
 		w := writer{}

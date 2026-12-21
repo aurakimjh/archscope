@@ -334,6 +334,31 @@ func rawHeaders(line string, m models.HTTPMessage, retained []byte) ([]byte, err
 // It reconstructs HTTP framing, retains text previews, and explicitly annotates
 // omitted data. Live IDs, actual OS attribution and raw-wire fidelity are not
 // representable in this legacy format and are never claimed on reimport.
+func exportComment(tx models.CaptureTransaction) string {
+	const (
+		semantic = "\nArchScope semantic export; reconstructed streams, unverified OS attribution."
+		bodies   = " Non-retained/binary data omitted."
+		interim  = " Interim responses omitted."
+	)
+	// A re-export can no longer infer which omissions the original export
+	// reported. Preserve its complete disclosure as written.
+	existing := strings.TrimSuffix(strings.TrimSuffix(tx.Comment, interim), bodies)
+	if strings.HasSuffix(existing, semantic) {
+		return tx.Comment
+	}
+	note := semantic
+	if tx.Request.BodyStorage != "inline" || tx.Response.BodyStorage != "inline" {
+		note += bodies
+	}
+	if len(tx.Informational) > 0 {
+		note += interim
+	}
+	if len(tx.Comment)+len(note) > models.MaxCaptureCommentBytes {
+		return tx.Comment
+	}
+	return tx.Comment + note
+}
+
 func EncodeTransactions(entries []models.CaptureTransaction) ([]byte, error) {
 	return EncodeTransactionsCodePage(entries, defaultCodePage())
 }
@@ -396,13 +421,6 @@ func EncodeTransactionsCodePage(entries []models.CaptureTransaction, codepage in
 		if tx.Process != nil {
 			process = tx.Process.Name
 		}
-		comment := tx.Comment + "\nArchScope semantic export; reconstructed streams, unverified OS attribution."
-		if tx.Request.BodyStorage != "inline" || tx.Response.BodyStorage != "inline" {
-			comment += " Non-retained/binary data omitted."
-		}
-		if len(tx.Informational) > 0 {
-			comment += " Interim responses omitted."
-		}
 		reqValue, err := nativeString(string(req), codepage)
 		if err != nil {
 			return nil, err
@@ -413,7 +431,7 @@ func EncodeTransactionsCodePage(entries []models.CaptureTransaction, codepage in
 		}
 		req = reqValue.data
 		res = resValue.data
-		stringsToWrite := []struct{ name, text string }{{"URL", tx.URL}, {"OR_Verb", tx.Method}, {"OR_ObjectName", u.RequestURI()}, {"ProcessName", process}, {"Comment", comment}, {"RedirectURL", tx.RedirectURL}}
+		stringsToWrite := []struct{ name, text string }{{"URL", tx.URL}, {"OR_Verb", tx.Method}, {"OR_ObjectName", u.RequestURI()}, {"ProcessName", process}, {"Comment", exportComment(tx)}, {"RedirectURL", tx.RedirectURL}}
 		fields := []field{{"Version", value{tag: 6, n: 7}}, {"Request_Stage", value{tag: 6, n: 4}}, {"SR_Result", boolean(tx.State != models.TxFailed && tx.State != models.TxAborted)}, {"SR_ErrorCode", cardinal(0)}, {"Socket_SendSize", cardinal(int64(len(req) + len(post)))}, {"Socket_RecvSize", cardinal(int64(len(res) + len(response)))}, {"TimeStart", oleDate(tx.StartedAt)}, {"TimeEnd", oleDate(tx.EndedAt)}, {"Starred", value{tag: 6}}, {"ObjGUID", str(fmt.Sprintf("{00000000-0000-4000-8000-%012x}", i+1))}, {"ResponseContent_ReadLength", value{tag: 5, n: uint64(len(response))}}}
 		if tx.Starred {
 			fields[8].value.n = 1

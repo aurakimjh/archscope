@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/redact"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/store"
@@ -9,12 +10,12 @@ import (
 )
 
 func cleanAnnotation(value models.HTTPAnnotation) (models.HTTPAnnotation, error) {
-	if len(value.Comment) > 4096 {
-		return value, fmt.Errorf("comment exceeds 4096 UTF-8 bytes")
+	if len(value.Comment) > models.MaxCaptureCommentBytes {
+		return value, fmt.Errorf("comment exceeds %d UTF-8 bytes", models.MaxCaptureCommentBytes)
 	}
 	value.Comment, _ = redact.NewPolicy(redact.Options{}).RedactBody("text/plain", value.Comment)
-	if len(value.Comment) > 4096 {
-		return value, fmt.Errorf("redacted comment exceeds 4096 UTF-8 bytes")
+	if len(value.Comment) > models.MaxCaptureCommentBytes {
+		return value, fmt.Errorf("redacted comment exceeds %d UTF-8 bytes", models.MaxCaptureCommentBytes)
 	}
 	return value, nil
 }
