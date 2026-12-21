@@ -1,0 +1,332 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+using System.Threading;
+using System.Web.Script.Serialization;
+using HTTPAnalyzer;
+using VendorStandalone;
+
+[ComVisible(true), ClassInterface(ClassInterfaceType.None)]
+public sealed class LiveSink : ILogEvents {
+    internal readonly List<SeenEvent> Events = new List<SeenEvent>();
+    internal readonly List<string> Errors = new List<string>();
+    internal string Marker;
+    public void OnNewEntry(ILogEntry entry, ref bool discard) {
+        Observe(entry, "new", ref discard);
+    }
+    public void OnUpdateEntry(ILogEntry entry) {
+        bool discard = false;
+        Observe(entry, "update", ref discard);
+    }
+    private void Observe(ILogEntry entry, string kind, ref bool discard) {
+        try {
+            string route = new Uri(entry.URL).AbsolutePath;
+            if (!route.StartsWith("/t613/" + Marker + "/", StringComparison.Ordinal)) return;
+            string label = route.Substring(route.LastIndexOf('/') + 1);
+            if (kind == "new" && label == "drop") discard = true;
+            Events.Add(new SeenEvent { kind = kind, label = label, complete = entry.IsComplete,
+                status = entry.HTTPStatusCode, discard = discard });
+        } catch (Exception error) { Errors.Add(error.GetType().Name + ": " + error.Message); }
+    }
+}
+public sealed class SeenEvent {
+    public string kind, label;
+    public bool complete, discard;
+    public int status;
+}
+
+internal static class VendorLive {
+    private const string Peer = "http://192.168.56.1";
+    private static readonly Guid Original = new Guid("d7a90400-df06-4cdc-88ba-7e684ef650dd");
+    private static readonly Guid ArchScope = new Guid("8ae58b7f-e26a-4b0f-98f1-48765c98e71a");
+    private static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
+    private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
+
+    [DllImport("ole32.dll")]
+    private static extern int CoSetProxyBlanket(IntPtr proxy, uint authn, uint authz, IntPtr name,
+        uint authnLevel, uint impersonation, IntPtr identity, uint capabilities);
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Message {
+        public IntPtr Window;
+        public uint Value;
+        public UIntPtr WParam;
+        public IntPtr LParam;
+        public uint Time;
+        public int X, Y;
+        public uint Private;
+    }
+    [DllImport("user32.dll")]
+    private static extern bool PeekMessage(out Message message, IntPtr window, uint min, uint max, uint remove);
+    [DllImport("user32.dll")]
+    private static extern bool TranslateMessage(ref Message message);
+    [DllImport("user32.dll")]
+    private static extern IntPtr DispatchMessage(ref Message message);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool InternetSetCookie(string url, string name, string value);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool InternetGetCookie(string url, string name, StringBuilder result, ref uint size);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr InternetOpen(string agent, uint access, string proxy, string bypass, uint flags);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr InternetOpenUrl(IntPtr session, string url, string headers, uint length, uint flags, IntPtr context);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool HttpQueryInfo(IntPtr request, uint query, out int value, ref uint bytes, IntPtr index);
+    [DllImport("wininet.dll", SetLastError = true)]
+    private static extern bool InternetReadFile(IntPtr request, byte[] data, uint size, out uint read);
+    [DllImport("wininet.dll", SetLastError = true)]
+    private static extern bool InternetCloseHandle(IntPtr handle);
+    [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool InternetSetOption(IntPtr handle, uint option, IntPtr data, uint bytes);
+
+    private static void Require(bool condition, string message) {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+    private static void Release(object obj) {
+        if (obj != null && Marshal.IsComObject(obj)) Marshal.ReleaseComObject(obj);
+    }
+    private static T Secure<T>(T value, bool enabled) where T : class {
+        if (!enabled) return value;
+        IntPtr proxy = Marshal.GetComInterfaceForObject(value, typeof(T));
+        try { Marshal.ThrowExceptionForHR(CoSetProxyBlanket(proxy, UInt32.MaxValue, UInt32.MaxValue, IntPtr.Zero, 0, 3, IntPtr.Zero, 0)); }
+        finally { Marshal.Release(proxy); }
+        return value;
+    }
+    private static void Pump() {
+        Message msg;
+        while (PeekMessage(out msg, IntPtr.Zero, 0, 0, 1)) {
+            TranslateMessage(ref msg);
+            DispatchMessage(ref msg);
+        }
+    }
+    private static bool Until(int ms, Func<bool> condition) {
+        var watch = Stopwatch.StartNew();
+        do {
+            Pump();
+            if (condition()) return true;
+            Thread.Sleep(20);
+        } while (watch.ElapsedMilliseconds < ms);
+        return false;
+    }
+    private static void Write(string path, object value) {
+        File.WriteAllText(path + ".tmp", Json.Serialize(value), Utf8);
+        File.Move(path + ".tmp", path);
+    }
+    private static void Win(bool result, string call) {
+        if (!result) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), call);
+    }
+    private static bool Cookie(string name) {
+        var value = new StringBuilder(256);
+        uint size = 256;
+        Win(InternetGetCookie(Peer + "/", null, value, ref size) || Marshal.GetLastWin32Error() == 259,
+            "InternetGetCookie for owned actor");
+        return value.ToString().Split(';').Any(item => item.Trim() == name + "=fixture");
+    }
+    private static int Request(string token, string label, string proxy) {
+        bool direct = String.IsNullOrEmpty(proxy);
+        var session = InternetOpen("ArchScope T613 owned test actor", direct ? 1U : 3U,
+            direct ? null : "http=" + proxy, null, 0);
+        Win(session != IntPtr.Zero, "InternetOpen");
+        IntPtr handle = IntPtr.Zero;
+        try {
+            handle = InternetOpenUrl(session, Peer + "/t613/" + token + "/" + label, null, 0,
+                0x84000000, IntPtr.Zero);
+            Win(handle != IntPtr.Zero, "InternetOpenUrl for owned peer");
+            int status;
+            uint size = 4;
+            Win(HttpQueryInfo(handle, 0x20000013, out status, ref size, IntPtr.Zero), "HttpQueryInfo");
+            var scratch = new byte[256];
+            uint count;
+            do { Win(InternetReadFile(handle, scratch, (uint)scratch.Length, out count), "InternetReadFile"); } while (count != 0);
+            return status;
+        } finally {
+            if (handle != IntPtr.Zero) InternetCloseHandle(handle);
+            InternetCloseHandle(session);
+        }
+    }
+    private static int Actor(string dir, string token, string identity) {
+        string name = "t613_" + token + "_" + identity;
+        Write(Path.Combine(dir, "ready.json"), new { pid = Process.GetCurrentProcess().Id });
+        var deadline = DateTime.UtcNow.AddMinutes(5);
+        int sequence = 0;
+        while (DateTime.UtcNow < deadline) {
+            var path = Path.Combine(dir, "call-" + sequence + ".json");
+            if (!File.Exists(path)) { Thread.Sleep(80); continue; }
+            var command = Json.Deserialize<Dictionary<string, string>>(File.ReadAllText(path));
+            if (command["kind"] == "stop") return 0;
+            object result;
+            try {
+                switch (command["kind"]) {
+                    case "seed":
+                        Win(InternetSetCookie(Peer + "/", name, "fixture; path=/"), "InternetSetCookie");
+                        result = new { present = Cookie(name) };
+                        break;
+                    case "read":
+                        result = new { present = Cookie(name) };
+                        break;
+                    case "reset":
+                        Win(InternetSetOption(IntPtr.Zero, 42, IntPtr.Zero, 0), "InternetSetOption");
+                        result = new { present = Cookie(name) };
+                        break;
+                    case "get":
+                        string label = command["label"];
+                        Require(new[] { "keep", "drop", "paused", "after" }.Contains(label), "Unrecognized fixture route");
+                        string proxy = command["proxy"];
+                        Require(proxy == "" || proxy.StartsWith("127.0.0.1:", StringComparison.Ordinal), "Unexpected proxy");
+                        result = new { status = Request(token, label, proxy) };
+                        break;
+                    default:
+                        throw new InvalidOperationException("Unrecognized fixture command");
+                }
+            } catch (Exception error) { result = new { error = error.Message }; }
+            Write(Path.Combine(dir, "reply-" + sequence + ".json"), result);
+            sequence++;
+        }
+        return 1;
+    }
+    private sealed class Client : IDisposable {
+        internal readonly Process Process;
+        private readonly string dir;
+        private int sequence;
+        internal Client(string root, string token, string name) {
+            dir = Path.Combine(root, name);
+            Directory.CreateDirectory(dir);
+            string exe = Assembly.GetExecutingAssembly().Location;
+            Process = Process.Start(new ProcessStartInfo(exe, "actor \"" + dir + "\" " + token + " " + name) {
+                UseShellExecute = false, CreateNoWindow = true
+            });
+            Require(Until(15000, () => File.Exists(Path.Combine(dir, "ready.json"))), "WinINet actor did not start");
+        }
+        internal Dictionary<string, object> Run(string kind, string label = "", string proxy = "") {
+            int id = sequence++;
+            Write(Path.Combine(dir, "call-" + id + ".json"), new { kind, label, proxy });
+            string result = Path.Combine(dir, "reply-" + id + ".json");
+            Require(Until(15000, () => File.Exists(result)), "WinINet actor timed out during " + kind + "/" + label);
+            var data = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(result));
+            Require(!data.ContainsKey("error"), data.ContainsKey("error") ? (string)data["error"] : "");
+            return data;
+        }
+        public void Dispose() {
+            if (!Process.HasExited) {
+                Write(Path.Combine(dir, "call-" + sequence + ".json"), new { kind = "stop" });
+                if (!Process.WaitForExit(3000)) Process.Kill();
+            }
+            Process.Dispose();
+        }
+    }
+    private static List<string> Routes(ILog log, string marker) {
+        var rows = new List<string>();
+        for (int i = 0; i < log.Count; i++) {
+            var entry = log[i];
+            try {
+                string route = new Uri(entry.URL).AbsolutePath;
+                Require(route.StartsWith("/t613/" + marker + "/", StringComparison.Ordinal), "Non-fixture request in test log");
+                rows.Add(route.Substring(route.LastIndexOf('/') + 1));
+            } finally { Release(entry); }
+        }
+        return rows;
+    }
+    private static int Run(bool arch, string output, bool cookiesOnly) {
+        var report = new Dictionary<string, object>();
+        report["archScope"] = arch;
+        report["clientBits"] = IntPtr.Size * 8;
+        report["passed"] = false;
+        string token = Guid.NewGuid().ToString("N").Substring(0,12);
+        report["marker"] = token;
+        object raw = null;
+        IHTTPAnalyzerStandAlone controller = null;
+        ILog log = null;
+        IConnectionPoint point = null;
+        int cookie = 0;
+        bool started = false;
+        var sink = new LiveSink { Marker = token };
+        try {
+            using (var actor = new Client(output, token, "selected"))
+            using (var sentinel = new Client(output, token, "sentinel")) {
+                raw = Activator.CreateInstance(Type.GetTypeFromCLSID(arch ? ArchScope : Original, true));
+                controller = Secure((IHTTPAnalyzerStandAlone)raw, arch);
+                Require(!controller.IsLogging && controller.Log.Count == 0, "An existing log would be replaced");
+                if (arch) raw.GetType().InvokeMember("Backend", BindingFlags.SetProperty, null, raw, new object[]{"explicit_proxy"});
+                Require(controller.AttachProcessByID(actor.Process.Id), "Owned process attach was refused");
+                report["ownedProcessAttached"] = true;
+                if (!cookiesOnly) {
+                    controller.Start();
+                    started = true;
+                    Require(controller.IsLogging, "Capture did not enter logging state");
+                    string proxy = arch ? (string)raw.GetType().InvokeMember("ProxyAddress",BindingFlags.GetProperty,null,raw,null) : "";
+                    log = Secure(controller.Log, arch);
+                    var container = Secure((IConnectionPointContainer)log, arch);
+                    Guid outgoing = typeof(ILogEvents).GUID;
+                    container.FindConnectionPoint(ref outgoing, out point);
+                    point = Secure(point, arch);
+                    point.Advise(sink, out cookie);
+                    Require(cookie != 0, "Empty subscription cookie");
+                    report["advised"] = true;
+                    Require((int)actor.Run("get", "keep", proxy)["status"] == 200, "Keep request failed");
+                    report["keptNew"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "keep"));
+                    report["keptUpdateCompleted"] = Until(3000, () => sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete));
+                    Require((int)actor.Run("get", "drop", proxy)["status"] == 200, "Discarded request did not reach peer");
+                    report["discardRequested"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "drop" && e.discard));
+                    controller.Pause();
+                    Require(controller.IsPaused, "Pause readback failed");
+                    Require((int)actor.Run("get", "paused", proxy)["status"] == 200, "Paused request did not reach peer");
+                    controller.Resume();
+                    Require(!controller.IsPaused, "Resume readback failed");
+                    point.Unadvise(cookie);
+                    cookie = 0;
+                    int eventsBefore = sink.Events.Count;
+                    Require((int)actor.Run("get", "after", proxy)["status"] == 200, "Post-unadvise request failed");
+                    Until(800, () => false);
+                    report["unadviseStoppedNotifications"] = sink.Events.Count == eventsBefore;
+                }
+                report["cookieSelectedBefore"] = actor.Run("seed")["present"];
+                report["cookieSentinelBefore"] = sentinel.Run("seed")["present"];
+                try {
+                    controller.DeleteSessionCookies();
+                    report["cookieCall"] = "returned";
+                } catch (COMException error) { report["cookieCall"] = "0x" + unchecked((uint)error.ErrorCode).ToString("X8"); }
+                report["cookieSelectedAfter"] = actor.Run("read")["present"];
+                report["cookieSentinelAfter"] = sentinel.Run("read")["present"];
+                report["cookieReseeded"] = actor.Run("seed")["present"];
+                report["cookieSelectedAfterOwnReset"] = actor.Run("reset")["present"];
+                report["cookieSentinelAfterOwnReset"] = sentinel.Run("read")["present"];
+                sentinel.Run("reset");
+                if (started) {
+                    controller.Stop();
+                    started = false;
+                    Require(!controller.IsLogging, "Capture did not stop");
+                    Release(log);
+                    log = Secure(controller.Log, arch);
+                    report["logRows"] = Routes(log, token);
+                    controller.SaveLog(Path.Combine(output,"events.halog"), LogType.NativeLog);
+                }
+                report["passed"] = true;
+                return 0;
+            }
+        } catch (Exception error) {
+            report["error"] = error.ToString();
+            return 1;
+        } finally {
+            report["events"] = sink.Events;
+            report["callbackErrors"] = sink.Errors;
+            if (cookie != 0 && point != null) { try { point.Unadvise(cookie); } catch (COMException) {} }
+            if (started && controller != null) { try { controller.Stop(); } catch (COMException) {} }
+            Release(point);
+            Release(log);
+            if (raw != null) Marshal.FinalReleaseComObject(raw);
+            File.WriteAllText(Path.Combine(output,"result.json"),Json.Serialize(report), Utf8);
+        }
+    }
+    [STAThread]
+    private static int Main(string[] args) {
+        if (args.Length == 4 && args[0] == "actor") return Actor(args[1],args[2],args[3]);
+        if (args.Length != 3 || (args[0] != "test" && args[0] != "cookies") ||
+                (args[1] != "original" && args[1] != "archscope")) return 2;
+        return Run(args[1] == "archscope",Path.GetFullPath(args[2]),args[0] == "cookies");
+    }
+}

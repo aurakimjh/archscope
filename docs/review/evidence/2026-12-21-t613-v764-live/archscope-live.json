@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "productSource": "d084223d84f14a293ea894868b3d708722374e55",
+  "runs": {
+    "amd64": {
+      "archScope": true,
+      "clientBits": 64,
+      "passed": true,
+      "ownedProcessAttached": true,
+      "advised": true,
+      "keptNew": true,
+      "keptUpdateCompleted": true,
+      "discardRequested": true,
+      "unadviseStoppedNotifications": true,
+      "cookieSelectedBefore": true,
+      "cookieSentinelBefore": true,
+      "cookieCall": "0x80020009",
+      "cookieSelectedAfter": true,
+      "cookieSentinelAfter": true,
+      "cookieReseeded": true,
+      "cookieSelectedAfterOwnReset": false,
+      "cookieSentinelAfterOwnReset": true,
+      "logRows": [
+        "keep",
+        "after"
+      ],
+      "events": [
+        {
+          "kind": "new",
+          "label": "keep",
+          "complete": true,
+          "discard": false,
+          "status": 200
+        },
+        {
+          "kind": "update",
+          "label": "keep",
+          "complete": true,
+          "discard": false,
+          "status": 200
+        },
+        {
+          "kind": "new",
+          "label": "drop",
+          "complete": true,
+          "discard": true,
+          "status": 200
+        }
+      ],
+      "callbackErrors": [],
+      "durableAttributedRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "attribution": "confirmed",
+          "status": 200,
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "attribution": "confirmed",
+          "status": 200,
+          "bodyOmitted": true
+        }
+      ],
+      "allFixtureRequestsHTTP200": 4,
+      "halogExportSha256": "73afb42a9998922050624c13fb0da988b26e2998096d17339c657746e53ca57c",
+      "desktopSha256": "6db59ab85a14fd2d0de59723a5f970cd279d7471fd31da3f6b40f94bfd35ce05"
+    },
+    "386": {
+      "archScope": true,
+      "clientBits": 32,
+      "passed": true,
+      "ownedProcessAttached": true,
+      "advised": true,
+      "keptNew": true,
+      "keptUpdateCompleted": true,
+      "discardRequested": true,
+      "unadviseStoppedNotifications": true,
+      "cookieSelectedBefore": true,
+      "cookieSentinelBefore": true,
+      "cookieCall": "0x80020009",
+      "cookieSelectedAfter": true,
+      "cookieSentinelAfter": true,
+      "cookieReseeded": true,
+      "cookieSelectedAfterOwnReset": false,
+      "cookieSentinelAfterOwnReset": true,
+      "logRows": [
+        "keep",
+        "after"
+      ],
+      "events": [
+        {
+          "kind": "new",
+          "label": "keep",
+          "complete": true,
+          "discard": false,
+          "status": 200
+        },
+        {
+          "kind": "update",
+          "label": "keep",
+          "complete": true,
+          "discard": false,
+          "status": 200
+        },
+        {
+          "kind": "new",
+          "label": "drop",
+          "complete": true,
+          "discard": true,
+          "status": 200
+        }
+      ],
+      "callbackErrors": [],
+      "durableAttributedRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "attribution": "confirmed",
+          "status": 200,
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "attribution": "confirmed",
+          "status": 200,
+          "bodyOmitted": true
+        }
+      ],
+      "allFixtureRequestsHTTP200": 4,
+      "halogExportSha256": "e79e4b390da8314d9a496ee90c252c8cc476be9e13f28490a1b56e439b75e383",
+      "desktopSha256": "9987c8c9584579da02236b94dcd43e9b5ee53f48c1318e9e232d53ca8cb30581"
+    }
+  }
+}
