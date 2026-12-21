@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "engineSha256": "b307cc7bcc6c6df754c55d0432ad9e44dddd87b997cebe225c86cd922caf43ed",
+  "priorTruncationWarningAt4050Bytes": true,
+  "priorRowsWithDuplicatedDisclosure": 16,
+  "boundaryCases": [
+    {
+      "inputUTF8Bytes": 4050,
+      "commentUnchanged": true,
+      "truncationWarning": false,
+      "semanticImportDiagnostic": true
+    },
+    {
+      "inputUTF8Bytes": 4096,
+      "commentUnchanged": true,
+      "truncationWarning": false,
+      "semanticImportDiagnostic": true
+    }
+  ],
+  "referenceResave": {
+    "rowsWithExactlyOneDisclosureAfterSecondArchScopeExport": 16,
+    "rowsWithOriginalUserCommentPrefixStarStateAndOrderedNonFramingHeaders": 16,
+    "syntheticRedirectLocationPreserved": true
+  }
+}
