@@ -67,12 +67,32 @@ func TestReferenceV764StateMatrix(t *testing.T) {
 		if (row.State == models.TxComplete || row.State == models.TxFailed) != closed {
 			t.Fatalf("native completion differs from reference case %d", i)
 		}
+		if (row.Error != "") != (i&4 == 0) {
+			t.Fatalf("native error flag differs from reference case %d", i)
+		}
 		wantMS := float64(0)
 		if i&1 != 0 {
 			wantMS = 125
 		}
 		if row.TotalMS != wantMS {
 			t.Fatalf("native timing differs from reference case %d", i)
+		}
+	}
+	encoded, err := EncodeTransactionsCodePage(rows, 65001)
+	if err != nil {
+		t.Fatal(err)
+	}
+	exported, err := Decode(encoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := exported.Transactions()
+	if err != nil || len(got) != len(rows) {
+		t.Fatal("reference state matrix reimport failed", err)
+	}
+	for i := range rows {
+		if got[i].State != rows[i].State || (got[i].Error != "") != (rows[i].Error != "") {
+			t.Fatalf("native write changed the state or error flag for case %d", i)
 		}
 	}
 }

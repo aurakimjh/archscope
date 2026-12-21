@@ -262,12 +262,15 @@ func (f *File) transactions(decodedLimit int64) ([]models.CaptureTransaction, er
 		if o.extra[2].object != nil {
 			completeTick = numeric(o.extra[2].object.get("RequestComplete"))
 		}
+		failed := o.get("SR_Result").tag == 0
 		if numeric(o.get("Request_Stage")) == 4 || completeTick != 0 {
 			tx.State = models.TxComplete
-			if tx.StatusCode == 0 || o.get("SR_Result").tag == 0 {
+			if tx.StatusCode == 0 || failed {
 				tx.State = models.TxFailed
 				tx.Error = "Legacy request failed or closed without a final HTTP response"
 			}
+		} else if failed {
+			tx.Error = "Legacy request reports a failure while still pending"
 		}
 		if name := text(o.get("ProcessName")); name != "" {
 			name = strings.ReplaceAll(name, "\\", "/")
@@ -438,7 +441,7 @@ func EncodeTransactionsCodePage(entries []models.CaptureTransaction, codepage in
 		}
 		if !closed {
 			fields[1].value = value{tag: 6, n: 1}
-			fields[2].value = boolean(false)
+			fields[2].value = boolean(tx.Error == "")
 			fields[7].value = date(0)
 		}
 		for _, s := range stringsToWrite {
