@@ -10,6 +10,7 @@ import (
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/admission"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/automation"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/models"
+	parser "github.com/aurakimjh/archscope/apps/engine-native/internal/parsers/httpcapture"
 	"math"
 	"strings"
 	"sync"
@@ -429,7 +430,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 			filtered := []Object{}
 			for i, row := range rows {
 				matches := c.filter.matches(row)
-				items[i] = entryObject(row)
+				items[i] = entryObject(row, c.loaded != "")
 				entry := items[i].(Typed)
 				entry.Object.(Properties)["IsFiltered"] = matches
 				if matches {
@@ -658,7 +659,7 @@ func (c Collection) Invoke(_ context.Context, name string, args []any, put bool)
 	}
 	return nil, fmt.Errorf("collection member/index unavailable")
 }
-func entryObject(tx models.CaptureTransaction) Object {
+func entryObject(tx models.CaptureTransaction, loaded bool) Object {
 	process := ""
 	pid := int32(0)
 	if tx.Process != nil {
@@ -674,8 +675,18 @@ func entryObject(tx models.CaptureTransaction) Object {
 			size = unavailable("decoded content length was not captured")
 		}
 	}
-	if !complete {
+	if !complete && !(loaded && tx.Response.BodyStorage == "inline" && tx.Response.BodySize >= 0) {
 		size = unavailable("response content is still pending")
+	}
+	mimeType, _, _ := strings.Cut(tx.Response.ContentType, ";")
+	request := messageObject(tx.Request)
+	content := Properties{"MimeType": strings.TrimSpace(mimeType), "ContentType": tx.Response.ContentType, "Size": size, "BodyStorage": tx.Response.BodyStorage}
+	if tx.Request.BodySize >= 0 {
+		request["PostDataSize"] = tx.Request.BodySize
+	}
+	if loaded {
+		request["PostData"] = retainedBody(tx.Request)
+		content["Data"] = retainedBody(tx.Response)
 	}
 	// The installed V7.6.4 interface has two appended slots beyond the older
 	// sample declaration. Its numeric connection ID and textual stage are not
@@ -683,9 +694,22 @@ func entryObject(tx models.CaptureTransaction) Object {
 	// Keep unsupported observations explicit instead of inventing vendor data.
 	connection := unavailable("numeric reference connection ID was not captured")
 	stage := unavailable("reference capture stage was not captured")
-	return Typed{"ILogEntry", Properties{"ConnectionId": connection, "Stage": stage, "URL": tx.URL, "Method": tx.Method, "HTTPStatusCode": tx.StatusCode, "Result": tx.StatusText, "ProcessID": pid, "ProcessName": process, "SeqNO": tx.Sequence, "IsComplete": complete, "IsRedirect": tx.StatusCode >= 300 && tx.StatusCode < 400, "RedirectURL": tx.RedirectURL, "HasError": tx.Error != "", "ErrorMessage": tx.Error, "BytesSent": tx.Request.TransferSize, "BytesReceived": tx.Response.TransferSize, "TimeStart": automationDate(tx.StartedAt), "TimeEnd": automationDate(tx.EndedAt), "TimeDuration": int32(math.Round(tx.TotalMS)), "Request": Typed{"IRequest", messageObject(tx.Request)}, "Response": Typed{"IResponse", messageObject(tx.Response)}, "Content": Typed{"IResponseContent", Properties{"MimeType": tx.Response.ContentType, "ContentType": tx.Response.ContentType, "Size": size, "BodyStorage": tx.Response.BodyStorage}}}}
+	return Typed{"ILogEntry", Properties{"ConnectionId": connection, "Stage": stage, "URL": tx.URL, "Method": tx.Method, "HTTPStatusCode": tx.StatusCode, "Result": tx.StatusText, "ProcessID": pid, "ProcessName": process, "SeqNO": tx.Sequence, "IsComplete": complete, "IsRedirect": tx.StatusCode >= 300 && tx.StatusCode < 400, "RedirectURL": tx.RedirectURL, "HasError": tx.Error != "", "ErrorMessage": tx.Error, "BytesSent": tx.Request.TransferSize, "BytesReceived": tx.Response.TransferSize, "TimeStart": automationDate(tx.StartedAt), "TimeEnd": automationDate(tx.EndedAt), "TimeDuration": int32(math.Round(tx.TotalMS)), "Request": Typed{"IRequest", request}, "Response": Typed{"IResponse", messageObject(tx.Response)}, "Content": Typed{"IResponseContent", content}}}
 }
-func messageObject(message models.HTTPMessage) Object {
+
+type comBody string
+
+func retainedBody(message models.HTTPMessage) any {
+	if message.BodyStorage != "inline" || (message.BodyPreview == "" && message.BodySize != 0) {
+		return unavailable("complete body text was not retained")
+	}
+	if len(message.BodyPreview) > parser.DefaultMaxBodyBytes {
+		return unavailable("retained body text exceeds the import body limit")
+	}
+	return comBody(message.BodyPreview)
+}
+
+func messageObject(message models.HTTPMessage) Properties {
 	headers := make([]Object, len(message.Headers))
 	for i, field := range message.Headers {
 		headers[i] = Typed{"INameValue", Properties{"Name": field.Name, "Value": field.Value}}

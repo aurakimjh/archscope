@@ -39,6 +39,11 @@ const (
 )
 
 var ole32 = windows.NewLazySystemDLL("ole32.dll")
+var oleaut32 = windows.NewLazySystemDLL("oleaut32.dll")
+var createArray = oleaut32.NewProc("SafeArrayCreateVector")
+var accessArray = oleaut32.NewProc("SafeArrayAccessData")
+var unaccessArray = oleaut32.NewProc("SafeArrayUnaccessData")
+var destroyArray = oleaut32.NewProc("SafeArrayDestroy")
 var user32 = windows.NewLazySystemDLL("user32.dll")
 var coRegister = ole32.NewProc("CoRegisterClassObject")
 var coRevoke = ole32.NewProc("CoRevokeClassObject")
@@ -419,6 +424,28 @@ func setVariant(server *Server, target *ole.VARIANT, value any) error {
 	case float64:
 		target.VT = ole.VT_R8
 		target.Val = int64(math.Float64bits(v))
+	case comBody:
+		array, _, _ := createArray.Call(uintptr(ole.VT_UI1), 0, uintptr(len(v)))
+		if array == 0 {
+			return fmt.Errorf("COM byte array allocation failed")
+		}
+		if len(v) != 0 {
+			var data *byte
+			result, _, _ := accessArray.Call(array, uintptr(unsafe.Pointer(&data)))
+			if result != ok {
+				destroyArray.Call(array)
+				return fmt.Errorf("COM byte array access failed: 0x%x", result)
+			}
+			copy(unsafe.Slice(data, len(v)), string(v))
+			result, _, _ = unaccessArray.Call(array)
+			if result != ok {
+				destroyArray.Call(array)
+				return fmt.Errorf("COM byte array release failed: 0x%x", result)
+			}
+		}
+		// Ownership passes to the caller's VARIANT once the array is unlocked.
+		target.VT = ole.VT_ARRAY | ole.VT_UI1
+		target.Val = int64(array)
 	case Object:
 		n := server.wrap(v, nil, false)
 		target.VT = ole.VT_DISPATCH

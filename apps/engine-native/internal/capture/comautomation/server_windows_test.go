@@ -85,6 +85,24 @@ func TestConnectionPointIdentityAndLifetime(t *testing.T) {
 	}
 }
 
+func TestNativeCOMBodyVariant(t *testing.T) {
+	for _, value := range []comBody{"", "한글\x00body"} {
+		var variant ole.VARIANT
+		if err := setVariant(nil, &variant, value); err != nil {
+			t.Fatal(err)
+		}
+		if variant.VT != ole.VT_ARRAY|ole.VT_UI1 {
+			t.Fatalf("unexpected body VARIANT type %x", variant.VT)
+		}
+		if got := string(variant.ToArray().ToByteArray()); got != string(value) {
+			t.Fatalf("body bytes mismatch: length %d, expected %d", len(got), len(value))
+		}
+		if err := ole.VariantClear(&variant); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 type testEventSink struct {
 	Table        *uintptr
 	New, Updates int

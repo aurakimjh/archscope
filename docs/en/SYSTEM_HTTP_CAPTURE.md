@@ -1629,6 +1629,13 @@ filter. SaveLog exports the active view and preserves the source log. On importe
 HALOG, the Size preset uses the stored received byte count including headers.
 For live explicit-proxy data, the existing body-size measurement applies.
 
+Loaded logs expose complete retained UTF-8 bodies through IRequest.PostData
+and IResponseContent.Data as byte arrays. The import body limit bounds each
+return value. Payloads discarded by redaction, omission or truncation remain
+unavailable. Live
+log enumeration remains metadata-only. MimeType returns the media type
+without the header parameters and ContentType includes the full value.
+
 MaxLogSize is a latest-row count (reference bundled manual), default zero. The
 automation snapshot and SaveLog use that retained view; increasing the limit
 does not resurrect evicted IDs. The implementation accepts 0..100000 rows, with

@@ -54,6 +54,45 @@ func TestCOMControlPreservesScopeIdentityAndOwnSession(t *testing.T) {
 		t.Fatal("stale controller targeted another session")
 	}
 }
+
+func TestCOMBodiesAreLimitedToRetainedOfflineText(t *testing.T) {
+	ctx := context.Background()
+	row := models.CaptureTransaction{
+		State:    models.TxRequestSent,
+		Request:  models.HTTPMessage{BodyStorage: "inline", BodySize: 3, BodyPreview: "가"},
+		Response: models.HTTPMessage{BodyStorage: "inline", BodySize: 3, BodyPreview: "나", ContentType: "text/plain; charset=utf-8"},
+	}
+	read := func(entry Object, section, name string) (any, error) {
+		t.Helper()
+		view, err := entry.Invoke(ctx, section, nil, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return view.(Object).Invoke(ctx, name, nil, false)
+	}
+	loaded := entryObject(row, true)
+	for _, field := range []struct {
+		section, name string
+		want          any
+	}{
+		{"Request", "PostData", comBody("가")},
+		{"Request", "PostDataSize", int64(3)},
+		{"Content", "Data", comBody("나")},
+		{"Content", "MimeType", "text/plain"},
+		{"Content", "Size", int64(3)},
+	} {
+		if got, err := read(loaded, field.section, field.name); err != nil || got != field.want {
+			t.Fatalf("%s.%s = %v, %v", field.section, field.name, got, err)
+		}
+	}
+	if _, err := read(entryObject(row, false), "Content", "Data"); err == nil {
+		t.Fatal("live metadata offered a body")
+	}
+	row.Response.BodyStorage = "truncated"
+	if _, err := read(entryObject(row, true), "Content", "Data"); err == nil {
+		t.Fatal("truncated content was exposed as a complete COM body")
+	}
+}
 func TestCOMLogSnapshotCaseAndEnumeration(t *testing.T) {
 	reads := 0
 	controller := New(func(ctx context.Context, call automation.Call) (any, error) {
@@ -171,7 +210,7 @@ func TestReferenceDispatchIDsEnumsAndTimeUnits(t *testing.T) {
 			t.Fatal(number, actual, err)
 		}
 	}
-	row := entryObject(models.CaptureTransaction{StartedAt: "1970-01-01T00:00:00Z", TotalMS: 125})
+	row := entryObject(models.CaptureTransaction{StartedAt: "1970-01-01T00:00:00Z", TotalMS: 125}, false)
 	value, err := row.Invoke(context.Background(), "TimeStart", nil, false)
 	if err != nil || value != comDate(25569) {
 		t.Fatal("OLE DATE conversion", value, err)
@@ -180,7 +219,7 @@ func TestReferenceDispatchIDsEnumsAndTimeUnits(t *testing.T) {
 	if err != nil || value != int32(125) {
 		t.Fatal("duration must stay integer milliseconds", value, err)
 	}
-	if _, err := entryObject(models.CaptureTransaction{}).Invoke(context.Background(), "TimeStart", nil, false); err == nil {
+	if _, err := entryObject(models.CaptureTransaction{}, false).Invoke(context.Background(), "TimeStart", nil, false); err == nil {
 		t.Fatal("unknown date became a fabricated timestamp")
 	}
 }
