@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "arch": "386",
+  "source": "76b33a6a25d6566458ee29ddf668d69ac03e2181",
+  "executableSha256": "edb4c3cb89798ed08f9ae69529e581732f63836df27ced1e09577f72f9bfa2f9",
+  "passed": true,
+  "control": {
+    "visible": true,
+    "staleProcessIdentityRejected": true,
+    "concurrentStartExecutedOnce": true,
+    "conflictingReplayRejected": true,
+    "activeStartAndDetachRejected": true,
+    "staleClearRejected": true,
+    "canceledIncompleteRequestHadNoEffectAndIDReusable": true,
+    "eventPageSize": 2,
+    "orderedEvents": 6,
+    "invalidCursorRequestedResync": true,
+    "captured": 2,
+    "pausedRequestForwarded": true,
+    "persisted": 2,
+    "dropped": 0
+  },
+  "session": {
+    "lockedOverwriteRejected": true,
+    "priorFileBytePreserved": true,
+    "noStagingFilesAfterFailure": true,
+    "retrySavedRows": 2,
+    "xmlRoundTripFieldEquality": true,
+    "orderedIDs": true,
+    "selectedIDRetained": true,
+    "unicodeAnnotationRetained": true,
+    "duplicateCookiePathsRetained": true,
+    "offlineFullAndCompactXML": true,
+    "offlineFixtureSha256": "3f5bba364b478468ae41da4a16cd98f929d1f59a164f0aec6dadf59b807c7b11",
+    "halogRepeatedCommentExports": [
+      26,
+      4050,
+      4096
+    ],
+    "wrongExtensionRejectedWithoutOutput": true,
+    "xmlSha256": "a8fc122a0a10f65b5b6e77806b3e972f4b019ff69c3d876a6165341b2458b2cd"
+  }
+}
