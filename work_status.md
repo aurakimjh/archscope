@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-21 - Windows controller, live exchanges, and HALOG interoperability
+
+Both production Windows builds passed controller cancellation and replay,
+locked XML overwrite recovery, and save/reopen with ordered IDs, selection,
+and duplicate cookies. Both forwarded live interim responses and a 302,
+preserved chunked upload/download payloads and trailers at the endpoints,
+and streamed a response before the origin finished. The two captured rows
+reopened with their stored interim responses and selection. Installed V7.6.4
+re-saved the public 16-row HALOG state matrix and seven derived exports for
+ArchScope reimport. The HALOG writer now preserves the 4,096-byte annotation
+limit across repeated exports, with boundaries verified on both architectures.
+All 16 full cases remain PARTIAL and T-613 remains PENDING.
+[Verification records and remaining conditions](docs/review/evidence/2026-12-21-t613-parity-followup/README.md).
+
 ## 2026-12-21 - Isolated Windows fault recovery
 
 The dedicated Windows 11 Enterprise LTSC evaluation guest booted in VirtualBox
