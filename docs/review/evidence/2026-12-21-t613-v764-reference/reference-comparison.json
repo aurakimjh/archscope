@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "referenceVersion": "7.6.4.508",
+  "captureStarted": false,
+  "sourceCommit": "d084223d84f14a293ea894868b3d708722374e55",
+  "fixtureSha256": {
+    "genuineStates": "40bb5f2d57829fcd28f42d38624eafe3331246ef1e8968f8a10a782f4161b15c",
+    "derivedMatrix": "bc398b8be6d84321f193f010c41d4991a11d8da524e1f3a72a4389fd26947f7e"
+  },
+  "reference64BitActivation": "0x8002801D",
+  "addedTransferByteBoundaries": [
+    299,
+    300,
+    301,
+    51200,
+    102400
+  ],
+  "baselineDifferentSizePresets": [
+    "11",
+    "12",
+    "16"
+  ],
+  "baselineEntryFlagsInverse": true,
+  "architectures": {
+    "amd64": {
+      "desktopSha256": "6db59ab85a14fd2d0de59723a5f970cd279d7471fd31da3f6b40f94bfd35ce05",
+      "compiledVendorClientSha256": "c334c1efbf4a1836edb36da022164aa4ced40d4f6b32939a5ef1edf2c4db1ff3",
+      "genuineStateRows": 16,
+      "derivedFilterRows": 17,
+      "matchingPresetViews": 16,
+      "cacheOriginPresetRefused": true,
+      "filteredNativeRows": 5,
+      "retainedRequestAndResponseHashesMatch": true,
+      "reopenedRowsInInstalledV7": 33,
+      "fullAndCompactXMLAndURLListCompared": true,
+      "cleanPerUserRegistrationAndRemoval": true,
+      "remainingOwnedDesktopProcesses": 0
+    },
+    "386": {
+      "desktopSha256": "9987c8c9584579da02236b94dcd43e9b5ee53f48c1318e9e232d53ca8cb30581",
+      "compiledVendorClientSha256": "8cf1fc6fb1182276f76b6ac71b4247a1de9f00cc79165eed1d31a24f96771f13",
+      "genuineStateRows": 16,
+      "derivedFilterRows": 17,
+      "matchingPresetViews": 16,
+      "cacheOriginPresetRefused": true,
+      "filteredNativeRows": 5,
+      "retainedRequestAndResponseHashesMatch": true,
+      "reopenedRowsInInstalledV7": 33,
+      "fullAndCompactXMLAndURLListCompared": true,
+      "cleanPerUserRegistrationAndRemoval": true,
+      "remainingOwnedDesktopProcesses": 0
+    }
+  },
+  "semanticHeaderComparisonTrimmedOptionalWhitespace": true,
+  "regeneratedNativeContentLengthVerifiedOnReferenceReopen": true,
+  "referenceCompactRetainsPostData": true,
+  "archScopeCompactOmitsBothBodies": true,
+  "originalMissingPIDAccepted": true,
+  "archScopeMissingPIDRejected": true
+}

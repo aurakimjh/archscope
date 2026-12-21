@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-21 - V7.6.4 typed COM and export comparison
+
+An x86 client built from the installed HTTP Analyzer 7.6.4.508 type library
+ran against the reference. Vendor-typed amd64 and x86 clients then passed
+isolated per-user registration, activation and cleanup on both ArchScope
+builds. The reference and ArchScope agreed on the 16 supported filter
+presets, retained-body hashes, and completion and failure flags after fixes
+to the COM filter view, loaded-body getters and HALOG failure projection.
+The active POST filter saved five rows. V7 reopened 33 rows from each
+ArchScope build. Full and compact XML were compared under their respective
+format contracts. The reference's x64 activation, cache-origin preset
+support, live operations and remaining UI comparisons stay open. T-613
+remains PENDING. [Reference evidence and remaining cases](docs/review/evidence/2026-12-21-t613-v764-reference/README.md).
+
 ## 2026-12-21 - Windows service client and second logon session
 
 Both production Windows architectures confirmed direct HTTP attribution for
