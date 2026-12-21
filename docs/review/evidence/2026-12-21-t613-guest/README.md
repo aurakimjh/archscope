@@ -104,4 +104,27 @@ driver lifecycle tests used the original guest firewall policy.
 [Microsoft WFP error codes](https://learn.microsoft.com/windows/win32/fwp/wfp-error-codes) and
 [WinDivert receive shutdown](https://reqrypt.org/windivert-doc.html#divert_shutdown).
 
+## Direct WinDivert capture through recovery
+
+The approved temporary inbound rule covered the isolated guest adapter, its
+IPv4 address, the single host-only peer, TCP, and the exact copied production
+executable. The test added the rule before launching each application and
+read back the exact relay port before sending requests. This followed an
+initial 386 attempt where Windows created a block rule before the relay could
+be authorized. Existing block rules stayed in place. Each final run removed
+its test rule and verified zero matching rules in the active store.
+
+Both fixed builds captured six direct HTTP 200 requests with confirmed PID and
+process start-time attribution. Windows reported `STOP_PENDING` while the
+running app held the driver handle. Closing the capture let the driver stop.
+The app refused a new capture while the driver was disabled. After restoring
+demand-start, both architectures finalized four new confirmed HTTP 200 rows.
+All six baseline rows kept their committed bytes and reopened with their
+selected request. The independent comparison matched all exported fields
+under the existing readback policy. [Direct capture receipts](windivert-interruption.json).
+
+The host-only HTTP peer and the guest test worker stopped. The virtual NIC was
+disconnected, the guest display timeout returned to five minutes, and Windows
+shut down normally.
+
 T-613 remains `PENDING` under the original contract. [Remaining cases](remaining.json).

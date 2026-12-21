@@ -6,7 +6,7 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
-## 2026-12-21 - Isolated Windows volume exhaustion and virtual power loss
+## 2026-12-21 - Isolated Windows fault recovery
 
 The dedicated Windows 11 Enterprise LTSC evaluation guest booted in VirtualBox
 with Secure Boot enabled. Abrupt guest power-off during production capture
@@ -23,7 +23,10 @@ The initial WinDivert capture timed out on three matching guest firewall
 blocks. `4a87ce83` addresses the intermittent 386 duplicate WFP object error
 when reopening the driver. Both fixed Windows builds passed the disabled
 driver refusal, start-mode restore, and native receive shutdown and restart.
-Direct capture recovery and its retained-row comparison remain open.
+With a temporary rule restricted to the host-only test peer, both also captured
+six confirmed direct requests, preserved their bytes and selection across the
+driver fault, and finalized four new confirmed requests after recovery. Both
+exports matched the store. The temporary guest rules were removed.
 [Guest, volume, and power-loss receipts](docs/review/evidence/2026-12-21-t613-guest/README.md).
 
 ## 2026-12-21 - Isolated Windows fault environment preflight

@@ -21,8 +21,8 @@
       "evidence": "automation",
       "description": "Selected PID plus start-time attribution through explicit proxy",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Owned x86/x64 PID/start attribution, multi-selection and actual Chrome routing recorded",
-      "remaining": "Service/other-session/proxy-ignoring reach and full original-client comparison"
+      "verifiedSlice": "Owned x86/x64 PID/start attribution, multi-selection and actual Chrome routing recorded The fixed amd64/386 production binaries confirmed the exact selected client PID and start time on direct synthetic HTTP traffic through WinDivert before and after driver recovery.",
+      "remaining": "Windows service and other-session clients, additional proxy-ignoring capture combinations, and full original-client comparison"
     },
     {
       "id": "EXCHANGE-01",
@@ -147,8 +147,8 @@
       "evidence": "native_observation",
       "description": "Long capture, page reentry, restart and recovery",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Prior fixed two-hour capture/reentry/recovery and current four original import-memory screens recorded Current Windows amd64 forced-exit recovery retained all 12 IDs and exact bytes, removed both synthetic orphan artifacts, and saved/reopened 12 rows. The native summary reported one recovery and 62 B discarded. Both current production Windows architectures completed the 7200-second explicit-proxy workload with bodies disabled, 128 retained rows, recurring Clear and pause/resume, native reentry and matching store/export. The first amd64 ECONNRESET is preserved; the same-conditions retry passed. Production amd64 and 386 on source2150f813 passed the unchanged 10-cycle fixed-load and matched-idle screening, including memory, handles, threads and independent export/native readback. Sustained Windows manifest sharing contention and forced restart on both retain committed rows and permit explicit retry or normal reopen. The scoped HTTP upstream fix addressed the first paired engine TCP pressure failure and the unchanged paired engine workload passed. The Windows reserve injection and bounded Linux tmpfs checks keep their original scope. The same production build on a dedicated Windows 11 LTSC VirtualBox guest passed actual NTFS volume exhaustion and abrupt virtual power loss on both application architectures, retaining all 12 committed baseline rows and selection. The dedicated Windows SCM fixture stop and restart was verified on amd64 and 386, preserving 12 baseline rows byte for byte and reopening a matching 14-row export with its selection. The fixed Windows production binaries refused a disabled WinDivert driver and restarted after restoring it. The pinned native adapter received ERROR_NO_DATA from a controlled WinDivert receive shutdown and restarted on amd64 and 386.",
-      "remaining": "Direct Windows WinDivert capture and retained-row comparisons through driver recovery, additional input/load/pressure and handle ownership conditions, physical-device power-loss variants, and independent full acceptance."
+      "verifiedSlice": "Prior fixed two-hour capture/reentry/recovery and current four original import-memory screens recorded Current Windows amd64 forced-exit recovery retained all 12 IDs and exact bytes, removed both synthetic orphan artifacts, and saved/reopened 12 rows. The native summary reported one recovery and 62 B discarded. Both current production Windows architectures completed the 7200-second explicit-proxy workload with bodies disabled, 128 retained rows, recurring Clear and pause/resume, native reentry and matching store/export. The first amd64 ECONNRESET is preserved; the same-conditions retry passed. Production amd64 and 386 on source2150f813 passed the unchanged 10-cycle fixed-load and matched-idle screening, including memory, handles, threads and independent export/native readback. Sustained Windows manifest sharing contention and forced restart on both retain committed rows and permit explicit retry or normal reopen. The scoped HTTP upstream fix addressed the first paired engine TCP pressure failure and the unchanged paired engine workload passed. The Windows reserve injection and bounded Linux tmpfs checks keep their original scope. The same production build on a dedicated Windows 11 LTSC VirtualBox guest passed actual NTFS volume exhaustion and abrupt virtual power loss on both application architectures, retaining all 12 committed baseline rows and selection. The dedicated Windows SCM fixture stop and restart was verified on amd64 and 386, preserving 12 baseline rows byte for byte and reopening a matching 14-row export with its selection. The fixed Windows production binaries refused a disabled WinDivert driver and restarted after restoring it. The pinned native adapter received ERROR_NO_DATA from a controlled WinDivert receive shutdown and restarted on amd64 and 386. Both fixed builds captured six direct HTTP exchanges before the WinDivert driver fault, preserved their bytes and selection in matching exports, and finalized four new confirmed exchanges after retry. The isolated temporary firewall rules were removed.",
+      "remaining": "Additional input/load/pressure and handle ownership conditions, physical-device power-loss variants, and independent full acceptance."
     }
   ],
   "nextLocalSlices": [
@@ -157,9 +157,9 @@
   ],
   "environmentDependent": [
     "Actual physical keyboard/IME/OS-DPI and fluent-speaker checks",
-    "Service/transparent driver reach in an isolated supported host",
+    "Windows service and other-session transparent capture reach",
     "Official signer/installer upgrade and clean-user COM registration",
-    "Actual Windows driver interruption and isolated physical-device power-loss variants",
+    "Isolated physical-device power-loss variants",
     "Independent full-parity review"
   ],
   "evidence": {
@@ -169,6 +169,7 @@
     "diskExhaustion": "disk-exhaustion.json",
     "serviceInterruption": "service-interruption.json",
     "windivertDiagnostics": "windivert-diagnostics.json",
-    "windivertStartupRecovery": "windivert-startup-recovery.json"
+    "windivertStartupRecovery": "windivert-startup-recovery.json",
+    "windivertInterruption": "windivert-interruption.json"
   }
 }
