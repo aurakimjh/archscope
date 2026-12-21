@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-21 - V7.6.4 x64 type library and live COM baseline
+
+Stale user interface mappings owned by a missing remoting-test executable
+caused the original x64 activation error. Removing those backed-up test
+mappings restored the original IID binding. Both original client bitnesses
+read the same 16 public rows and passed idle Advise and Unadvise. Clean native
+remoting passed on both architectures with the new machine-registry preflight.
+Both ArchScope builds passed live typed event delivery, pre-storage discard,
+unsubscribe, and the durable check. The explicit ArchScope COM refusal left
+both test cookies present. The in-process reset cleared only the owner's marker.
+Windows cancelled the isolated original install request. The original live
+event and cookie comparisons remain pending.
+[Receipts and remaining cases](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
+
 ## 2026-12-21 - V7.6.4 typed COM and export comparison
 
 An x86 client built from the installed HTTP Analyzer 7.6.4.508 type library

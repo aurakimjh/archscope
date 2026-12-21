@@ -322,9 +322,48 @@ internal static class VendorLive {
             File.WriteAllText(Path.Combine(output,"result.json"),Json.Serialize(report), Utf8);
         }
     }
+    private static int OriginalSubscription(string output) {
+        object raw = null;
+        ILog log = null;
+        IConnectionPoint point = null;
+        int token = 0;
+        var report = new Dictionary<string, object>();
+        report["clientBits"] = IntPtr.Size * 8;
+        report["passed"] = false;
+        var sink = new LiveSink();
+        try {
+            raw = Activator.CreateInstance(Type.GetTypeFromCLSID(Original, true));
+            var controller = (IHTTPAnalyzerStandAlone)raw;
+            log = controller.Log;
+            Require(!controller.IsLogging && log.Count == 0, "A recording or loaded log was already open");
+            Guid wanted = typeof(ILogEvents).GUID;
+            ((IConnectionPointContainer)log).FindConnectionPoint(ref wanted, out point);
+            Guid actual;
+            point.GetConnectionInterface(out actual);
+            Require(actual == wanted, "Unexpected outgoing interface");
+            point.Advise(sink, out token);
+            Require(token != 0, "Empty subscription identifier");
+            point.Unadvise(token);
+            token = 0;
+            report["outgoingIID"] = actual.ToString("B");
+            report["idleAdviseAndUnadvise"] = true;
+            report["passed"] = true;
+            return 0;
+        } catch (Exception error) {
+            report["error"] = error.ToString();
+            return 1;
+        } finally {
+            if (token != 0) point.Unadvise(token);
+            Release(point);
+            Release(log);
+            if (raw != null) Marshal.FinalReleaseComObject(raw);
+            File.WriteAllText(Path.Combine(output, "result.json"), Json.Serialize(report), Utf8);
+        }
+    }
     [STAThread]
     private static int Main(string[] args) {
         if (args.Length == 4 && args[0] == "actor") return Actor(args[1],args[2],args[3]);
+        if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
         if (args.Length != 3 || (args[0] != "test" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         return Run(args[1] == "archscope",Path.GetFullPath(args[2]),args[0] == "cookies");

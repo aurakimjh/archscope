@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "referenceVersion": "7.6.4.508",
+  "idleSubscriptions": {
+    "x86": {
+      "clientBits": 32,
+      "passed": true,
+      "outgoingIID": "{b2077f52-4e22-4a6e-9055-1be6de830661}",
+      "idleAdviseAndUnadvise": true,
+      "clientSHA256": "2bd042a2680c71cb5f0d9bc7feceffcbfa2994adeb75fa20bc19533dc44a20c4"
+    },
+    "x64": {
+      "clientBits": 64,
+      "passed": true,
+      "outgoingIID": "{b2077f52-4e22-4a6e-9055-1be6de830661}",
+      "idleAdviseAndUnadvise": true,
+      "clientSHA256": "38f60b3db9692851f0be214c472363b9de2d0ca123672c55074f56692eb0a9bd"
+    }
+  },
+  "referenceLiveEventAndCookieComparison": "PENDING",
+  "guestInstall": {
+    "installerSha256": "f25541dee8f859b62c642d2e6e835c247900b5bc94a00cdbc4d894bab83796dd",
+    "catalogMatch": true,
+    "signatureMatchesInstalledReference": true,
+    "snapshotCreated": true,
+    "windowsInstallerLaunch": "CANCELLED",
+    "referenceInstalled": false,
+    "vendorDriversPresent": 0,
+    "defaultRoutes": 0
+  }
+}

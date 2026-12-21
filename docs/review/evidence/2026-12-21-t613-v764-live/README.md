@@ -47,3 +47,16 @@ The [typed client](VendorLive.cs) uses the existing V7.6.4 imported type
 libraries for both architectures. The [guest runner](run-live.ps1) starts it
 under the isolated test account. The [host peer](peer.mjs) serves only the
 synthetic routes on the host-only adapter.
+
+## Original event subscription
+
+The installed original accepted Advise and Unadvise on its ILogEvents
+connection point from both x86 and x64 early-bound clients while idle. The
+isolated installer matched the published package hash and the certificate on
+the installed reference. Windows cancelled the install request. The guest
+reported zero vendor drivers, installers, and default routes after the
+request. The original live callback and foreign-process cookie tests remain
+pending. [Original subscription and installation receipt](reference-idle.json) ·
+[Windows Package Manager installer manifest](https://github.com/microsoft/winget-pkgs/blob/master/manifests/i/IEInspector/HTTPAnalyzer/7.6.4/IEInspector.HTTPAnalyzer.installer.yaml)
+
+[Remaining acceptance cases](remaining.json)
