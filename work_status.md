@@ -6,6 +6,19 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-21 - Windows service client and second logon session
+
+Both production Windows architectures confirmed direct HTTP attribution for
+an SCM-managed LocalService client in session 0, the primary desktop in
+session 1, and a different standard user at the guest console in session 2.
+All-sessions captured all three clients. Current-session captured only
+session 1. Selecting the service or the second-session client captured only
+that process. Requests outside the scope still reached the peer. Each
+capture reopened with the verified attribution and selection. Temporary
+guest resources were removed and VirtualBox shut down the guest normally.
+T-613 stays PENDING under the existing contract.
+[Windows scope receipts and remaining cases](docs/review/evidence/2026-12-21-t613-session-scope/README.md).
+
 ## 2026-12-21 - Windows controller, live exchanges, and HALOG interoperability
 
 Both production Windows builds passed controller cancellation and replay,

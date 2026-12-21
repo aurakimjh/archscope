@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "phase": "full",
+  "arch": "amd64",
+  "source": "76b33a6a25d6566458ee29ddf668d69ac03e2181",
+  "executableSha256": "4dafc1bdd1c4dd4f7324fa8532007727c4aa8374b7794ec7a5f4925e1400f6d5",
+  "captureBodies": false,
+  "passed": true,
+  "scopes": [
+    {
+      "scope": "all_sessions",
+      "attempted": 6,
+      "directHttp200": 6,
+      "captured": 6,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "service",
+        "current",
+        "other"
+      ],
+      "bypassedRoles": [],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "9c9b209223fac8d9c529efb4875c403373f5a9aafeb02fa96b03c60b3dc3ad60"
+    },
+    {
+      "scope": "current_session",
+      "attempted": 6,
+      "directHttp200": 6,
+      "captured": 2,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "current"
+      ],
+      "bypassedRoles": [
+        "service",
+        "other"
+      ],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "90459b0869b24c15474635d0ff8be4da16c20e267fdcc3f16509c5edddaaac83"
+    },
+    {
+      "scope": "selected",
+      "selectedRole": "service",
+      "attempted": 6,
+      "directHttp200": 6,
+      "captured": 2,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "service"
+      ],
+      "bypassedRoles": [
+        "current",
+        "other"
+      ],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "592aa4c91e9dfe3cbaa81b90bc55660c15566b86766ccebcedeb437e234aea9b"
+    },
+    {
+      "scope": "selected",
+      "selectedRole": "other",
+      "attempted": 6,
+      "directHttp200": 6,
+      "captured": 2,
+      "dropped": 0,
+      "exactPidStartAndWindowsSession": true,
+      "capturedRoles": [
+        "other"
+      ],
+      "bypassedRoles": [
+        "service",
+        "current"
+      ],
+      "committedAndReopenedRowsMatch": true,
+      "exportSha256": "445d9ae7eb77a6a14c3d6a00cda38c58956d3c5df6f39f1909a9cd495f1a6bf3"
+    }
+  ],
+  "windowsSessions": {
+    "service": 0,
+    "current": 1,
+    "other": 2
+  },
+  "serviceScmPidAndLocalServiceMatch": true,
+  "staleServiceStartRejected": true,
+  "remainingScopedRules": 0,
+  "independentHostPeerHTTP200": 27
+}

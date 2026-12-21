@@ -43,3 +43,34 @@ architecture and a unique 12-character hexadecimal attempt ID. It reads the
 build manifest and uses the isolated guest fixture directory created by the
 administrator. The temporary inbound rule covers the test executable, relay
 port, IPv4 peer and host-only interface. The receipts record its removal.
+
+## Second interactive logon session
+
+A standard local user signed in to the guest console in Windows session 2.
+The primary account stayed signed in and disconnected in session 1. The
+guest's administrator verified that the interactive-task client matched the
+second user's Windows SID, session and fixture executable. The SCM client
+continued running as LocalService in session 0.
+
+| Scope | Successful HTTP requests per build | Captured per build |
+| --- | ---: | --- |
+| All sessions | 6 | 2 service, 2 primary, and 2 second-session |
+| Current session | 6 | 2 primary |
+| Selected service process | 6 | 2 service |
+| Selected second-session process | 6 | 2 second-session |
+
+The host peer independently received the 24 requests and three baseline
+requests once per build. The excluded requests reached the peer. The recorded
+rows matched the exact PID, creation time and Windows session. All four
+captures on each build reported zero drops. The committed and reopened rows
+matched the attribution check and retained their selection.
+[amd64](logon-scope-amd64.json) · [386](logon-scope-386.json)
+
+The worker removed both dedicated SCM services, scheduled tasks, the temporary
+local user and peer rules. The host peer stopped, its guest virtual NIC was
+disconnected, and Windows shut down normally. [Guest receipt](guest-scope.json)
+
+The [remaining inventory](remaining.json) records the two verified client
+types against PROCESS-01 and COVERAGE-01. T-613 stays PENDING with all 16
+contract cases PARTIAL. The full original-client comparison and remaining
+application coverage still require evidence.

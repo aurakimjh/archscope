@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "guestBuild": "26100",
+  "secureBoot": true,
+  "defaultRouteCount": 0,
+  "primarySession": 1,
+  "primarySessionWhenFullRan": "Disconnected and signed in",
+  "otherSession": 2,
+  "otherSessionWhenFullRan": "Active console",
+  "otherUserSidAndExecutableConfirmedAgainstTaskProcess": true,
+  "serviceSession": 0,
+  "remainingGuestFixtureServices": 0,
+  "remainingGuestFixtureTasks": 0,
+  "remainingGuestBootstrapTasks": 0,
+  "remainingGuestFixtureProcesses": 0,
+  "remainingGuestFixtureFirewallRules": 0,
+  "remainingGuestFixtureLocalUsers": 0,
+  "hostPeerStopped": true,
+  "guestNicDisconnected": true,
+  "guestPoweredOffAfterGracefulShutdown": true
+}
