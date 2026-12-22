@@ -14,7 +14,7 @@ const server = http.createServer((request, response) => {
     response.writeHead(404).end();
     return;
   }
-  if (match[3] && match[2] !== 'keep') {
+  if (match[3] && match[2] !== 'keep' && match[2] !== 'drop') {
     response.writeHead(404).end();
     return;
   }

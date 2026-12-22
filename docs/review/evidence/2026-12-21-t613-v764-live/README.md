@@ -157,4 +157,29 @@ The guest was restored and powered off, and the fixture listener was
 stopped after the final run.
 [Cross-bitness and timing receipt](reference-timing-matrix.json)
 
+## In-flight ArchScope admission
+
+The Windows COM sink now receives a redacted, incomplete OnNewEntry before
+response headers are available. Its decision follows the request ID and
+capture generation through persistence and survives unsubscribe and live
+row eviction. A kept request still produces one completed OnUpdateEntry
+after storage. Requests without an early decision use the existing
+pre-storage callback.
+
+In the isolated VirtualBox guest, production amd64 and 386 both passed the
+fast and paced variants through the controller. The same tests paced the
+discarded response as well as the kept response. Both requests started with
+an incomplete callback and status -1. The peer returned HTTP 200 and the
+client read each response to the end. DiscardIt suppressed the discarded
+row in the journal, stopped COM log, and reopened HALOG. The existing Log
+connection point also passed on both architectures. Pause, resume and
+unsubscribe still excluded the expected callbacks and rows.
+
+The first cold baseline run omitted the kept request and delivered no
+completed update. A same-conditions repeat and the paced baseline showed
+completed metadata at the first callback with both retained rows. The
+corrected runs used the same admission and completed-update deadlines.
+The isolated guest was restored and powered off after validation.
+[Windows in-flight admission receipt](archscope-inflight.json)
+
 [Remaining acceptance cases](remaining.json)

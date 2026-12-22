@@ -1,6 +1,6 @@
 param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,
     [ValidatePattern('^[a-z0-9-]+$')][string]$Batch,
-    [ValidateSet('test','test-log','cookies')][string]$Mode,
+    [ValidateSet('test','test-log','test-progress','cookies')][string]$Mode,
     [ValidateSet(0,32,64)][int]$TargetBits = 0,
     [ValidateSet('fast','paced')][string]$Pace = 'fast',
     [ValidateSet('standard','observe')][string]$Window = 'standard')

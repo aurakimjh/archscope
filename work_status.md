@@ -6,6 +6,19 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - COM admission while a request is in flight
+
+COM-owned captures now deliver OnNewEntry with redacted pending metadata.
+The pipeline preserves DiscardIt by request ID and generation and confirms
+accepted decisions before durable storage. OnUpdateEntry still reports
+the committed row.
+
+Both Windows builds passed fast and paced controller subscriptions and the
+existing Log subscription in the isolated VirtualBox guest. Retained rows
+matched the stopped log, durable journal and reopened HALOG. Discarded
+requests reached the peer and stayed out of storage. T-613 remains PENDING.
+[Windows in-flight admission evidence](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
+
 ## 2026-12-22 - V7.6.4 callback timing and cross-bitness cookies
 
 The VirtualBox rerun varied the COM client and WinINet target bitness

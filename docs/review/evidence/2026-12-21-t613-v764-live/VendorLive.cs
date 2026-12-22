@@ -153,7 +153,7 @@ internal static class VendorLive {
         Win(session != IntPtr.Zero, "InternetOpen");
         IntPtr handle = IntPtr.Zero;
         try {
-            string query = pace == "paced" && label == "keep" ? "?pace=staged" : "";
+            string query = pace == "paced" ? "?pace=staged" : "";
             long startedTick = Stopwatch.GetTimestamp();
             handle = InternetOpenUrl(session, Peer + "/t613/" + token + "/" + label + query, null, 0,
                 0x84000000, IntPtr.Zero);
@@ -272,7 +272,7 @@ internal static class VendorLive {
         return rows;
     }
     private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents,
-            int targetBits, string pace, bool extended) {
+            int targetBits, string pace, bool extended, bool paceDiscardedRequest) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
@@ -323,7 +323,9 @@ internal static class VendorLive {
                         Until(7000, () => false);
                         report["keptUpdateCompletedBeforeDrop"] = sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete);
                     }
-                    Require((int)actor.Run("get", "drop", proxy)["status"] == 200, "Discarded request did not reach peer");
+                    var dropped = actor.Run("get", "drop", proxy, paceDiscardedRequest ? pace : "fast");
+                    Require((int)dropped["status"] == 200, "Discarded request did not reach peer");
+                    report["dropResponse"] = dropped;
                     report["discardRequested"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "drop" && e.discard));
                     controller.Pause();
                     Require(controller.IsPaused, "Pause readback failed");
@@ -422,7 +424,7 @@ internal static class VendorLive {
         if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
         bool extended = args.Length == 6 && args[5] == "observe";
         if ((args.Length != 3 && args.Length != 5 && !extended) ||
-                (args[0] != "test" && args[0] != "test-log" && args[0] != "cookies") ||
+                (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         int bits = IntPtr.Size * 8;
         string pace = "fast";
@@ -433,6 +435,6 @@ internal static class VendorLive {
             if (pace != "fast" && pace != "paced") return 2;
         }
         return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
-            args[0] == "test-log", bits, pace, extended);
+            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress");
     }
 }

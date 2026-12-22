@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "541df720bcaf066bbcbaf85f612c8fa34a0865aa",
+  "productFixCommit": "71a2cb080e7f5ae30bea18f7cd65bacf46e06be2",
+  "environment": "Windows 11 LTSC VirtualBox guest, isolated host-only HTTP, explicit proxy",
+  "responseProfiles": {
+    "fastBodyBytes": 27,
+    "pacedBodyBytes": 16227,
+    "pacedInitialDelayMs": 800,
+    "pacedFinalBodyDelayMs": 1800,
+    "standardCompletedUpdateWaitMs": 3000,
+    "admissionTimeoutMs": 500
+  },
+  "coldBaselineObservation": {
+    "completedUpdateObserved": false,
+    "stoppedRows": [
+      "after"
+    ],
+    "sameConditionsWarmRerun": "Captured both retained requests with completion-state OnNewEntry"
+  },
+  "baseline": [
+    {
+      "architecture": "amd64",
+      "connectionPoint": "controller",
+      "pace": "fast",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 69.4,
+          "bodyEndMs": 72.1,
+          "onNewEntryMs": 59.9,
+          "onNewEntryRelativeToBodyEndMs": -12.2,
+          "onNewEntryComplete": true,
+          "onNewEntryStatus": 200,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 493.7
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 62.6,
+          "bodyEndMs": 62.6,
+          "onNewEntryMs": 25.9,
+          "onNewEntryRelativeToBodyEndMs": -36.7,
+          "onNewEntryComplete": true,
+          "onNewEntryStatus": 200,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "d738629fa08da976593900567955e459281317fed54938b57f8d20129f299d57"
+    },
+    {
+      "architecture": "amd64",
+      "connectionPoint": "controller",
+      "pace": "paced",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 885.7,
+          "bodyEndMs": 2676.8,
+          "onNewEntryMs": 2681.8,
+          "onNewEntryRelativeToBodyEndMs": 5.0,
+          "onNewEntryComplete": true,
+          "onNewEntryStatus": 200,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 2732.4
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 812.7,
+          "bodyEndMs": 2613.8,
+          "onNewEntryMs": 2616.7,
+          "onNewEntryRelativeToBodyEndMs": 2.9,
+          "onNewEntryComplete": true,
+          "onNewEntryStatus": 200,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "93057204efc76ad1766d3680a920339fb47d8c826e0e2a7a6114e264ca8596ce"
+    }
+  ],
+  "fixed": [
+    {
+      "architecture": "amd64",
+      "connectionPoint": "controller",
+      "pace": "fast",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 194.3,
+          "bodyEndMs": 198.4,
+          "onNewEntryMs": 50.0,
+          "onNewEntryRelativeToBodyEndMs": -148.3,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 370.6
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 40.3,
+          "bodyEndMs": 40.3,
+          "onNewEntryMs": 14.1,
+          "onNewEntryRelativeToBodyEndMs": -26.2,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "204eb6962fb03e3e712ac162099c47130b0a614c7c64e423166a08e504740da8",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "architecture": "amd64",
+      "connectionPoint": "controller",
+      "pace": "paced",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 1016.1,
+          "bodyEndMs": 2808.6,
+          "onNewEntryMs": 152.9,
+          "onNewEntryRelativeToBodyEndMs": -2655.8,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 2925.6
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 814.1,
+          "bodyEndMs": 2613.9,
+          "onNewEntryMs": 5.3,
+          "onNewEntryRelativeToBodyEndMs": -2608.6,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "9fcdb0596004a5eef34ec92436108aef41718eae8eb547ca64aca6fd2c83d956",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "architecture": "amd64",
+      "connectionPoint": "log",
+      "pace": "fast",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 516.2,
+          "bodyEndMs": 516.9,
+          "onNewEntryMs": 370.3,
+          "onNewEntryRelativeToBodyEndMs": -146.7,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 710.8
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 49.0,
+          "bodyEndMs": 49.0,
+          "onNewEntryMs": 24.9,
+          "onNewEntryRelativeToBodyEndMs": -24.0,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "3504a9fddd9b2a45b332c8b68cefa280a4f2ca724a7ec331adf827e5d3e9df06",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "architecture": "386",
+      "connectionPoint": "controller",
+      "pace": "fast",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 968.5,
+          "bodyEndMs": 969.2,
+          "onNewEntryMs": 637.8,
+          "onNewEntryRelativeToBodyEndMs": -331.4,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 979.3
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 33.2,
+          "bodyEndMs": 33.3,
+          "onNewEntryMs": 15.5,
+          "onNewEntryRelativeToBodyEndMs": -17.8,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "a7270ce7c6aa3b5afddfc7329f12bd9ae7e6d55bb75b0f99b9e374cc14a987d1",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "architecture": "386",
+      "connectionPoint": "controller",
+      "pace": "paced",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 1155.8,
+          "bodyEndMs": 2946.0,
+          "onNewEntryMs": 287.6,
+          "onNewEntryRelativeToBodyEndMs": -2658.4,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 3195.5
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 16227,
+          "headersMs": 819.4,
+          "bodyEndMs": 2620.1,
+          "onNewEntryMs": 7.8,
+          "onNewEntryRelativeToBodyEndMs": -2612.4,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "ab76f44efe187a6871e656bb485efd4cd91e418e03ae7a3a709e68abf53e7dfd",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "architecture": "386",
+      "connectionPoint": "log",
+      "pace": "fast",
+      "requests": {
+        "keep": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 485.2,
+          "bodyEndMs": 485.6,
+          "onNewEntryMs": 429.7,
+          "onNewEntryRelativeToBodyEndMs": -55.9,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": false,
+          "completedUpdateCount": 1,
+          "completedUpdateMs": 523.4
+        },
+        "drop": {
+          "httpStatus": 200,
+          "transferredBytes": 27,
+          "headersMs": 46.9,
+          "bodyEndMs": 46.9,
+          "onNewEntryMs": 24.0,
+          "onNewEntryRelativeToBodyEndMs": -22.9,
+          "onNewEntryComplete": false,
+          "onNewEntryStatus": -1,
+          "discardIt": true,
+          "completedUpdateCount": 0,
+          "completedUpdateMs": null
+        }
+      },
+      "peerHTTP200Count": 4,
+      "unadviseStoppedNotifications": true,
+      "stoppedRows": [
+        "keep",
+        "after"
+      ],
+      "reopenedNativeRows": [
+        "keep",
+        "after"
+      ],
+      "halogSha256": "76c9b7048f0e1b89d5497bb6a1063da4c325dc900b9e9e182b46bf5c63b5f11d",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "restoredPreInstallSnapshot": true,
+    "guestPoweredOff": true,
+    "guestNetworkDetached": true,
+    "temporaryPeerStopped": true
+  },
+  "nativeWindowsProductTests": {
+    "amd64": "PASS",
+    "386": "PASS",
+    "packages": [
+      "admission",
+      "stream",
+      "session",
+      "comautomation",
+      "archscope-app"
+    ]
+  },
+  "desktopSHA256": {
+    "amd64": "cf5689676ff77cd059e72d14e6bede63c61f928e8eb1192d96638127d1a1291e",
+    "386": "ae6427d9a60edc8c9351c505cdb25ce18f07676e8dd08d3930c6e7351e1aaa2f"
+  }
+}
