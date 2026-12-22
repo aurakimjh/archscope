@@ -40,6 +40,8 @@ type Controller struct {
 	maxLogSize                   int
 	stillCaptureWhenHidden       bool
 	hidePaused                   bool
+	responseProgress             responseProgress
+	snapshotGeneration           uint64
 	snapshotSource               string
 	eventEpoch                   uint64
 	lastRows                     []models.CaptureTransaction
@@ -415,6 +417,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 				}
 			}
 			key = fmt.Sprintf("%s:%s:%d:%d", current.ID, current.State, current.Generation, stats.SnapshotVersion)
+			c.snapshotGeneration = current.Generation
 			c.snapshotSource = fmt.Sprintf("session:%s:%d:%d", current.ID, current.Generation, c.eventEpoch)
 		}
 		if c.cachedLog == nil || key != c.cachedKey {

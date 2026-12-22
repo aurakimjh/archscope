@@ -385,6 +385,35 @@ func (p *Pipeline) LiveWindow() []models.CaptureTransaction {
 	return window
 }
 
+// AdmittedResponses returns redacted, payload-free metadata for in-flight
+// responses that have already passed the early COM admission callback.
+func (p *Pipeline) AdmittedResponses() []models.CaptureTransaction {
+	p.mu.RLock()
+	defer p.mu.RUnlock()
+	if len(p.progressAdmissions) == 0 {
+		return nil
+	}
+	var rows []models.CaptureTransaction
+	for _, id := range p.liveOrder {
+		tx := p.liveByID[id]
+		if tx.State != models.TxReceiving {
+			continue
+		}
+		decision := p.progressAdmissions[admissionKey{id, tx.Generation}]
+		if decision == nil {
+			continue
+		}
+		select {
+		case <-decision.done:
+			if decision.decided && decision.allowed {
+				rows = append(rows, tx)
+			}
+		default:
+		}
+	}
+	return rows
+}
+
 func (p *Pipeline) LiveMetadata(tx models.CaptureTransaction) models.CaptureTransaction {
 	return metadataOnly(p.redact(tx))
 }

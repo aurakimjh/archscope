@@ -194,7 +194,9 @@ func main() {
 		return visible.Load(), nil
 	}
 	if options.COMServer {
-		server, err := comautomation.Start(captureService.executeAutomation, comautomation.WithAdmission(captureService.manager.Admissions()))
+		server, err := comautomation.Start(captureService.executeAutomation,
+			comautomation.WithAdmission(captureService.manager.Admissions()),
+			comautomation.WithResponseProgress(captureService.manager.AdmittedResponses))
 		if err != nil {
 			log.Fatal(err)
 		}

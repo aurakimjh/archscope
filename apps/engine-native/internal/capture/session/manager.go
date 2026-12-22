@@ -581,6 +581,16 @@ func (m *Manager) LiveWindow(id SessionID) ([]models.CaptureTransaction, error) 
 	return m.pipeline.LiveWindow(), nil
 }
 
+func (m *Manager) AdmittedResponses(id SessionID, generation uint64) ([]models.CaptureTransaction, bool) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	if id == "" || id != m.session.ID || generation != m.session.Generation ||
+		m.session.State != StateRunning || m.session.Paused || m.pipeline == nil {
+		return nil, false
+	}
+	return m.pipeline.AdmittedResponses(), true
+}
+
 func (m *Manager) Stats(id SessionID) (Stats, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()

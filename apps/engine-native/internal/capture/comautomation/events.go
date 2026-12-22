@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+
+	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture"
 )
 
 // A Log reference remains live across SetFilter and new capture snapshots.
@@ -28,8 +30,9 @@ type logEvent struct {
 	Entry Object
 }
 type eventCursor struct {
-	Source string
-	Seen   map[string][32]byte
+	Source    string
+	Seen      map[string][32]byte
+	Receiving map[string][32]byte
 }
 
 // A durable writer can remember an earlier callback while a COM lifecycle
@@ -59,8 +62,8 @@ func (c *Controller) resetAdmissionHistory() {
 	c.preOrder = nil
 }
 
-// Poll events describe the persisted view. The admission adapter sends new-entry
-// callbacks before storage; already-admitted rows produce only update events.
+// Poll events describe committed rows and response changes for admitted
+// requests. The admission adapter sends new-entry callbacks before storage.
 // Prime an Advise subscription without replaying pre-existing rows.
 func (c *Controller) pollEvents(ctx context.Context, cursor *eventCursor, prime bool) ([]logEvent, error) {
 	if _, err := c.Invoke(ctx, "__snapshot", nil, false); err != nil {
@@ -71,6 +74,7 @@ func (c *Controller) pollEvents(ctx context.Context, cursor *eventCursor, prime 
 	source := fmt.Sprintf("%s:%d", c.snapshotSource, c.eventEpoch)
 	if cursor.Source != source {
 		cursor.Seen = nil
+		cursor.Receiving = nil
 		cursor.Source = source
 	}
 	next := make(map[string][32]byte, len(c.lastRows))
@@ -96,6 +100,36 @@ func (c *Controller) pollEvents(ctx context.Context, cursor *eventCursor, prime 
 		out = append(out, logEvent{row.ID, !exists && !priorAdmission, entry})
 	}
 	cursor.Seen = next
+	if c.responseProgress == nil || c.loaded != "" || c.sessionID == "" {
+		return out, nil
+	}
+	progress, active := c.responseProgress(capture.SessionID(c.sessionID), c.snapshotGeneration)
+	if !active {
+		return out, nil
+	}
+	if len(progress) == 0 {
+		cursor.Receiving = nil
+		return out, nil
+	}
+	receiving := make(map[string][32]byte, len(progress))
+	for _, row := range progress {
+		if _, committed := next[row.ID]; committed {
+			continue
+		}
+		raw, err := json.Marshal(row)
+		if err != nil {
+			continue
+		}
+		fingerprint := sha256.Sum256(raw)
+		receiving[row.ID] = fingerprint
+		if prime || cursor.Receiving[row.ID] == fingerprint {
+			continue
+		}
+		entry := entryObject(row, false).(Typed)
+		entry.Object.(Properties)["IsFiltered"] = c.filter.matches(row)
+		out = append(out, logEvent{ID: row.ID, Entry: entry})
+	}
+	cursor.Receiving = receiving
 	return out, nil
 }
 func (c *Controller) discardEntry(id, source string) {

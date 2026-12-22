@@ -78,6 +78,20 @@ func TestProgressAdmissionSurvivesRolloverAndUnsubscribe(t *testing.T) {
 		if err := p.TrackProgress(tx); err != nil {
 			t.Fatal(err)
 		}
+		receiving := tx
+		receiving.State, receiving.StatusCode = models.TxReceiving, 200
+		if err := p.TrackProgress(receiving); err != nil {
+			t.Fatal(err)
+		}
+		rows := p.AdmittedResponses()
+		if id == "discard" {
+			if len(rows) != 1 || rows[0].ID != "keep" {
+				t.Fatal("discarded response became visible", rows)
+			}
+		} else if len(rows) != 1 || rows[0].ID != id || rows[0].State != models.TxReceiving ||
+			rows[0].StatusCode != 200 || rows[0].Request.BodyPreview != "" {
+			t.Fatal("incorrect admitted response metadata", rows)
+		}
 	}
 	listening = false
 	tx.ID, tx.State = "discard", models.TxReceiving

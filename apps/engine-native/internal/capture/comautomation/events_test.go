@@ -67,3 +67,78 @@ func TestEventPrimeUpdateDiscardAndSessionReset(t *testing.T) {
 		t.Fatal("stale subscription state retained")
 	}
 }
+
+func TestReceivingUpdateDoesNotConsumeCompletedUpdate(t *testing.T) {
+	var rows, progress []models.CaptureTransaction
+	version := uint64(1)
+	active := true
+	c := New(func(_ context.Context, call automation.Call) (any, error) {
+		switch call.Command {
+		case "status":
+			return capture.Session{ID: "session", State: capture.StateRunning, Generation: 2}, nil
+		case "stats":
+			return capture.Stats{SnapshotVersion: version}, nil
+		case "legacy-log":
+			return rows, nil
+		}
+		return nil, nil
+	})
+	c.sessionID = "session"
+	c.responseProgress = func(id capture.SessionID, generation uint64) ([]models.CaptureTransaction, bool) {
+		if id != "session" || generation != 2 {
+			t.Errorf("incorrect progress source: %s generation %d", id, generation)
+		}
+		return progress, active
+	}
+
+	cursor := &eventCursor{}
+	poll := func(prime bool) []logEvent {
+		t.Helper()
+		events, err := c.pollEvents(context.Background(), cursor, prime)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return events
+	}
+	checkUpdate := func(events []logEvent, id string, complete bool) {
+		t.Helper()
+		if len(events) != 1 || events[0].New || events[0].ID != id {
+			t.Fatal(events)
+		}
+		props := events[0].Entry.(Typed).Object.(Properties)
+		if props["IsComplete"] != complete || props["HTTPStatusCode"] != 200 {
+			t.Fatal(props)
+		}
+	}
+	if events := poll(true); len(events) != 0 {
+		t.Fatal(events)
+	}
+	progress = []models.CaptureTransaction{{ID: "slow", Generation: 2, State: models.TxReceiving, StatusCode: 200}}
+	checkUpdate(poll(false), "slow", false)
+	if events := poll(false); len(events) != 0 {
+		t.Fatal("duplicate receiving update", events)
+	}
+	active = false
+	if events := poll(false); len(events) != 0 {
+		t.Fatal("a paused capture published progress", events)
+	}
+	active = true
+	if events := poll(false); len(events) != 0 {
+		t.Fatal("resuming replayed an unchanged receiving update", events)
+	}
+
+	c.rememberAdmission("session", 2, "slow")
+	row := progress[0]
+	row.State = models.TxComplete
+	rows = append(rows, row)
+	version++
+	checkUpdate(poll(false), "slow", true)
+	if events := poll(false); len(events) != 0 {
+		t.Fatal("a reported completion was repeated or overwritten by progress", events)
+	}
+
+	c.rememberAdmission("session", 2, "fast")
+	rows = append(rows, models.CaptureTransaction{ID: "fast", Generation: 2, State: models.TxComplete, StatusCode: 200})
+	version++
+	checkUpdate(poll(false), "fast", true)
+}

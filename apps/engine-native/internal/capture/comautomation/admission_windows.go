@@ -23,6 +23,9 @@ type admissionAnswer struct {
 }
 
 func setAdmissionHub(s *Server, hub *admission.Hub) { s.hub = hub }
+
+func setResponseProgress(s *Server, read responseProgress) { s.responseProgress = read }
+
 func nativeController(object Object) *Controller {
 	if c, ok := object.(*Controller); ok {
 		return c
@@ -36,6 +39,7 @@ func nativeController(object Object) *Controller {
 }
 func (s *Server) newController() (*Controller, error) {
 	c := New(s.execute)
+	c.responseProgress = s.responseProgress
 	if s.hub == nil {
 		return c, nil
 	}

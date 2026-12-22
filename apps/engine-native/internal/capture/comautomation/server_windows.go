@@ -111,6 +111,7 @@ var _ [0 - unsafe.Offsetof(nativeObject{}.Table)]byte
 
 type Server struct {
 	hub               *admission.Hub
+	responseProgress  responseProgress
 	admissionRequests chan *admissionRequest
 	typeInfos         map[string]uintptr
 	metadataDirectory string

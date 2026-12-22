@@ -1771,8 +1771,10 @@ Stop, last Unadvise and owner release cancel pending decisions; generation
 checks prevent a pre-Clear completion from entering the new log. External calls
 run without controller, manager or store locks. An uncooperative external RPC
 can still occupy its STA, but capture waits and queue growth remain bounded.
-Post-persistence notifications for admitted rows are updates, avoiding a second
-new-entry cancellation. Public scripts do not receive the internal owner token.
+An admitted request can produce an incomplete OnUpdateEntry when its response
+headers become available during a poll. Identical in-flight snapshots are
+coalesced. The committed row still produces a completed update. Public scripts
+do not receive the internal owner token.
 
 Common race tests and real synthetic local-proxy Stop/Clear/Pause tests pass on
 Mac. Native STA discard/reentrant-stop tests compile for amd64/386 and will run
