@@ -386,32 +386,44 @@ func (p *Pipeline) LiveWindow() []models.CaptureTransaction {
 }
 
 // AdmittedResponses returns redacted, payload-free metadata for in-flight
-// responses that have already passed the early COM admission callback.
-func (p *Pipeline) AdmittedResponses() []models.CaptureTransaction {
+// responses. Looking up a specific admitted request also supports its state
+// before response headers have arrived.
+func (p *Pipeline) AdmittedResponses(requestID string) []models.CaptureTransaction {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	if len(p.progressAdmissions) == 0 {
 		return nil
 	}
+	if requestID != "" {
+		tx := p.liveByID[requestID]
+		if (tx.State == models.TxRequestSent || tx.State == models.TxReceiving) && p.wasAdmitted(tx) {
+			return []models.CaptureTransaction{tx}
+		}
+		return nil
+	}
 	var rows []models.CaptureTransaction
 	for _, id := range p.liveOrder {
 		tx := p.liveByID[id]
-		if tx.State != models.TxReceiving {
-			continue
-		}
-		decision := p.progressAdmissions[admissionKey{id, tx.Generation}]
-		if decision == nil {
-			continue
-		}
-		select {
-		case <-decision.done:
-			if decision.decided && decision.allowed {
-				rows = append(rows, tx)
-			}
-		default:
+		if tx.State == models.TxReceiving && p.wasAdmitted(tx) {
+			rows = append(rows, tx)
 		}
 	}
 	return rows
+}
+
+// wasAdmitted is called with p.mu held. The writer removes the decision before
+// committing, so a committed row cannot be selected for a periodic refresh.
+func (p *Pipeline) wasAdmitted(tx models.CaptureTransaction) bool {
+	decision := p.progressAdmissions[admissionKey{tx.ID, tx.Generation}]
+	if decision == nil {
+		return false
+	}
+	select {
+	case <-decision.done:
+		return decision.decided && decision.allowed
+	default:
+		return false
+	}
 }
 
 func (p *Pipeline) LiveMetadata(tx models.CaptureTransaction) models.CaptureTransaction {

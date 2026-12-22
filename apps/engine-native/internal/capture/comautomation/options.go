@@ -12,9 +12,9 @@ type Option func(*Server)
 
 func WithAdmission(hub *admission.Hub) Option { return func(s *Server) { setAdmissionHub(s, hub) } }
 
-type responseProgress func(capture.SessionID, uint64) ([]models.CaptureTransaction, bool)
+type responseProgress func(capture.SessionID, uint64, string) ([]models.CaptureTransaction, bool)
 
 // WithResponseProgress connects the redacted, in-flight view of a capture.
-func WithResponseProgress(read func(capture.SessionID, uint64) ([]models.CaptureTransaction, bool)) Option {
+func WithResponseProgress(read func(capture.SessionID, uint64, string) ([]models.CaptureTransaction, bool)) Option {
 	return func(s *Server) { setResponseProgress(s, read) }
 }

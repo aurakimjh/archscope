@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"sort"
 	"syscall"
+	"time"
 	"unsafe"
 
 	ole "github.com/go-ole/go-ole"
@@ -120,6 +121,7 @@ func pointAdvise(n *nativeObject, sink unsafe.Pointer, cookie *uint32) uintptr {
 			releaseCOM(value)
 			return exception
 		}
+		n.point.Cursor.RefreshedAt = time.Now()
 	}
 	n.point.Next++
 	if n.point.Next == 0 {
@@ -238,7 +240,7 @@ func connectionClone(n *nativeObject, out *uintptr) uintptr {
 
 // Called on the server STA after its posted poll message. Never invoke a client
 // from a capture worker or while a controller/server lock is held.
-func (s *Server) publishLogEvents() {
+func (s *Server) publishLogEvents(refresh bool) {
 	s.mu.Lock()
 	points := []*nativeObject{}
 	for _, n := range s.objects {
@@ -248,9 +250,18 @@ func (s *Server) publishLogEvents() {
 		}
 	}
 	s.mu.Unlock()
+	now := time.Now()
 	for _, n := range points {
 		controller := nativeController(n.point.Owner.object)
-		events, e := controller.pollEvents(context.Background(), &n.point.Cursor, false)
+		var events []logEvent
+		var e error
+		if refresh {
+			if event, ok := controller.refreshProgress(&n.point.Cursor, now); ok {
+				events = []logEvent{event}
+			}
+		} else {
+			events, e = controller.pollEvents(context.Background(), &n.point.Cursor, false)
+		}
 		if e == nil {
 			source := n.point.Cursor.Source
 			for _, event := range events {

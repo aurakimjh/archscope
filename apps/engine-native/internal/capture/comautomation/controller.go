@@ -41,6 +41,7 @@ type Controller struct {
 	stillCaptureWhenHidden       bool
 	hidePaused                   bool
 	responseProgress             responseProgress
+	firstProgress                firstProgress
 	snapshotGeneration           uint64
 	snapshotSource               string
 	eventEpoch                   uint64

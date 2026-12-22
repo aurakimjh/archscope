@@ -5,6 +5,7 @@ package comautomation
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/admission"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/models"
@@ -89,6 +90,7 @@ func (s *Server) serveAdmission() {
 		}
 		s.mu.Unlock()
 		allowed := true
+		notified := false
 		var failure error
 		for _, point := range points {
 			keys := make([]uint32, 0, len(point.point.Sinks))
@@ -96,12 +98,7 @@ func (s *Server) serveAdmission() {
 				keys = append(keys, key)
 			}
 			req.controller.mu.Lock()
-			entry := entryObject(req.tx, false).(Typed)
-			properties := entry.Object.(Properties)
-			properties["IsFiltered"] = req.controller.filter.matches(req.tx)
-			if req.tx.State == models.TxRequestSent && req.tx.StatusCode == 0 {
-				properties["HTTPStatusCode"] = int32(-1)
-			}
+			entry := req.controller.eventEntry(req.tx)
 			req.controller.mu.Unlock()
 			for _, key := range keys {
 				if req.ctx.Err() != nil {
@@ -115,6 +112,7 @@ func (s *Server) serveAdmission() {
 				_ = comCall(sink, 1)
 				discard, err := sendLogEvent(s, sink, logEvent{ID: req.tx.ID, New: true, Entry: entry})
 				releaseCOM(sink)
+				notified = true
 				if discard || err != nil {
 					allowed = false
 					failure = err
@@ -126,10 +124,15 @@ func (s *Server) serveAdmission() {
 			allowed = false
 			failure = req.ctx.Err()
 		}
-		if allowed && req.tx.State != models.TxRequestSent {
+		if allowed {
 			req.controller.mu.Lock()
 			if req.controller.sessionID == req.session {
-				req.controller.rememberAdmission(req.session, req.tx.Generation, req.tx.ID)
+				if req.tx.State != models.TxRequestSent {
+					req.controller.rememberAdmission(req.session, req.tx.Generation, req.tx.ID)
+				} else if notified && (req.controller.firstProgress.id == "" ||
+					req.controller.firstProgress.generation != req.tx.Generation) {
+					req.controller.firstProgress = firstProgress{req.tx.ID, req.tx.Generation, time.Now()}
+				}
 			}
 			req.controller.mu.Unlock()
 		}

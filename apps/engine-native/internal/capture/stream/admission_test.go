@@ -78,12 +78,20 @@ func TestProgressAdmissionSurvivesRolloverAndUnsubscribe(t *testing.T) {
 		if err := p.TrackProgress(tx); err != nil {
 			t.Fatal(err)
 		}
+		first := p.AdmittedResponses(id)
+		if id == "discard" {
+			if len(first) != 0 {
+				t.Fatal("discarded request could be refreshed", first)
+			}
+		} else if len(first) != 1 || first[0].ID != id || first[0].State != models.TxRequestSent {
+			t.Fatal("incorrect request metadata before headers", first)
+		}
 		receiving := tx
 		receiving.State, receiving.StatusCode = models.TxReceiving, 200
 		if err := p.TrackProgress(receiving); err != nil {
 			t.Fatal(err)
 		}
-		rows := p.AdmittedResponses()
+		rows := p.AdmittedResponses("")
 		if id == "discard" {
 			if len(rows) != 1 || rows[0].ID != "keep" {
 				t.Fatal("discarded response became visible", rows)
@@ -112,6 +120,9 @@ func TestProgressAdmissionSurvivesRolloverAndUnsubscribe(t *testing.T) {
 		tx.ID = id
 		if err := p.Submit(context.Background(), tx); err != nil {
 			t.Fatal(err)
+		}
+		if pending := p.AdmittedResponses(id); len(pending) != 0 {
+			t.Fatal("finished request could still be refreshed", pending)
 		}
 	}
 	page, err := st.Fetch(store.Filter{}, "", 10)

@@ -3,6 +3,7 @@ package comautomation
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture"
 	"github.com/aurakimjh/archscope/apps/engine-native/internal/capture/automation"
@@ -84,8 +85,8 @@ func TestReceivingUpdateDoesNotConsumeCompletedUpdate(t *testing.T) {
 		return nil, nil
 	})
 	c.sessionID = "session"
-	c.responseProgress = func(id capture.SessionID, generation uint64) ([]models.CaptureTransaction, bool) {
-		if id != "session" || generation != 2 {
+	c.responseProgress = func(id capture.SessionID, generation uint64, requestID string) ([]models.CaptureTransaction, bool) {
+		if id != "session" || generation != 2 || requestID != "" {
 			t.Errorf("incorrect progress source: %s generation %d", id, generation)
 		}
 		return progress, active
@@ -141,4 +142,56 @@ func TestReceivingUpdateDoesNotConsumeCompletedUpdate(t *testing.T) {
 	rows = append(rows, models.CaptureTransaction{ID: "fast", Generation: 2, State: models.TxComplete, StatusCode: 200})
 	version++
 	checkUpdate(poll(false), "fast", true)
+}
+
+func TestPeriodicRefreshTracksFirstAdmittedRequest(t *testing.T) {
+	now := time.Unix(1000, 0)
+	c := New(nil)
+	c.sessionID = "session"
+	c.firstProgress = firstProgress{"first", 3, now}
+	active := true
+	pending := map[string]models.CaptureTransaction{
+		"first":  {ID: "first", State: models.TxRequestSent, Generation: 3},
+		"second": {ID: "second", State: models.TxReceiving, Generation: 3},
+	}
+	c.responseProgress = func(id capture.SessionID, generation uint64, requestID string) ([]models.CaptureTransaction, bool) {
+		if id != "session" || generation != 3 || requestID != "first" {
+			t.Errorf("wrong refresh target: %s %d %s", id, generation, requestID)
+		}
+		if tx, ok := pending[requestID]; ok {
+			return []models.CaptureTransaction{tx}, active
+		}
+		return nil, active
+	}
+	cursor := &eventCursor{}
+	check := func(offset time.Duration, wanted bool, status int) {
+		t.Helper()
+		event, ok := c.refreshProgress(cursor, now.Add(offset))
+		if ok != wanted {
+			t.Fatalf("refresh at %v: %v, expected %v", offset, ok, wanted)
+		}
+		if wanted {
+			props := event.Entry.(Typed).Object.(Properties)
+			if event.New || event.ID != "first" || props["IsComplete"] != false {
+				t.Fatal(event, props)
+			}
+			code, err := integer(props["HTTPStatusCode"])
+			if err != nil || code != int64(status) {
+				t.Fatal(code, err, props)
+			}
+		}
+	}
+	check(100*time.Millisecond, false, 0)
+	check(400*time.Millisecond, true, -1)
+	check(450*time.Millisecond, false, 0)
+	check(800*time.Millisecond, true, -1)
+	pending["first"] = models.CaptureTransaction{ID: "first", State: models.TxReceiving, StatusCode: 200, Generation: 3}
+	active = false
+	check(1200*time.Millisecond, false, 0)
+	active = true
+	check(1600*time.Millisecond, true, 200)
+	delete(pending, "first")
+	check(2*time.Second, false, 0)
+	c.resetAdmissionHistory()
+	check(2400*time.Millisecond, false, 0)
 }

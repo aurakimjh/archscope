@@ -125,6 +125,7 @@ type Server struct {
 	owner             string
 	done              chan struct{}
 	closing           atomic.Bool
+	refreshPending    atomic.Bool
 	closeOnce         sync.Once
 }
 
@@ -618,6 +619,12 @@ func startWithClass(execute automation.Executor, classID string, options ...Opti
 		go func() {
 			ticker := time.NewTicker(250 * time.Millisecond)
 			defer ticker.Stop()
+			var refresh <-chan time.Time
+			if server.responseProgress != nil {
+				progressTicker := time.NewTicker(progressRefreshInterval)
+				defer progressTicker.Stop()
+				refresh = progressTicker.C
+			}
 			for {
 				select {
 				case <-server.done:
@@ -625,6 +632,12 @@ func startWithClass(execute automation.Executor, classID string, options ...Opti
 				case <-ticker.C:
 					if !server.closing.Load() {
 						postMessage.Call(uintptr(server.thread), 0x8001, 0, 0)
+					}
+				case <-refresh:
+					if !server.closing.Load() && server.refreshPending.CompareAndSwap(false, true) {
+						if posted, _, _ := postMessage.Call(uintptr(server.thread), 0x8003, 0, 0); posted == 0 {
+							server.refreshPending.Store(false)
+						}
 					}
 				}
 			}
@@ -637,7 +650,10 @@ func startWithClass(execute automation.Executor, classID string, options ...Opti
 			if msg.Message == 0x8002 {
 				server.serveAdmission()
 			} else if msg.Message == 0x8001 {
-				server.publishLogEvents()
+				server.publishLogEvents(false)
+			} else if msg.Message == 0x8003 {
+				server.publishLogEvents(true)
+				server.refreshPending.Store(false)
 			} else {
 				dispatchMessage.Call(uintptr(unsafe.Pointer(&msg)))
 			}
