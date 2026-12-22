@@ -6,6 +6,21 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - Approved V7.6.4.508 callback rerun
+
+The freshly installed reference completed the split-first fixture with
+both Windows clients and reopened all 12 retained rows as complete.
+x64 repeated the first pending split response at a 408.6 ms median.
+x86 completed both split responses without intermediate callbacks in
+this run. Both clients received their later immediate responses
+complete in OnNewEntry without a separate completion update.
+
+Loss of guest connectivity interrupted fresh first-immediate trials.
+The prior four reference runs were rechecked against their native exports.
+ArchScope keeps its existing single completion update for retained
+requests. T-613 remains PENDING under the existing criteria.
+[Fresh reference results](docs/review/evidence/2026-12-21-t613-v764-live/callback-repeat-reference.json).
+
 ## 2026-12-22 - COM refresh of the first in-flight entry
 
 The archived V7.6.4 guest traces confirmed the position-dependent

@@ -237,8 +237,8 @@ small immediate response could keep reporting an unchanged incomplete
 snapshot after EOF and omit completion throughout the extended
 observation. Later immediate responses arrived complete in OnNewEntry
 without a separate completion update. The fresh reference installation
-request closed without approval, so the native reference evidence for
-this comparison comes from the archived guest runs.
+request for that comparison closed before approval. A subsequent approved
+installation produced the native comparison below.
 
 ArchScope refreshes the first admitted request in each capture generation
 at a nominal 400 ms interval while the request is still in flight. This
@@ -262,5 +262,35 @@ each sequence. The `large-first` order is available for a follow-up
 reference run. After the tests, the guest was powered off and restored
 to the isolated pre-install snapshot, and the test peer was stopped.
 [Fixture source](VendorLive.cs) · [Periodic callback and storage receipt](callback-repeat.json)
+
+## Approved V7.6.4.508 guest rerun
+
+The guest installed V7.6.4.508 from the same pinned package and reported
+the expected installed executable hash. Both typed clients ran the
+split-first order through the native NetFilter capture. Both saw a
+pending OnNewEntry and a completed OnUpdateEntry on each of the two
+split responses. The initial x64 run produced six interim updates on
+the first response with a median of 408.6 ms. Its interim status and
+received-byte values stayed at `-1` and `0` until completion. The initial
+x86 run produced no interim updates. The later identical split response
+completed without interim callbacks on either client.
+
+In those split-first runs, each of the three immediate responses was
+already complete in OnNewEntry and produced no separate completed
+update. The six saved rows in each native HALOG reopened as complete.
+The new runs used the same 3 s completion window and 7 s additional
+observation for the primary immediate responses. ArchScope's acceptance
+condition still requires one completed update after its early pending
+OnNewEntry.
+
+The mixed x86 fast-first run lost Guest Control before the fixture saved
+its log. A focused retry timed out before the first request reached the
+peer. The guest's HTTP readiness probe continued to fail after warm and
+cold restarts, while the host could reach the local listener. The new
+first-immediate and repeat-confirmation cases therefore remain incomplete.
+The archived first-immediate observations were rechecked and all 36
+archived rows reopened as complete. The guest was restored to its
+pre-install snapshot and the test peer was stopped.
+[Fresh reference results, interruptions and cleanup](callback-repeat-reference.json)
 
 [Remaining acceptance cases](remaining.json)
