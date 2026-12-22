@@ -6,6 +6,22 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - V7.6.4 callback timing and cross-bitness cookies
+
+The VirtualBox rerun varied the COM client and WinINet target bitness
+independently. The reference cleared the selected 32-bit target cookie
+with either client and retained the selected 64-bit target cookie. The
+owning-process reset and independent sentinel controls passed.
+
+The paced reference runs delivered a pending OnNewEntry before response
+headers and a completed OnUpdateEntry after the body. The short reference
+response could reopen as complete without a completed live update even
+with the extended observation. ArchScope dispatches its pre-storage
+callback when the transaction is ready for admission. In-flight parity
+requires carrying the client's discard decision through final persistence.
+T-613 remains PENDING.
+[Cross-bitness and timing comparison](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
+
 ## 2026-12-22 - Installed V7.6.4 live COM comparison
 
 The approved guest install enabled live comparison with V7.6.4.508. Both

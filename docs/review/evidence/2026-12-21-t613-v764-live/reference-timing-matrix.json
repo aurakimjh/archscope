@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "139ca84b0e242917c97def345d01ab6d0bc53241",
+  "reference": {
+    "version": "7.6.4.508",
+    "installedExecutableSha256": "c1ff62b8696dd04289a8c10a3de3f3b8f2dc46c6b152417a3ccea6f4ded9aadf",
+    "driver": "Running",
+    "installerExit": 0
+  },
+  "environment": "Windows 11 LTSC VirtualBox guest, synthetic host-only HTTP, zero default routes",
+  "fixtureControl": {
+    "unchangedFastBodyBytes": 27,
+    "pacedBodyBytes": 16227,
+    "headerDelayMs": 800,
+    "nextBodyDelayMs": 1800,
+    "standardCompletedUpdateWaitMs": 3000,
+    "additionalObservationMs": 7000
+  },
+  "initialFixtureFailure": "Windows sharing violation reading an atomic actor reply. The bounded retry reran the full matrix.",
+  "archscopeDesktopSha256": {
+    "386": "065ced95b4c59457f4e60e73a2340938599f343ee127c1f788227c70fe53a219",
+    "amd64": "94b8c5eb858d06e5de26341f13d099e48b3c4dfeed55b3ad874e994797d37a99"
+  },
+  "original": [
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "pace": "fast",
+      "headersMs": 44.5,
+      "firstBodyMs": 44.9,
+      "endOfBodyMs": 44.9,
+      "firstNew": {
+        "atMs": 290.7,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 9,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "337e320d240a3a47a8a3c46790415ae2eb6ae50f21615d1b06c61053002702ca"
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "fast",
+      "headersMs": 49.6,
+      "firstBodyMs": 50.4,
+      "endOfBodyMs": 50.4,
+      "firstNew": {
+        "atMs": 285.6,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 9,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "41deda7ed05eb1bbd36b352c9dc3efbeeaee1ec1deff9d0d531eca5c1b0c784d"
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 64,
+      "pace": "fast",
+      "headersMs": 47.0,
+      "firstBodyMs": 47.6,
+      "endOfBodyMs": 47.6,
+      "firstNew": {
+        "atMs": 283.0,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 9,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "c062f1d6341e21dbc6383be4b528ec89f565a9a49f6fb9ba114dfa24170f02fc"
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "fast",
+      "headersMs": 42.8,
+      "firstBodyMs": 43.4,
+      "endOfBodyMs": 43.4,
+      "firstNew": {
+        "atMs": 331.0,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 9,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "31c998be50a31d379e7c862def55bac2ec795e61043e6e87bea59441ab43db16"
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "pace": "paced",
+      "headersMs": 846.7,
+      "firstBodyMs": 847.2,
+      "endOfBodyMs": 2643.9,
+      "firstNew": {
+        "atMs": 355.4,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2796.9,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "ea3a22ee8f8aed4dfab1457320234fd47a57adf02b33edefa1ab2c4b6bc2d54a"
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "paced",
+      "headersMs": 837.4,
+      "firstBodyMs": 837.9,
+      "endOfBodyMs": 2635.8,
+      "firstNew": {
+        "atMs": 353.5,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2799.4,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "549f60ed4d86a2a6201e11476c587169ce0c6c9741ec1a17a6ca56de57ef2fc3"
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 64,
+      "pace": "paced",
+      "headersMs": 842.5,
+      "firstBodyMs": 843.5,
+      "endOfBodyMs": 2640.2,
+      "firstNew": {
+        "atMs": 307.0,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2745.3,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "3bffcaace137d4284bee7ec7e35096b6c2e7d80ad6ddd1366fcb3432c09b1bd6"
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "paced",
+      "headersMs": 839.0,
+      "firstBodyMs": 839.6,
+      "endOfBodyMs": 2636.2,
+      "firstNew": {
+        "atMs": 334.5,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2774.5,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "66a2049a59b9376bc06ae7ff512cc42d5e8be6ef9a96027c4f251fb7a65a659b"
+    }
+  ],
+  "originalExtendedObservation": [
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "fast",
+      "headersMs": 39.1,
+      "firstBodyMs": 39.5,
+      "endOfBodyMs": 39.5,
+      "firstNew": {
+        "atMs": 256.0,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 26,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "8f8602365c8c2015919f0dd3df96e9d30dba13189f51d1ff372e26680043e052",
+      "completedUpdateBeforeDropInExtendedWindow": false
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "fast",
+      "headersMs": 37.8,
+      "firstBodyMs": 38.5,
+      "endOfBodyMs": 38.5,
+      "firstNew": {
+        "atMs": 306.4,
+        "complete": false,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 26,
+      "firstCompletedUpdateMs": null,
+      "completedUpdateInStandardWindow": false,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "41ba9f667a054ac47f6b41a793edc6465a8f21d03f196706710084eb848bfb6f",
+      "completedUpdateBeforeDropInExtendedWindow": false
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "paced",
+      "headersMs": 842.2,
+      "firstBodyMs": 842.7,
+      "endOfBodyMs": 2639.8,
+      "firstNew": {
+        "atMs": 308.8,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2740.9,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": false,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "0ee8e600d02a0e8c02d0bffaf40e2f9cd128d6504fe674928bef4138a2a3284f",
+      "completedUpdateBeforeDropInExtendedWindow": true
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "paced",
+      "headersMs": 843.7,
+      "firstBodyMs": 844.4,
+      "endOfBodyMs": 2641.6,
+      "firstNew": {
+        "atMs": 293.9,
+        "complete": false,
+        "status": -1
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 5,
+      "firstCompletedUpdateMs": 2754.2,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "returned",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "3724e3dcae7f98d64936bef238ea75a9abd637261f081517ddc4736b50234da5",
+      "completedUpdateBeforeDropInExtendedWindow": true
+    }
+  ],
+  "archscope": [
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "pace": "fast",
+      "headersMs": 1028.0,
+      "firstBodyMs": 1029.2,
+      "endOfBodyMs": 1029.2,
+      "firstNew": {
+        "atMs": 636.6,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 925.9,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "2d19d5d559edc6175521ce55cf56c2b0c9213c1485ca5f7fdfde10de3e1b9695",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "fast",
+      "headersMs": 221.9,
+      "firstBodyMs": 222.3,
+      "endOfBodyMs": 222.3,
+      "firstNew": {
+        "atMs": 159.1,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 329.0,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "a2657be94870ab734a3f509f40bc237637859aaadecff0c88a40f497f841d40d",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 64,
+      "pace": "fast",
+      "headersMs": 852.5,
+      "firstBodyMs": 853.2,
+      "endOfBodyMs": 853.2,
+      "firstNew": {
+        "atMs": 811.7,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 938.3,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "738a9db6b4edd144bdf4d54c6170d5dd83da054216cfaeeba3a71cb46b282d38",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "fast",
+      "headersMs": 287.4,
+      "firstBodyMs": 290.0,
+      "endOfBodyMs": 290.0,
+      "firstNew": {
+        "atMs": 252.6,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": true,
+      "newBeforeEndOfBody": true,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 383.0,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "d4c8aa6498b395dcba6fb4cbe0260623bdf6e369a2c16b08d38e727452e553d1",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "pace": "paced",
+      "headersMs": 858.8,
+      "firstBodyMs": 859.2,
+      "endOfBodyMs": 2652.5,
+      "firstNew": {
+        "atMs": 2659.8,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 2848.6,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "1680fe6d84990c5d8bcdf5c16611255e5141e6bdd923bb1811e04a177d60c132",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 32,
+      "pace": "paced",
+      "headersMs": 900.9,
+      "firstBodyMs": 902.0,
+      "endOfBodyMs": 2699.5,
+      "firstNew": {
+        "atMs": 2735.6,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 2819.7,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "cce03ed7e189107d6ca86d8fe2328a9f3f951a8099070af6b9917736f8148ff2",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 64,
+      "pace": "paced",
+      "headersMs": 867.3,
+      "firstBodyMs": 867.9,
+      "endOfBodyMs": 2661.3,
+      "firstNew": {
+        "atMs": 2666.5,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 2758.2,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "c122507f71d8ea78006270f86d43e1a6008290603a3c264205efe027c7260026",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "pace": "paced",
+      "headersMs": 872.6,
+      "firstBodyMs": 873.5,
+      "endOfBodyMs": 2668.0,
+      "firstNew": {
+        "atMs": 2673.8,
+        "complete": true,
+        "status": 200
+      },
+      "newBeforeHeaders": false,
+      "newBeforeEndOfBody": false,
+      "incompleteUpdates": 0,
+      "firstCompletedUpdateMs": 2836.7,
+      "completedUpdateInStandardWindow": true,
+      "selectedCookieAfterCOM": true,
+      "sentinelCookieAfterCOM": true,
+      "selectedCookieAfterOwnerReset": false,
+      "sentinelCookieAfterOwnerReset": true,
+      "cookieCall": "0x80020009",
+      "fixtureHttp200Responses": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedNativeRows": [
+        {
+          "label": "keep",
+          "status": 200,
+          "state": "complete"
+        },
+        {
+          "label": "after",
+          "status": 200,
+          "state": "complete"
+        }
+      ],
+      "halogSha256": "d9ecf26b304accde7fcfe069adfa61580fd15409f56164ea7a2633ae76db6f10",
+      "durableRows": [
+        {
+          "label": "keep",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        },
+        {
+          "label": "after",
+          "method": "GET",
+          "status": 200,
+          "attribution": "confirmed",
+          "bodyOmitted": true
+        }
+      ]
+    }
+  ],
+  "testPackageChecks": {
+    "windowsAmd64": "PASS",
+    "windows386": "PASS",
+    "packages": [
+      "comautomation",
+      "admission"
+    ]
+  },
+  "cleanup": {
+    "restoredPreInstallSnapshot": true,
+    "referenceDriverAbsentAfterRestore": true,
+    "guestPoweredOff": true,
+    "guestNetworkDetached": true,
+    "temporaryPeerStopped": true
+  }
+}

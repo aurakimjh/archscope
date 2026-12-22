@@ -107,4 +107,54 @@ The Windows desktop, COM automation and HALOG packages passed on amd64 and
 failure in `TestContentEncodingIdentityAndRepeatedHeaderBoundaries`. Both
 reproduced on the previous remote commit, `129a52c8`.
 
+## Cross-bitness timing and session-cookie comparison
+
+The owned WinINet process and the COM client were built and selected
+independently at 32 and 64 bits. All eight reference runs returned normally
+from DeleteSessionCookies. The selected 32-bit process lost its cookie with
+either COM client. The selected 64-bit process retained its cookie with
+either COM client. Each independent sentinel retained its own cookie, and
+every owning-process reset cleared only its selected test cookie. These
+results identify the selected process bitness as the differentiating factor
+in this fixture. The vendor's internal reason for the difference remains
+unverified. WinINet documents that an in-memory session cookie is available
+only to the process that created it.
+[Microsoft WinINet cookie scope](https://learn.microsoft.com/en-us/windows/win32/wininet/managing-cookies)
+
+All four original combinations delivered OnNewEntry with an incomplete
+entry and an unknown status before WinINet reported the response headers
+in the paced response. Each delivered a completed HTTP 200 update after
+the client read the final body bytes.
+The fast response had a late OnNewEntry and no completed OnUpdateEntry in
+the standard window. Two separate fast runs also went seven more seconds
+without a completed update before the next request. Both stopped rows still
+reopened as complete. The paced fixture changes both the response duration
+and the amount of data, so the results compare those two response profiles
+as a whole.
+
+ArchScope has a different event path. The capture writer runs the
+OnNewEntry admission decision with the completed transaction before
+storage. OnUpdateEntry is read from the committed rows. In the four paced
+runs, the original delivered OnNewEntry 2.28 to 2.33 seconds before the
+client finished reading the body. ArchScope delivered it 5 to 36 ms after
+that point. Matching the original's early notifications requires an
+in-flight entry and a discard decision that remains effective through
+final persistence.
+[IEInspector event documentation](https://www.ieinspector.com/httpanalyzer/newinv3)
+
+All eight ArchScope runs delivered a completed update and passed discard
+and unsubscribe checks. Their native exports and durable journals each
+contained only the two retained requests. ArchScope preserved both cookie
+markers in every combination and returned its existing COM error. The
+Windows COM and admission package tests passed on amd64 and 386.
+
+The fixture now records the header and body boundaries using the same
+guest performance counter as the COM sink. A Windows sharing violation in
+one trial was resolved by retrying just the file handoff inside the
+existing timeout. The standard callback deadline was kept for both
+profiles and the extended observation ran as a separate diagnostic.
+The guest was restored and powered off, and the fixture listener was
+stopped after the final run.
+[Cross-bitness and timing receipt](reference-timing-matrix.json)
+
 [Remaining acceptance cases](remaining.json)
