@@ -182,4 +182,49 @@ corrected runs used the same admission and completed-update deadlines.
 The isolated guest was restored and powered off after validation.
 [Windows in-flight admission receipt](archscope-inflight.json)
 
+## Reference update cadence and response progress
+
+Four live V7.6.4.508 runs compared the x86 and x64 clients with two
+request orders. Each run used eight response profiles. The fixture varied
+header delay and final-body delay independently while keeping each
+profile's body bytes fixed. It also held one fast request handle open for
+800 ms after EOF. The standard three-second callback window remained in
+place. The two first fast profiles had a separate seven-second extension.
+
+When the split response ran first, V7 sent five incomplete updates before
+and during the response, followed by one completed update. The median
+incomplete interval was about 408 ms in both client runs. Its intermediate
+snapshots kept status -1 and zero received bytes even after the first body
+data. When the small immediate response ran first, V7 repeatedly reported
+HTTP 200 with unchanged received bytes after EOF and never issued a
+completed update while subscribed. Later immediate responses arrived
+already complete in OnNewEntry and produced no separate completion
+callback. Delaying headers alone or the final body bytes produced a
+completed update for the same payload. Holding the completed client's
+handle open did not produce another callback in its tested position.
+All 36 stopped native rows reopened as complete.
+[IEInspector event documentation](https://www.ieinspector.com/httpanalyzer/newinv3)
+
+ArchScope now reports a distinct incomplete update when it has parsed the
+response headers for an admitted request and the response is still in
+flight at the existing poll. The durable completion remains a separate
+update for fast and delayed responses. The intermediate view stays out
+of the saved log and is coalesced when its metadata is unchanged.
+Reference polling cadence, intermediate metadata and the short-response
+completion differences remain recorded compatibility gaps.
+
+Windows amd64 and 386 each passed all eight profiles. Both delivered one
+incomplete HTTP 200 update before EOF for the large tail-delayed and
+split responses. All sixteen retained profile requests delivered one
+completed update, including the immediate traffic. The journal and
+reopened HALOG also excluded the paced DiscardIt request on both builds.
+The scoped Windows package tests passed, and the guest was restored
+offline after collecting the evidence.
+
+The [fixture](VendorLive.cs) uses `test-cadence` with `fast` for the
+small-first order and `paced` for the split-first order. The response
+shape comes from each route. The `observe` window adds the two extended
+observations.
+[Native callback cadence and storage receipt](callback-cadence.json)
+
 [Remaining acceptance cases](remaining.json)

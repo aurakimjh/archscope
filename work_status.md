@@ -6,6 +6,23 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - V7.6.4 intermediate and completion callback timing
+
+Two reference request orders in the isolated Windows guest reproduced
+the same behavior on x86 and x64. The first split response produced
+incomplete updates about 408 ms apart and then a completed update. A
+first immediate response could stay incomplete in callbacks after EOF,
+while later immediate responses arrived as completed OnNewEntry entries
+without a separate completion callback. The stopped reference files
+reopened all 36 rows as complete.
+
+ArchScope now reports real response-header metadata during an admitted
+request when the response spans a poll, then reports the durable
+completion. Both Windows builds passed all eight profiles and the
+paced discard checks. The polling cadence and reference short-response
+behavior remain open. T-613 remains PENDING.
+[Callback cadence evidence](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
+
 ## 2026-12-22 - COM admission while a request is in flight
 
 COM-owned captures now deliver OnNewEntry with redacted pending metadata.

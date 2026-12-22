@@ -8,19 +8,50 @@ const output = process.argv[2];
 assert(output && Object.entries(os.networkInterfaces()).some(([name, addresses]) =>
   name.includes('VirtualBox') && addresses.some(item => item.address === address)));
 
+const cadence = new Map([
+  ['small-fast',        { copies: 1,   head: 0,   tail: 0 }],
+  ['small-fast-repeat', { copies: 1,   head: 0,   tail: 0 }],
+  ['small-hold',        { copies: 1,   head: 0,   tail: 0 }],
+  ['small-tail',        { copies: 1,   head: 0,   tail: 800 }],
+  ['large-fast',        { copies: 601, head: 0,   tail: 0 }],
+  ['large-head',        { copies: 601, head: 800, tail: 0 }],
+  ['large-tail',        { copies: 601, head: 0,   tail: 800 }],
+  ['large-split',       { copies: 601, head: 800, tail: 1800 }],
+]);
+
 const server = http.createServer((request, response) => {
-  const match = /^\/t613\/([a-f0-9]{12})\/(keep|drop|paused|after)(\?pace=staged)?$/.exec(request.url);
+  const match = /^\/t613\/([a-f0-9]{12})\/([a-z-]+)(\?pace=staged)?$/.exec(request.url);
   if (request.method !== 'GET' || !match || request.socket.remoteAddress !== '192.168.56.93') {
     response.writeHead(404).end();
     return;
   }
-  if (match[3] && match[2] !== 'keep' && match[2] !== 'drop') {
+  const [, marker, label, pace] = match;
+  const profile = cadence.get(label);
+  const standard = ['keep', 'drop', 'paused', 'after'].includes(label);
+  if ((!standard && !profile) || (pace && label !== 'keep' && label !== 'drop')) {
     response.writeHead(404).end();
     return;
   }
   const body = 'T-613 public synthetic HTTP';
-  const paced = Boolean(match[3]);
-  appendFileSync(output, JSON.stringify({ marker: match[1], label: match[2], status: 200, paced }) + '\n');
+  const paced = Boolean(pace);
+  appendFileSync(output, JSON.stringify({ marker, label, status: 200, paced }) + '\n');
+  if (profile) {
+    const content = body.repeat(profile.copies);
+    const send = () => {
+      response.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store',
+        'Content-Length': Buffer.byteLength(content), Connection: 'close' });
+      if (profile.tail === 0) {
+        response.end(content);
+        return;
+      }
+      const midpoint = Math.floor(content.length / 2);
+      response.write(content.slice(0, midpoint));
+      setTimeout(() => response.end(content.slice(midpoint)), profile.tail);
+    };
+    if (profile.head) setTimeout(send, profile.head);
+    else send();
+    return;
+  }
   if (paced) {
     const first = body.repeat(600);
     setTimeout(() => {

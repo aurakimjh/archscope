@@ -1,0 +1,1945 @@
+{
+  "schemaVersion": 1,
+  "previousArchScopeBehavior": "0f0ba2f07b090496209b6fa1ae8df76918837f87",
+  "productFixCommit": "68b5e0005b8501a2335426d9f8f0773ee42da2ba",
+  "referenceInstall": {
+    "version": "7.6.4.508",
+    "sha256": "c1ff62b8696dd04289a8c10a3de3f3b8f2dc46c6b152417a3ccea6f4ded9aadf",
+    "driver": "Running",
+    "installerExit": 0
+  },
+  "environment": "Isolated Windows 11 LTSC VirtualBox guest, host-only HTTP, no default route",
+  "conditions": {
+    "fastBodySizes": [
+      27,
+      16227
+    ],
+    "singleHeadOrTailDelayMs": 800,
+    "stagedHeadAndTailDelayMs": [
+      800,
+      1800
+    ],
+    "clientHandleHoldAfterEOFMs": 800,
+    "standardObservationMs": 3000,
+    "extraFastObservationMs": 7000,
+    "archScopePollMs": 250,
+    "archScopeAdmissionTimeoutMs": 500
+  },
+  "reference": [
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "kind": "reference",
+      "order": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": null,
+      "halogSHA256": "969b1ce3b52993e8aa964e536316df235e0438bc5218565880b406d2cb814551",
+      "cases": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 1712.6,
+          "firstBodyAtMs": 1713.0,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 1713.0,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": 200,
+            "relativeToBodyEndMs": 463.4
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 106,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                173
+              ]
+            ],
+            "medianGapMs": 407.6
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 14.6,
+          "firstBodyAtMs": 14.6,
+          "halfBodyAtMs": 15.0,
+          "bodyEndAtMs": 16.3,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 159.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 816.8,
+          "firstBodyAtMs": 816.8,
+          "halfBodyAtMs": 817.0,
+          "bodyEndAtMs": 817.3,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -580.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            216.7
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 16.3,
+          "firstBodyAtMs": 16.4,
+          "halfBodyAtMs": 816.9,
+          "bodyEndAtMs": 817.2,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -403.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            4.3
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 817.3,
+          "firstBodyAtMs": 817.3,
+          "halfBodyAtMs": 2617.7,
+          "bodyEndAtMs": 2618.3,
+          "handleClosedAfterBodyMs": 0.4,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2411.1
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            31.5
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 12.8,
+          "firstBodyAtMs": 813.8,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 813.8,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -593.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            228.0
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 15.2,
+          "firstBodyAtMs": 15.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 15.2,
+          "handleClosedAfterBodyMs": 809.4,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 328.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 15.8,
+          "firstBodyAtMs": 15.8,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 15.8,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 100.4
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "kind": "reference",
+      "order": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": null,
+      "halogSHA256": "318c7f7f898582e4bd6567078c029e788e022060376bc791a7bdbfd71248b91b",
+      "cases": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 89.1,
+          "firstBodyAtMs": 89.6,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 89.6,
+          "handleClosedAfterBodyMs": 16.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": 200,
+            "relativeToBodyEndMs": 273.6
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 111,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                173
+              ]
+            ],
+            "medianGapMs": 408.2
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 15.1,
+          "firstBodyAtMs": 15.1,
+          "halfBodyAtMs": 15.4,
+          "bodyEndAtMs": 17.2,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 317.8
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 814.3,
+          "firstBodyAtMs": 814.3,
+          "halfBodyAtMs": 814.4,
+          "bodyEndAtMs": 814.6,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -480.1
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            320.9
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 15.5,
+          "firstBodyAtMs": 15.5,
+          "halfBodyAtMs": 816.1,
+          "bodyEndAtMs": 816.4,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -734.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            82.0
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 822.8,
+          "firstBodyAtMs": 822.9,
+          "halfBodyAtMs": 2621.6,
+          "bodyEndAtMs": 2622.3,
+          "handleClosedAfterBodyMs": 0.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2397.7
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            57.9
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 14.5,
+          "firstBodyAtMs": 815.0,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 815.0,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -620.4
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            193.0
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 12.5,
+          "firstBodyAtMs": 12.5,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 12.5,
+          "handleClosedAfterBodyMs": 804.5,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 322.1
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 18.2,
+          "firstBodyAtMs": 18.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 18.2,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 65.7
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        }
+      ]
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "kind": "reference",
+      "order": [
+        "large-split",
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "large-split",
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": null,
+      "halogSHA256": "80993888a480155532b40ff33a2e0296f69174b12abe8ed949cdedd38c49ee65",
+      "cases": [
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 839.8,
+          "firstBodyAtMs": 840.2,
+          "halfBodyAtMs": 2638.4,
+          "bodyEndAtMs": 2638.7,
+          "handleClosedAfterBodyMs": 0.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2412.3
+          },
+          "incomplete": {
+            "beforeHeaders": 1,
+            "duringBody": 4,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                -1,
+                0
+              ]
+            ],
+            "medianGapMs": 408.2
+          },
+          "completedAfterBodyMs": [
+            34.8
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 14.6,
+          "firstBodyAtMs": 14.6,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 14.6,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 166.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 14.4,
+          "firstBodyAtMs": 14.4,
+          "halfBodyAtMs": 14.6,
+          "bodyEndAtMs": 14.9,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 194.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 814.9,
+          "firstBodyAtMs": 814.9,
+          "halfBodyAtMs": 815.0,
+          "bodyEndAtMs": 815.4,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -504.4
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            314.5
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 14.5,
+          "firstBodyAtMs": 14.5,
+          "halfBodyAtMs": 814.1,
+          "bodyEndAtMs": 814.4,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -767.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            27.7
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 14.4,
+          "firstBodyAtMs": 816.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 816.2,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -648.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            164.9
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 16.7,
+          "firstBodyAtMs": 16.8,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 16.8,
+          "handleClosedAfterBodyMs": 801.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 326.1
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 14.2,
+          "firstBodyAtMs": 14.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 14.2,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 85.7
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        }
+      ]
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "kind": "reference",
+      "order": [
+        "large-split",
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "large-split",
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": null,
+      "halogSHA256": "68b5c11b13537120feb9dd7471822481f2b26030f4e2d21cc8716f137dc21764",
+      "cases": [
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 839.8,
+          "firstBodyAtMs": 840.6,
+          "halfBodyAtMs": 2639.6,
+          "bodyEndAtMs": 2640.0,
+          "handleClosedAfterBodyMs": 1.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2293.9
+          },
+          "incomplete": {
+            "beforeHeaders": 1,
+            "duringBody": 4,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                -1,
+                0
+              ]
+            ],
+            "medianGapMs": 408.0
+          },
+          "completedAfterBodyMs": [
+            126.8
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 13.9,
+          "firstBodyAtMs": 13.9,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 13.9,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 301.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 13.5,
+          "firstBodyAtMs": 13.6,
+          "halfBodyAtMs": 13.7,
+          "bodyEndAtMs": 14.7,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 335.1
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 814.2,
+          "firstBodyAtMs": 814.2,
+          "halfBodyAtMs": 814.3,
+          "bodyEndAtMs": 814.6,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -420.3
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            411.2
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 12.2,
+          "firstBodyAtMs": 12.2,
+          "halfBodyAtMs": 811.7,
+          "bodyEndAtMs": 811.9,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -601.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            209.3
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 13.5,
+          "firstBodyAtMs": 813.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 813.2,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -797.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            407.3
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 16.8,
+          "firstBodyAtMs": 16.8,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 16.8,
+          "handleClosedAfterBodyMs": 814.2,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 143.9
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 13.1,
+          "firstBodyAtMs": 13.1,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 13.1,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": false,
+            "complete": true,
+            "status": 200,
+            "relativeToBodyEndMs": 353.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [],
+          "completeWithinStandardWindow": 0,
+          "completeWithinObservationWindow": 0
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "clientBits": 64,
+    "targetBits": 64,
+    "kind": "baseline",
+    "order": [
+      "small-fast",
+      "large-fast",
+      "large-head",
+      "large-tail",
+      "large-split",
+      "small-tail",
+      "small-hold",
+      "small-fast-repeat"
+    ],
+    "peerHTTP200Count": 11,
+    "discardAndUnadvise": "PASS",
+    "reopenedCompleteRows": [
+      "small-fast",
+      "large-fast",
+      "large-head",
+      "large-tail",
+      "large-split",
+      "small-tail",
+      "small-hold",
+      "small-fast-repeat",
+      "after"
+    ],
+    "independentDurableJournal": null,
+    "halogSHA256": "3f07358fd2c3c39465a11a6f7bc7e957a6289cac083165180aad8b0a65b399c9",
+    "cases": [
+      {
+        "label": "small-fast",
+        "bytes": 27,
+        "headerAtMs": 99.8,
+        "firstBodyAtMs": 100.3,
+        "halfBodyAtMs": null,
+        "bodyEndAtMs": 100.3,
+        "handleClosedAfterBodyMs": 0.2,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -34.3
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          96.6
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "large-fast",
+        "bytes": 16227,
+        "headerAtMs": 18.8,
+        "firstBodyAtMs": 18.9,
+        "halfBodyAtMs": 19.3,
+        "bodyEndAtMs": 19.5,
+        "handleClosedAfterBodyMs": 0.2,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -14.0
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          184.1
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "large-head",
+        "bytes": 16227,
+        "headerAtMs": 819.3,
+        "firstBodyAtMs": 819.3,
+        "halfBodyAtMs": 819.4,
+        "bodyEndAtMs": 819.6,
+        "handleClosedAfterBodyMs": 0.2,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -813.7
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          174.3
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "large-tail",
+        "bytes": 16227,
+        "headerAtMs": 14.0,
+        "firstBodyAtMs": 14.0,
+        "halfBodyAtMs": 813.6,
+        "bodyEndAtMs": 813.8,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -807.6
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          215.0
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "large-split",
+        "bytes": 16227,
+        "headerAtMs": 814.8,
+        "firstBodyAtMs": 814.9,
+        "halfBodyAtMs": 2614.0,
+        "bodyEndAtMs": 2614.2,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -2608.6
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          220.9
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "small-tail",
+        "bytes": 27,
+        "headerAtMs": 826.8,
+        "firstBodyAtMs": 826.8,
+        "halfBodyAtMs": null,
+        "bodyEndAtMs": 826.8,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -819.0
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          45.3
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "small-hold",
+        "bytes": 27,
+        "headerAtMs": 27.1,
+        "firstBodyAtMs": 27.2,
+        "halfBodyAtMs": null,
+        "bodyEndAtMs": 27.2,
+        "handleClosedAfterBodyMs": 808.6,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -21.4
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          220.3
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      {
+        "label": "small-fast-repeat",
+        "bytes": 27,
+        "headerAtMs": 37.7,
+        "firstBodyAtMs": 37.7,
+        "halfBodyAtMs": null,
+        "bodyEndAtMs": 37.7,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -28.9
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          6.7
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      }
+    ]
+  },
+  "fixed": [
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "kind": "fixed",
+      "order": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": "PASS",
+      "halogSHA256": "1f71df7431178f8dc6687bffcf8f8b8e36fd993e095728d69333004c48153e2f",
+      "cases": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 100.3,
+          "firstBodyAtMs": 102.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 102.2,
+          "handleClosedAfterBodyMs": 0.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -47.5
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            287.8
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 16.3,
+          "firstBodyAtMs": 16.3,
+          "halfBodyAtMs": 16.4,
+          "bodyEndAtMs": 17.4,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -12.6
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            82.1
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 814.0,
+          "firstBodyAtMs": 814.0,
+          "halfBodyAtMs": 814.4,
+          "bodyEndAtMs": 814.7,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -810.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            189.6
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 14.7,
+          "firstBodyAtMs": 14.7,
+          "halfBodyAtMs": 815.9,
+          "bodyEndAtMs": 816.5,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -811.4
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 1,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            44.7
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 811.5,
+          "firstBodyAtMs": 811.5,
+          "halfBodyAtMs": 2614.3,
+          "bodyEndAtMs": 2614.5,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2610.0
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 1,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            124.7
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 824.2,
+          "firstBodyAtMs": 824.2,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 824.2,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -819.9
+          },
+          "incomplete": {
+            "beforeHeaders": 1,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            182.3
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 43.5,
+          "firstBodyAtMs": 43.5,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 43.5,
+          "handleClosedAfterBodyMs": 801.2,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -38.6
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            45.4
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 23.4,
+          "firstBodyAtMs": 23.4,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 23.4,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -18.6
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            119.8
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        }
+      ]
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "kind": "fixed",
+      "order": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat"
+      ],
+      "peerHTTP200Count": 11,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "large-head",
+        "large-tail",
+        "large-split",
+        "small-tail",
+        "small-hold",
+        "small-fast-repeat",
+        "after"
+      ],
+      "independentDurableJournal": "PASS",
+      "halogSHA256": "388ab5811bf9d6a047f4088b8e15adfdb22c3f27c176934c622384261e6576bf",
+      "cases": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "headerAtMs": 839.2,
+          "firstBodyAtMs": 839.7,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 839.8,
+          "handleClosedAfterBodyMs": 0.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -226.8
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            57.3
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "headerAtMs": 15.2,
+          "firstBodyAtMs": 15.2,
+          "halfBodyAtMs": 16.4,
+          "bodyEndAtMs": 16.8,
+          "handleClosedAfterBodyMs": 0.0,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -10.6
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            160.9
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-head",
+          "bytes": 16227,
+          "headerAtMs": 814.8,
+          "firstBodyAtMs": 814.9,
+          "halfBodyAtMs": 815.0,
+          "bodyEndAtMs": 815.5,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -810.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            162.9
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-tail",
+          "bytes": 16227,
+          "headerAtMs": 15.1,
+          "firstBodyAtMs": 15.1,
+          "halfBodyAtMs": 815.3,
+          "bodyEndAtMs": 815.7,
+          "handleClosedAfterBodyMs": 0.5,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -810.2
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 1,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            242.1
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "large-split",
+          "bytes": 16227,
+          "headerAtMs": 817.5,
+          "firstBodyAtMs": 817.5,
+          "halfBodyAtMs": 2618.4,
+          "bodyEndAtMs": 2619.2,
+          "handleClosedAfterBodyMs": 0.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -2612.8
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 1,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            29.4
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-tail",
+          "bytes": 27,
+          "headerAtMs": 826.7,
+          "firstBodyAtMs": 826.8,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 826.8,
+          "handleClosedAfterBodyMs": 0.1,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -820.9
+          },
+          "incomplete": {
+            "beforeHeaders": 1,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [
+              [
+                200,
+                0
+              ]
+            ],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            53.7
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-hold",
+          "bytes": 27,
+          "headerAtMs": 27.4,
+          "firstBodyAtMs": 27.4,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 27.4,
+          "handleClosedAfterBodyMs": 807.3,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -22.8
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            204.2
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "headerAtMs": 1979.4,
+          "firstBodyAtMs": 1980.1,
+          "halfBodyAtMs": null,
+          "bodyEndAtMs": 1980.1,
+          "handleClosedAfterBodyMs": 0.2,
+          "onNew": {
+            "beforeHeaders": true,
+            "complete": false,
+            "status": -1,
+            "relativeToBodyEndMs": -1975.5
+          },
+          "incomplete": {
+            "beforeHeaders": 0,
+            "duringBody": 0,
+            "afterBody": 0,
+            "distinctStatusAndBytes": [],
+            "medianGapMs": null
+          },
+          "completedAfterBodyMs": [
+            3.0
+          ],
+          "completeWithinStandardWindow": 1,
+          "completeWithinObservationWindow": 1
+        }
+      ]
+    }
+  ],
+  "pacedDiscard": [
+    {
+      "clientBits": 64,
+      "peerHTTP200Count": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "keep",
+        "after"
+      ],
+      "independentDurableJournal": "PASS",
+      "halogSHA256": "a3afd1ba5eef55f7bc9e67498da3b837daf4b789667fb7dadbdb44bd09f88bbe",
+      "kept": {
+        "label": "keep",
+        "bytes": 16227,
+        "headerAtMs": 954.0,
+        "firstBodyAtMs": 954.6,
+        "halfBodyAtMs": 954.8,
+        "bodyEndAtMs": 2748.6,
+        "handleClosedAfterBodyMs": 0.5,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -2686.2
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 1,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [
+            [
+              200,
+              0
+            ]
+          ],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          252.4
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      "discarded": {
+        "label": "drop",
+        "bytes": 16227,
+        "headerAtMs": 811.9,
+        "firstBodyAtMs": 811.9,
+        "halfBodyAtMs": 812.0,
+        "bodyEndAtMs": 2611.8,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -2607.4
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [],
+        "completeWithinStandardWindow": 0,
+        "completeWithinObservationWindow": 0
+      }
+    },
+    {
+      "clientBits": 32,
+      "peerHTTP200Count": 4,
+      "discardAndUnadvise": "PASS",
+      "reopenedCompleteRows": [
+        "keep",
+        "after"
+      ],
+      "independentDurableJournal": "PASS",
+      "halogSHA256": "39d92e977a323347f43d41ed06472259eea99f6aff58376c9409d05f95a43088",
+      "kept": {
+        "label": "keep",
+        "bytes": 16227,
+        "headerAtMs": 968.5,
+        "firstBodyAtMs": 968.8,
+        "halfBodyAtMs": 969.0,
+        "bodyEndAtMs": 2758.5,
+        "handleClosedAfterBodyMs": 0.4,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -2637.5
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 1,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [
+            [
+              200,
+              0
+            ]
+          ],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [
+          76.3
+        ],
+        "completeWithinStandardWindow": 1,
+        "completeWithinObservationWindow": 1
+      },
+      "discarded": {
+        "label": "drop",
+        "bytes": 16227,
+        "headerAtMs": 815.7,
+        "firstBodyAtMs": 815.7,
+        "halfBodyAtMs": 815.8,
+        "bodyEndAtMs": 2615.8,
+        "handleClosedAfterBodyMs": 0.1,
+        "onNew": {
+          "beforeHeaders": true,
+          "complete": false,
+          "status": -1,
+          "relativeToBodyEndMs": -2611.5
+        },
+        "incomplete": {
+          "beforeHeaders": 0,
+          "duringBody": 0,
+          "afterBody": 0,
+          "distinctStatusAndBytes": [],
+          "medianGapMs": null
+        },
+        "completedAfterBodyMs": [],
+        "completeWithinStandardWindow": 0,
+        "completeWithinObservationWindow": 0
+      }
+    }
+  ],
+  "desktopSHA256": {
+    "amd64": "21f66c8a35c74b8b3c97305c22d003e9f66d7d3b20a6198e90730398a9b8f1a0",
+    "386": "961994777e83b514cb9653e3318419307dbecb16ebb1762fcdbef20fabd1572b"
+  },
+  "windowsPackages": {
+    "amd64": "PASS",
+    "386": "PASS",
+    "packages": [
+      "admission",
+      "stream",
+      "session",
+      "comautomation",
+      "archscope-app"
+    ]
+  },
+  "cleanup": {
+    "restoredPreInstallSnapshot": true,
+    "guestPoweredOff": true,
+    "guestNetworkDetached": true,
+    "temporaryPeerStopped": true
+  }
+}

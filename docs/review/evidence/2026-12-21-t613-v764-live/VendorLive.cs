@@ -31,8 +31,10 @@ public sealed class LiveSink : ILogEvents {
             if (!route.StartsWith("/t613/" + Marker + "/", StringComparison.Ordinal)) return;
             string label = route.Substring(route.LastIndexOf('/') + 1);
             if (kind == "new" && label == "drop") discard = true;
+            long? bytesReceived = null;
+            try { bytesReceived = entry.BytesReceived; } catch (COMException) {}
             Events.Add(new SeenEvent { kind = kind, label = label, complete = entry.IsComplete,
-                status = entry.HTTPStatusCode, discard = discard, tick = tick });
+                status = entry.HTTPStatusCode, discard = discard, tick = tick, bytesReceived = bytesReceived });
         } catch (Exception error) { Errors.Add(error.GetType().Name + ": " + error.Message); }
     }
 }
@@ -41,6 +43,7 @@ public sealed class SeenEvent {
     public bool complete, discard;
     public int status;
     public long tick;
+    public long? bytesReceived;
 }
 
 internal static class VendorLive {
@@ -49,6 +52,10 @@ internal static class VendorLive {
     private static readonly Guid ArchScope = new Guid("8ae58b7f-e26a-4b0f-98f1-48765c98e71a");
     private static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
     private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
+    private static readonly string[] CadenceRoutes = {
+        "small-fast", "large-fast", "large-head", "large-tail", "large-split",
+        "small-tail", "small-hold", "small-fast-repeat"
+    };
 
     [DllImport("ole32.dll")]
     private static extern int CoSetProxyBlanket(IntPtr proxy, uint authn, uint authz, IntPtr name,
@@ -152,29 +159,32 @@ internal static class VendorLive {
             direct ? null : "http=" + proxy, null, 0);
         Win(session != IntPtr.Zero, "InternetOpen");
         IntPtr handle = IntPtr.Zero;
+        long startedTick = Stopwatch.GetTimestamp(), headersTick, eofTick, firstBodyTick = 0, halfBodyTick = 0;
+        int status;
+        uint count, bodyBytes = 0;
         try {
             string query = pace == "paced" ? "?pace=staged" : "";
-            long startedTick = Stopwatch.GetTimestamp();
             handle = InternetOpenUrl(session, Peer + "/t613/" + token + "/" + label + query, null, 0,
                 0x84000000, IntPtr.Zero);
             Win(handle != IntPtr.Zero, "InternetOpenUrl for owned peer");
-            long headersTick = Stopwatch.GetTimestamp();
-            int status;
+            headersTick = Stopwatch.GetTimestamp();
             uint size = 4;
             Win(HttpQueryInfo(handle, 0x20000013, out status, ref size, IntPtr.Zero), "HttpQueryInfo");
             var scratch = new byte[256];
-            uint count, bodyBytes = 0;
-            long firstBodyTick = 0;
             do {
                 Win(InternetReadFile(handle, scratch, (uint)scratch.Length, out count), "InternetReadFile");
                 if (count > 0 && bodyBytes == 0) firstBodyTick = Stopwatch.GetTimestamp();
                 bodyBytes += count;
+                if (bodyBytes >= 8100 && halfBodyTick == 0) halfBodyTick = Stopwatch.GetTimestamp();
             } while (count != 0);
-            return new { status, startedTick, headersTick, firstBodyTick, eofTick = Stopwatch.GetTimestamp(), bodyBytes };
+            eofTick = Stopwatch.GetTimestamp();
+            if (label == "small-hold") Thread.Sleep(800);
         } finally {
             if (handle != IntPtr.Zero) InternetCloseHandle(handle);
             InternetCloseHandle(session);
         }
+        return new { status, startedTick, headersTick, firstBodyTick, halfBodyTick, eofTick,
+            handleClosedTick = Stopwatch.GetTimestamp(), bodyBytes };
     }
     private static int Actor(string dir, string token, string identity) {
         string name = "t613_" + token + "_" + identity;
@@ -203,7 +213,8 @@ internal static class VendorLive {
                         break;
                     case "get":
                         string label = command["label"];
-                        Require(new[] { "keep", "drop", "paused", "after" }.Contains(label), "Unrecognized fixture route");
+                        Require(new[] { "keep", "drop", "paused", "after" }.Contains(label) ||
+                            CadenceRoutes.Contains(label), "Unrecognized fixture route");
                         string proxy = command["proxy"];
                         Require(proxy == "" || proxy.StartsWith("127.0.0.1:", StringComparison.Ordinal), "Unexpected proxy");
                         result = Request(token, label, proxy, command["pace"]);
@@ -272,7 +283,7 @@ internal static class VendorLive {
         return rows;
     }
     private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents,
-            int targetBits, string pace, bool extended, bool paceDiscardedRequest) {
+            int targetBits, string pace, bool extended, bool paceDiscardedRequest, bool cadence) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
@@ -314,14 +325,32 @@ internal static class VendorLive {
                     point.Advise(sink, out cookie);
                     Require(cookie != 0, "Empty subscription cookie");
                     report["advised"] = true;
-                    var kept = actor.Run("get", "keep", proxy, pace);
-                    Require((int)kept["status"] == 200, "Keep request failed");
-                    report["keepResponse"] = kept;
-                    report["keptNew"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "keep"));
-                    report["keptUpdateCompleted"] = Until(3000, () => sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete));
-                    if (extended) {
-                        Until(7000, () => false);
-                        report["keptUpdateCompletedBeforeDrop"] = sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete);
+                    if (cadence) {
+                        var observations = new Dictionary<string, object>();
+                        string[] order = pace == "paced"
+                            ? CadenceRoutes.OrderBy(route => route == "large-split" ? 0 : 1).ToArray()
+                            : CadenceRoutes;
+                        report["cadenceOrder"] = order;
+                        foreach (string route in order) {
+                            var response = actor.Run("get", route, proxy);
+                            Require((int)response["status"] == 200, "Cadence request failed");
+                            Until(3000, () => false);
+                            response["standardEndTick"] = Stopwatch.GetTimestamp();
+                            if (extended && (route == "small-fast" || route == "large-fast")) Until(7000, () => false);
+                            response["observationEndTick"] = Stopwatch.GetTimestamp();
+                            observations.Add(route, response);
+                        }
+                        report["cadence"] = observations;
+                    } else {
+                        var kept = actor.Run("get", "keep", proxy, pace);
+                        Require((int)kept["status"] == 200, "Keep request failed");
+                        report["keepResponse"] = kept;
+                        report["keptNew"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "keep"));
+                        report["keptUpdateCompleted"] = Until(3000, () => sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete));
+                        if (extended) {
+                            Until(7000, () => false);
+                            report["keptUpdateCompletedBeforeDrop"] = sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete);
+                        }
                     }
                     var dropped = actor.Run("get", "drop", proxy, paceDiscardedRequest ? pace : "fast");
                     Require((int)dropped["status"] == 200, "Discarded request did not reach peer");
@@ -339,21 +368,7 @@ internal static class VendorLive {
                     Until(800, () => false);
                     report["unadviseStoppedNotifications"] = sink.Events.Count == eventsBefore;
                 }
-                report["cookieSelectedBefore"] = actor.Run("seed")["present"];
-                report["cookieSentinelBefore"] = sentinel.Run("seed")["present"];
-                try {
-                    controller.DeleteSessionCookies();
-                    report["cookieCall"] = "returned";
-                } catch (COMException error) { report["cookieCall"] = "0x" + unchecked((uint)error.ErrorCode).ToString("X8"); }
-                report["cookieSelectedAfter"] = actor.Run("read")["present"];
-                report["cookieSentinelAfter"] = sentinel.Run("read")["present"];
-                Until(1200, () => false);
-                report["cookieSelectedSettled"] = actor.Run("read")["present"];
-                report["cookieSentinelSettled"] = sentinel.Run("read")["present"];
-                report["cookieReseeded"] = actor.Run("seed")["present"];
-                report["cookieSelectedAfterOwnReset"] = actor.Run("reset")["present"];
-                report["cookieSentinelAfterOwnReset"] = sentinel.Run("read")["present"];
-                sentinel.Run("reset");
+                if (!cadence) TestCookies(controller, actor, sentinel, report);
                 if (started) {
                     controller.Stop();
                     started = false;
@@ -379,6 +394,24 @@ internal static class VendorLive {
             if (raw != null) Marshal.FinalReleaseComObject(raw);
             File.WriteAllText(Path.Combine(output,"result.json"),Json.Serialize(report), Utf8);
         }
+    }
+    private static void TestCookies(IHTTPAnalyzerStandAlone controller, Client actor, Client sentinel,
+            Dictionary<string, object> report) {
+        report["cookieSelectedBefore"] = actor.Run("seed")["present"];
+        report["cookieSentinelBefore"] = sentinel.Run("seed")["present"];
+        try {
+            controller.DeleteSessionCookies();
+            report["cookieCall"] = "returned";
+        } catch (COMException error) { report["cookieCall"] = "0x" + unchecked((uint)error.ErrorCode).ToString("X8"); }
+        report["cookieSelectedAfter"] = actor.Run("read")["present"];
+        report["cookieSentinelAfter"] = sentinel.Run("read")["present"];
+        Until(1200, () => false);
+        report["cookieSelectedSettled"] = actor.Run("read")["present"];
+        report["cookieSentinelSettled"] = sentinel.Run("read")["present"];
+        report["cookieReseeded"] = actor.Run("seed")["present"];
+        report["cookieSelectedAfterOwnReset"] = actor.Run("reset")["present"];
+        report["cookieSentinelAfterOwnReset"] = sentinel.Run("read")["present"];
+        sentinel.Run("reset");
     }
     private static int OriginalSubscription(string output) {
         object raw = null;
@@ -424,7 +457,8 @@ internal static class VendorLive {
         if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
         bool extended = args.Length == 6 && args[5] == "observe";
         if ((args.Length != 3 && args.Length != 5 && !extended) ||
-                (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" && args[0] != "cookies") ||
+                (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" &&
+                    args[0] != "test-cadence" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         int bits = IntPtr.Size * 8;
         string pace = "fast";
@@ -435,6 +469,6 @@ internal static class VendorLive {
             if (pace != "fast" && pace != "paced") return 2;
         }
         return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
-            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress");
+            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", args[0] == "test-cadence");
     }
 }
