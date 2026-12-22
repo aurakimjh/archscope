@@ -1,9 +1,9 @@
-param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,[string]$Batch,[ValidateSet('test','cookies')][string]$Mode)
+param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,[string]$Batch,[ValidateSet('test','test-log','cookies')][string]$Mode)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $root = 'C:\ArchScopeLab\live-v764'
 if ($env:COMPUTERNAME -ne 'ARCHSCOPE-T613' -or @(Get-NetRoute | Where-Object DestinationPrefix -in '0.0.0.0/0','::/0').Count) { throw 'Unexpected network or guest' }
-if ($Mode -eq 'test' -and !(Get-NetIPAddress -IPAddress '192.168.56.93' -ErrorAction SilentlyContinue)) { throw 'The isolated peer IP is missing' }
+if ($Mode -ne 'cookies' -and !(Get-NetIPAddress -IPAddress '192.168.56.93' -ErrorAction SilentlyContinue)) { throw 'The isolated peer IP is missing' }
 $app = "$root\app-$Arch.exe"
 $control = "$root\archscope-control.exe"
 $client = if ($Arch -in 'amd64','vendor64') { 'VendorLive-x64.exe' } else { 'VendorLive-x86.exe' }

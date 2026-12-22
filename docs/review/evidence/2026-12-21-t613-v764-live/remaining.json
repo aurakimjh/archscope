@@ -12,8 +12,8 @@
       "evidence": "automation",
       "description": "Visible-app control start/pause/resume/stop and event reads",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Authenticated controller and native start/pause/resume/stop slices recorded. Both Windows production controllers passed identity refusal, command replay and conflict, cancellation of an incomplete request, valid retry, journal paging and resync, and pause forwarding without capture. Installed V7.6.4 x86 typed client and both ArchScope build/client pairs agreed on offline visibility readback, initial inactive state, filter clear and log clear.",
-      "remaining": "Matching live original capture controls, command and cancellation permutations, and event delivery."
+      "verifiedSlice": "Authenticated controller and native start/pause/resume/stop slices recorded. Both Windows production controllers passed identity refusal, command replay and conflict, cancellation of an incomplete request, valid retry, journal paging and resync, and pause forwarding without capture. Installed V7.6.4 x86 typed client and both ArchScope build/client pairs agreed on offline visibility readback, initial inactive state, filter clear and log clear. Both installed V7.6.4 clients and both fixed ArchScope clients delivered live events on the controller during the host-only pause/resume/stop sequence.",
+      "remaining": "Broader command and cancellation permutations, exact live callback timing and remaining control scenarios."
     },
     {
       "id": "PROCESS-01",
@@ -129,7 +129,7 @@
       "evidence": "reference_interop",
       "description": "Genuine .halog read/write validated against reference tool",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Genuine 675-entry codec roundtrip plus installed V7.6.4 public fixture/seven derived cases recorded. Installed V7.6.4.508 read the byte-identical public 16-row state matrix, accepted and re-saved ArchScope exports of those rows plus seven derived cases, and ArchScope reopened both reference exports after the annotation fix. Native round trips preserved pending failure flags independently of completion. Each fixed build saved 33 rows that the installed V7 reference reopened with matching typed semantics. The genuine 16-row low-level wire export remained byte-identical.",
+      "verifiedSlice": "Genuine 675-entry codec roundtrip plus installed V7.6.4 public fixture/seven derived cases recorded. Installed V7.6.4.508 read the byte-identical public 16-row state matrix, accepted and re-saved ArchScope exports of those rows plus seven derived cases, and ArchScope reopened both reference exports after the annotation fix. Native round trips preserved pending failure flags independently of completion. Each fixed build saved 33 rows that the installed V7 reference reopened with matching typed semantics. The genuine 16-row low-level wire export remained byte-identical. After the adapter identifier fix, the reader reopened both fresh format-6 original live exports with their two completed HTTP 200 rows.",
       "remaining": "Remaining legacy properties, codepages and format combinations outside the public state and derived matrices."
     },
     {
@@ -138,8 +138,8 @@
       "evidence": "reference_interop",
       "description": "Legacy Windows COM/client command compatibility",
       "overallStatus": "PARTIAL",
-      "verifiedSlice": "Native late-bound/RPC/events and scoped reference COM recorded. Clients compiled from the installed vendor type library exercised real out-of-process custom interfaces against both ArchScope architectures after clean per-user registration. V7 x86 provided the oracle for offline members, filtered exports and retained-body byte arrays. Registration cleanup completed in both views. After removal of stale ArchScope test-only interface mappings, the installed original x64 typed client matched x86 for all 16 offline rows and both original clients subscribed and unsubscribed the original ILogEvents interface. ArchScope amd64 and 386 both passed real out-of-process OnNewEntry, OnUpdateEntry, DiscardIt, Unadvise and durable comparison against owned HTTP traffic. ArchScope returned an explicit failure for foreign-process session-cookie reset. The positive control cleared a synthetic marker only inside its owning WinINet process.",
-      "remaining": "Live original COM callback timing, discard and stop behavior against the same restricted fixture, vendor cache-origin criteria, and original foreign-process WinINet session-cookie behavior. The isolated vendor installation request was cancelled."
+      "verifiedSlice": "Native late-bound/RPC/events and scoped reference COM recorded. Clients compiled from the installed vendor type library exercised real out-of-process custom interfaces against both ArchScope architectures after clean per-user registration. V7 x86 provided the oracle for offline members, filtered exports and retained-body byte arrays. Registration cleanup completed in both views. After removal of stale ArchScope test-only interface mappings, the installed original x64 typed client matched x86 for all 16 offline rows and both original clients subscribed and unsubscribed the original ILogEvents interface. ArchScope amd64 and 386 both passed real out-of-process OnNewEntry, OnUpdateEntry, DiscardIt, Unadvise and durable comparison against owned HTTP traffic. ArchScope returned an explicit failure for foreign-process session-cookie reset. The positive control cleared a synthetic marker only inside its owning WinINet process. The approved reference install reproduced live controller callbacks, discard and unsubscribe with both clients. The fixed ArchScope builds passed the controller path and the existing log path. The original COM cookie reset cleared the selected x86 fixture marker but retained the selected x64 marker. Both ArchScope builds preserved both markers.",
+      "remaining": "Exact live callback timing, vendor cache-origin criteria, and the outstanding foreign-process WinINet cookie compatibility difference. Determining the cause of the original cookie outcomes requires varying client and target process bitness independently."
     },
     {
       "id": "LONG-01",
@@ -167,7 +167,8 @@
     "priorInventory": "../2026-12-21-t613-v764-reference/remaining.json",
     "x64TypeLibrary": "x64-type-library.json",
     "archscopeLiveEventsAndCookieControls": "archscope-live.json",
-    "referenceIdleConnectionPoint": "reference-idle.json"
+    "referenceIdleConnectionPoint": "reference-idle.json",
+    "referenceAndArchScopeLiveComparison": "reference-live.json"
   },
   "originalRecoveryHarnessSha256": "54336b2dc12e479b8b7720a578c0f4edde86841249730dcda4ae912bfcd44534"
 }

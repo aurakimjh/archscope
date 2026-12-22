@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "scope": "Isolated Windows 11 LTSC VirtualBox guest, no default route, synthetic host-only HTTP",
+  "referenceInstall": {
+    "approvedInstallerExitCode": 0,
+    "productVersion": "7.6.4.508",
+    "installedExecutableSha256": "c1ff62b8696dd04289a8c10a3de3f3b8f2dc46c6b152417a3ccea6f4ded9aadf",
+    "installerSha256": "f25541dee8f859b62c642d2e6e835c247900b5bc94a00cdbc4d894bab83796dd",
+    "netfilter_v76DuringReferenceRuns": "Running"
+  },
+  "referenceConnectionPoints": {
+    "logBeforeControllerComparison": {
+      "adviseAcceptedByBothClients": true,
+      "callbacksByClientBits": {
+        "32": 0,
+        "64": 0
+      },
+      "stoppedRowsByClientBits": {
+        "32": [
+          "keep",
+          "drop",
+          "after"
+        ],
+        "64": [
+          "keep",
+          "drop",
+          "after"
+        ]
+      }
+    },
+    "controller": {
+      "32": {
+        "archScope": false,
+        "clientBits": 32,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "controller",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": false,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "returned",
+        "cookieSelectedAfter": false,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "809860cdba0fb2a36532f74685b9af5cf4bcf79b5159f7eb2a904dbf6890b6b4",
+        "reopenedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "status": 200,
+            "state": "complete"
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "status": 200,
+            "state": "complete"
+          }
+        ]
+      },
+      "64": {
+        "archScope": false,
+        "clientBits": 64,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "controller",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": false,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "returned",
+        "cookieSelectedAfter": true,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": false,
+            "discard": false,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "9be28cf5c39e499a823b6714cf9f301f706cc04bc3005e3daff6d76b3ade7f73",
+        "reopenedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "status": 200,
+            "state": "complete"
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "status": 200,
+            "state": "complete"
+          }
+        ]
+      }
+    }
+  },
+  "archscopeBeforeFix": {
+    "amd64": {
+      "controllerQuery": "E_NOINTERFACE (0x80004002)"
+    },
+    "386": {
+      "controllerQuery": "E_NOINTERFACE (0x80004002)"
+    }
+  },
+  "archscopeAfterFix": {
+    "controller": {
+      "amd64": {
+        "archScope": true,
+        "clientBits": 64,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "controller",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": true,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "0x80020009",
+        "cookieSelectedAfter": true,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "a274ff002be368336657f462a13e02e165add92f0ab5ceca4fc6d784b6f91249",
+        "durableAttributedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          }
+        ],
+        "desktopSha256": "94b8c5eb858d06e5de26341f13d099e48b3c4dfeed55b3ad874e994797d37a99"
+      },
+      "386": {
+        "archScope": true,
+        "clientBits": 32,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "controller",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": true,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "0x80020009",
+        "cookieSelectedAfter": true,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "3ebf90862d666f33af0dc918fbb31a2554405162a7c0f6aaf2d04551c8d1ea40",
+        "durableAttributedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          }
+        ],
+        "desktopSha256": "065ced95b4c59457f4e60e73a2340938599f343ee127c1f788227c70fe53a219"
+      }
+    },
+    "log": {
+      "amd64": {
+        "archScope": true,
+        "clientBits": 64,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "log",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": true,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "0x80020009",
+        "cookieSelectedAfter": true,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "e16e9b2a51370f4df9ebfaf2df204ad248d9864096f23d458f61d05ad0721260",
+        "durableAttributedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          }
+        ],
+        "desktopSha256": "94b8c5eb858d06e5de26341f13d099e48b3c4dfeed55b3ad874e994797d37a99"
+      },
+      "386": {
+        "archScope": true,
+        "clientBits": 32,
+        "passed": true,
+        "ownedProcessAttached": true,
+        "connectionPointSource": "log",
+        "advised": true,
+        "keptNew": true,
+        "keptUpdateCompleted": true,
+        "discardRequested": true,
+        "unadviseStoppedNotifications": true,
+        "cookieSelectedBefore": true,
+        "cookieSentinelBefore": true,
+        "cookieCall": "0x80020009",
+        "cookieSelectedAfter": true,
+        "cookieSentinelAfter": true,
+        "cookieReseeded": true,
+        "cookieSelectedAfterOwnReset": false,
+        "cookieSentinelAfterOwnReset": true,
+        "logRows": [
+          "keep",
+          "after"
+        ],
+        "events": [
+          {
+            "kind": "new",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "update",
+            "label": "keep",
+            "complete": true,
+            "discard": false,
+            "status": 200
+          },
+          {
+            "kind": "new",
+            "label": "drop",
+            "complete": true,
+            "discard": true,
+            "status": 200
+          }
+        ],
+        "callbackErrors": [],
+        "allFixtureRequestsHTTP200": 4,
+        "halogExportSha256": "1eaf26bb676ad33fe1fd1fa736102ce11da82e8869802ef19f0575f723554da9",
+        "durableAttributedRows": [
+          {
+            "label": "keep",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          },
+          {
+            "label": "after",
+            "method": "GET",
+            "attribution": "confirmed",
+            "status": 200,
+            "bodyOmitted": true
+          }
+        ],
+        "desktopSha256": "065ced95b4c59457f4e60e73a2340938599f343ee127c1f788227c70fe53a219"
+      }
+    }
+  },
+  "halog": {
+    "beforeFixOnBothOriginalExports": "HALOG_INVALID: unsupported native format version at byte 97",
+    "originalHeaderVersion": 6,
+    "originalTKeyMatchedGuestAdapter": true,
+    "originalTKeyMatchedPinnedFixture": false
+  },
+  "cleanup": {
+    "guestPoweredOff": true,
+    "guestNetworkDisconnected": true,
+    "restoredPreInstallSnapshot": true,
+    "referenceDriverAbsentAfterRestore": true,
+    "temporaryPeerStopped": true
+  },
+  "validation": {
+    "controllerConnectionPointFix": "7a93f8cadff1e7af35b17e343f35d7d24665ce4a",
+    "originalHALOGAdapterFix": "3a4c8ba9b10d359601adc824589845a7729e5436",
+    "nativeWindowsPackagedTestRunner": {
+      "amd64": "PASS",
+      "386": "PASS",
+      "packages": [
+        "comautomation",
+        "halog",
+        "archscope-app"
+      ]
+    },
+    "standaloneEngineOnWindowsAmd64": "PASS"
+  }
+}

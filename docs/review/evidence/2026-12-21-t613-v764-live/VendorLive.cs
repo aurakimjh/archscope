@@ -231,7 +231,7 @@ internal static class VendorLive {
         }
         return rows;
     }
-    private static int Run(bool arch, string output, bool cookiesOnly) {
+    private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
@@ -260,7 +260,10 @@ internal static class VendorLive {
                     Require(controller.IsLogging, "Capture did not enter logging state");
                     string proxy = arch ? (string)raw.GetType().InvokeMember("ProxyAddress",BindingFlags.GetProperty,null,raw,null) : "";
                     log = Secure(controller.Log, arch);
-                    var container = Secure((IConnectionPointContainer)log, arch);
+                    report["connectionPointSource"] = logEvents ? "log" : "controller";
+                    var container = logEvents
+                        ? Secure((IConnectionPointContainer)log, arch)
+                        : Secure((IConnectionPointContainer)controller, arch);
                     Guid outgoing = typeof(ILogEvents).GUID;
                     container.FindConnectionPoint(ref outgoing, out point);
                     point = Secure(point, arch);
@@ -364,8 +367,8 @@ internal static class VendorLive {
     private static int Main(string[] args) {
         if (args.Length == 4 && args[0] == "actor") return Actor(args[1],args[2],args[3]);
         if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
-        if (args.Length != 3 || (args[0] != "test" && args[0] != "cookies") ||
+        if (args.Length != 3 || (args[0] != "test" && args[0] != "test-log" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
-        return Run(args[1] == "archscope",Path.GetFullPath(args[2]),args[0] == "cookies");
+        return Run(args[1] == "archscope",Path.GetFullPath(args[2]),args[0] == "cookies",args[0] == "test-log");
     }
 }

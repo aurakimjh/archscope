@@ -1,10 +1,24 @@
 # ArchScope Work Status
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
+
+## 2026-12-22 - Installed V7.6.4 live COM comparison
+
+The approved guest install enabled live comparison with V7.6.4.508. Both
+original clients received controller callbacks, discarded the selected
+request, and stopped receiving events after Unadvise. ArchScope now exposes
+the same controller subscription path. The HALOG reader reopened both
+genuine format-6 exports after the adapter identifier fix.
+
+The original x86 fixture lost its selected WinINet cookie. The original
+x64 fixture retained it. ArchScope returned its explicit failure and left
+both fixture cookies present. Exact callback timing and foreign-process
+cookie parity remain open. T-613 remains PENDING.
+[Live comparison and remaining cases](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
 
 ## 2026-12-21 - V7.6.4 x64 type library and live COM baseline
 

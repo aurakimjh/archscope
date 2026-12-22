@@ -51,12 +51,60 @@ synthetic routes on the host-only adapter.
 ## Original event subscription
 
 The installed original accepted Advise and Unadvise on its ILogEvents
-connection point from both x86 and x64 early-bound clients while idle. The
-isolated installer matched the published package hash and the certificate on
-the installed reference. Windows cancelled the install request. The guest
-reported zero vendor drivers, installers, and default routes after the
-request. The original live callback and foreign-process cookie tests remain
-pending. [Original subscription and installation receipt](reference-idle.json) ·
+connection point on the log from both x86 and x64 early-bound clients while
+idle. Windows cancelled the first isolated install request. A later approved
+run installed V7.6.4.508 in the guest and started the original NetFilter
+driver. The installer matched the published package hash and the installed
+executable matched the prior reference. [Original idle and first install receipt](reference-idle.json) ·
 [Windows Package Manager installer manifest](https://github.com/microsoft/winget-pkgs/blob/master/manifests/i/IEInspector/HTTPAnalyzer/7.6.4/IEInspector.HTTPAnalyzer.installer.yaml)
+
+## Live comparison on 2026-12-22
+
+The original accepted live subscription on its log without firing callbacks.
+The bundled Automation samples use the controller as the event source. On
+that connection point both original clients received OnNewEntry, discarded
+the requested row, and stopped receiving events after Unadvise. ArchScope
+previously returned E_NOINTERFACE from the controller. Both fixed Windows
+builds passed the same live sequence through the controller and through the
+existing log subscription. The peer returned HTTP 200 to all four requests
+in each run. Only the kept and post-Unadvise requests were present in the
+stopped logs and the ArchScope durable store. The original used its
+NetFilter driver and ArchScope used the explicit proxy. The final x86
+desktop build used the repository Windows build wrapper for the pinned
+Wails callback ABI.
+
+Original callback timing differed in this fixture. The x86 client saw two
+completed OnNewEntry callbacks and no updates. The x64 client saw an
+incomplete OnNewEntry for the kept request and intermediate OnUpdateEntry
+callbacks. Both of its saved rows were complete. ArchScope fired OnNewEntry
+before admission and delivered a completed OnUpdateEntry after commit on
+both builds. Exact callback timing remains open.
+[IEInspector event documentation](https://www.ieinspector.com/httpanalyzer/newinv3)
+
+The original DeleteSessionCookies call returned normally in both client
+runs. The selected x86 WinINet process lost its marker, while the selected
+x64 WinINet process retained it. The independent sentinel retained its
+marker in both runs. ArchScope returned 0x80020009 and preserved both
+markers. The positive control cleared the selected marker inside its owning
+process each time. Determining the cause of the original outcomes requires
+testing the client and selected process bitness independently.
+[Microsoft WinINet cookie scope](https://learn.microsoft.com/en-us/windows/win32/wininet/managing-cookies)
+
+The fresh V7 format-6 exports exposed a reader restriction tied to the
+original fixture's adapter identifier. The fixed reader accepted the
+adapter identifier in both genuine exports and reopened their two completed
+HTTP 200 rows. The regression test also checks that the reader preserves
+the identifier in a byte-for-byte round trip and refuses malformed
+identifiers.
+
+The guest was rolled back to its pre-install snapshot, disconnected and
+powered off. The host-only peer was stopped.
+[Live comparison and cleanup receipt](reference-live.json)
+
+The Windows desktop, COM automation and HALOG packages passed on amd64 and
+386. A broader test run found a proxy timeout in
+`TestInformationalRedirectAndConnectionEvidence` and a Request Builder
+failure in `TestContentEncodingIdentityAndRepeatedHeaderBoundaries`. Both
+reproduced on the previous remote commit, `129a52c8`.
 
 [Remaining acceptance cases](remaining.json)
