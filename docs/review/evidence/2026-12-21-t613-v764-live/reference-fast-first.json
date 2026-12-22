@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "fixtureSourceCommit": "c97b3e2bf21f2c5e363e5ee572925e77bee4396b",
+  "priorRecoveryReceipt": "fast-first-peer-recovery.json",
+  "priorMixedResponseReceipt": "callback-repeat-reference.json",
+  "environment": "Windows 11 LTSC VirtualBox guest and a dedicated host-only HTTP peer without a guest default route",
+  "referenceInstall": {
+    "exit": 0,
+    "productVersion": "7.6.4.508",
+    "referenceSha256": "c1ff62b8696dd04289a8c10a3de3f3b8f2dc46c6b152417a3ccea6f4ded9aadf",
+    "installerSHA256": "f25541dee8f859b62c642d2e6e835c247900b5bc94a00cdbc4d894bab83796dd"
+  },
+  "conditions": {
+    "completedUpdateWindowMs": 3000,
+    "additionalFirstFastObservationMs": 7000,
+    "smallBodyBytes": 27,
+    "largeBodyBytes": 16227
+  },
+  "initialPeerProbe": {
+    "observations": [
+      {
+        "referenceInstalled": true,
+        "driver": "Running",
+        "httpCode": "404",
+        "curlExit": 0
+      }
+    ],
+    "virtualNICPackets": {
+      "guestToHostSyn": 1,
+      "hostToGuestSynAck": 1,
+      "get": 1,
+      "http404": 1,
+      "hostToGuestRST": 1
+    }
+  },
+  "referenceRuns": [
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "order": [
+        "small-fast",
+        "large-fast",
+        "small-fast-repeat"
+      ],
+      "profiles": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "newComplete": false,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 58,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 58,
+          "sameSnapshotIntervals": 57,
+          "sameSnapshotMedianMs": 407.5,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10028.0,
+          "newAfterEofMs": 410.9,
+          "incompleteSnapshotStatusAndBytes": [
+            [
+              200,
+              173
+            ]
+          ],
+          "incompleteWithinWindowAfterEof": 23
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10044.6,
+          "newAfterEofMs": 62.2,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 3022.4,
+          "newAfterEofMs": 129.1,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        }
+      ],
+      "discarded": {
+        "label": "drop",
+        "bytes": 27,
+        "newComplete": true,
+        "newStatus": 200,
+        "newBeforeHeaders": false,
+        "discardIt": true,
+        "incompleteCount": 0,
+        "incompleteBeforeHeaders": 0,
+        "incompleteDuringBody": 0,
+        "incompleteAfterBody": 0,
+        "sameSnapshotIntervals": 0,
+        "sameSnapshotMedianMs": null,
+        "completedCount": 0,
+        "completedWithinDeadline": 0,
+        "completedWithinExtendedWindow": 0,
+        "incompleteAfterCompleted": false
+      },
+      "peerHTTP200Count": 6,
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "small-fast-repeat",
+        "after"
+      ],
+      "durableJournalChecked": false,
+      "unadviseStoppedNotifications": true,
+      "halogSHA256": "77537b394031354b5d775a914e92cceee5a5804441c56b30aca798fd85c2a19b",
+      "networkTrace": {
+        "guestToHostSyn": 9,
+        "hostToGuestSynAck": 12,
+        "get": 7,
+        "http404": 1,
+        "hostToGuestRST": 4,
+        "http200": 6,
+        "guestToHostRST": 6
+      },
+      "afterRunPeerProbe": {
+        "observations": [
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "000",
+            "curlExit": 7
+          },
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "404",
+            "curlExit": 0
+          }
+        ],
+        "virtualNICPackets": {
+          "guestToHostSyn": 1,
+          "hostToGuestSynAck": 1,
+          "get": 1,
+          "http404": 1,
+          "hostToGuestRST": 1
+        }
+      }
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "order": [
+        "small-fast",
+        "large-fast",
+        "small-fast-repeat"
+      ],
+      "profiles": [
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10143.5,
+          "newAfterEofMs": 346.9,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10062.8,
+          "newAfterEofMs": 429.1,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 3017.1,
+          "newAfterEofMs": 73.4,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        }
+      ],
+      "discarded": {
+        "label": "drop",
+        "bytes": 27,
+        "newComplete": true,
+        "newStatus": 200,
+        "newBeforeHeaders": false,
+        "discardIt": true,
+        "incompleteCount": 0,
+        "incompleteBeforeHeaders": 0,
+        "incompleteDuringBody": 0,
+        "incompleteAfterBody": 0,
+        "sameSnapshotIntervals": 0,
+        "sameSnapshotMedianMs": null,
+        "completedCount": 0,
+        "completedWithinDeadline": 0,
+        "completedWithinExtendedWindow": 0,
+        "incompleteAfterCompleted": false
+      },
+      "peerHTTP200Count": 6,
+      "reopenedCompleteRows": [
+        "small-fast",
+        "large-fast",
+        "small-fast-repeat",
+        "after"
+      ],
+      "durableJournalChecked": false,
+      "unadviseStoppedNotifications": true,
+      "halogSHA256": "c4314d875e1cb5e8bd43abff2e79101535d336549132e077060a181f85bf663f",
+      "networkTrace": {
+        "guestToHostSyn": 7,
+        "hostToGuestSynAck": 7,
+        "get": 7,
+        "http404": 1,
+        "hostToGuestRST": 4,
+        "http200": 6,
+        "guestToHostRST": 6
+      },
+      "afterRunPeerProbe": {
+        "observations": [
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "000",
+            "curlExit": 7
+          },
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "404",
+            "curlExit": 0
+          }
+        ],
+        "virtualNICPackets": {
+          "guestToHostSyn": 1,
+          "hostToGuestSynAck": 1,
+          "get": 1,
+          "http404": 1,
+          "hostToGuestRST": 1
+        }
+      }
+    },
+    {
+      "clientBits": 32,
+      "targetBits": 32,
+      "order": [
+        "large-fast",
+        "small-fast",
+        "small-fast-repeat"
+      ],
+      "profiles": [
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "newComplete": false,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 58,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 58,
+          "sameSnapshotIntervals": 57,
+          "sameSnapshotMedianMs": 408.3,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10041.4,
+          "newAfterEofMs": 298.0,
+          "incompleteSnapshotStatusAndBytes": [
+            [
+              200,
+              16376
+            ]
+          ],
+          "incompleteWithinWindowAfterEof": 23
+        },
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10042.9,
+          "newAfterEofMs": 398.6,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 3034.4,
+          "newAfterEofMs": 199.4,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        }
+      ],
+      "discarded": {
+        "label": "drop",
+        "bytes": 27,
+        "newComplete": true,
+        "newStatus": 200,
+        "newBeforeHeaders": false,
+        "discardIt": true,
+        "incompleteCount": 0,
+        "incompleteBeforeHeaders": 0,
+        "incompleteDuringBody": 0,
+        "incompleteAfterBody": 0,
+        "sameSnapshotIntervals": 0,
+        "sameSnapshotMedianMs": null,
+        "completedCount": 0,
+        "completedWithinDeadline": 0,
+        "completedWithinExtendedWindow": 0,
+        "incompleteAfterCompleted": false
+      },
+      "peerHTTP200Count": 6,
+      "reopenedCompleteRows": [
+        "large-fast",
+        "small-fast",
+        "small-fast-repeat",
+        "after"
+      ],
+      "durableJournalChecked": false,
+      "unadviseStoppedNotifications": true,
+      "halogSHA256": "014673430b0ad0d74c386c4da874d6c32fa20499229d9e0609f4c5cb1f4b0109",
+      "networkTrace": {
+        "guestToHostSyn": 9,
+        "hostToGuestSynAck": 12,
+        "get": 7,
+        "http404": 1,
+        "hostToGuestRST": 3,
+        "http200": 6,
+        "guestToHostRST": 6
+      },
+      "afterRunPeerProbe": {
+        "observations": [
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "000",
+            "curlExit": 7
+          },
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "404",
+            "curlExit": 0
+          }
+        ],
+        "virtualNICPackets": {
+          "guestToHostSyn": 1,
+          "hostToGuestSynAck": 1,
+          "get": 1,
+          "http404": 1,
+          "hostToGuestRST": 1
+        }
+      }
+    },
+    {
+      "clientBits": 64,
+      "targetBits": 64,
+      "order": [
+        "large-fast",
+        "small-fast",
+        "small-fast-repeat"
+      ],
+      "profiles": [
+        {
+          "label": "large-fast",
+          "bytes": 16227,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10038.1,
+          "newAfterEofMs": 238.8,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "small-fast",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 10053.5,
+          "newAfterEofMs": 322.2,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        },
+        {
+          "label": "small-fast-repeat",
+          "bytes": 27,
+          "newComplete": true,
+          "newStatus": 200,
+          "newBeforeHeaders": false,
+          "discardIt": false,
+          "incompleteCount": 0,
+          "incompleteBeforeHeaders": 0,
+          "incompleteDuringBody": 0,
+          "incompleteAfterBody": 0,
+          "sameSnapshotIntervals": 0,
+          "sameSnapshotMedianMs": null,
+          "completedCount": 0,
+          "completedWithinDeadline": 0,
+          "completedWithinExtendedWindow": 0,
+          "incompleteAfterCompleted": false,
+          "observedAfterEofMs": 3041.6,
+          "newAfterEofMs": 1.3,
+          "incompleteSnapshotStatusAndBytes": [],
+          "incompleteWithinWindowAfterEof": 0
+        }
+      ],
+      "discarded": {
+        "label": "drop",
+        "bytes": 27,
+        "newComplete": true,
+        "newStatus": 200,
+        "newBeforeHeaders": false,
+        "discardIt": true,
+        "incompleteCount": 0,
+        "incompleteBeforeHeaders": 0,
+        "incompleteDuringBody": 0,
+        "incompleteAfterBody": 0,
+        "sameSnapshotIntervals": 0,
+        "sameSnapshotMedianMs": null,
+        "completedCount": 0,
+        "completedWithinDeadline": 0,
+        "completedWithinExtendedWindow": 0,
+        "incompleteAfterCompleted": false
+      },
+      "peerHTTP200Count": 6,
+      "reopenedCompleteRows": [
+        "large-fast",
+        "small-fast",
+        "small-fast-repeat",
+        "after"
+      ],
+      "durableJournalChecked": false,
+      "unadviseStoppedNotifications": true,
+      "halogSHA256": "bfb1c4252adb78821a91337dafbf7222fe63970b88f11974f19275904e020e13",
+      "networkTrace": {
+        "guestToHostSyn": 9,
+        "hostToGuestSynAck": 12,
+        "get": 7,
+        "http404": 1,
+        "hostToGuestRST": 2,
+        "http200": 6,
+        "guestToHostRST": 6
+      },
+      "afterRunPeerProbe": {
+        "observations": [
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "000",
+            "curlExit": 7
+          },
+          {
+            "referenceInstalled": true,
+            "driver": "Running",
+            "httpCode": "404",
+            "curlExit": 0
+          }
+        ],
+        "virtualNICPackets": {
+          "guestToHostSyn": 1,
+          "hostToGuestSynAck": 1,
+          "get": 1,
+          "http404": 1,
+          "hostToGuestRST": 1
+        }
+      }
+    }
+  ],
+  "cleanup": {
+    "restoredPreInstallSnapshot": true,
+    "guestPoweredOff": true,
+    "guestNetworkDetached": true,
+    "temporaryPeerStopped": true
+  }
+}

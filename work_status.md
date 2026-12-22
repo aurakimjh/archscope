@@ -6,6 +6,17 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - Approved V7.6.4.508 fast-first callback verification
+
+Both clients finished the native 27-byte and 16,227-byte fast-first
+profiles. In these runs x86's first entry stayed pending in callbacks
+after EOF at 407.5 ms and 408.3 ms median intervals. x64's first entry
+was complete on arrival in both profiles. Neither client delivered a
+separate completed update. All 16 retained rows reopened as complete.
+The installed guest's peer probe recovered on the next attempt after
+each run. T-613 remains PENDING under the existing criteria.
+[Approved fast-first receipt](docs/review/evidence/2026-12-21-t613-v764-live/reference-fast-first.json).
+
 ## 2026-12-22 - Host-only HTTP readiness after VirtualBox reattachment
 
 The clean Windows guest retained its address immediately after adapter

@@ -323,11 +323,41 @@ the callback and export outcomes. The specific admission failure remains
 open. The existing 500 ms admission deadline and acceptance criteria
 were retained.
 
-Windows canceled both fresh reference installation requests. Fresh
-V7.6.4 fast-first measurements remain pending. The saved x86 and x64
+Windows canceled both reference installation requests for the recovery
+control. The subsequent approved rerun appears below. The saved x86 and x64
 reference runs again showed incomplete updates after the first small
 response reached EOF and no completed update within the extended
 observation. Their saved rows reopened as complete.
 [Network recovery and fast-first receipt](fast-first-peer-recovery.json)
+
+## Approved fast-first V7.6.4.508 rerun
+
+The installed reference executable matched the pinned version and hash.
+With NetFilter running, the direct HTTP probe reached the host-only peer
+before capture. After each of the four runs, the first probe failed to
+connect and the next received the expected HTTP 404. The guest runner
+kept the same 3 s completion window and 7 s extended observation for the
+primary immediate responses.
+
+| Client and selected process | First response body | First `OnNewEntry` | Post-EOF incomplete updates | Median interval | Completed update |
+| --- | ---: | --- | ---: | ---: | --- |
+| x86 | 27 B | Pending | 58 | 407.5 ms | Absent |
+| x86 | 16,227 B | Pending | 58 | 408.3 ms | Absent |
+| x64 | 27 B | Complete | 0 | — | Absent |
+| x64 | 16,227 B | Complete | 0 | — | Absent |
+
+The post-EOF totals span each capture. The x86 callbacks continued within
+the extended first-response observation. All later immediate responses
+were already complete in `OnNewEntry`, and all 16 retained rows reopened
+as complete. The peer handled 24 synthetic HTTP requests across the four
+runs, including the discard, pause and Unadvise controls.
+
+An older x64 fast-first run also showed pending updates after EOF. The
+external observations establish both callback patterns and leave the
+vendor's trigger for the pending pattern open. ArchScope retains the
+existing contract of one completed update per committed request after an
+early pending `OnNewEntry`. The guest was restored to the pre-install
+snapshot and the temporary peer was stopped.
+[Approved fast-first reference receipt](reference-fast-first.json)
 
 [Remaining acceptance cases](remaining.json)
