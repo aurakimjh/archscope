@@ -8,7 +8,21 @@ $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $root = 'C:\ArchScopeLab\live-v764'
 if ($env:COMPUTERNAME -ne 'ARCHSCOPE-T613' -or @(Get-NetRoute | Where-Object DestinationPrefix -in '0.0.0.0/0','::/0').Count) { throw 'Unexpected network or guest' }
-if ($Mode -ne 'cookies' -and !(Get-NetIPAddress -IPAddress '192.168.56.93' -ErrorAction SilentlyContinue)) { throw 'The isolated peer IP is missing' }
+if ($Mode -ne 'cookies') {
+    $deadline = [Diagnostics.Stopwatch]::StartNew()
+    $peerReady = $false
+    do {
+        if (Get-NetIPAddress -IPAddress '192.168.56.93' -ErrorAction SilentlyContinue) {
+            # A retained address does not show whether the reattached link can carry HTTP.
+            $httpCode = & "$env:SystemRoot\System32\curl.exe" --noproxy '*' --silent --connect-timeout 2 --max-time 3 `
+                --output NUL --write-out '%{http_code}' 'http://192.168.56.1/'
+            $peerReady = !$LASTEXITCODE -and $httpCode -eq '404'
+            if ($peerReady) { break }
+        }
+        Start-Sleep -Seconds 1
+    } while ($deadline.Elapsed.TotalSeconds -lt 30)
+    if (!$peerReady) { throw 'The isolated HTTP peer is not ready; capture did not start' }
+}
 $app = "$root\app-$Arch.exe"
 $control = "$root\archscope-control.exe"
 $client = if ($Arch -in 'amd64','vendor64') { 'VendorLive-x64.exe' } else { 'VendorLive-x86.exe' }
