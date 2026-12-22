@@ -1,4 +1,9 @@
-param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,[string]$Batch,[ValidateSet('test','test-log','cookies')][string]$Mode)
+param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,
+    [ValidatePattern('^[a-z0-9-]+$')][string]$Batch,
+    [ValidateSet('test','test-log','cookies')][string]$Mode,
+    [ValidateSet(0,32,64)][int]$TargetBits = 0,
+    [ValidateSet('fast','paced')][string]$Pace = 'fast',
+    [ValidateSet('standard','observe')][string]$Window = 'standard')
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $root = 'C:\ArchScopeLab\live-v764'
@@ -7,6 +12,7 @@ if ($Mode -ne 'cookies' -and !(Get-NetIPAddress -IPAddress '192.168.56.93' -Erro
 $app = "$root\app-$Arch.exe"
 $control = "$root\archscope-control.exe"
 $client = if ($Arch -in 'amd64','vendor64') { 'VendorLive-x64.exe' } else { 'VendorLive-x86.exe' }
+if (!$TargetBits) { $TargetBits = if ($Arch -in 'amd64','vendor64') { 64 } else { 32 } }
 $server = if ($Arch -in 'vendor32','vendor64') { 'original' } else { 'archscope' }
 $out = "$root\$Batch-$Arch"
 New-Item -ItemType Directory -Path $out | Out-Null
@@ -17,8 +23,12 @@ try {
         if ($LASTEXITCODE) { throw 'Per-user registration failed' }
         $registered = $true
     }
-    & "$root\$client" $Mode $server $out
+    $clientArgs = @($Mode, $server, $out, $TargetBits, $Pace)
+    if ($Window -eq 'observe') { $clientArgs += 'observe' }
+    & "$root\$client" @clientArgs
+    $testExit = $LASTEXITCODE
     Get-Content -LiteralPath "$out\result.json" -Raw
+    if ($testExit) { throw "Typed client failed with $testExit" }
 } finally {
     if ($registered) {
         & $control --unregister-com $app

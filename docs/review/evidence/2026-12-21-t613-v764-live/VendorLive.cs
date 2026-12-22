@@ -25,13 +25,14 @@ public sealed class LiveSink : ILogEvents {
         Observe(entry, "update", ref discard);
     }
     private void Observe(ILogEntry entry, string kind, ref bool discard) {
+        long tick = Stopwatch.GetTimestamp();
         try {
             string route = new Uri(entry.URL).AbsolutePath;
             if (!route.StartsWith("/t613/" + Marker + "/", StringComparison.Ordinal)) return;
             string label = route.Substring(route.LastIndexOf('/') + 1);
             if (kind == "new" && label == "drop") discard = true;
             Events.Add(new SeenEvent { kind = kind, label = label, complete = entry.IsComplete,
-                status = entry.HTTPStatusCode, discard = discard });
+                status = entry.HTTPStatusCode, discard = discard, tick = tick });
         } catch (Exception error) { Errors.Add(error.GetType().Name + ": " + error.Message); }
     }
 }
@@ -39,6 +40,7 @@ public sealed class SeenEvent {
     public string kind, label;
     public bool complete, discard;
     public int status;
+    public long tick;
 }
 
 internal static class VendorLive {
@@ -117,6 +119,23 @@ internal static class VendorLive {
         File.WriteAllText(path + ".tmp", Json.Serialize(value), Utf8);
         File.Move(path + ".tmp", path);
     }
+    private static bool TryRead(string path, out string json) {
+        json = null;
+        try {
+            // The producer closes the temporary file before publishing it.
+            using (var stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var reader = new StreamReader(stream, Utf8)) {
+                json = reader.ReadToEnd();
+                return true;
+            }
+        } catch (FileNotFoundException) {
+            return false;
+        } catch (IOException error) {
+            int code = error.HResult & 0xffff;
+            if (code != 32 && code != 33) throw;
+            return false;
+        }
+    }
     private static void Win(bool result, string call) {
         if (!result) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), call);
     }
@@ -127,23 +146,31 @@ internal static class VendorLive {
             "InternetGetCookie for owned actor");
         return value.ToString().Split(';').Any(item => item.Trim() == name + "=fixture");
     }
-    private static int Request(string token, string label, string proxy) {
+    private static object Request(string token, string label, string proxy, string pace) {
         bool direct = String.IsNullOrEmpty(proxy);
         var session = InternetOpen("ArchScope T613 owned test actor", direct ? 1U : 3U,
             direct ? null : "http=" + proxy, null, 0);
         Win(session != IntPtr.Zero, "InternetOpen");
         IntPtr handle = IntPtr.Zero;
         try {
-            handle = InternetOpenUrl(session, Peer + "/t613/" + token + "/" + label, null, 0,
+            string query = pace == "paced" && label == "keep" ? "?pace=staged" : "";
+            long startedTick = Stopwatch.GetTimestamp();
+            handle = InternetOpenUrl(session, Peer + "/t613/" + token + "/" + label + query, null, 0,
                 0x84000000, IntPtr.Zero);
             Win(handle != IntPtr.Zero, "InternetOpenUrl for owned peer");
+            long headersTick = Stopwatch.GetTimestamp();
             int status;
             uint size = 4;
             Win(HttpQueryInfo(handle, 0x20000013, out status, ref size, IntPtr.Zero), "HttpQueryInfo");
             var scratch = new byte[256];
-            uint count;
-            do { Win(InternetReadFile(handle, scratch, (uint)scratch.Length, out count), "InternetReadFile"); } while (count != 0);
-            return status;
+            uint count, bodyBytes = 0;
+            long firstBodyTick = 0;
+            do {
+                Win(InternetReadFile(handle, scratch, (uint)scratch.Length, out count), "InternetReadFile");
+                if (count > 0 && bodyBytes == 0) firstBodyTick = Stopwatch.GetTimestamp();
+                bodyBytes += count;
+            } while (count != 0);
+            return new { status, startedTick, headersTick, firstBodyTick, eofTick = Stopwatch.GetTimestamp(), bodyBytes };
         } finally {
             if (handle != IntPtr.Zero) InternetCloseHandle(handle);
             InternetCloseHandle(session);
@@ -151,13 +178,14 @@ internal static class VendorLive {
     }
     private static int Actor(string dir, string token, string identity) {
         string name = "t613_" + token + "_" + identity;
-        Write(Path.Combine(dir, "ready.json"), new { pid = Process.GetCurrentProcess().Id });
+        Write(Path.Combine(dir, "ready.json"), new { pid = Process.GetCurrentProcess().Id, bits = IntPtr.Size * 8 });
         var deadline = DateTime.UtcNow.AddMinutes(5);
         int sequence = 0;
         while (DateTime.UtcNow < deadline) {
             var path = Path.Combine(dir, "call-" + sequence + ".json");
-            if (!File.Exists(path)) { Thread.Sleep(80); continue; }
-            var command = Json.Deserialize<Dictionary<string, string>>(File.ReadAllText(path));
+            string json;
+            if (!TryRead(path, out json)) { Thread.Sleep(80); continue; }
+            var command = Json.Deserialize<Dictionary<string, string>>(json);
             if (command["kind"] == "stop") return 0;
             object result;
             try {
@@ -178,7 +206,7 @@ internal static class VendorLive {
                         Require(new[] { "keep", "drop", "paused", "after" }.Contains(label), "Unrecognized fixture route");
                         string proxy = command["proxy"];
                         Require(proxy == "" || proxy.StartsWith("127.0.0.1:", StringComparison.Ordinal), "Unexpected proxy");
-                        result = new { status = Request(token, label, proxy) };
+                        result = Request(token, label, proxy, command["pace"]);
                         break;
                     default:
                         throw new InvalidOperationException("Unrecognized fixture command");
@@ -193,21 +221,33 @@ internal static class VendorLive {
         internal readonly Process Process;
         private readonly string dir;
         private int sequence;
-        internal Client(string root, string token, string name) {
+        internal Client(string root, string token, string name, int bits) {
             dir = Path.Combine(root, name);
             Directory.CreateDirectory(dir);
-            string exe = Assembly.GetExecutingAssembly().Location;
+            string exe = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),
+                bits == 32 ? "VendorLive-x86.exe" : "VendorLive-x64.exe");
             Process = Process.Start(new ProcessStartInfo(exe, "actor \"" + dir + "\" " + token + " " + name) {
                 UseShellExecute = false, CreateNoWindow = true
             });
-            Require(Until(15000, () => File.Exists(Path.Combine(dir, "ready.json"))), "WinINet actor did not start");
+            try {
+                string json = null;
+                string path = Path.Combine(dir, "ready.json");
+                Require(Until(15000, () => TryRead(path, out json)), "WinINet actor did not start");
+                var ready = Json.Deserialize<Dictionary<string, int>>(json);
+                Require(ready["bits"] == bits && ready["pid"] == Process.Id, "Wrong WinINet actor identity");
+            } catch {
+                if (!Process.HasExited) Process.Kill();
+                Process.Dispose();
+                throw;
+            }
         }
-        internal Dictionary<string, object> Run(string kind, string label = "", string proxy = "") {
+        internal Dictionary<string, object> Run(string kind, string label = "", string proxy = "", string pace = "fast") {
             int id = sequence++;
-            Write(Path.Combine(dir, "call-" + id + ".json"), new { kind, label, proxy });
+            Write(Path.Combine(dir, "call-" + id + ".json"), new { kind, label, proxy, pace });
             string result = Path.Combine(dir, "reply-" + id + ".json");
-            Require(Until(15000, () => File.Exists(result)), "WinINet actor timed out during " + kind + "/" + label);
-            var data = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(result));
+            string json = null;
+            Require(Until(15000, () => TryRead(result, out json)), "WinINet actor timed out during " + kind + "/" + label);
+            var data = Json.Deserialize<Dictionary<string, object>>(json);
             Require(!data.ContainsKey("error"), data.ContainsKey("error") ? (string)data["error"] : "");
             return data;
         }
@@ -231,10 +271,14 @@ internal static class VendorLive {
         }
         return rows;
     }
-    private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents) {
+    private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents,
+            int targetBits, string pace, bool extended) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
+        report["targetBits"] = targetBits;
+        report["pace"] = pace;
+        report["ticksPerSecond"] = Stopwatch.Frequency;
         report["passed"] = false;
         string token = Guid.NewGuid().ToString("N").Substring(0,12);
         report["marker"] = token;
@@ -246,8 +290,8 @@ internal static class VendorLive {
         bool started = false;
         var sink = new LiveSink { Marker = token };
         try {
-            using (var actor = new Client(output, token, "selected"))
-            using (var sentinel = new Client(output, token, "sentinel")) {
+            using (var actor = new Client(output, token, "selected", targetBits))
+            using (var sentinel = new Client(output, token, "sentinel", targetBits)) {
                 raw = Activator.CreateInstance(Type.GetTypeFromCLSID(arch ? ArchScope : Original, true));
                 controller = Secure((IHTTPAnalyzerStandAlone)raw, arch);
                 Require(!controller.IsLogging && controller.Log.Count == 0, "An existing log would be replaced");
@@ -270,9 +314,15 @@ internal static class VendorLive {
                     point.Advise(sink, out cookie);
                     Require(cookie != 0, "Empty subscription cookie");
                     report["advised"] = true;
-                    Require((int)actor.Run("get", "keep", proxy)["status"] == 200, "Keep request failed");
+                    var kept = actor.Run("get", "keep", proxy, pace);
+                    Require((int)kept["status"] == 200, "Keep request failed");
+                    report["keepResponse"] = kept;
                     report["keptNew"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "keep"));
                     report["keptUpdateCompleted"] = Until(3000, () => sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete));
+                    if (extended) {
+                        Until(7000, () => false);
+                        report["keptUpdateCompletedBeforeDrop"] = sink.Events.Any(e => e.kind == "update" && e.label == "keep" && e.complete);
+                    }
                     Require((int)actor.Run("get", "drop", proxy)["status"] == 200, "Discarded request did not reach peer");
                     report["discardRequested"] = Until(7000, () => sink.Events.Any(e => e.kind == "new" && e.label == "drop" && e.discard));
                     controller.Pause();
@@ -295,6 +345,9 @@ internal static class VendorLive {
                 } catch (COMException error) { report["cookieCall"] = "0x" + unchecked((uint)error.ErrorCode).ToString("X8"); }
                 report["cookieSelectedAfter"] = actor.Run("read")["present"];
                 report["cookieSentinelAfter"] = sentinel.Run("read")["present"];
+                Until(1200, () => false);
+                report["cookieSelectedSettled"] = actor.Run("read")["present"];
+                report["cookieSentinelSettled"] = sentinel.Run("read")["present"];
                 report["cookieReseeded"] = actor.Run("seed")["present"];
                 report["cookieSelectedAfterOwnReset"] = actor.Run("reset")["present"];
                 report["cookieSentinelAfterOwnReset"] = sentinel.Run("read")["present"];
@@ -367,8 +420,19 @@ internal static class VendorLive {
     private static int Main(string[] args) {
         if (args.Length == 4 && args[0] == "actor") return Actor(args[1],args[2],args[3]);
         if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
-        if (args.Length != 3 || (args[0] != "test" && args[0] != "test-log" && args[0] != "cookies") ||
+        bool extended = args.Length == 6 && args[5] == "observe";
+        if ((args.Length != 3 && args.Length != 5 && !extended) ||
+                (args[0] != "test" && args[0] != "test-log" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
-        return Run(args[1] == "archscope",Path.GetFullPath(args[2]),args[0] == "cookies",args[0] == "test-log");
+        int bits = IntPtr.Size * 8;
+        string pace = "fast";
+        if (args.Length >= 5) {
+            if (args[3] != "32" && args[3] != "64") return 2;
+            bits = Int32.Parse(args[3]);
+            pace = args[4];
+            if (pace != "fast" && pace != "paced") return 2;
+        }
+        return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
+            args[0] == "test-log", bits, pace, extended);
     }
 }
