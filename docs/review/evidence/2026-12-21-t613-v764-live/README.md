@@ -293,4 +293,41 @@ archived rows reopened as complete. The guest was restored to its
 pre-install snapshot and the test peer was stopped.
 [Fresh reference results, interruptions and cleanup](callback-repeat-reference.json)
 
+## Host-only peer recovery and fast-first control
+
+The clean guest reached the peer after a boot with its host-only adapter
+attached. The first HTTP probe after reattachment failed while the guest
+already had its expected address. The retry completed the
+TCP handshake and received HTTP 404 from the peer. The virtual NIC trace
+contains the successful handshake and no extra TCP SYN for the failed
+attempt. Both observations preceded installation of the vendor driver.
+This establishes a transient guest readiness gap after reattachment. The
+cause of the earlier sustained failure with the vendor installed remains
+open.
+
+The guest runner now verifies direct HTTP reachability before it creates
+the fixture or starts capture. A control with the isolated cable
+disconnected exited at the readiness check and created no capture
+fixture. Reconnecting the cable restored the path. The focused
+`test-fast-cadence` fixture sends only immediate responses and can place
+the 27-byte or 16,227-byte response first. The 3 s completion window and
+7 s additional observation for the primary immediate responses are
+unchanged. The readiness probe precedes capture and has no fixture marker.
+
+The ArchScope x86 control and the subsequent x64 diagnostic run each
+delivered one completed update per retained immediate response. The first
+two x64 starts forwarded the first request with HTTP 200 and delivered a
+pending OnNewEntry. The resulting captures contained three rows each,
+with the first row and its completed update absent. The fixture recorded
+the callback and export outcomes. The specific admission failure remains
+open. The existing 500 ms admission deadline and acceptance criteria
+were retained.
+
+Windows canceled both fresh reference installation requests. Fresh
+V7.6.4 fast-first measurements remain pending. The saved x86 and x64
+reference runs again showed incomplete updates after the first small
+response reached EOF and no completed update within the extended
+observation. Their saved rows reopened as complete.
+[Network recovery and fast-first receipt](fast-first-peer-recovery.json)
+
 [Remaining acceptance cases](remaining.json)

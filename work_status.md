@@ -6,6 +6,26 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - Host-only HTTP readiness after VirtualBox reattachment
+
+The clean Windows guest retained its address immediately after adapter
+reattachment. The first HTTP probe failed and a retry reached the peer.
+The live COM fixture now waits for a direct HTTP response before starting.
+An unplugged-cable control confirmed that the fixture does not start
+while the peer is unreachable. The earlier sustained failure with the
+vendor installed remains open.
+
+The ArchScope x86 control and warm x64 diagnostic retained all expected
+rows. Two cold x64 starts forwarded the first immediate response and
+emitted a pending OnNewEntry. Each stopped capture omitted the first row.
+The specific admission failure remains open. The existing 500 ms limit
+remains in effect.
+
+The guest canceled the fresh V7.6.4 installation requests. The archived
+first-immediate callbacks were rechecked against the native exports.
+T-613 remains PENDING under the existing criteria.
+[Recovery and fast-first evidence](docs/review/evidence/2026-12-21-t613-v764-live/fast-first-peer-recovery.json).
+
 ## 2026-12-22 - Approved V7.6.4.508 callback rerun
 
 The freshly installed reference completed the split-first fixture with

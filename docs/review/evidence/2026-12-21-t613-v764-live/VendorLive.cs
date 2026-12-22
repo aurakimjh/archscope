@@ -33,8 +33,10 @@ public sealed class LiveSink : ILogEvents {
             if (kind == "new" && label == "drop") discard = true;
             long? bytesReceived = null;
             try { bytesReceived = entry.BytesReceived; } catch (COMException) {}
-            Events.Add(new SeenEvent { kind = kind, label = label, complete = entry.IsComplete,
-                status = entry.HTTPStatusCode, discard = discard, tick = tick, bytesReceived = bytesReceived });
+            var observed = new SeenEvent { kind = kind, label = label, complete = entry.IsComplete,
+                status = entry.HTTPStatusCode, discard = discard, tick = tick, bytesReceived = bytesReceived };
+            observed.snapshotEndTick = Stopwatch.GetTimestamp();
+            Events.Add(observed);
         } catch (Exception error) { Errors.Add(error.GetType().Name + ": " + error.Message); }
     }
 }
@@ -42,7 +44,7 @@ public sealed class SeenEvent {
     public string kind, label;
     public bool complete, discard;
     public int status;
-    public long tick;
+    public long tick, snapshotEndTick;
     public long? bytesReceived;
 }
 
@@ -59,6 +61,7 @@ internal static class VendorLive {
     private static readonly string[] RepeatRoutes = {
         "small-fast", "large-fast", "large-split", "large-split-repeat", "small-fast-repeat"
     };
+    private static readonly string[] FastRoutes = { "small-fast", "large-fast", "small-fast-repeat" };
 
     [DllImport("ole32.dll")]
     private static extern int CoSetProxyBlanket(IntPtr proxy, uint authn, uint authz, IntPtr name,
@@ -461,7 +464,7 @@ internal static class VendorLive {
         bool extended = args.Length == 6 && args[5] == "observe";
         if ((args.Length != 3 && args.Length != 5 && !extended) ||
                 (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" &&
-                    args[0] != "test-cadence" && args[0] != "test-repeat" && args[0] != "cookies") ||
+                    args[0] != "test-cadence" && args[0] != "test-repeat" && args[0] != "test-fast-cadence" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         int bits = IntPtr.Size * 8;
         string pace = "fast";
@@ -469,9 +472,12 @@ internal static class VendorLive {
             if (args[3] != "32" && args[3] != "64") return 2;
             bits = Int32.Parse(args[3]);
             pace = args[4];
-            if (pace != "fast" && pace != "paced" && !(pace == "large-first" && args[0] == "test-repeat")) return 2;
+            if (pace != "fast" && pace != "paced" &&
+                !(pace == "large-first" && (args[0] == "test-repeat" || args[0] == "test-fast-cadence"))) return 2;
+            if (pace == "paced" && args[0] == "test-fast-cadence") return 2;
         }
         string[] cadenceRoutes = args[0] == "test-repeat" ? RepeatRoutes :
+            args[0] == "test-fast-cadence" ? FastRoutes :
             (args[0] == "test-cadence" ? CadenceRoutes : null);
         return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
             args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", cadenceRoutes);
