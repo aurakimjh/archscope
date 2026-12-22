@@ -17,6 +17,7 @@ const cadence = new Map([
   ['large-head',        { copies: 601, head: 800, tail: 0 }],
   ['large-tail',        { copies: 601, head: 0,   tail: 800 }],
   ['large-split',       { copies: 601, head: 800, tail: 1800 }],
+  ['large-split-repeat',{ copies: 601, head: 800, tail: 1800 }],
 ]);
 
 const server = http.createServer((request, response) => {

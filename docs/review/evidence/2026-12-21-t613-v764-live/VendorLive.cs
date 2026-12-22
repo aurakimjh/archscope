@@ -56,6 +56,9 @@ internal static class VendorLive {
         "small-fast", "large-fast", "large-head", "large-tail", "large-split",
         "small-tail", "small-hold", "small-fast-repeat"
     };
+    private static readonly string[] RepeatRoutes = {
+        "small-fast", "large-fast", "large-split", "large-split-repeat", "small-fast-repeat"
+    };
 
     [DllImport("ole32.dll")]
     private static extern int CoSetProxyBlanket(IntPtr proxy, uint authn, uint authz, IntPtr name,
@@ -214,7 +217,7 @@ internal static class VendorLive {
                     case "get":
                         string label = command["label"];
                         Require(new[] { "keep", "drop", "paused", "after" }.Contains(label) ||
-                            CadenceRoutes.Contains(label), "Unrecognized fixture route");
+                            CadenceRoutes.Contains(label) || RepeatRoutes.Contains(label), "Unrecognized fixture route");
                         string proxy = command["proxy"];
                         Require(proxy == "" || proxy.StartsWith("127.0.0.1:", StringComparison.Ordinal), "Unexpected proxy");
                         result = Request(token, label, proxy, command["pace"]);
@@ -283,7 +286,7 @@ internal static class VendorLive {
         return rows;
     }
     private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents,
-            int targetBits, string pace, bool extended, bool paceDiscardedRequest, bool cadence) {
+            int targetBits, string pace, bool extended, bool paceDiscardedRequest, string[] cadenceRoutes) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
@@ -325,11 +328,11 @@ internal static class VendorLive {
                     point.Advise(sink, out cookie);
                     Require(cookie != 0, "Empty subscription cookie");
                     report["advised"] = true;
-                    if (cadence) {
+                    if (cadenceRoutes != null) {
                         var observations = new Dictionary<string, object>();
-                        string[] order = pace == "paced"
-                            ? CadenceRoutes.OrderBy(route => route == "large-split" ? 0 : 1).ToArray()
-                            : CadenceRoutes;
+                        string first = pace == "paced" ? "large-split" :
+                            (pace == "large-first" ? "large-fast" : "small-fast");
+                        string[] order = cadenceRoutes.OrderBy(route => route == first ? 0 : 1).ToArray();
                         report["cadenceOrder"] = order;
                         foreach (string route in order) {
                             var response = actor.Run("get", route, proxy);
@@ -368,7 +371,7 @@ internal static class VendorLive {
                     Until(800, () => false);
                     report["unadviseStoppedNotifications"] = sink.Events.Count == eventsBefore;
                 }
-                if (!cadence) TestCookies(controller, actor, sentinel, report);
+                if (cadenceRoutes == null) TestCookies(controller, actor, sentinel, report);
                 if (started) {
                     controller.Stop();
                     started = false;
@@ -458,7 +461,7 @@ internal static class VendorLive {
         bool extended = args.Length == 6 && args[5] == "observe";
         if ((args.Length != 3 && args.Length != 5 && !extended) ||
                 (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" &&
-                    args[0] != "test-cadence" && args[0] != "cookies") ||
+                    args[0] != "test-cadence" && args[0] != "test-repeat" && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         int bits = IntPtr.Size * 8;
         string pace = "fast";
@@ -466,9 +469,11 @@ internal static class VendorLive {
             if (args[3] != "32" && args[3] != "64") return 2;
             bits = Int32.Parse(args[3]);
             pace = args[4];
-            if (pace != "fast" && pace != "paced") return 2;
+            if (pace != "fast" && pace != "paced" && !(pace == "large-first" && args[0] == "test-repeat")) return 2;
         }
+        string[] cadenceRoutes = args[0] == "test-repeat" ? RepeatRoutes :
+            (args[0] == "test-cadence" ? CadenceRoutes : null);
         return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
-            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", args[0] == "test-cadence");
+            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", cadenceRoutes);
     }
 }

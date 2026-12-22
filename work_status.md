@@ -6,6 +6,20 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-22 - COM refresh of the first in-flight entry
+
+The archived V7.6.4 guest traces confirmed the position-dependent
+repetition and both immediate-response completion patterns. The 36
+native reference rows reopened as complete. A new reference installation
+remains gated on Windows approval.
+
+The first admitted ArchScope request now gets a periodic update while
+pending. Both native Windows builds verified the fast-first and
+split-first orders and the paced discard controls in VirtualBox. All
+retained requests still produced completed updates. T-613 remains
+PENDING.
+[Periodic callback verification](docs/review/evidence/2026-12-21-t613-v764-live/README.md).
+
 ## 2026-12-22 - V7.6.4 intermediate and completion callback timing
 
 Two reference request orders in the isolated Windows guest reproduced

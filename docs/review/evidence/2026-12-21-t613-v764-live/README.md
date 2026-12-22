@@ -227,4 +227,40 @@ shape comes from each route. The `observe` window adds the two extended
 observations.
 [Native callback cadence and storage receipt](callback-cadence.json)
 
+## Periodic updates for the first admitted request
+
+The four archived V7.6.4 runs were checked again against their native
+exports. All 36 rows reopened as complete. With the same split response,
+the reference produced repeated incomplete updates about 408 ms apart in
+first position and no incomplete updates in a later position. The first
+small immediate response could keep reporting an unchanged incomplete
+snapshot after EOF and omit completion throughout the extended
+observation. Later immediate responses arrived complete in OnNewEntry
+without a separate completion update. The fresh reference installation
+request closed without approval, so the native reference evidence for
+this comparison comes from the archived guest runs.
+
+ArchScope refreshes the first admitted request in each capture generation
+at a nominal 400 ms interval while the request is still in flight. This
+also covers the wait for headers. Later requests have the same
+response-header update path, and every committed request still produces
+one completed update. The normal COM poll and admission deadline are
+unchanged.
+
+The Windows amd64 and 386 builds ran the fast-first and split-first
+profiles in VirtualBox. They repeated the first pending split response
+while it was active, with median intervals of 404.3 ms on amd64 and
+398.9 ms on 386. The same split response later in the capture
+produced one header update followed by one completion. Both architectures
+retained one completion for every immediate response. A separate paced
+discard check on each architecture confirmed full HTTP 200 forwarding
+without a discarded row in the journal or reopened HALOG.
+
+The fixture uses `test-repeat` with `fast` or `paced`
+to select the first request. It sends two identical split responses in
+each sequence. The `large-first` order is available for a follow-up
+reference run. After the tests, the guest was powered off and restored
+to the isolated pre-install snapshot, and the test peer was stopped.
+[Fixture source](VendorLive.cs) · [Periodic callback and storage receipt](callback-repeat.json)
+
 [Remaining acceptance cases](remaining.json)
