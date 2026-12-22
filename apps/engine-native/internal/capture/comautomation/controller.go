@@ -32,6 +32,7 @@ type Controller struct {
 	admissionRelease func()
 	nativeReferences atomic.Int64
 	listeners        atomic.Int32
+	preMu            sync.Mutex
 	preNotified      map[string]bool
 	preOrder         []string
 
@@ -340,8 +341,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 			c.omittedIDs = map[string]bool{}
 			c.hidePaused = false
 			c.eventEpoch++
-			c.preNotified = nil
-			c.preOrder = nil
+			c.resetAdmissionHistory()
 		}
 		return nil, err
 	case "clear":
@@ -351,8 +351,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 		if c.loaded != "" {
 			c.loadedCleared = true
 			c.eventEpoch++
-			c.preNotified = nil
-			c.preOrder = nil
+			c.resetAdmissionHistory()
 			c.lastRows = nil
 			c.cachedLog = nil
 			return nil, nil
@@ -363,8 +362,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 		err := c.call(ctx, "clear", map[string]any{"sessionId": c.sessionID}, nil)
 		if err == nil {
 			c.eventEpoch++
-			c.preNotified = nil
-			c.preOrder = nil
+			c.resetAdmissionHistory()
 			c.lastRows = nil
 			c.cachedLog = nil
 			c.omittedIDs = map[string]bool{}
@@ -461,8 +459,7 @@ func (c *Controller) Invoke(ctx context.Context, name string, args []any, put bo
 		c.loadedCleared = false
 		c.cachedLog = nil
 		c.eventEpoch++
-		c.preNotified = nil
-		c.preOrder = nil
+		c.resetAdmissionHistory()
 		return nil, nil
 	case "savelog":
 		if len(args) < 1 || len(args) > 2 {

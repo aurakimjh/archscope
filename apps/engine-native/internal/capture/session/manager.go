@@ -277,7 +277,7 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 			m.admissions.Forget(string(id))
 		}
 	}()
-	pipeline, err := stream.New(stream.Config{Admit: func(ctx context.Context, tx models.CaptureTransaction) (bool, error) {
+	streamConfig := stream.Config{Admit: func(ctx context.Context, tx models.CaptureTransaction) (bool, error) {
 		return m.admissions.Decide(ctx, string(id), tx)
 	},
 		RequireGeneration: true,
@@ -285,7 +285,16 @@ func (m *Manager) Start(ctx context.Context, cfg Config) (Session, error) {
 		HighWater: cfg.WriteHighWaterBytes, HardLimit: cfg.WriteHardLimitBytes,
 		LiveWindow:                 cfg.LiveWindow,
 		RetainUnattributedMetadata: cfg.RetainUnattributedMetadata,
-	})
+	}
+	if cfg.AdmissionOwner != "" {
+		streamConfig.AdmitProgress = func(ctx context.Context, tx models.CaptureTransaction) (bool, bool) {
+			return m.admissions.DecideProgress(ctx, string(id), tx)
+		}
+		streamConfig.ConfirmProgress = func(tx models.CaptureTransaction) bool {
+			return m.admissions.ConfirmProgress(string(id), tx)
+		}
+	}
+	pipeline, err := stream.New(streamConfig)
 	if err != nil {
 		_ = st.Finalize(StateFailed)
 		return Session{}, err

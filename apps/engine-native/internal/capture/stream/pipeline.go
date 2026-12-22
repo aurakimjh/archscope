@@ -29,9 +29,13 @@ const (
 )
 
 type Config struct {
-	Admit          func(context.Context, models.CaptureTransaction) (bool, error)
-	ProcessScope   string
-	ScopeSessionID *uint32
+	Admit func(context.Context, models.CaptureTransaction) (bool, error)
+	// AdmitProgress returns the decision and whether a listener made one.
+	AdmitProgress func(context.Context, models.CaptureTransaction) (allowed, decided bool)
+	// ConfirmProgress rechecks the session before storing a previously admitted row.
+	ConfirmProgress func(models.CaptureTransaction) bool
+	ProcessScope    string
+	ScopeSessionID  *uint32
 	// RequireGeneration expects producers to call Stamp when each request begins.
 	// Legacy direct callers retain the timestamp boundary when this is false.
 	RequireGeneration          bool
@@ -55,6 +59,17 @@ type request struct {
 	ack  chan error
 }
 
+type admissionKey struct {
+	id         string
+	generation uint64
+}
+
+type progressAdmission struct {
+	done    chan struct{}
+	allowed bool
+	decided bool
+}
+
 type Pipeline struct {
 	paused     bool      // protected by sendMu
 	clearedAt  time.Time // protected by sendMu
@@ -70,11 +85,12 @@ type Pipeline struct {
 	agg        *aggregate.Aggregator
 	sendMu     sync.RWMutex
 
-	mu          sync.RWMutex
-	liveOrder   []string
-	liveByID    map[string]models.CaptureTransaction
-	queuedBytes int64
-	closed      bool
+	mu                 sync.RWMutex
+	liveOrder          []string
+	liveByID           map[string]models.CaptureTransaction
+	progressAdmissions map[admissionKey]*progressAdmission
+	queuedBytes        int64
+	closed             bool
 
 	observed      atomic.Uint64
 	captured      atomic.Uint64
@@ -136,6 +152,7 @@ func (p *Pipeline) Submit(ctx context.Context, tx models.CaptureTransaction) err
 	p.sendMu.RLock()
 	defer p.sendMu.RUnlock()
 	if !p.recording(tx) {
+		p.takeProgressAdmission(tx)
 		return nil
 	}
 	tx.Generation = p.generation.Load()
@@ -147,12 +164,14 @@ func (p *Pipeline) Submit(ctx context.Context, tx models.CaptureTransaction) err
 		p.passthrough.Add(1)
 	}
 	if !p.allows(tx) {
+		p.takeProgressAdmission(tx)
 		p.dropped.Add(1)
 		return nil
 	}
 	if unattributed(tx) {
 		p.unattributed.Add(1)
 		if !p.cfg.RetainUnattributedMetadata {
+			p.takeProgressAdmission(tx)
 			p.dropped.Add(1)
 			return nil
 		}
@@ -387,6 +406,20 @@ func (p *Pipeline) TrackProgress(tx models.CaptureTransaction) error {
 	if closed {
 		return errors.New("capture stream is closed")
 	}
+	if !unattributed(tx) || p.cfg.RetainUnattributedMetadata {
+		decision, started := p.progressAdmission(tx)
+		if decision != nil {
+			if started {
+				defer close(decision.done)
+				decision.allowed, decision.decided = p.cfg.AdmitProgress(context.Background(), tx)
+			} else {
+				<-decision.done
+			}
+			if decision.decided && !decision.allowed {
+				return nil
+			}
+		}
+	}
 	p.upsertLive(tx)
 	select {
 	case p.progress <- tx:
@@ -431,6 +464,9 @@ func (p *Pipeline) Close() error {
 	p.mu.Unlock()
 	<-p.done
 	abortErr := p.abortInflight(time.Now().UTC())
+	p.mu.Lock()
+	p.progressAdmissions = nil
+	p.mu.Unlock()
 	close(p.progress)
 	p.sendMu.Unlock()
 	<-p.published
@@ -606,6 +642,7 @@ func (p *Pipeline) Clear() (uint64, error) {
 	p.mu.Lock()
 	p.liveOrder = nil
 	p.liveByID = map[string]models.CaptureTransaction{}
+	p.progressAdmissions = nil
 	p.mu.Unlock()
 	p.observed.Store(0)
 	p.captured.Store(0)
@@ -630,12 +667,54 @@ func (p *Pipeline) SetSelectedProcesses(keys []models.ProcessKey) {
 	p.cfg.AllowedProcesses = append([]models.ProcessKey(nil), keys...)
 }
 
-func (p *Pipeline) admit(tx models.CaptureTransaction) bool {
-	if p.cfg.Admit == nil {
-		return true
+// Keep the decision through completion even if a live row rolls out or the
+// client unsubscribes. At capacity, new requests use pre-storage admission.
+func (p *Pipeline) progressAdmission(tx models.CaptureTransaction) (*progressAdmission, bool) {
+	if p.cfg.AdmitProgress == nil || tx.ID == "" {
+		return nil, false
 	}
-	allowed, err := p.cfg.Admit(context.Background(), metadataOnly(tx))
-	if allowed && err == nil {
+	key := admissionKey{tx.ID, tx.Generation}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if decision := p.progressAdmissions[key]; decision != nil {
+		return decision, false
+	}
+	if tx.State != models.TxRequestSent || len(p.progressAdmissions) >= p.cfg.QueueRecords {
+		return nil, false
+	}
+	if p.progressAdmissions == nil {
+		p.progressAdmissions = make(map[admissionKey]*progressAdmission)
+	}
+	decision := &progressAdmission{done: make(chan struct{})}
+	p.progressAdmissions[key] = decision
+	return decision, true
+}
+
+func (p *Pipeline) takeProgressAdmission(tx models.CaptureTransaction) *progressAdmission {
+	if p.cfg.AdmitProgress == nil {
+		return nil
+	}
+	key := admissionKey{tx.ID, tx.Generation}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	decision := p.progressAdmissions[key]
+	delete(p.progressAdmissions, key)
+	return decision
+}
+
+func (p *Pipeline) admit(tx models.CaptureTransaction) bool {
+	allowed, decided := true, false
+	if progress := p.takeProgressAdmission(tx); progress != nil {
+		<-progress.done
+		allowed, decided = progress.allowed, progress.decided
+	}
+	if !decided && p.cfg.Admit != nil {
+		decision, err := p.cfg.Admit(context.Background(), metadataOnly(tx))
+		allowed = decision && err == nil
+	} else if decided && allowed && p.cfg.ConfirmProgress != nil {
+		allowed = p.cfg.ConfirmProgress(tx)
+	}
+	if allowed {
 		return true
 	}
 	p.captured.Add(^uint64(0))

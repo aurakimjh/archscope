@@ -1759,8 +1759,11 @@ analysis and portable export. This is not Windows driver/UI acceptance.
 
 ### Pre-storage cancellation (Mac follow-up 2, 2026-11-11)
 
-COM-owned captures now submit redacted, payload-free completion metadata to
-OnNewEntry on the server STA before durable Append. Any DiscardIt, RPC error,
+COM-owned captures send redacted, payload-free request metadata to OnNewEntry
+on the server STA while the request is in flight. The decision follows the
+request through durable Append even if the client unsubscribes or the live
+window rolls over. Requests without an early decision use the pre-storage
+callback. Any DiscardIt, RPC error,
 queue overflow or 500 ms deadline rejects that row; it never enters the durable
 log, aggregate or export. Already-visible in-flight metadata is removed on
 rejection. No subscriber preserves ordinary capture behavior. Pause, Clear,

@@ -55,7 +55,7 @@ func (s *Server) newController() (*Controller, error) {
 		case <-s.done:
 			return false, context.Canceled
 		}
-	}, func() bool { return c.listeners.Load() > 0 })
+	}, func() bool { return c.listeners.Load() > 0 }, c.rememberAdmission)
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,11 @@ func (s *Server) serveAdmission() {
 			}
 			req.controller.mu.Lock()
 			entry := entryObject(req.tx, false).(Typed)
-			entry.Object.(Properties)["IsFiltered"] = req.controller.filter.matches(req.tx)
+			properties := entry.Object.(Properties)
+			properties["IsFiltered"] = req.controller.filter.matches(req.tx)
+			if req.tx.State == models.TxRequestSent && req.tx.StatusCode == 0 {
+				properties["HTTPStatusCode"] = int32(-1)
+			}
 			req.controller.mu.Unlock()
 			for _, key := range keys {
 				if req.ctx.Err() != nil {
@@ -118,19 +122,10 @@ func (s *Server) serveAdmission() {
 			allowed = false
 			failure = req.ctx.Err()
 		}
-		if allowed {
+		if allowed && req.tx.State != models.TxRequestSent {
 			req.controller.mu.Lock()
-			if req.controller.preNotified == nil {
-				req.controller.preNotified = map[string]bool{}
-			}
 			if req.controller.sessionID == req.session {
-				key := fmt.Sprintf("%s:%d:%s", req.session, req.tx.Generation, req.tx.ID)
-				if len(req.controller.preOrder) >= 100064 {
-					delete(req.controller.preNotified, req.controller.preOrder[0])
-					req.controller.preOrder = req.controller.preOrder[1:]
-				}
-				req.controller.preOrder = append(req.controller.preOrder, key)
-				req.controller.preNotified[key] = true
+				req.controller.rememberAdmission(req.session, req.tx.Generation, req.tx.ID)
 			}
 			req.controller.mu.Unlock()
 		}
