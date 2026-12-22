@@ -6,6 +6,7 @@ package halog
 import (
 	"bytes"
 	"encoding/binary"
+	"encoding/hex"
 	"fmt"
 	"math"
 )
@@ -274,8 +275,16 @@ func Decode(data []byte) (*File, error) {
 			r.fail("unsupported declared codepage")
 		}
 	}
-	if numeric(h.get("version")) != 6 || string(h.get("TKey").data) != "0A0027000003" {
+	if numeric(h.get("version")) != 6 {
 		r.fail("unsupported native format version")
+	}
+	// V7 writes the capture adapter's identifier here. It varies by machine.
+	var adapter [6]byte
+	key := h.get("TKey").data
+	if len(key) != hex.EncodedLen(len(adapter)) {
+		r.fail("invalid native adapter identifier")
+	} else if _, err := hex.Decode(adapter[:], key); err != nil {
+		r.fail("invalid native adapter identifier")
 	}
 	if r.number(1) != 19 || r.text() != "qh.IntfList" {
 		r.fail("expected native request list")

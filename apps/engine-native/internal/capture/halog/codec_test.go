@@ -47,6 +47,30 @@ func TestReferenceV764NativeFixture(t *testing.T) {
 	}
 }
 
+func TestNativeAdapterIdentifier(t *testing.T) {
+	b, err := os.ReadFile("testdata/reference-v764.halog")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fixtureID := []byte("0A0027000003")
+	if !bytes.Contains(b, fixtureID) {
+		t.Fatal("adapter identifier fixture changed")
+	}
+	alternate := bytes.Replace(b, fixtureID, []byte("020102030405"), 1)
+	f, err := Decode(alternate)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encoded, err := f.Encode()
+	if err != nil || !bytes.Equal(encoded, alternate) {
+		t.Fatal("adapter identifier did not round trip", err)
+	}
+	malformed := bytes.Replace(b, fixtureID, []byte("02010203040Z"), 1)
+	if _, err := Decode(malformed); err == nil {
+		t.Fatal("malformed adapter identifier accepted")
+	}
+}
+
 func TestReferenceV764StateMatrix(t *testing.T) {
 	b, err := os.ReadFile("testdata/reference-v764-states.halog")
 	if err != nil {
