@@ -186,7 +186,7 @@ func query(object *nativeObject, iid *windows.GUID, result *uintptr) uintptr {
 	}
 	*result = 0
 	id := *iid
-	if id == iidContainer && logController(n) != nil {
+	if id == iidContainer && nativeController(n.object) != nil {
 		if n.container == nil {
 			n.container = &connectionContainer{Table: &containerTable[0], Owner: n}
 			n.pin.Pin(n.container)

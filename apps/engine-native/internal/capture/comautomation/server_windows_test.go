@@ -46,9 +46,22 @@ func TestNativeDispatchObjectVariantAndReferenceABI(t *testing.T) {
 }
 
 func TestConnectionPointIdentityAndLifetime(t *testing.T) {
+	for _, member := range []string{"controller", "log"} {
+		t.Run(member, func(t *testing.T) {
+			controller := New(nil)
+			var object Object = controller
+			if member == "log" {
+				object = Typed{"ILog", liveLog{controller}}
+			}
+			checkConnectionPointIdentityAndLifetime(t, object)
+		})
+	}
+}
+
+func checkConnectionPointIdentityAndLifetime(t *testing.T, object Object) {
+	t.Helper()
 	s := &Server{objects: map[uintptr]*nativeObject{}}
-	controller := New(nil)
-	owner := s.wrap(Typed{"ILog", liveLog{controller}}, nil, false)
+	owner := s.wrap(object, nil, false)
 	var address uintptr
 	if query(owner, &iidContainer, &address) != ok || address == 0 {
 		t.Fatal("connection container missing")

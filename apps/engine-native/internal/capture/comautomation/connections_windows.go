@@ -44,14 +44,6 @@ func containerQuery(c *connectionContainer, iid *windows.GUID, out *uintptr) uin
 }
 func containerAddRef(c *connectionContainer) uintptr  { return addRef(c.Owner) }
 func containerRelease(c *connectionContainer) uintptr { return release(c.Owner) }
-func logController(n *nativeObject) *Controller {
-	if t, ok := n.object.(Typed); ok {
-		if l, ok := t.Object.(liveLog); ok {
-			return l.controller
-		}
-	}
-	return nil
-}
 func getPoint(owner *nativeObject) *nativeObject {
 	if owner.connectionPoint != nil && receiver(uintptr(unsafe.Pointer(owner.connectionPoint))) != nil {
 		addRef(owner.connectionPoint)
@@ -122,7 +114,7 @@ func pointAdvise(n *nativeObject, sink unsafe.Pointer, cookie *uint32) uintptr {
 	if e != nil {
 		return 0x80040202
 	}
-	controller := logController(n.point.Owner)
+	controller := nativeController(n.point.Owner.object)
 	if len(n.point.Sinks) == 0 {
 		if _, e = controller.pollEvents(context.Background(), &n.point.Cursor, true); e != nil {
 			releaseCOM(value)
@@ -150,7 +142,7 @@ func pointUnadvise(n *nativeObject, cookie uint32) uintptr {
 		return 0x80040200
 	}
 	delete(n.point.Sinks, cookie)
-	listenerRemoved(logController(n.point.Owner), 1)
+	listenerRemoved(nativeController(n.point.Owner.object), 1)
 	releaseCOM(value)
 	return 0
 }
@@ -257,7 +249,7 @@ func (s *Server) publishLogEvents() {
 	}
 	s.mu.Unlock()
 	for _, n := range points {
-		controller := logController(n.point.Owner)
+		controller := nativeController(n.point.Owner.object)
 		events, e := controller.pollEvents(context.Background(), &n.point.Cursor, false)
 		if e == nil {
 			source := n.point.Cursor.Source
@@ -319,7 +311,7 @@ func sendLogEvent(s *Server, sink uintptr, event logEvent) (bool, error) {
 
 func cleanupConnections(n *nativeObject) {
 	if n.point != nil {
-		listenerRemoved(logController(n.point.Owner), len(n.point.Sinks))
+		listenerRemoved(nativeController(n.point.Owner.object), len(n.point.Sinks))
 		for k, p := range n.point.Sinks {
 			delete(n.point.Sinks, k)
 			releaseCOM(p)

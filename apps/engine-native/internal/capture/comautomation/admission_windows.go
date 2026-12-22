@@ -78,7 +78,7 @@ func (s *Server) serveAdmission() {
 		s.mu.Lock()
 		points := []*nativeObject{}
 		for _, n := range s.objects {
-			if n.point != nil && logController(n.point.Owner) == req.controller && len(n.point.Sinks) > 0 {
+			if n.point != nil && nativeController(n.point.Owner.object) == req.controller && len(n.point.Sinks) > 0 {
 				addRef(n)
 				points = append(points, n)
 			}
