@@ -419,4 +419,44 @@ complete first-entry states remains open. The guest was restored to the
 pre-install snapshot and the temporary HTTP peer was stopped.
 [Subscription wait comparison and lab recovery](reference-fast-first-subscription.json)
 
+## First fast response with controlled response timing
+
+The approved V7.6.4.508 rerun compared three conditions, with two runs
+per bitness and condition. The first response body was 27 bytes in all
+12 runs. The `head-first` profile delayed the peer's first response
+headers by 150 ms. The `hold-first` profile kept the WinINet request
+handle open for 800 ms after EOF. The fixture retained the 3 s completion
+window and the 7 s extended observation after the actor returned. The
+peer recorded elapsed time from receipt to queueing the headers. The
+guest recorded the WinINet and callback timestamps on its own clock.
+
+| First response condition | x86 complete on `OnNewEntry` | x64 complete on `OnNewEntry` |
+| --- | ---: | ---: |
+| Immediate response | 0 of 2 | 1 of 2 |
+| Headers delayed 150 ms | 2 of 2 | 2 of 2 |
+| Immediate response with handle held after EOF | 0 of 2 | 1 of 2 |
+
+The peer queued the delayed headers at 150.19–150.96 ms. The guest saw
+those headers 182.02–187.72 ms after starting the request. All four
+first callbacks already reported completion. The two x86 immediate
+controls reached headers in 39.84 and 48.26 ms and both arrived pending
+in the first callback.
+
+The x64 handle-retention trials reached headers in 36.87 and 36.78 ms and
+closed the handle 810.88 and 811.01 ms after EOF. The first callback
+arrived before handle close in both trials, with one complete and one
+pending result. An earlier successful x64 27-byte trial reached headers
+in 513.89 ms and reported completion in its first callback 346.94 ms
+after EOF. The earlier x64 subscription run with a 402.42 ms wait for
+headers produced a pending first callback 359.06 ms after EOF. These
+observations leave the vendor's internal state transition open even
+though the 150 ms peer delay reproduced the complete state on both
+bitnesses in this fixture.
+
+All 48 retained rows reopened as complete and the peer handled all 72
+expected HTTP 200 requests, including controls. No run delivered a
+separate completed update for the first response. The guest returned to
+the pre-install snapshot and the temporary peer stopped.
+[Host and guest timing receipt](reference-fast-first-timing.json)
+
 [Remaining acceptance cases](remaining.json)

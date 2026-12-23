@@ -6,6 +6,17 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-23 - V7.6.4 first fast response timing comparison
+
+All four trials with a 150 ms peer header delay delivered the first
+`OnNewEntry` complete across x86 and x64. Immediate responses and
+requests held open after EOF produced mixed results across bitnesses.
+The two x64 handle-retention trials produced different first callback
+states even with closely matched header arrival and handle close times.
+All 48 saved rows reopened as complete across the 12 runs. The vendor's
+internal first-entry state transition remains open and T-613 is PENDING.
+[Reference timing receipt](docs/review/evidence/2026-12-21-t613-v764-live/reference-fast-first-timing.json).
+
 ## 2026-12-23 - V7.6.4 first fast response after subscription wait
 
 Guest Control and isolated host-only HTTP recovered from the pre-install
