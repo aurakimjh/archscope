@@ -380,8 +380,43 @@ a bug check and restarted the guest before the first run produced a
 callback record. Direct verification after reboot confirmed the same
 installed executable. The warm reboot and cable reconnect left the
 peer unreachable. Guest Control timed out after a cold boot and a host
-peer restart. The live comparison of immediate dispatch and a two-second
-wait after subscription remains incomplete.
+peer restart. That attempt ended before the live comparison of immediate
+dispatch and a two-second wait after subscription.
 [Timestamp recheck and guest recovery record](reference-fast-first-state.json)
+
+## First fast response with a two-second subscription wait
+
+The pre-install snapshot restored Guest Control. Direct probes reached
+the host-only peer on the fourth attempt before and after installation.
+The peer answered on the first check after each capture. This rerun used
+direct HTTP readiness checks and left virtual NIC tracing disabled.
+
+The `test-fast-cadence-settled` fixture pumps COM messages for 2 s after
+`Advise` and before dispatching the first request. The original
+`test-fast-cadence` profile dispatches immediately. Both use a 27-byte
+first response in this comparison. The standard 3 s completion window
+and 7 s additional observation remained in effect. Each bitness and
+wait combination ran twice.
+
+| Client and selected process | Wait after `Advise` | First entry pending | Median repeated update intervals |
+| --- | ---: | ---: | --- |
+| x86 | 0 ms | 2 of 2 | 407.1 ms, 407.3 ms |
+| x86 | 2,000 ms | 2 of 2 | 407.3 ms, 407.5 ms |
+| x64 | 0 ms | 2 of 2 | 407.2 ms, 407.4 ms |
+| x64 | 2,000 ms | 2 of 2 | 407.1 ms, 407.2 ms |
+
+The first `OnNewEntry` arrived 169.1–329.1 ms after WinINet closed the
+request handle. Each first row reported HTTP 200, stayed incomplete
+through 19–24 updates in the extended observation window and produced
+no separate completion update. Later immediate responses were complete
+in `OnNewEntry` and produced no updates. All 32 saved rows reopened as
+complete, and the peer returned HTTP 200 to all 48 fixture requests.
+
+The two-second wait preserved the pending update pattern on both
+bitnesses. Earlier x64 runs also showed the first row complete on
+arrival. The reference condition that selects between the pending and
+complete first-entry states remains open. The guest was restored to the
+pre-install snapshot and the temporary HTTP peer was stopped.
+[Subscription wait comparison and lab recovery](reference-fast-first-subscription.json)
 
 [Remaining acceptance cases](remaining.json)

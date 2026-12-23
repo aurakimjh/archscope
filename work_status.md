@@ -6,6 +6,18 @@ This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
 
+## 2026-12-23 - V7.6.4 first fast response after subscription wait
+
+Guest Control and isolated host-only HTTP recovered from the pre-install
+snapshot. V7.6.4.508 completed eight native runs covering x86 and x64,
+immediate dispatch and a two-second wait after `Advise`, with two runs
+per combination. All first entries stayed pending in callbacks after
+EOF at median intervals of 407.1–407.5 ms and sent no completed update.
+The 32 retained rows reopened as complete. The condition selecting a
+complete first `OnNewEntry` in earlier runs remains open. T-613 remains
+PENDING under the existing criteria.
+[Subscription wait and recovery receipt](docs/review/evidence/2026-12-21-t613-v764-live/reference-fast-first-subscription.json).
+
 ## 2026-12-23 - V7.6.4 first callback timestamp recheck
 
 All six archived x86 and x64 fast-first runs delivered the first
@@ -13,10 +25,9 @@ All six archived x86 and x64 fast-first runs delivered the first
 and repeated incomplete updates. Two arrived complete and sent no
 updates. All six first responses reopened as complete in their native logs.
 
-The installed guest restarted after a Windows bug check before a live
-timing comparison produced results. Peer reachability and Guest Control
-blocked the retry. The two-second subscription delay comparison and
-T-613 remain pending.
+The installed guest restarted after a Windows bug check before this
+attempt produced live timing results. Peer reachability and Guest
+Control blocked the retry in that session.
 [Timestamp recheck and retry record](docs/review/evidence/2026-12-21-t613-v764-live/reference-fast-first-state.json).
 
 ## 2026-12-22 - Approved V7.6.4.508 fast-first callback verification
