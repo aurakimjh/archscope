@@ -5,12 +5,14 @@ import os from 'node:os';
 
 const address = '192.168.56.1';
 const output = process.argv[2];
+const timingOutput = process.argv[3];
 assert(output && Object.entries(os.networkInterfaces()).some(([name, addresses]) =>
   name.includes('VirtualBox') && addresses.some(item => item.address === address)));
 
 const cadence = new Map([
   ['small-fast',        { copies: 1,   head: 0,   tail: 0 }],
   ['small-fast-repeat', { copies: 1,   head: 0,   tail: 0 }],
+  ['small-head',        { copies: 1,   head: 150, tail: 0 }],
   ['small-hold',        { copies: 1,   head: 0,   tail: 0 }],
   ['small-tail',        { copies: 1,   head: 0,   tail: 800 }],
   ['large-fast',        { copies: 601, head: 0,   tail: 0 }],
@@ -35,12 +37,25 @@ const server = http.createServer((request, response) => {
   }
   const body = 'T-613 public synthetic HTTP';
   const paced = Boolean(pace);
+  const requestSeen = process.hrtime.bigint();
+  const elapsedMs = () => Number(process.hrtime.bigint() - requestSeen) / 1000000;
+  let headersQueuedMs;
+  const writeHeaders = length => {
+    headersQueuedMs = elapsedMs();
+    response.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store',
+      'Content-Length': length, Connection: 'close' });
+  };
+  if (timingOutput) {
+    response.once('finish', () => {
+      appendFileSync(timingOutput, JSON.stringify({ marker, label, headersQueuedMs,
+        responseFinishedMs: elapsedMs() }) + '\n');
+    });
+  }
   appendFileSync(output, JSON.stringify({ marker, label, status: 200, paced }) + '\n');
   if (profile) {
     const content = body.repeat(profile.copies);
     const send = () => {
-      response.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store',
-        'Content-Length': Buffer.byteLength(content), Connection: 'close' });
+      writeHeaders(Buffer.byteLength(content));
       if (profile.tail === 0) {
         response.end(content);
         return;
@@ -56,15 +71,13 @@ const server = http.createServer((request, response) => {
   if (paced) {
     const first = body.repeat(600);
     setTimeout(() => {
-      response.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store',
-        'Content-Length': Buffer.byteLength(first + body), Connection: 'close' });
+      writeHeaders(Buffer.byteLength(first + body));
       response.write(first);
       setTimeout(() => response.end(body), 1800);
     }, 800);
     return;
   }
-  response.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store',
-    'Content-Length': Buffer.byteLength(body), Connection: 'close' });
+  writeHeaders(Buffer.byteLength(body));
   response.end(body);
 });
 server.listen(80, address, () => console.log('T-613 live COM peer ready'));

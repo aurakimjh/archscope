@@ -219,7 +219,7 @@ internal static class VendorLive {
                         break;
                     case "get":
                         string label = command["label"];
-                        Require(new[] { "keep", "drop", "paused", "after" }.Contains(label) ||
+                        Require(new[] { "keep", "drop", "paused", "after", "small-head" }.Contains(label) ||
                             CadenceRoutes.Contains(label) || RepeatRoutes.Contains(label), "Unrecognized fixture route");
                         string proxy = command["proxy"];
                         Require(proxy == "" || proxy.StartsWith("127.0.0.1:", StringComparison.Ordinal), "Unexpected proxy");
@@ -335,9 +335,15 @@ internal static class VendorLive {
                     report["advised"] = true;
                     if (cadenceRoutes != null) {
                         var observations = new Dictionary<string, object>();
-                        string first = pace == "paced" ? "large-split" :
-                            (pace == "large-first" ? "large-fast" : "small-fast");
-                        string[] order = cadenceRoutes.OrderBy(route => route == first ? 0 : 1).ToArray();
+                        string[] order;
+                        if (pace == "head-first" || pace == "hold-first") {
+                            string timingRoute = pace == "head-first" ? "small-head" : "small-hold";
+                            order = cadenceRoutes.Select(route => route == "small-fast" ? timingRoute : route).ToArray();
+                        } else {
+                            string first = pace == "paced" ? "large-split" :
+                                (pace == "large-first" ? "large-fast" : "small-fast");
+                            order = cadenceRoutes.OrderBy(route => route == first ? 0 : 1).ToArray();
+                        }
                         report["cadenceOrder"] = order;
                         report["advisedTick"] = advisedTick;
                         report["firstRequestDelayMs"] = firstRequestDelayMs;
@@ -348,7 +354,8 @@ internal static class VendorLive {
                             Require((int)response["status"] == 200, "Cadence request failed");
                             Until(3000, () => false);
                             response["standardEndTick"] = Stopwatch.GetTimestamp();
-                            if (extended && (route == "small-fast" || route == "large-fast")) Until(7000, () => false);
+                            bool firstTimingRoute = route == order[0] && (pace == "head-first" || pace == "hold-first");
+                            if (extended && (route == "small-fast" || route == "large-fast" || firstTimingRoute)) Until(7000, () => false);
                             response["observationEndTick"] = Stopwatch.GetTimestamp();
                             observations.Add(route, response);
                         }
@@ -481,7 +488,8 @@ internal static class VendorLive {
             bits = Int32.Parse(args[3]);
             pace = args[4];
             if (pace != "fast" && pace != "paced" &&
-                !(pace == "large-first" && (args[0] == "test-repeat" || fastCadence))) return 2;
+                !(pace == "large-first" && (args[0] == "test-repeat" || fastCadence)) &&
+                !(fastCadence && (pace == "head-first" || pace == "hold-first"))) return 2;
             if (pace == "paced" && fastCadence) return 2;
         }
         string[] cadenceRoutes = args[0] == "test-repeat" ? RepeatRoutes :

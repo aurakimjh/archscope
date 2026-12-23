@@ -2,7 +2,7 @@ param([ValidateSet('amd64','386','vendor32','vendor64')][string]$Arch,
     [ValidatePattern('^[a-z0-9-]+$')][string]$Batch,
     [ValidateSet('test','test-log','test-progress','test-cadence','test-repeat','test-fast-cadence','test-fast-cadence-settled','cookies')][string]$Mode,
     [ValidateSet(0,32,64)][int]$TargetBits = 0,
-    [ValidateSet('fast','paced','large-first')][string]$Pace = 'fast',
+    [ValidateSet('fast','paced','large-first','head-first','hold-first')][string]$Pace = 'fast',
     [ValidateSet('standard','observe')][string]$Window = 'standard')
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
