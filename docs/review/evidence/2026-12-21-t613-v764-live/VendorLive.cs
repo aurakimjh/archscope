@@ -289,7 +289,8 @@ internal static class VendorLive {
         return rows;
     }
     private static int Run(bool arch, string output, bool cookiesOnly, bool logEvents,
-            int targetBits, string pace, bool extended, bool paceDiscardedRequest, string[] cadenceRoutes) {
+            int targetBits, string pace, bool extended, bool paceDiscardedRequest, string[] cadenceRoutes,
+            int firstRequestDelayMs) {
         var report = new Dictionary<string, object>();
         report["archScope"] = arch;
         report["clientBits"] = IntPtr.Size * 8;
@@ -329,6 +330,7 @@ internal static class VendorLive {
                     container.FindConnectionPoint(ref outgoing, out point);
                     point = Secure(point, arch);
                     point.Advise(sink, out cookie);
+                    long advisedTick = Stopwatch.GetTimestamp();
                     Require(cookie != 0, "Empty subscription cookie");
                     report["advised"] = true;
                     if (cadenceRoutes != null) {
@@ -337,6 +339,10 @@ internal static class VendorLive {
                             (pace == "large-first" ? "large-fast" : "small-fast");
                         string[] order = cadenceRoutes.OrderBy(route => route == first ? 0 : 1).ToArray();
                         report["cadenceOrder"] = order;
+                        report["advisedTick"] = advisedTick;
+                        report["firstRequestDelayMs"] = firstRequestDelayMs;
+                        if (firstRequestDelayMs != 0) Until(firstRequestDelayMs, () => false);
+                        report["firstDispatchTick"] = Stopwatch.GetTimestamp();
                         foreach (string route in order) {
                             var response = actor.Run("get", route, proxy);
                             Require((int)response["status"] == 200, "Cadence request failed");
@@ -462,9 +468,11 @@ internal static class VendorLive {
         if (args.Length == 4 && args[0] == "actor") return Actor(args[1],args[2],args[3]);
         if (args.Length == 2 && args[0] == "original-subscription") return OriginalSubscription(Path.GetFullPath(args[1]));
         bool extended = args.Length == 6 && args[5] == "observe";
+        bool settledFast = args.Length > 0 && args[0] == "test-fast-cadence-settled";
+        bool fastCadence = settledFast || (args.Length > 0 && args[0] == "test-fast-cadence");
         if ((args.Length != 3 && args.Length != 5 && !extended) ||
                 (args[0] != "test" && args[0] != "test-log" && args[0] != "test-progress" &&
-                    args[0] != "test-cadence" && args[0] != "test-repeat" && args[0] != "test-fast-cadence" && args[0] != "cookies") ||
+                    args[0] != "test-cadence" && args[0] != "test-repeat" && !fastCadence && args[0] != "cookies") ||
                 (args[1] != "original" && args[1] != "archscope")) return 2;
         int bits = IntPtr.Size * 8;
         string pace = "fast";
@@ -473,13 +481,13 @@ internal static class VendorLive {
             bits = Int32.Parse(args[3]);
             pace = args[4];
             if (pace != "fast" && pace != "paced" &&
-                !(pace == "large-first" && (args[0] == "test-repeat" || args[0] == "test-fast-cadence"))) return 2;
-            if (pace == "paced" && args[0] == "test-fast-cadence") return 2;
+                !(pace == "large-first" && (args[0] == "test-repeat" || fastCadence))) return 2;
+            if (pace == "paced" && fastCadence) return 2;
         }
         string[] cadenceRoutes = args[0] == "test-repeat" ? RepeatRoutes :
-            args[0] == "test-fast-cadence" ? FastRoutes :
+            fastCadence ? FastRoutes :
             (args[0] == "test-cadence" ? CadenceRoutes : null);
         return Run(args[1] == "archscope", Path.GetFullPath(args[2]), args[0] == "cookies",
-            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", cadenceRoutes);
+            args[0] == "test-log", bits, pace, extended, args[0] == "test-progress", cadenceRoutes, settledFast ? 2000 : 0);
     }
 }
