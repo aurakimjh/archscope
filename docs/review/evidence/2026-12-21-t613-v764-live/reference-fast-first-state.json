@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "priorReceipt": "reference-fast-first.json",
+  "referenceInstall": {
+    "productVersion": "7.6.4.508",
+    "referenceSha256": "c1ff62b8696dd04289a8c10a3de3f3b8f2dc46c6b152417a3ccea6f4ded9aadf"
+  },
+  "environment": "Windows 11 LTSC VirtualBox guest and a host-only HTTP peer without a guest default route",
+  "conditions": {
+    "completedUpdateWindowMs": 3000,
+    "additionalFastObservationMs": 7000,
+    "firstResponseBodyBytes": 27,
+    "waitAfterAdviceMs": [
+      0,
+      2000
+    ]
+  },
+  "initialPeerProbe": [
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "404",
+      "curlExit": 0
+    }
+  ],
+  "initialPeerPacketCounts": {
+    "guestToHostSyn": 1,
+    "hostToGuestSynAck": 1,
+    "get": 1,
+    "http404": 1
+  },
+  "interruptedAttempt": {
+    "clientBits": 64,
+    "guestBugCheck": "0xA",
+    "callbackOutcomeAvailable": false,
+    "guestInstallReceiptWasUnreadableAfterReboot": true
+  },
+  "warmRebootPeerProbes": [
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "000",
+      "curlExit": 28
+    },
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "000",
+      "curlExit": 28
+    }
+  ],
+  "peerProbesAfterCableReconnect": [
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "000",
+      "curlExit": 7
+    },
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "000",
+      "curlExit": 7
+    },
+    {
+      "referenceInstalled": true,
+      "driver": "Running",
+      "httpCode": "000",
+      "curlExit": 7
+    }
+  ],
+  "coldBootPeerProbes": [],
+  "coldBootGuestControl": "GUEST_SESSION_TIMEOUT",
+  "coldBootStableNodeGuestProbe": {
+    "guestExit": 1,
+    "output": "VBoxManage.exe: error: Error starting guest session (current status is: starting)"
+  },
+  "archivedByEofAndHandleClose": [
+    {
+      "source": "first focused rerun",
+      "bits": 32,
+      "first": "small-fast",
+      "bytes": 27,
+      "entryCompleteOnNew": false,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 173,
+      "newAfterEofMs": 410.9,
+      "newAfterHandleCloseMs": 408.5,
+      "incompleteUpdatesAfterEof": 58,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "77537b394031354b5d775a914e92cceee5a5804441c56b30aca798fd85c2a19b"
+    },
+    {
+      "source": "first focused rerun",
+      "bits": 64,
+      "first": "small-fast",
+      "bytes": 27,
+      "entryCompleteOnNew": true,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 173,
+      "newAfterEofMs": 346.9,
+      "newAfterHandleCloseMs": 301.1,
+      "incompleteUpdatesAfterEof": 0,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "c4314d875e1cb5e8bd43abff2e79101535d336549132e077060a181f85bf663f"
+    },
+    {
+      "source": "first focused rerun",
+      "bits": 32,
+      "first": "large-fast",
+      "bytes": 16227,
+      "entryCompleteOnNew": false,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 16376,
+      "newAfterEofMs": 298.0,
+      "newAfterHandleCloseMs": 297.8,
+      "incompleteUpdatesAfterEof": 58,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "014673430b0ad0d74c386c4da874d6c32fa20499229d9e0609f4c5cb1f4b0109"
+    },
+    {
+      "source": "first focused rerun",
+      "bits": 64,
+      "first": "large-fast",
+      "bytes": 16227,
+      "entryCompleteOnNew": true,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 16376,
+      "newAfterEofMs": 238.8,
+      "newAfterHandleCloseMs": 238.6,
+      "incompleteUpdatesAfterEof": 0,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "bfb1c4252adb78821a91337dafbf7222fe63970b88f11974f19275904e020e13"
+    },
+    {
+      "source": "original cadence",
+      "bits": 32,
+      "first": "small-fast",
+      "bytes": 27,
+      "entryCompleteOnNew": false,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 173,
+      "newAfterEofMs": 463.4,
+      "newAfterHandleCloseMs": 463.1,
+      "incompleteUpdatesAfterEof": 106,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "969b1ce3b52993e8aa964e536316df235e0438bc5218565880b406d2cb814551"
+    },
+    {
+      "source": "original cadence",
+      "bits": 64,
+      "first": "small-fast",
+      "bytes": 27,
+      "entryCompleteOnNew": false,
+      "entryStatusOnNew": 200,
+      "entryBytesOnNew": 173,
+      "newAfterEofMs": 273.6,
+      "newAfterHandleCloseMs": 257.4,
+      "incompleteUpdatesAfterEof": 111,
+      "completeUpdates": 0,
+      "savedFirstRowComplete": true,
+      "halogSHA256": "318c7f7f898582e4bd6567078c029e788e022060376bc791a7bdbfd71248b91b"
+    }
+  ],
+  "cases": [],
+  "unavailableCases": [
+    "first-state-now-a-vendor32",
+    "first-state-wait-a-vendor32",
+    "first-state-now-a-retry-vendor64",
+    "first-state-wait-a-vendor64",
+    "first-state-now-b-vendor32",
+    "first-state-wait-b-vendor32",
+    "first-state-now-b-vendor64",
+    "first-state-wait-b-vendor64"
+  ],
+  "cleanup": {
+    "restoredPreInstallSnapshot": true,
+    "guestPoweredOff": true,
+    "guestNetworkDetached": true,
+    "temporaryPeerStopped": true
+  }
+}

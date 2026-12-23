@@ -360,4 +360,28 @@ early pending `OnNewEntry`. The guest was restored to the pre-install
 snapshot and the temporary peer was stopped.
 [Approved fast-first reference receipt](reference-fast-first.json)
 
+## First callback state after WinINet closed the request
+
+Six archived fast-first runs were rechecked against their native exports
+and WinINet timestamps. The first `OnNewEntry` arrived after EOF and
+after the request handle closed in all six runs. Each callback already
+reported HTTP 200. All six first rows reopened as complete.
+
+The four runs that reported a pending first entry continued sending
+incomplete updates. Both x86 and x64 appeared in those four runs. The two
+runs whose first entry arrived complete produced no updates. None of
+the six emitted a separate completed update for the first response.
+Completion of the WinINet request therefore did not distinguish the
+two observed callback patterns.
+
+The approved follow-up installed and verified V7.6.4.508. The peer
+responded from the isolated guest before testing. Windows then recorded
+a bug check and restarted the guest before the first run produced a
+callback record. Direct verification after reboot confirmed the same
+installed executable. The warm reboot and cable reconnect left the
+peer unreachable. Guest Control timed out after a cold boot and a host
+peer restart. The live comparison of immediate dispatch and a two-second
+wait after subscription remains incomplete.
+[Timestamp recheck and guest recovery record](reference-fast-first-state.json)
+
 [Remaining acceptance cases](remaining.json)

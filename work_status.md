@@ -1,10 +1,23 @@
 # ArchScope Work Status
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 This file is the current execution status for the active ArchScope product line.
 The previous long-form history was archived to
 `archive/work_status_legacy_2026-05-09.md`.
+
+## 2026-12-23 - V7.6.4 first callback timestamp recheck
+
+All six archived x86 and x64 fast-first runs delivered the first
+`OnNewEntry` after the WinINet request handle closed. Four reported pending
+and repeated incomplete updates. Two arrived complete and sent no
+updates. All six first responses reopened as complete in their native logs.
+
+The installed guest restarted after a Windows bug check before a live
+timing comparison produced results. Peer reachability and Guest Control
+blocked the retry. The two-second subscription delay comparison and
+T-613 remain pending.
+[Timestamp recheck and retry record](docs/review/evidence/2026-12-21-t613-v764-live/reference-fast-first-state.json).
 
 ## 2026-12-22 - Approved V7.6.4.508 fast-first callback verification
 
